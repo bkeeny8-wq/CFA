@@ -109,10 +109,16 @@ DANGLING = re.compile(
     r"|the curriculum (?:states|says|notes|identifies|warns)"
     r"|\bas the reading\b|\bin the reading\b", re.I)
 DIGIT = re.compile(r"\d")
-# A CFA stem is a sentence that ends in a qualifier. "The LDI Model most
-# likely:" is a heading with a colon after it. 45% of drill stems have no
-# finite verb in front of the qualifier, against 3% of the case bank's, and
-# the drills' median stem is 10 words where the bank's is 17.
+# A CFA stem has to be a sentence somewhere. Two shapes are both fine:
+#
+#   "Explicit trading costs most likely include:"     verb AFTER the qualifier
+#   "Santos is short a variance swap. At expiration,
+#    Santos most likely:"                             verb BEFORE it
+#
+# What is not fine is neither: "The LDI Model most likely:" and "Market impact
+# (price impact) most likely:" are headings with a colon after them. An earlier
+# version of this rule looked only for a verb BEFORE the qualifier and flagged
+# 956 stems, a sixth of which were the perfectly good first shape.
 QUALIFIER = re.compile(
     r"\b(?:most likely|least likely|closest to|best describes?|best characteri[sz]ed"
     r"|most appropriate|best explains?|most accurate|least accurate|best supported)\b", re.I)
@@ -183,8 +189,14 @@ def lint_question(q: dict) -> list:
         bad.append("shouting_stem")
     if not q.get("_has_vignette") and DANGLING.search(stem):
         bad.append("dangling_reference")
-    head = QUALIFIER.split(stem)[0] if QUALIFIER.search(stem) else stem
-    if not FINITE_VERB.search(head):
+    hit = QUALIFIER.search(stem)
+    if hit:
+        before, after = stem[:hit.start()], stem[hit.end():]
+        carries_a_verb = bool(FINITE_VERB.search(before))
+        says_anything_after = bool(re.search(r"[A-Za-z]", after))
+        if not carries_a_verb and not says_anything_after:
+            bad.append("fragment_stem")
+    elif not FINITE_VERB.search(stem):
         bad.append("fragment_stem")
     return bad
 

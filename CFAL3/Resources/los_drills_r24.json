@@ -15,17 +15,17 @@
         {
           "id": "r9_cs_los_a_q1",
           "number": 1,
-          "stem": "A bond's yield spread over a comparable government bond is most likely compensation for:",
+          "stem": "A corporate bond's yield spread over a comparable government bond is most likely compensation for:",
           "options": {
-            "A": "Only reinvestment risk.",
-            "B": "Credit risk and liquidity risk — a risk premium above the default risk-free benchmark.",
-            "C": "Call risk only."
+            "A": "reinvestment risk.",
+            "B": "credit and liquidity risk.",
+            "C": "call risk."
           },
           "correct": "B",
           "rationales": {
-            "A": "Reinvestment is a separate consideration.",
-            "B": "Correct. The reading states yield spreads for a specific bond issuance over a comparable government bond cannot be directly observed but are derived from market information. The yield spread is a risk premium that primarily compensates investors for assuming credit and liquidity risks. Credit risk depends on likelihood of default and loss severity; liquidity risk depends on the ability to readily buy/sell.",
-            "C": "Call risk is captured separately via effective duration."
+            "A": "Reinvestment risk is a separate consideration, driven by the coupon stream and the path of future short rates rather than by the issuer's creditworthiness. A government bond of the same maturity and coupon carries much the same reinvestment profile, so reinvestment risk cannot be what the difference between the two yields is paying for.",
+            "B": "A yield spread is a risk premium over a default risk-free benchmark, and it compensates the investor primarily for two things. Credit risk depends on the likelihood of default and on the severity of loss should default occur. Liquidity risk depends on how readily the bond can be bought or sold in size at a reasonable price. The spread on a specific issuance cannot be observed directly: it is derived from market information such as comparable trades, dealer quotes and the government benchmark curve.",
+            "C": "Call risk is real but it is priced elsewhere. An embedded call is handled through effective duration and the option-adjusted spread, which strips the option's value out so that what remains is comparable across callable and non-callable issues. A non-callable corporate bond still trades at a spread to governments, which shows the spread is not an option premium."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -40,17 +40,17 @@
         {
           "id": "r9_cs_los_a_q2",
           "number": 2,
-          "stem": "The reading's credit valuation adjustment (CVA) framework identifies key components. Expected loss (EL) is most likely computed as:",
+          "stem": "An analyst is assembling a credit valuation adjustment (CVA) for a corporate bond. The expected loss for a given period is most likely:",
           "options": {
-            "A": "Expected loss is computed as the loss given default alone: EL = LGD.",
-            "B": "Expected loss is computed as the probability of default alone: EL = POD. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "EL = LGD × POD, where LGD = EE × (1 − RR) and POD is the probability of default; CVA is Σ(PV of Expected Loss)."
+            "A": "the loss given default.",
+            "B": "the probability of default.",
+            "C": "the loss given default weighted by the probability of default."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. LGD alone ignores likelihood; the probability weight POD completes EL = LGD × POD, with CVA the sum of PV of expected losses.",
-            "B": "Incorrect. POD alone carries no dollar magnitude; it must be weighted by the loss severity LGD.",
-            "C": "Correct. Per Exhibit 2 CVA framework: Expected Exposure (EE) × (1 − Recovery Rate) = LGD (Loss Given Default). LGD × POD (Probability of Default) = EL (Expected Loss). PV of EL discounted at risk-free rate, summed = CVA. This provides the PV of credit risk for a loan, bond, or derivative."
+            "A": "Loss given default is a severity measure: expected exposure multiplied by one minus the recovery rate. It answers how much is lost if default happens and says nothing about whether it will. Treating it as the expected loss values a high-grade bond as though default were certain, which is why the probability weight is needed to complete the figure.",
+            "B": "Probability of default is a frequency measure and carries no money with it. Two issuers with identical default probabilities but different seniority and collateral face very different expected losses, because their recovery rates differ. The probability has to be weighted by loss severity before it becomes a loss.",
+            "C": "The chain runs as follows. Expected exposure times one minus the recovery rate gives loss given default. Loss given default times the probability of default gives expected loss for the period. Each period's expected loss is then discounted at the risk-free rate, and the sum of those present values is the credit valuation adjustment. The adjustment is therefore the present value of credit risk, and it is built the same way for a loan, a bond or a derivative exposure."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -65,17 +65,17 @@
         {
           "id": "r9_cs_los_a_q3",
           "number": 3,
-          "stem": "The reading's one-period spread approximation is most likely:",
+          "stem": "Ignoring the time value of money, a bond's one-period credit spread is most likely approximated by:",
           "options": {
-            "A": "Spread ≈ LGD × POD, so POD ≈ Spread/LGD.",
-            "B": "Spread = coupon − YTM.",
-            "C": "Spread = POD only."
+            "A": "the loss given default scaled by the probability of default.",
+            "B": "the coupon rate less the yield to maturity.",
+            "C": "the probability of default on its own."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: Spread ≈ LGD × POD, so POD ≈ Spread/LGD; this works well for bonds near par but as default becomes likely, distressed bonds trade on price basis approaching (1 − LGD).\n\nCorrect. The reading states the one-period credit spread estimate (ignoring time value) equals LGD × POD. Rearranging: POD ≈ Spread/LGD. This works well for bonds trading close to par. Distressed bonds tend to trade on a price rather than spread basis, with prices approaching the recovery rate (1 − LGD) as default becomes likely.",
-            "B": "Not the reading's relationship.",
-            "C": "Missing loss severity."
+            "A": "The one-period credit spread, ignoring time value, is loss given default multiplied by the probability of default. Read the other way, the market's implied default probability is the quoted spread divided by loss given default. The approximation works well for bonds trading close to par, where spread is the natural quoting convention. It breaks down as default becomes likely: a distressed bond is quoted on price rather than spread, and its price converges on the recovery rate, that is one minus loss given default, at which point a spread figure stops conveying much.",
+            "B": "Coupon less yield to maturity is not a spread at all. It describes where the bond trades relative to par, positive at a premium and negative at a discount, and it involves no benchmark and no credit assumption. A credit spread is always measured against another yield.",
+            "C": "Probability without severity is incomplete. A senior secured issue and a junior subordinated issue of the same borrower share one default probability but recover very different amounts, and so trade at very different spreads. Multiplying the probability by loss given default is what turns a frequency into the expected loss the spread has to cover."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -90,17 +90,17 @@
         {
           "id": "r9_cs_los_a_q4",
           "number": 4,
-          "stem": "Per Moody's data, high-yield bond credit loss rates over 1983-2019 most likely:",
+          "stem": "Moody's measured annual credit loss rates on US corporate bonds from 1983 to 2019. For high-yield bonds over that period, the average annual loss rate and its worst readings are most likely:",
           "options": {
-            "A": "Peaked at 0.41% with an average of just 0.05%.",
-            "B": "Averaged 2.53% for high-yield vs 0.05% average for US investment-grade (max 0.41%).",
-            "C": "Averaged 2.53%, but annual losses never exceeded 3%, even during recessions. That specification would be used as-is, with no forward-looking overlay."
+            "A": "an average of 0.05%, with a worst year of 0.41%.",
+            "B": "an average of 2.53%, with several years above 5%.",
+            "C": "an average of 2.53%, with no year above 3%."
           },
           "correct": "B",
           "rationales": {
-            "A": "Those are the US investment-grade figures (max 0.41%, average 0.05%); high-yield losses averaged 2.53% and exceeded 5% in several recession years.",
-            "B": "Full statement: averaged 2.53% for high-yield vs 0.05% average for US investment-grade (max 0.41%); several HY years exceeded 5% during recessions.\n\nCorrect. Per the reading, according to Moody's Investors Service, the highest annual credit loss rate for US investment-grade corporate bonds from 1983 to 2019 was 0.41%, with an average of just 0.05%. For high-yield bonds, the average credit loss rate over the same period was 2.53%, and in several years, usually around economic recessions, losses exceeded 5%.",
-            "C": "The 2.53% average is correct, but in several years, usually around economic recessions, HY credit losses exceeded 5%."
+            "A": "These are the investment-grade figures, not the high-yield ones. The worst single year for US investment-grade corporate credit losses over the period was 0.41% and the average was 0.05%, roughly fifty times smaller than the high-yield average. Reading the one off the other understates high-yield loss by about two orders of magnitude.",
+            "B": "High-yield credit losses averaged 2.53% a year from 1983 to 2019, and in several years, generally clustered around economic recessions, they exceeded 5%. For comparison, US investment-grade losses averaged 0.05% with a worst year of 0.41%. Both halves of the high-yield figure matter to an active credit mandate: the average is the cost of carrying the risk through a full cycle, and the tail is what the portfolio has to survive, because the bad years arrive together rather than spread evenly.",
+            "C": "The average is right and the tail is wrong. High-yield losses did exceed 5% in several years, usually around recessions, so capping the worst case near the average misses the cyclicality that defines the asset class. Credit losses are not a steady drip; they concentrate when rising defaults and falling recoveries coincide."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -115,17 +115,17 @@
         {
           "id": "r9_cs_los_a_q5",
           "number": 5,
-          "stem": "Per Exhibit 4 (Moody's US corporate debt recovery rates 1983-2019), the lowest volume-weighted recovery rate is most likely:",
+          "stem": "Moody's measured volume-weighted recovery rates on defaulted US corporate debt from 1983 to 2019. Over that period the lowest average recovery rate is most likely that of a:",
           "options": {
-            "A": "First lien bank loan at 64%.",
-            "B": "Junior subordinated bond at 14%.",
-            "C": "US corporate debt recovery rates 1983-2019), the lowest volume-weighted recovery rate is senior unsecured bond at 35%."
+            "A": "first lien bank loan.",
+            "B": "junior subordinated bond.",
+            "C": "senior unsecured bond."
           },
           "correct": "B",
           "rationales": {
-            "A": "First lien bank loans have among the highest recoveries.",
-            "B": "Correct. Per Exhibit 4, junior subordinated bond has the lowest recovery rate at 14%. Rankings (highest to lowest): First lien bank loan 64%, First lien bond 55%, Second lien bond 45%, Senior unsecured bank loan 44%, Senior unsecured bond 35%, Second lien bank loan 29%, Subordinated bond 28%, Senior subordinated bond 27%, Junior subordinated bond 14%. Position in capital structure and secured vs unsecured status drive recovery.",
-            "C": "Senior unsecured is higher than junior sub."
+            "A": "First lien bank loans sit at the opposite end of the table. They are secured and they rank ahead of every bond class, and they recovered 64%, the highest figure Moody's reports, not the lowest.",
+            "B": "Junior subordinated bonds recovered 14% on a volume-weighted basis, the lowest of the categories Moody's reports. The full ranking runs: first lien bank loan 64%, first lien bond 55%, second lien bond 45%, senior unsecured bank loan 44%, senior unsecured bond 35%, second lien bank loan 29%, subordinated bond 28%, senior subordinated bond 27%, junior subordinated bond 14%. Two things drive the ordering: position in the capital structure, which decides who is paid first, and whether the claim is secured, which decides whether there is collateral to be paid from at all. Recovery feeds straight into loss given default, so seniority changes expected loss even when the probability of default is identical.",
+            "C": "Senior unsecured bonds recovered 35%. That is below the secured and first lien claims, because no collateral stands behind them, but well above every subordinated class, which is contractually paid only after them."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -140,17 +140,17 @@
         {
           "id": "r9_cs_los_a_q6",
           "number": 6,
-          "stem": "Credit migration (change in credit rating) is most likely:",
+          "stem": "Credit migration is the likelihood of a change in a bond's public credit rating. For a portfolio of rated corporate bonds, migration most likely has:",
           "options": {
-            "A": "Irrelevant to fixed-income returns.",
-            "B": "Usually has a negative effect on bond prices.",
-            "C": "Always net positive for bondholders."
+            "A": "no effect on prices.",
+            "B": "a negative effect on prices.",
+            "C": "a positive effect on prices."
           },
           "correct": "B",
           "rationales": {
-            "A": "Migration is a key credit risk component.",
-            "B": "Full statement: usually has a negative effect on bond prices — the chance of downgrade exceeds that of upgrade, and yield spread increase at lower ratings is far greater than spread decrease from upgrade.\n\nCorrect. The reading states, 'Although actual defaults are relatively rare among higher-rated bond issuers, changes in the relative assessment of creditworthiness occur more frequently. Credit migration, or the likelihood of a change in a bond's public credit rating, usually has a negative effect on bond prices. This occurs because the chance of downgrade exceeds that of an upgrade, and the yield spread increase at lower credit ratings is far greater than the spread decrease in the event of a credit upgrade.'",
-            "C": "Migration is asymmetric — downside dominates."
+            "A": "This treats migration as noise. It is one of the two components of credit risk alongside default, and for investment-grade portfolios the larger of the two, because a bond can lose several points of price on a downgrade without ever missing a payment. A manager who priced default alone would systematically overpay for lower-rated high-grade paper.",
+            "B": "Migration is asymmetric in two ways at once, and both point down. Downgrades are more frequent than upgrades, and the spread widening that comes with a move to a lower rating is far larger than the spread narrowing that comes with a move up. The expected price effect of migration is therefore negative even where no default occurs. This is why migration rather than default dominates credit risk in a high-grade portfolio: outright defaults are rare among higher-rated issuers, while changes in the relative assessment of creditworthiness happen constantly.",
+            "C": "This has the asymmetry inverted. Upgrades do raise prices, but they are less frequent than downgrades and the spread change they bring is smaller, so netting the two leaves a negative expectation rather than a positive one."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -165,17 +165,17 @@
         {
           "id": "r9_cs_los_a_q7",
           "number": 7,
-          "stem": "Empirical duration differs from analytical duration because most likely:",
+          "stem": "An analyst distinguishes empirical duration from analytical duration. Empirical duration is most likely:",
           "options": {
-            "A": "Empirical duration ignores market data.",
-            "B": "Empirical duration is only used for government bonds. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Empirical duration is derived by regressing bond price returns on changes in benchmark rates using historical market data."
+            "A": "computed without reference to market prices.",
+            "B": "applicable only to government bonds.",
+            "C": "estimated by regressing price returns on benchmark yield changes."
           },
           "correct": "C",
           "rationales": {
-            "A": "Empirical uses market/regression data.",
-            "B": "Empirical is specifically for high-yield.",
-            "C": "Full statement: empirical duration is derived by regressing bond price returns on changes in benchmark rates using historical market data — used because high-yield credit spreads often show negative correlation with government yields (flight to quality), causing HY bond prices to move less with benchmark rate changes than analytical duration would predict.\n\nCorrect. The reading states, 'This observed negative correlation between high-yield credit spreads and government benchmark yields to maturity often leads fixed-income practitioners to use statistical models and historical bond market data to estimate empirical duration rather than rely on analytical duration estimates based on duration and convexity.' Example 3 shows analytical duration of 4.234 vs empirical 2.95 for a HY bond — a 50 bp decline in benchmarks produces 2.117% vs 1.475% price change (analytical overestimates gain by $339,769 on $50M)."
+            "A": "This is the wrong way round. Empirical duration is the measure built from market data; analytical duration is the one computed from the bond's contractual cash flows through a pricing model, with no reference to how the bond has actually traded.",
+            "B": "The restriction points at the wrong sector. A government bond has no credit spread to move against the benchmark, so analytical duration describes it well and a regression adds little. Empirical duration earns its keep in high yield, where the spread response to benchmark moves is exactly what makes the analytical number misleading.",
+            "C": "Empirical duration is a statistical estimate: observed bond price returns are regressed on changes in benchmark yields over a historical sample, and the fitted sensitivity is the duration. Analytical duration, by contrast, comes from the bond's own cash flows by way of modified duration and convexity. Practitioners reach for the empirical measure in high yield because high-yield credit spreads are often negatively correlated with government yields. In a flight to quality, benchmark yields fall while spreads widen, the two effects partly cancel, and the bond's price moves less than the analytical figure predicts. The curriculum's illustration puts analytical duration at 4.234 against an empirical 2.95 for the same high-yield bond: for a 50 bp fall in benchmark yields that is a predicted 2.117% gain against a realized 1.475%, an overstatement of roughly $339,769 on a $50 million position."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.a",
@@ -200,17 +200,17 @@
         {
           "id": "r9_cs_los_b_q1",
           "number": 1,
-          "stem": "The simple yield spread (benchmark spread) is most likely:",
+          "stem": "A bond's simple yield spread, also called its benchmark spread, is most likely measured against:",
           "options": {
-            "A": "The spread over the CDS market.",
-            "B": "The spread over swap rates.",
-            "C": "The difference between a bond's YTM and the YTM of an on-the-run government bond of similar maturity."
+            "A": "a credit default swap spread of similar maturity.",
+            "B": "a swap rate of similar maturity.",
+            "C": "an on-the-run government bond of similar maturity."
           },
           "correct": "C",
           "rationales": {
-            "A": "That's CDS basis.",
-            "B": "That's I-spread.",
-            "C": "Full statement: the difference between a bond's YTM and the YTM of an on-the-run government bond of similar maturity — simple to calculate, but subject to maturity mismatch, curve slope bias, and inconsistent over time.\n\nCorrect. The reading defines yield spread as the simple difference between a bond's YTM and the YTM of an on-the-run government bond of similar maturity. Advantages: simple to calculate and observe. Disadvantages: maturity mismatch, curve slope bias, inconsistent over time because government benchmarks change as a bond nears maturity."
+            "A": "Comparing a bond's cash spread with the credit default swap spread on the same issuer gives the CDS basis, a relative-value measure of whether credit is cheaper in cash or in synthetic form. It is a different statistic from the benchmark spread and it requires a traded credit default swap on the name.",
+            "B": "Measuring against the swap curve gives the interpolated spread, or I-spread, the natural reference where swaps are the funding or hedging benchmark. The simple yield spread uses government yields instead, which is also why it inherits the behaviour of the on-the-run benchmark as that benchmark is reissued.",
+            "C": "The benchmark spread is the plain difference between the bond's yield to maturity and the yield to maturity of an on-the-run government bond of similar maturity. Its virtue is that both yields are observable, so the measure is simple to compute and to quote. It has three defects. The maturities rarely match exactly, so a mismatch is built in. Where they do not match, the slope of the government curve biases the comparison. And the measure is inconsistent through time, because the on-the-run benchmark is reissued while the bond seasons, so the same bond is compared against a shifting reference as it approaches maturity."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -227,15 +227,15 @@
           "number": 2,
           "stem": "The G-spread is most likely:",
           "options": {
-            "A": "The G-spread is identical to the yield spread. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "The spread over swaps.",
-            "C": "The spread over an interpolated government bond (using constant maturity Treasury YTMs)."
+            "A": "the spread over a single benchmark government bond's yield.",
+            "B": "the spread over the swap rate of the same tenor.",
+            "C": "the spread over an interpolated government bond yield."
           },
           "correct": "C",
           "rationales": {
-            "A": "G-spread differs from yield spread when curve isn't flat.",
-            "B": "That's I-spread.",
-            "C": "Full statement: the spread over an interpolated government bond (using constant maturity Treasury YTMs) — addresses maturity mismatch of yield spread but subject to changes in government bond demand.\n\nCorrect. Per the reading, the G-spread uses constant maturity Treasury YTMs as the benchmark. Example 4: bank bond with 8y maturity, YTM 2.68% — G-spread interpolates 7y government YTM (1.39%) and 10y (1.66%) using weights (66.7% and 33.3%) to get 1.48% interpolated 8y government rate, giving G-spread = 2.68% − 1.48% = 1.20%. Advantages: transparent and maturity-matching default risk-free bond. Disadvantages: subject to changes in government bond demand."
+            "A": "This is the yield, or benchmark, spread. It takes one government bond as the reference point, so the benchmark's maturity rarely matches the bond's. The G-spread removes that mismatch by interpolating between the two constant maturity government yields that straddle the bond's maturity, and the two measures coincide only when the government curve is flat across that range.",
+            "B": "Interpolating a swap rate of the same tenor gives the I-spread. Swap rates are derived from market reference rates rather than from government bond yields, so that spread is measured against a bank-credit benchmark, not a sovereign one.",
+            "C": "The G-spread is the spread over an interpolated government bond yield, built from constant maturity government yields to maturity. For an 8-year bank bond yielding 2.68%, interpolating the 7-year government yield of 1.39% and the 10-year yield of 1.66% at weights of 66.7% and 33.3% gives an interpolated 8-year government rate of 1.48%, so the G-spread is 1.20%. Its advantages are transparency and a maturity-matched default-risk-free benchmark; its drawbacks are that it ignores the shape of the curve and optionality, and that it moves with shifts in government bond demand."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -252,15 +252,15 @@
           "number": 3,
           "stem": "The I-spread (interpolated spread) is most likely:",
           "options": {
-            "A": "Spread over an interpolated swap rate of same tenor — versus MRR-based measure often used as hedge or for carry trade; limited to option-free bonds.",
-            "B": "The difference between government and Treasury bonds.",
-            "C": "The CDS basis."
+            "A": "the spread over an interpolated swap rate of the same tenor.",
+            "B": "the spread between government bonds and Treasury bonds.",
+            "C": "the basis between the bond's spread and the issuer's credit default swap spread."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per the reading, the I-spread uses interest rate swaps as the benchmark. Swap rates are derived using MRRs. Advantages: spread versus market-based (MRR) measure often used as hedge or for carry trade; can be used across all maturities (swaps quoted at all tenors). Disadvantages: point estimate of term structure; limited to option-free bonds as a credit risk measure.",
-            "B": "Not the reading's meaning.",
-            "C": "CDS basis is different."
+            "A": "The I-spread benchmarks the bond against the swap curve, interpolating the swap fixed rate at the bond's tenor. Because swap rates are derived from market reference rates, the result is a spread versus a market-based measure, which is what a manager wants when the position is hedged with swaps or held as a carry trade, and swaps are quoted at all tenors so the measure is available across the maturity spectrum. Its disadvantages are that it is a point estimate of the term structure rather than a curve-wide measure, and that as a credit risk measure it is limited to option-free bonds.",
+            "B": "Government bonds and Treasuries are the same class of benchmark, so this names no spread at all. The interpolation in the I-spread is done on the swap curve, not between two sovereign curves.",
+            "C": "The gap between a cash bond's spread and the same issuer's credit default swap spread is the CDS basis, a relative value measure between the cash and derivative markets. The I-spread is a cash bond spread measured against the swap curve."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -277,15 +277,15 @@
           "number": 4,
           "stem": "The asset swap spread (ASW) is most likely:",
           "options": {
-            "A": "The asset swap spread is identical to the Z-spread for every bond, differing only in name. The Z-spread is measured over the zero (spot) curve; the ASW references the swap fixed rate versus MRR against the bond's coupon.",
-            "B": "The difference between the bond's fixed coupon rate and the fixed rate on an interest rate swap versus MRR — matches the coupon dates for the remaining life of the bond.",
-            "C": "The asset swap spread is the bond issuer's CDS spread quoted in the derivatives market."
+            "A": "the bond's Z-spread, measured over the zero curve.",
+            "B": "the gap between the bond's coupon rate and the swap fixed rate for its remaining life.",
+            "C": "the issuer's credit default swap spread, quoted in the derivatives market."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. The Z-spread is measured over the zero (spot) curve; the ASW references the swap fixed rate versus MRR against the bond's coupon.",
-            "B": "Full statement: the difference between the bond's fixed coupon rate and the fixed rate on an interest rate swap versus MRR — matches the coupon dates for the remaining life of the bond; if bond priced at par, this spread approximately equals the credit risk over MRR.\n\nCorrect. Per the reading, ASW is the difference between the bond's fixed coupon rate and the fixed rate on an interest rate swap versus MRR that matches the coupon dates for the remaining life of the bond. If purchased at par, the asset swap transforms the fixed-rate coupon to an equivalent spread over MRR for the life of the bond. Example 5: bank bond coupon 2.75% vs 8y swap rate 1.647% → ASW = 110.3 bps. Under bond default, the asset manager still faces mark-to-market settlement of the swap.",
-            "C": "Incorrect. CDS spreads come from the credit derivatives market; the ASW is a cash-bond-versus-swap construct."
+            "A": "The Z-spread is a constant spread over the zero, or spot, curve. The ASW is a different construct: it compares the bond's fixed coupon with the fixed rate on an interest rate swap versus the market reference rate. The two answer related questions but are not the same number, and only the Z-spread is built off the spot curve.",
+            "B": "The ASW is the difference between the bond's fixed coupon rate and the fixed rate on an interest rate swap versus the market reference rate whose payment dates match the bond's coupon dates over its remaining life. For a bank bond with a 2.75% coupon against an 8-year swap rate of 1.647%, the ASW is 110.3 bps. If the bond is purchased at par, the asset swap transforms the fixed coupon into an equivalent spread over the market reference rate for the life of the bond, so the spread approximates the credit risk compensation over that rate. Note that if the bond defaults, the manager still faces mark-to-market settlement on the swap, which no longer has a bond to hedge.",
+            "C": "Credit default swap spreads are quoted in the credit derivatives market and price protection against the issuer's default. The ASW is a cash-bond-versus-swap construct built from the bond's own coupon and a matched interest rate swap."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -302,15 +302,15 @@
           "number": 5,
           "stem": "The Z-spread (zero-volatility spread) is most likely:",
           "options": {
-            "A": "The Z-spread is identical to the simple yield spread over a single benchmark bond.",
-            "B": "The Z-spread (zero-volatility spread) is the Z-spread measures the bond's spread attributable to interest rate volatility over the zero curve. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "A constant spread over a government (or interest rate swap) spot curve added to each spot rate such that PV of bond cash flows equals the bond price — accurately captures term structure of zero rates."
+            "A": "the spread over a single benchmark government bond's yield.",
+            "B": "the portion of the bond's spread caused by interest rate volatility.",
+            "C": "the constant spread over the spot curve that prices the bond to market."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. The yield spread uses one benchmark point; the Z-spread is a constant addition to EVERY spot rate on the curve.",
-            "B": "Incorrect. 'Zero-volatility' means volatility is assumed away — the same constant spread across the curve equates PV to price.",
-            "C": "Full statement: a constant spread over a government (or interest rate swap) spot curve added to each spot rate such that PV of bond cash flows equals the bond price — accurately captures term structure of zero rates; more complex than G-spread/I-spread but limited to option-free bonds.\n\nCorrect. Per Equation 2 and the reading, the Z-spread is a constant spread over a government (or swap) spot curve such that PV = Σ [PMT/(1 + z_i + Z)^i + FV/(1 + z_N + Z)^N]. Where the bond price is a function of cash flows in the numerator with respective benchmark spot rates z_1...z_N derived from the swap or government yield curve and a constant Z-spread per period. More accurate than G-spread or I-spread but more complex; limited to option-free bonds."
+            "A": "The yield, or benchmark, spread is one difference taken against one government bond's yield to maturity. The Z-spread is instead a constant addition to every spot rate on the curve, so it reflects the whole term structure of zero rates rather than a single point on it.",
+            "B": "Zero-volatility means volatility is assumed away, not measured. No part of the Z-spread is attributed to interest rate volatility; the measure that values embedded optionality under an assumed volatility is the option-adjusted spread, and the difference between the two is the option cost.",
+            "C": "The Z-spread is the constant spread added to each benchmark spot rate, drawn from the government or swap curve, such that the present value of the bond's coupons and principal comes to the bond's price. Discounting period i uses the spot rate z_i plus that constant spread, and the final period adds the redemption amount on the same basis. Because it uses the entire spot curve, it captures the term structure of zero rates more accurately than the G-spread or I-spread; it is more complex to compute, and as a credit risk measure it is limited to option-free bonds, since for a callable bond it overstates credit compensation by the value of the option."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -327,15 +327,15 @@
           "number": 6,
           "stem": "The option-adjusted spread (OAS) is most likely:",
           "options": {
-            "A": "The option-adjusted spread is defined only for callable bonds and cannot be computed for other structures.",
-            "B": "The option-adjusted spread is identical to the Z-spread for all bonds, whether or not options are embedded. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "A generalization of the Z-spread calculation that incorporates bond option pricing based on assumed interest rate volatility."
+            "A": "a measure available only for callable bonds.",
+            "B": "a measure identical to the Z-spread for every bond.",
+            "C": "a measure that extends the Z-spread to price embedded options under assumed volatility."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. OAS generalizes across option-free, callable, putable, and structured instruments — that generality is its point.",
-            "B": "Incorrect. Equality holds ONLY for option-free bonds; embedded options drive the two apart.",
-            "C": "Full statement: a generalization of the Z-spread calculation that incorporates bond option pricing based on assumed interest rate volatility — the constant yield spread over the zero curve which makes the arbitrage-free value of a bond with embedded options equal to its market price.\n\nCorrect. Per the reading, the OAS is a generalization of the Z-spread calculation that incorporates bond option pricing based on assumed interest rate volatility. The OAS is the constant yield spread over the zero curve which makes the arbitrage-free value of such a bond equal to its market price. Note that the Z-spread for an option-free bond is simply its OAS, assuming zero volatility. OAS provides a consistent basis for comparing credit risk yield spreads for option-free, callable, putable, and structured fixed-income instruments."
+            "A": "Generality is the whole point of the OAS: it is defined for option-free, callable, putable and structured instruments alike, which is why an active manager can use it to compare credit compensation across all of them. Restricting it to callables would destroy the comparability that makes it useful.",
+            "B": "The two coincide only for an option-free bond, where there is no optionality to value and assumed volatility does nothing. Once a bond carries an embedded option, the OAS strips the option's value out of the spread and the Z-spread does not, so for a callable bond the OAS sits below the Z-spread by the option cost.",
+            "C": "The OAS generalizes the Z-spread calculation by incorporating bond option pricing at an assumed interest rate volatility. It is the constant yield spread over the zero curve that makes the arbitrage-free value of a bond with embedded options equal to its market price, which for a callable bond amounts to the Z-spread less the cost of the option the investor is short. For an option-free bond, where volatility is assumed to be zero, the Z-spread is simply the OAS. That is what gives a consistent basis for comparing credit risk spreads across option-free, callable, putable and structured fixed-income instruments."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -350,17 +350,17 @@
         {
           "id": "r9_cs_los_b_q7",
           "number": 7,
-          "stem": "OAS is considered the most appropriate yield spread measure for active FI managers most likely because:",
+          "stem": "For an active fixed-income manager, the option-adjusted spread is the most appropriate yield spread measure most likely because:",
           "options": {
-            "A": "It provides a consistent basis for comparing credit risk yield spreads for option-free, callable, putable, and structured fixed-income instruments.",
-            "B": "OAS is considered most appropriate because it ignores interest rate volatility entirely.",
-            "C": "OAS is considered most appropriate because it is the simplest spread measure to compute."
+            "A": "it compares credit spreads consistently across option-free and option-embedded bonds.",
+            "B": "it leaves interest rate volatility out of the comparison.",
+            "C": "it is the simplest of the spread measures to compute."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: it provides a consistent basis for comparing credit risk yield spreads for option-free, callable, putable, and structured fixed-income instruments — despite its main drawbacks (highly dependent on volatility and other model assumptions).\n\nCorrect. Per the reading, 'The OAS approach is the most appropriate yield spread measure for active fixed-income portfolio managers because it provides a consistent basis for comparing credit risk yield spreads for option-free, callable, putable, and structured fixed-income instruments.' OAS calculations rely on models incorporating current term structure, interest rate volatility, term structure model factors, and specific option-based features. Main drawback: highly dependent on volatility and other model assumptions. For structured instruments, returns are highly dependent on prepayment vs extension risk.",
-            "B": "Incorrect. OAS INCORPORATES assumed volatility through option pricing; ignoring volatility is the Z-spread's limitation.",
-            "C": "Incorrect. OAS is among the most COMPLEX measures — its value is consistency, not simplicity."
+            "A": "The option-adjusted spread approach is the most appropriate yield spread measure for active fixed-income portfolio managers because it provides a consistent basis for comparing credit risk yield spreads for option-free, callable, putable and structured fixed-income instruments. Once the value of any embedded option has been removed, what is left is credit and liquidity compensation, which is comparable across structures and across the curve. The calculation relies on a model incorporating the current term structure, an interest rate volatility assumption, term structure model factors and the specific option features, and its main drawback is exactly that dependence on volatility and other model assumptions. For structured instruments, realized returns also depend heavily on prepayment versus extension risk.",
+            "B": "Assumed interest rate volatility is an input to the option-adjusted spread, not something it discards. It is the Z-spread that assumes volatility away, and that assumption is the reason the Z-spread cannot be compared across bonds with and without embedded options.",
+            "C": "The option-adjusted spread is among the most complex measures available: it requires a term structure model, a volatility assumption and a valuation of the embedded option, where the G-spread needs only an interpolated government yield. Its value is comparability, not simplicity."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -375,17 +375,17 @@
         {
           "id": "r9_cs_los_b_q8",
           "number": 8,
-          "stem": "For FRNs, the discount margin (DM) is most likely:",
+          "stem": "For a floating-rate note (FRN), the discount margin (DM) is most likely:",
           "options": {
-            "A": "The yield spread versus the MRR such that the FRN is priced at par on a rate reset date.",
-            "B": "Always equal to the quoted margin.",
-            "C": "The fixed coupon rate."
+            "A": "the spread over the reference rate that prices the note at par on a reset date.",
+            "B": "the quoted margin set at issuance, in any credit environment.",
+            "C": "the fixed coupon rate the note pays to maturity."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: the yield spread versus the MRR such that the FRN is priced at par on a rate reset date; when QM = DM the FRN trades at par; QM < DM → discount (PV < FV); QM > DM → premium (PV > FV).\n\nCorrect. Per the reading and Exhibit 14: the DM is the yield spread over MRR such that the FRN is priced at par on a rate reset date. If issuer credit risk remains unchanged, DM = QM (par pricing). If issuer's credit deteriorates and DM rises above QM → discount. If issuer's credit improves and DM falls below QM → premium. The Z-DM is a more precise measure incorporating forward MRR rates (spread over MRR curve).",
-            "B": "QM is fixed at issuance; DM changes with credit risk.",
-            "C": "DM is spread, not fixed coupon."
+            "A": "The discount margin is the yield spread over the market reference rate at which the note's cash flows discount back to par on a rate reset date. It is the spread the market currently requires from this issuer, so comparing it with the quoted margin fixed at issuance tells you how the note trades: when the two are equal the note trades at par, when the discount margin has risen above the quoted margin because credit has deteriorated the note trades at a discount, and when it has fallen below the quoted margin because credit has improved the note trades at a premium. The zero-discount margin is a more precise version of the same idea, measured as a spread over the whole forward curve of reference rates rather than a single point.",
+            "B": "The quoted margin is fixed at issuance and never changes; the discount margin moves with the issuer's credit risk. The two are equal only in the special case where credit risk is unchanged from issuance, which is also the case in which the note prices at par.",
+            "C": "The discount margin is a spread added to a floating reference rate, not a coupon. A floating-rate note has no fixed coupon rate to quote: its coupon resets with the reference rate, and only the margin above it is contractually fixed."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -412,15 +412,15 @@
           "number": 1,
           "stem": "A bottom-up credit approach most likely:",
           "options": {
-            "A": "A bottom-up credit approach ignores individual bond issuers entirely, allocating by sector aggregates alone.",
-            "B": "A bottom-up credit approach focuses only on macroeconomic factors such as growth, inflation, and policy rates.",
-            "C": "Divides the credit universe into sectors of comparable companies, then evaluates each issuer's implied credit risk by comparing company-specific financial information to spread-related compensation for assuming default, credit migration, and liquidity risks."
+            "A": "allocates by sector aggregates without looking at individual issuers.",
+            "B": "starts from macroeconomic growth, inflation and policy rate forecasts.",
+            "C": "compares issuers within sectors of similar companies against the spread each offers."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Issuer-level comparison within sectors of comparable companies is the essence of bottom-up.",
-            "B": "Incorrect. Macro-first analysis is the TOP-DOWN approach.",
-            "C": "Correct. The reading states, 'Once the credit universe has been divided into sectors and prospective bonds identified, the investor evaluates each issuer's implied credit risk comparing company-specific financial information to spread-related compensation for assuming default, credit migration, and liquidity risks for comparative purposes. Beyond the prospects within a company's industry, its competitive position within that industry, and operating history, financial ratios are a valuable tool to compare creditworthiness across firms.'"
+            "A": "Issuer-level comparison inside a sector of comparable companies is the essence of the bottom-up approach, so an allocation made on sector aggregates alone is the opposite of it. Dividing the universe into sectors is only the first step; the analysis happens at the issuer level after that.",
+            "B": "Beginning with growth, inflation, policy rates and where they place the credit cycle is the top-down approach. A bottom-up manager starts from company-specific financials and the spread compensation on offer, and reaches a sector view as a consequence of issuer selection rather than as its premise.",
+            "C": "Once the credit universe has been divided into sectors of comparable companies and prospective bonds identified, the investor evaluates each issuer's implied credit risk by comparing company-specific financial information with the spread-related compensation for assuming default, credit migration and liquidity risk. Beyond the prospects of the company's industry, its competitive position within that industry and its operating history, financial ratios are the standard tool for comparing creditworthiness across firms. The relative-value judgment is always issuer against issuer within a sector, which is why the approach is called bottom-up."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.c",
@@ -460,17 +460,17 @@
         {
           "id": "r9_cs_los_c_q3",
           "number": 3,
-          "stem": "Reduced form credit models are most likely:",
+          "stem": "Reduced form credit models most likely:",
           "options": {
-            "A": "Reduced form credit models are reduced form credit models use market-based variables only, inferring default from equity prices and asset volatility. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "B": "Solve for default intensity (POD over a specific time period) using observable company-specific variables such as financial ratios and recovery assumptions as well as macroeconomic variables (economic growth, market volatility measures).",
-            "C": "Reduced form models are based purely on qualitative analyst judgment without quantitative inputs."
+            "A": "infer default from equity prices and asset volatility.",
+            "B": "estimate default intensity from observable company and macroeconomic variables.",
+            "C": "rely on analyst judgment rather than quantitative inputs."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Equity-market-based asset-value inference describes STRUCTURAL models.",
-            "B": "Full statement: solve for default intensity (POD over a specific time period) using observable company-specific variables such as financial ratios and recovery assumptions as well as macroeconomic variables (economic growth, market volatility measures) — Altman's Z-score is an early example.\n\nCorrect. Per the reading, reduced form models solve for default intensity, or the POD over a specific time period, using observable company-specific variables such as financial ratios and recovery assumptions as well as macroeconomic variables, including economic growth and market volatility measures. Altman's (1968) Z-score combined liquidity (working capital/total assets), profitability (retained earnings/total assets), asset efficiency (EBIT/total assets), market vs book equity, and asset turnover (sales/total assets) into a composite score to classify manufacturing firms as likely to remain solvent or go bankrupt.",
-            "C": "Incorrect. Reduced form models are quantitative — solving for default intensity from observable company variables such as financial ratios."
+            "A": "Inferring default from the market value and volatility of a firm's assets, with equity treated as a claim on those assets, describes a structural model. Reduced form models do not model the balance sheet or the firm's asset value at all; they take observable company and economy-wide data as inputs instead, which is why they can be applied to issuers without traded equity.",
+            "B": "Reduced form models solve for default intensity, the probability of default over a specific time period, using observable company-specific variables such as financial ratios and recovery assumptions together with macroeconomic variables such as economic growth and market volatility measures. Altman's 1968 Z-score is the early example: it combined liquidity, measured as working capital to total assets, profitability, measured as retained earnings to total assets, asset efficiency, measured as EBIT to total assets, market versus book equity, and asset turnover, measured as sales to total assets, into a single composite score classifying manufacturing firms as likely to remain solvent or to go bankrupt.",
+            "C": "Reduced form models are quantitative by construction: observable variables are fitted statistically to produce a default intensity, and the output is a probability over a stated horizon. Analyst judgment enters credit work elsewhere, in the choice of variables and in overriding a model's output, not in place of the model."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.c",
@@ -485,17 +485,17 @@
         {
           "id": "r9_cs_los_c_q4",
           "number": 4,
-          "stem": "Structural credit models are most likely:",
+          "stem": "Structural credit models most likely:",
           "options": {
-            "A": "Structural credit models are use only financial ratios. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "Have no default threshold.",
-            "C": "Use market-based variables to estimate the market value of an issuer's assets and the volatility of asset value."
+            "A": "rely only on financial ratios.",
+            "B": "have no default threshold.",
+            "C": "use market-based inputs to estimate issuer asset value and its volatility."
           },
           "correct": "C",
           "rationales": {
-            "A": "That's reduced form.",
-            "B": "Default threshold is the point where asset value falls below liabilities.",
-            "C": "Full statement: use market-based variables to estimate the market value of an issuer's assets and the volatility of asset value; likelihood of default is defined as the probability of the asset value falling below liabilities — sometimes called 'distance to default' models (Moody's EDF, Bloomberg DRSK).\n\nCorrect. Per the reading, structural credit models use market-based variables to estimate the market value of an issuer's assets and the volatility of asset value. The likelihood of default is defined as the probability of the asset value falling below that of liabilities. Both Moody's Analytics Expected Default Frequency (EDF) and Bloomberg's Default Risk (DRSK) are structural models providing daily POD estimates. These are sometimes called 'distance to default' models because a probability distribution determines how far an issuer's current market value of assets is from the default threshold."
+            "A": "Financial ratios and other backward-looking accounting variables are the material of reduced-form models, which estimate default from an issuer's financial condition and the state of the economy. Structural models take their inputs from the market instead, which is why they can be refreshed daily.",
+            "B": "The default threshold is central to a structural model rather than absent from it. Default is defined as the issuer's asset value falling below the value of its liabilities, and the model's entire output is the probability of reaching that point.",
+            "C": "Structural models use market-based variables to estimate the market value of an issuer's assets and the volatility of that asset value. The likelihood of default is defined as the probability of asset value falling below the value of liabilities, which is why these are often called distance-to-default models: a probability distribution determines how far the current market value of assets sits from the default threshold. Moody's Analytics Expected Default Frequency (EDF) and Bloomberg's Default Risk (DRSK) are both structural models, and both publish daily probability-of-default estimates."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.c",
@@ -512,15 +512,15 @@
           "number": 5,
           "stem": "In a structural credit model, an increase in the issuer's stock price volatility would most likely:",
           "options": {
-            "A": "Stock price volatility has no effect on the probability of default in a structural model.",
-            "B": "An increase in the issuer's stock price volatility would decrease the structural model's probability of default.",
-            "C": "Increase the POD, because higher equity volatility increases the likelihood that the market value of the issuer's assets will fall below the default threshold."
+            "A": "leave the probability of default unchanged.",
+            "B": "lower the probability of default.",
+            "C": "raise the probability of default."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Equity volatility is a critical structural-model input — it drives the asset-value distribution.",
-            "B": "Incorrect. Higher volatility widens the distribution of asset values, RAISING the chance assets fall below the default threshold.",
-            "C": "Correct. Per Example 15: 'Higher equity volatility increases the likelihood that the market value of the issuer's assets will fall below the default threshold.' Structural models use asset volatility to determine the likelihood of reaching the default point. In contrast, a higher coverage ratio (higher cash flow) implies improved ability to service debt (lower POD), and a decrease in leverage ratio (less debt vs equity) reduces likelihood of financial distress."
+            "A": "Equity volatility is one of the model's inputs, not a neutral variable. It sets the dispersion of the estimated asset-value distribution, so moving it necessarily moves the estimated probability of default.",
+            "B": "This inverts the effect. Higher volatility widens the distribution of asset values, which places more of that distribution below the default threshold and therefore raises the probability of default. The inputs that lower it are a higher coverage ratio, which implies improved ability to service debt, and lower leverage, which reduces the likelihood of financial distress.",
+            "C": "Higher equity volatility implies higher asset volatility, and a wider asset-value distribution leaves a greater chance that the market value of the issuer's assets falls below the default threshold. Structural models use asset volatility precisely to determine the likelihood of reaching the default point, so the probability of default rises."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.c",
@@ -535,17 +535,17 @@
         {
           "id": "r9_cs_los_c_q6",
           "number": 6,
-          "stem": "In deriving a spread curve for an issuer, the reading uses example data of Eli Lilly (LLY) and Bristol-Myers Squibb (BMS), both A2/A+ rated. Their spread curves are most likely:",
+          "stem": "Two issuers, LLY and BMS, are both rated A2/A+, and their bonds have similar features and liquidity. Their spread curves are closely aligned except near the 5-year and 30-year maturities, where BMS spreads are about 10 bp wider. The comparison most likely indicates:",
           "options": {
-            "A": "Closely aligned except in ~5-year and near-30-year maturities where BMS spreads are ~10 bps wider than LLY.",
-            "B": "Closely aligned except in ~5-year and near-30-year maturities, where LLY spreads are ~10 bps wider than BMS.",
-            "C": "Parallel, with BMS spreads ~50 bps wider than LLY across all maturities."
+            "A": "slightly higher perceived credit risk for BMS at those two maturities.",
+            "B": "slightly higher perceived credit risk for LLY at those two maturities.",
+            "C": "uniformly higher perceived credit risk for BMS across all maturities."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per the reading's Exhibit 18: LLY and BMS spread curves are closely aligned except in roughly 5-year and near-30-year maturities, where BMS spreads are approximately 10 bps wider than those of LLY. If the bonds have similar features and liquidity, a manager might conclude the market perceives BMS credit risk slightly higher than LLY. If the manager believes BMS is stronger, several actions are possible depending on portfolio objectives (overweight BMS/underweight LLY, or long-short CDS strategy).",
-            "B": "Reversed — per Exhibit 18 it is BMS whose spreads are approximately 10 bps wider than LLY at those maturities.",
-            "C": "The curves are closely aligned overall; the roughly 10 bp BMS premium appears only near the 5-year and 30-year maturities, not 50 bps across the whole curve."
+            "A": "For two issuers of the same rating whose bonds have similar features and liquidity, a spread difference at a given maturity is the market's price for the extra credit risk it perceives at that point on the curve. A gap of roughly 10 bp confined to the 5-year and near-30-year areas is therefore a modest signal, and a local one rather than a curve-wide repricing. A manager who disagrees, judging BMS the stronger credit, can act on that view in several ways depending on the portfolio's objectives: overweighting BMS against an underweight in LLY, or running a long-short position in the two issuers' CDS.",
+            "B": "This reverses the direction of the gap. BMS is the issuer paying the wider spread at those maturities, and the issuer paying the wider spread is the one the market views as the riskier of the two.",
+            "C": "This generalises a local difference into a parallel one. The two curves are closely aligned across most of the maturity spectrum, and the premium appears only near 5 years and near 30 years, so the market is not pricing BMS as the weaker credit everywhere. Reading the gap as curve-wide would also overstate how large the relative value opportunity is."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.c",
@@ -560,17 +560,17 @@
         {
           "id": "r9_cs_los_c_q7",
           "number": 7,
-          "stem": "Bottom-up relative value analysis for two bonds with similar credit risk most likely leads the investor to:",
+          "stem": "Bottom-up relative value analysis of two bonds with similar credit risk most likely leads the investor to:",
           "options": {
-            "A": "Choose the lower-yielding bond. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "Choose bonds of the issuer with the higher yield spread, given the greater potential for excess returns.",
-            "C": "Avoid both bonds."
+            "A": "choose the bond with the lower yield spread.",
+            "B": "choose the bond with the higher yield spread.",
+            "C": "avoid both bonds."
           },
           "correct": "B",
           "rationales": {
-            "A": "That's a lower expected excess return.",
-            "B": "Correct. Per the reading, 'Given two issuers with similar credit risk, the investor will typically choose bonds of the issuer with the higher yield spread, given the greater potential for excess returns.' For issuers with different credit-related risk, the investor must decide whether the additional spread is sufficient compensation for the incremental exposure — captured by expected excess return calculation.",
-            "C": "That forgoes return."
+            "A": "With credit risk similar between the two, the narrower spread pays less for the same risk. Choosing it gives up expected excess return and receives no reduction in credit exposure in exchange.",
+            "B": "Given two issuers with similar credit risk, the investor will typically choose bonds of the issuer with the higher yield spread, because the wider spread offers the greater potential for excess returns at equivalent risk. The judgement is harder when the two issuers' credit risk differs: there the investor must decide whether the additional spread is sufficient compensation for the incremental exposure, which is what the expected excess return calculation is for.",
+            "C": "Avoiding both forgoes return that is available without taking additional credit risk. Relative value analysis is a comparison between the two candidates, and a wider spread at equivalent risk is a reason to own one of them rather than neither."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.c",
@@ -597,15 +597,15 @@
           "number": 1,
           "stem": "A top-down credit approach most likely focuses on:",
           "options": {
-            "A": "Individual bond identifiers only.",
-            "B": "Individual company financial ratios only. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "A broader set of macro factors."
+            "A": "individual bond identifiers only.",
+            "B": "individual company financial ratios only.",
+            "C": "a broad set of macro factors."
           },
           "correct": "C",
           "rationales": {
-            "A": "That's bottom-up scope.",
-            "B": "That's bottom-up.",
-            "C": "Full statement: a broader set of macro factors — economic growth, real rates and inflation, expected market volatility and risk appetite, recent credit spread changes, industry trends, geopolitical risk, currency movements — guiding sector allocation and rating category selection.\n\nCorrect. Per the reading, 'A top-down approach to credit strategy focuses on a broader set of factors affecting the bond universe in contrast to the more detailed and issuer-specific bottom-up approach. Macro factors critical to credit investors include economic growth, real rates and inflation, changes in expected market volatility and risk appetite, recent credit spread changes, industry trends, geopolitical risk, and currency movements. Assessment of these factors guides investors in selecting credit market sectors with attractive relative value characteristics.'"
+            "A": "Selecting among individual securities, down to the identifier, is bottom-up work. The top-down view sets sector and rating-category allocations before any single bond is chosen.",
+            "B": "Issuer-level financial ratios are the material of bottom-up credit analysis, the more detailed and issuer-specific counterpart to the top-down approach.",
+            "C": "A top-down approach to credit strategy focuses on a broader set of factors affecting the bond universe, in contrast to the more detailed and issuer-specific bottom-up approach. The macro factors critical to credit investors include economic growth, real rates and inflation, changes in expected market volatility and risk appetite, recent credit spread changes, industry trends, geopolitical risk and currency movements. Assessing these factors is what guides the investor toward credit market sectors and rating categories with attractive relative value characteristics."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -620,17 +620,17 @@
         {
           "id": "r9_cs_los_d_q2",
           "number": 2,
-          "stem": "The reading identifies the credit cycle relationship with GDP growth as most likely:",
+          "stem": "The historical relationship between real GDP growth and corporate default rates is most likely that:",
           "options": {
-            "A": "The relationship holds only for investment-grade issuers. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "Sharp declines in GDP growth are often associated with rising speculative-grade default rates.",
-            "C": "Default rates lead GDP declines by several years."
+            "A": "the relationship holds only for investment-grade issuers.",
+            "B": "sharp declines in growth accompany rising speculative-grade default rates.",
+            "C": "default rates lead declines in growth by several years."
           },
           "correct": "B",
           "rationales": {
-            "A": "Exhibit 19 plots global speculative-grade default rates versus G7 real GDP growth; the cyclical default relationship is most pronounced for speculative-grade issuers.",
-            "B": "Correct. Per the reading, 'GDP growth is critical to the credit cycle, as seen in Exhibit 19, which shows global speculative-grade default rates versus the real GDP growth rate among G7 countries from 1962 to 2019. Sharp declines in GDP growth are often associated with rising default rates.' An above-consensus GDP growth forecast might lead to increased HY allocation if future defaults are expected below market expectations.",
-            "C": "Exhibit 19 shows the reverse pattern: sharp declines in GDP growth are associated with rising default rates; defaults do not lead growth by years."
+            "A": "The cyclical default relationship is most pronounced among speculative-grade issuers, which is why the historical comparison is drawn using global speculative-grade default rates rather than investment-grade ones. Investment-grade issuers default too rarely for the cycle to register the same way.",
+            "B": "GDP growth is critical to the credit cycle. Global speculative-grade default rates plotted against the real GDP growth rate of the G7 countries from 1962 to 2019 show that sharp declines in growth are often associated with rising default rates. That link is what makes a macro growth view actionable: an above-consensus growth forecast implies future defaults below market expectations, which argues for increasing the high-yield allocation.",
+            "C": "This reverses the lead-lag. Default rates rise as growth falls sharply, roughly coincident with the downturn rather than several years ahead of it, so treating defaults as a multi-year leading indicator of growth inverts what the historical record shows."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -645,17 +645,17 @@
         {
           "id": "r9_cs_los_d_q3",
           "number": 3,
-          "stem": "The reading distinguishes weighted vs ordinal rating categories (Exhibit 20). This is most likely because:",
+          "stem": "Rating factors weighted by the likelihood of credit loss are more appropriate than ordinal factors for comparing investments across credit ratings, most likely because:",
           "options": {
-            "A": "Default risk rises much more rapidly as ratings decline than ordinal 1-2-3 spacing suggests, so weighted factors (e.g., Moody's Baa3/BBB- = 610, Ba1/BB+ = 940) capture credit loss likelihood more accurately.",
-            "B": "Ratings should be treated identically.",
-            "C": "This is there is no difference in risk between ratings. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class. No cycle overlay would be allowed to lift or cut that bound."
+            "A": "default risk rises faster as ratings decline than even spacing implies.",
+            "B": "every rating category warrants identical treatment.",
+            "C": "credit risk does not differ across rating categories."
           },
           "correct": "A",
           "rationales": {
-            "A": "default risk rises much more rapidly as ratings decline than ordinal 1-2-3-... spacing suggests; Moody's weighted factors (AAA=1, AA+=10, ... Baa3=610, Ba1=940, ... etc.) better capture the exponential nature of default risk across the credit spectrum.\n\nCorrect. Per the reading, 'As investors compare investments across credit ratings, the fact that default risk rises more rapidly as ratings decline is important to consider. The use of weighted factors, such as those established by Moody's based on the likelihood of credit loss over a specific period versus ordinal factors across the credit spectrum, enables managers to capture this effect more accurately.' Per Exhibit 20: AAA=1, AA+=10, AA=20, AA-=40, A+=70, A=120, A-=180, BBB+=260, BBB=360, BBB-=610, BB+=940, BB=1350, etc.",
-            "B": "The reading emphasizes their difference.",
-            "C": "Risk varies dramatically."
+            "A": "As investors compare investments across credit ratings, the fact that default risk rises more rapidly as ratings decline is important to consider. The use of weighted factors, such as those established by Moody's on the basis of the likelihood of credit loss over a specific period, rather than ordinal factors spaced evenly across the credit spectrum, lets managers capture that acceleration accurately. On the weighted scale, AAA carries a factor of 1, AA+ 10, AA 20, AA- 40, A+ 70, A 120, A- 180, BBB+ 260, BBB 360, BBB- 610, BB+ 940 and BB 1,350. Ordinal spacing would make the step from BBB- to BB+ look the same size as the step from AAA to AA+, when in credit loss terms it is vastly larger.",
+            "B": "Treating every category the same is precisely the ordinal convention that weighted factors are designed to replace. Rating categories are not interchangeable for comparison purposes, and the difference between them is the whole reason for weighting.",
+            "C": "Risk varies dramatically across the rating spectrum rather than being uniform: the weighted factor at the bottom of investment grade is orders of magnitude above the factor at AAA. If credit risk were the same at every rating, no weighting scheme and no rating scale would serve any purpose."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -670,17 +670,17 @@
         {
           "id": "r9_cs_los_d_q4",
           "number": 4,
-          "stem": "The reading identifies four fixed-income factor-based strategies (Israel, Palhares, Richardson 2018) with positive risk-adjusted returns. These are most likely:",
+          "stem": "In corporate bond markets, positive risk-adjusted returns have most likely been documented for factors measuring:",
           "options": {
-            "A": "Only credit rating.",
-            "B": "Carry, defensive, momentum, and value.",
-            "C": "Only size and value."
+            "A": "credit rating only.",
+            "B": "carry, defensive, momentum, and value.",
+            "C": "size and value only."
           },
           "correct": "B",
           "rationales": {
-            "A": "Credit rating alone isn't a factor.",
-            "B": "Correct. Per the reading and Exhibit 23: 'The authors found strong evidence of positive risk-adjusted returns to measures of carry, defensive, momentum, and value.' Carry (OAS-based expected return if POD/aggregate risk premium unchanged). Defensive (safer low-risk assets deliver higher risk-adjusted returns — market-based leverage, gross profitability, low duration). Momentum (bonds with higher recent returns outperform — trailing 6-month excess returns). Value (low market vs fundamental value — bond spread less default probability measure).",
-            "C": "These are equity factors."
+            "A": "A credit rating is a classification of credit quality, not a return factor in its own right. On its own it names no return premium, and a rating-only answer leaves out carry, defensive and momentum entirely.",
+            "B": "The research found strong evidence of positive risk-adjusted returns to measures of carry, defensive, momentum and value (Israel, Palhares and Richardson, 2018). Carry is the expected return from holding a bond if its option-adjusted spread, its probability of default and the aggregate risk premium are unchanged. Defensive captures the tendency of safer, low-risk assets to deliver higher risk-adjusted returns, measured through market-based leverage, gross profitability and low duration. Momentum is the tendency of bonds with higher recent returns, typically trailing six-month excess returns, to keep outperforming. Value compares market value with fundamental value, for example a bond's spread less a measure of its default probability.",
+            "C": "Size and value are the familiar equity factors. Value does carry across to credit, but size is not among the fixed-income measures with documented positive risk-adjusted returns, and this choice also omits carry, defensive and momentum."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -695,17 +695,17 @@
         {
           "id": "r9_cs_los_d_q5",
           "number": 5,
-          "stem": "Active credit investors most likely incorporate ESG in one of three basic ways:",
+          "stem": "Active credit investors most likely incorporate ESG considerations through:",
           "options": {
-            "A": "Active credit investors incorporate ESG through purely random issuer selection weighted by market values. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "B": "Screens (exclude industries or issuers below ESG threshold), targeting relatively favorable ESG issuers within a given sector/rating while matching index risk/return, and directly funding ESG-specific initiatives.",
-            "C": "Active credit investors ignore ESG entirely, treating it as immaterial to credit outcomes."
+            "A": "random issuer selection weighted by market value.",
+            "B": "screens, tilts to favorable issuers, and investments funding ESG initiatives.",
+            "C": "no explicit treatment, since ESG is immaterial to credit."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Random selection is not a strategy; the three ways are screens, best-in-class targeting, and thematic/impact approaches.",
-            "B": "Correct. Per the reading: 'Active credit investors usually incorporate ESG factors into portfolio strategies in one of three basic ways: (1) The use of screens to either exclude specific industries with less favorable ESG characteristics (firearms, tobacco, coal), or to rule out specific companies or sovereign issuers with ESG-specific ratings below a threshold; (2) Use of ESG ratings to target issuers within a given sector or rating category with relatively favorable ESG characteristics while matching a specific index risk and return; (3) Targeting fixed-income investments that directly fund ESG-specific initiatives.' ESG and credit ratings tend to be positively correlated.",
-            "C": "Incorrect. ESG adoption in credit is growing and structured — exclusionary screens, favorable-issuer tilts, and dedicated mandates."
+            "A": "Selection at random, weighted by market value, is indexing with noise added rather than an ESG process. Nothing in it expresses a view on any issuer's ESG characteristics, so it cannot be one of the ways ESG is incorporated.",
+            "B": "Active credit investors usually incorporate ESG factors into portfolio strategies in one of three basic ways. First, screens: excluding specific industries with less favorable ESG characteristics, such as firearms, tobacco and coal, or ruling out individual corporate or sovereign issuers whose ESG-specific ratings fall below a threshold. Second, using ESG ratings to target issuers within a given sector or rating category that have relatively favorable ESG characteristics, while matching the risk and return of a specific index. Third, targeting fixed-income investments that directly fund ESG-specific initiatives. ESG ratings and credit ratings tend to be positively correlated.",
+            "C": "ESG adoption in credit is growing and increasingly structured, through exclusionary screens, tilts toward better-rated issuers within a sector or rating category, and mandates dedicated to funding ESG initiatives. Treating ESG as immaterial also ignores that ESG ratings and credit ratings tend to move together."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -720,17 +720,17 @@
         {
           "id": "r9_cs_los_d_q6",
           "number": 6,
-          "stem": "The reading's credit cycle framework identifies four phases. In the late expansion phase, credit spreads are most likely:",
+          "stem": "In the late expansion phase of the credit cycle, credit spreads are most likely:",
           "options": {
-            "A": "Unchanged.",
-            "B": "At their tightest levels.",
-            "C": "Beginning to widen (rising), with corporate profits stable/peak and defaults rising."
+            "A": "unchanged.",
+            "B": "at their tightest.",
+            "C": "beginning to widen."
           },
           "correct": "C",
           "rationales": {
-            "A": "The cycle drives systematic changes.",
-            "B": "That's earlier in the cycle.",
-            "C": "Correct. Per the reading's credit cycle framework: In the late expansion phase, corporate leverage is stable to rising, defaults are rising, credit spreads are rising, and credit spread slope is steeper for both higher and lower ratings. Spreads reach peak in the downturn phase. The credit cycle sequence: early expansion (falling leverage, peak defaults falling, stable spreads, stable/inverted low-rating slope) → late expansion (rising leverage, rising defaults, rising spreads, steeper slopes) → downturn (peak everything) → recovery."
+            "A": "Spreads are stable in early expansion, when leverage is falling and defaults are coming off their peak. By late expansion, leverage is stable to rising and defaults are rising, and spreads move with them, so flat spreads describe the earlier phase.",
+            "B": "The tightest spreads come earlier in the cycle, while leverage is still falling and defaults are declining. By late expansion the deterioration in credit fundamentals has already begun to push spreads off those levels, and spreads reach their peak in the downturn.",
+            "C": "The four phases run early expansion, late expansion, downturn and recovery. In late expansion, corporate leverage is stable to rising, defaults are rising, credit spreads are rising, and the credit spread slope is steeper for both higher- and lower-rated issuers. Early expansion has falling leverage, defaults falling off their peak, stable spreads and a stable to inverted slope at low ratings; the downturn is where leverage, defaults and spreads all peak, after which recovery sets in."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -770,17 +770,17 @@
         {
           "id": "r9_cs_los_d_q8",
           "number": 8,
-          "stem": "In selecting rating categories in a top-down approach using expected excess return E[ExcessSpread] ≈ Spread_0 − (EffSpreadDur × ΔSpread) − (POD × LGD), the most attractive category is most likely:",
+          "stem": "A manager using a top-down approach must decide which rating category to overweight over the coming year. The most attractive category is most likely the one with the:",
           "options": {
-            "A": "(EffSpreadDur × ΔSpread) − (POD × LGD), the most attractive category is always the highest rated. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "The category with the highest expected excess return — in the reading's example, Ba at 4.10% (vs A 2.37%, Baa 3.15%, B 3.50%).",
-            "C": "Always the lowest rated."
+            "A": "highest credit rating available.",
+            "B": "highest expected excess return.",
+            "C": "lowest credit rating available."
           },
           "correct": "B",
           "rationales": {
-            "A": "Not always — depends on excess spread.",
-            "B": "the one with the highest expected excess return — for example: A (1.05%, ΔOAS −0.25%, EL 0.06%, EffSpreadDur 5.5) → 2.37%; Baa → 3.15%; Ba (2.45%, ΔOAS −0.50%, EL 0.60%, EffSpreadDur 4.5) → 4.10% (best); B → 3.50%.\n\nCorrect. Per the reading's example: rating category A: 1.05% − (5.5 × −0.25%) − 0.06% = 2.37%; Baa: 1.35% − (6.0 × −0.35%) − 0.30% = 3.15%; Ba: 2.45% − (4.5 × −0.50%) − 0.60% = 4.10%; B: 3.50% − (4.0 × −0.75%) − 3.00% = 3.50%. Ba has the highest expected excess return (4.10%) and is the most attractive rating category to overweight — reflecting the balance of high spread with modest expected loss.",
-            "C": "B is dominated in this example by expected loss."
+            "A": "A strong rating is not by itself attractive. Expected excess return is approximately the current spread, less effective spread duration times the expected change in spread, less the probability of default times loss given default. In the reading's worked example the single-A category produces 1.05% − (5.5 × −0.25%) − 0.06% = 2.37%, the lowest of the four categories, because a 1.05% starting spread leaves little carry even after credit for expected spread narrowing. Rating quality is an input to that calculation, not a substitute for it.",
+            "B": "Rank the categories by expected excess return, which equals the spread, minus effective spread duration times the expected change in spread, minus the probability of default times loss given default. In the reading's example: single-A, 1.05% − (5.5 × −0.25%) − 0.06% = 2.37%; Baa, 1.35% − (6.0 × −0.35%) − 0.30% = 3.15%; Ba, 2.45% − (4.5 × −0.50%) − 0.60% = 4.10%; single-B, 3.50% − (4.0 × −0.75%) − 3.00% = 3.50%. Ba ranks highest at 4.10% and is the category to overweight, because it balances a wide spread and expected spread narrowing against an expected loss that is still modest. The winner is neither the best nor the worst rating, which is the whole point of computing the number instead of reading the rating.",
+            "C": "Reaching for the bottom of the rating scale buys spread and expected loss together. In the reading's example the single-B category starts from the widest spread, 3.50%, and the largest expected spread narrowing, 0.75% against 4.0 years of effective spread duration, yet a 3.00% expected credit loss drags its expected excess return down to 3.50% — below Ba at 4.10%. Spread is compensation for credit loss, not a gift on top of it, so the lowest-rated category wins only when the market is paying more for default risk than the manager expects to lose."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.d",
@@ -807,15 +807,15 @@
           "number": 1,
           "stem": "Corporate bond market liquidity is most likely characterized by:",
           "options": {
-            "A": "Corporate bond trading is dominated by an interdealer central limit order book, with dealers required to quote continuous two-way prices. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "OTC markets — liquidity rests with individual dealers, their specific portfolio and depth of inventory, and appetite to supply liquidity at a cost.",
-            "C": "Corporate bond market liquidity is characterized by highly liquid centralized exchange trading like equities."
+            "A": "a central limit order book with continuous dealer quotes.",
+            "B": "individual dealers' inventories and willingness to quote.",
+            "C": "centralized exchange trading comparable to equities."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Corporate bonds trade OTC, traditionally on a request-for-quote basis; there is no central limit order book or continuous two-way quoting obligation, and dealer inventories shrank after 2008-09 capital rules.",
-            "B": "Full statement: OTC markets — liquidity rests with individual dealers, their specific portfolio and depth of inventory, and appetite to supply liquidity at a cost; higher regulatory capital requirements post-2008 reduced bond inventories, driving growth of electronic trading platforms.\n\nCorrect. Per the reading: 'Bonds primarily trade in over-the-counter (OTC) markets as opposed to on an exchange. OTC market liquidity rests with individual dealers, their specific portfolio and depth of inventory, and appetite to supply liquidity at a cost. Corporate bonds are traditionally traded on a request-for-quote basis. The use of electronic trading platforms for bond trading has grown because higher regulatory capital requirements reduced bond inventories among dealers after the 2008-09 global financial crisis. While electronic trading platforms comprised less than one-third of individual corporate bond trading volume as of 2020, trading in bond portfolios and bond ETFs has grown in importance.'",
-            "C": "Incorrect. Bond markets are OTC-dominated; liquidity rests with individual dealers' inventories and risk appetite."
+            "A": "Corporate bonds trade over the counter, traditionally on a request-for-quote basis. There is no interdealer central limit order book and no obligation on dealers to post continuous two-way prices; a dealer quotes when asked, at a price that reflects what the bond will cost to finance and carry. Dealer inventories in fact shrank after the higher regulatory capital requirements that followed the 2008-09 global financial crisis, which is part of why electronic trading platforms grew.",
+            "B": "Bonds primarily trade in over-the-counter markets rather than on an exchange, so liquidity rests with individual dealers, their specific portfolio and depth of inventory, and their appetite to supply liquidity at a cost. Corporate bonds are traditionally traded on a request-for-quote basis. Higher regulatory capital requirements reduced dealer bond inventories after the 2008-09 global financial crisis, which drove the growth of electronic trading platforms; those platforms were still under a third of individual corporate bond trading volume as of 2020, while trading in bond portfolios and in bond exchange-traded funds has grown in importance. The practical consequence for a manager is that the cost of a trade depends on who is holding what, not on a posted market depth.",
+            "C": "This mistakes the bond market for the equity market. An equity has one line of stock trading continuously on a centralized venue with visible depth; a single issuer may have dozens of bonds outstanding, each with its own coupon, maturity and covenants, and most of them do not trade on a given day. That fragmentation is why liquidity has to be sourced from a dealer's inventory and risk appetite rather than read off a screen."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.e",
@@ -830,17 +830,17 @@
         {
           "id": "r9_cs_los_e_q2",
           "number": 2,
-          "stem": "For estimating trading costs, the reading identifies TRACE as most likely:",
+          "stem": "A manager estimating the transaction cost of a US corporate bond position consults TRACE, which is most likely:",
           "options": {
-            "A": "TRACE is a US equity exchange where corporate bonds are listed for order-book trading.",
-            "B": "A separate ex-post liquidity gauge specific to the US corporate bond market — the Trade Reporting and Compliance Engine reporting system introduced in 2002 to track real-time price and volume reporting for bond transactions.",
-            "C": "TRACE is an exchange-traded fund tracking the US corporate bond market."
+            "A": "an exchange on which corporate bonds are listed.",
+            "B": "a reporting system for completed bond transactions.",
+            "C": "an exchange-traded fund of US corporate bonds."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. TRACE is a REPORTING system for OTC bond transactions, not a trading venue.",
-            "B": "Full statement: a separate ex-post liquidity gauge specific to the US corporate bond market — the Trade Reporting and Compliance Engine reporting system introduced in 2002 to track real-time price and volume reporting for bond transactions; portfolio managers review recent TRACE trading activity to gauge estimated cost of trading a bond position.\n\nCorrect. Per the reading, TRACE is 'a separate, ex-post liquidity gauge specific to the US corporate bond market... the TRACE (Trade Reporting and Compliance Engine) reporting system introduced in 2002 to track real-time price and volume reporting for bond transactions. Portfolio managers will often review recent TRACE trading activity to gauge the estimated cost of trading a bond position.' Complements the effective spread transaction cost statistic for actively quoted bonds.",
-            "C": "Incorrect. It is the Trade Reporting and Compliance Engine — an ex-post transaction-reporting gauge, not an investment product."
+            "A": "TRACE reports over-the-counter bond transactions; it is not a trading venue. Corporate bonds are not listed and matched in an exchange order book, they trade over the counter on a request-for-quote basis, and TRACE exists precisely because that activity would otherwise be invisible to anyone not party to the trade.",
+            "B": "TRACE, the Trade Reporting and Compliance Engine, was introduced in 2002 to track real-time price and volume reporting for bond transactions, and is a separate, ex-post liquidity gauge specific to the US corporate bond market. Portfolio managers often review recent TRACE trading activity to gauge the estimated cost of trading a bond position, which complements the effective spread transaction cost statistic available for actively quoted bonds. The word that matters is ex-post: it tells a manager what other people paid, after they paid it, which is the best available evidence of what the next trade will cost in a market with no posted depth.",
+            "C": "TRACE is not an investment product and nothing can be bought or sold in it. It is the Trade Reporting and Compliance Engine, a transaction-reporting facility for the US corporate bond market. Bond exchange-traded funds are a different tool, which managers use to take or shed exposure quickly when individual bonds are slow to trade; confusing the reporting system with the product leaves the manager with no way to estimate a trading cost at all."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.e",
@@ -855,17 +855,17 @@
         {
           "id": "r9_cs_los_e_q3",
           "number": 3,
-          "stem": "The reading identifies steps active managers most likely take to manage liquidity risk in bond portfolios:",
+          "stem": "To manage liquidity risk in a bond portfolio, an active manager most likely:",
           "options": {
-            "A": "Managers control liquidity risk by trading their most illiquid positions as frequently as possible. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "B": "Managers control liquidity risk by avoiding all fixed-income exposure whenever spreads widen.",
-            "C": "Favor on-the-run government bonds or most recently issued corporate/other bonds for short-term tactical positioning while reserving relatively illiquid positions for buy-and-hold strategies."
+            "A": "trades its least liquid positions as often as possible.",
+            "B": "avoids fixed-income exposure whenever spreads widen.",
+            "C": "reserves its least liquid positions for buy-and-hold."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. High-frequency trading of illiquid names maximizes transaction costs — the opposite of the practice.",
-            "B": "Incorrect. Exposure avoidance is not the technique; using on-the-run and recent issues for tactical trades while reserving illiquid positions for buy-and-hold is.",
-            "C": "Full statement: favor on-the-run government bonds or most recently issued corporate/other bonds for short-term tactical positioning while reserving relatively illiquid positions for buy-and-hold strategies; consider liquid alternatives such as CDS and bond ETFs to close portfolio gaps or react quickly to changing markets.\n\nCorrect. Per the reading: 'First, active managers will usually favor on-the-run government bonds or most recently issued corporate or other bonds for short-term tactical portfolio positioning, while reserving relatively illiquid positions for buy-and-hold strategies or strategic positioning to minimize expected return erosion due to trading costs. Second, active managers might consider liquid alternatives to individual bond trades to close portfolio gaps where active management adds little value, or to react quickly to rapidly changing markets. These alternatives include CDS and bond ETFs.'"
+            "A": "Illiquid bonds are the most expensive bonds to trade, because the dealer's bid-ask spread is widest where the bond will sit in inventory longest. Turning those positions over frequently maximizes the erosion of return from transaction costs, which is the opposite of managing liquidity risk. The expensive-to-trade names are the ones to leave alone.",
+            "B": "Liquidity risk is managed by choosing which instruments carry an exposure, not by abandoning the asset class. Spread widening is also when an active credit manager most wants the freedom to add risk, so a rule that forces liquidation into a widening market crystallizes the cost of illiquidity at the worst possible moment.",
+            "C": "Active managers usually favor on-the-run government bonds, or the most recently issued corporate and other bonds, for short-term tactical positioning, while reserving relatively illiquid positions for buy-and-hold strategies or strategic positioning, so as to minimize the erosion of expected return from trading costs. The matching principle is between the liquidity of the instrument and the intended holding period: the leg of the portfolio that will be traded often is built from the issues that are cheapest to trade. Second, managers consider liquid alternatives to individual bond trades, such as credit default swaps and bond exchange-traded funds, to close portfolio gaps where active management adds little value, or to react quickly to rapidly changing markets."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.e",
@@ -880,17 +880,17 @@
         {
           "id": "r9_cs_los_e_q4",
           "number": 4,
-          "stem": "Fixed-income ETFs are most likely:",
+          "stem": "Fixed-income exchange-traded funds are most likely:",
           "options": {
-            "A": "Fixed-income ETFs are actively managed products carrying high management fees.",
-            "B": "Fixed-income ETFs are economically identical to holding the individual underlying bonds directly.",
-            "C": "Liquid, exchange-traded bond portfolios that create and redeem shares using an OTC primary market between institutional investors and the ETF sponsor."
+            "A": "actively managed bond portfolios carrying high management fees.",
+            "B": "economically identical to owning the individual underlying bonds.",
+            "C": "exchange-traded portfolios with an over-the-counter primary market."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Most bond ETFs are index-tracking with LOW fees; the creation/redemption OTC primary market underpins their liquidity.",
-            "B": "Incorrect. Exchange tradability, the creation/redemption mechanism, and unit economics distinguish ETFs from direct bond ownership.",
-            "C": "Full statement: liquid, exchange-traded bond portfolios that create and redeem shares using an OTC primary market between institutional investors and the ETF sponsor; ETF shares trade on an exchange, overcoming liquidity constraints of OTC-traded bonds; usually offer relatively constant portfolio duration (with exception of target-maturity ETFs).\n\nCorrect. Per the reading, 'Fixed-income ETFs are liquid, exchange-traded bond portfolios that create and redeem shares using an OTC primary market that exists between a set of institutional investors (or authorized participants) and the ETF sponsor. These ETF shares trade in the secondary market on an exchange, overcoming the liquidity constraints of individual OTC-traded bonds. Bond ETFs have enjoyed significant growth. As ETF sponsors target a specific index or profile, ETFs offer relatively constant portfolio duration and pay variable monthly interest based on the overall portfolio.' Active credit managers use ETFs to quickly overweight/underweight exposures in rapidly changing markets."
+            "A": "Most bond exchange-traded funds track a specific index or profile and charge low fees; active management and high fees are not what defines the vehicle. What defines it is the share creation and redemption mechanism, an over-the-counter primary market between the sponsor and a set of authorized participants, which is what lets an exchange-listed wrapper stay close to the value of bonds that themselves trade over the counter.",
+            "B": "A bond and a fund that holds bonds are not the same instrument. The fund's shares trade on an exchange while the bonds do not; the sponsor creates and redeems those shares with authorized participants; and because the sponsor tracks an index or profile and rolls the holdings, the fund offers relatively constant portfolio duration instead of the steadily shortening duration of a single bond, with target-maturity funds the exception. The fund also pays variable monthly interest based on the overall portfolio rather than a fixed coupon on fixed dates.",
+            "C": "Fixed-income exchange-traded funds are liquid, exchange-traded bond portfolios that create and redeem shares using an over-the-counter primary market between a set of institutional investors, or authorized participants, and the fund sponsor. The shares then trade in the secondary market on an exchange, which overcomes the liquidity constraints of individual bonds that trade over the counter. The two-market structure is the answer to the puzzle of how an illiquid underlying can support a liquid listed security. Because sponsors target a specific index or profile, these funds offer relatively constant portfolio duration, and they pay variable monthly interest based on the overall portfolio; active credit managers use them to move an exposure up or down quickly in rapidly changing markets."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.e",
@@ -905,17 +905,17 @@
         {
           "id": "r9_cs_los_e_q5",
           "number": 5,
-          "stem": "For managing benchmark interest rate risk during a slow bond position sale via TRACE data suggesting long execution time, the reading recommends most likely:",
+          "stem": "A manager will sell a large corporate bond position gradually, and recent trade reporting data suggest the sale will take weeks to complete. To manage the benchmark interest rate risk of the bonds still held, the manager most likely:",
           "options": {
-            "A": "An asset swap paying floating, receiving fixed.",
-            "B": "Unhedged exposure only.",
-            "C": "Enter into an asset swap (pay fixed, receive floating), unwinding the swap position over time in proportion to the amount of the bond sold."
+            "A": "receives fixed on an asset swap.",
+            "B": "leaves the exposure unhedged.",
+            "C": "pays fixed on an asset swap."
           },
           "correct": "C",
           "rationales": {
-            "A": "Receive-fixed adds duration (long) — wrong direction.",
-            "B": "Unhedged leaves benchmark risk exposed.",
-            "C": "Correct. Per Example 19: because the investor's bond position is long both spread duration and benchmark duration, the best hedge is a short-duration (pay-fixed) swap rather than a receive-fixed swap. Unwinding the hedge all at once when the bond sale completes would expose the investor to benchmark interest rate risk on the portion of the bond already sold; unwinding the swap proportionally as the bond is sold keeps the offsetting swap position matched to the benchmark interest rate risk of the remaining bond position."
+            "A": "The bond position is already long benchmark duration, so a hedge has to shorten it. Receiving fixed and paying floating adds duration, which doubles the loss if the benchmark rate rises during the weeks the sale is running instead of offsetting it. This is the right instrument in the wrong direction, and it is the most common error on this type of item.",
+            "B": "The slow execution is exactly what creates the exposure. Over weeks of selling, a rise in the benchmark rate costs the manager on every bond not yet sold, and that risk is separate from whatever credit view prompted the sale in the first place. An asset swap lets the manager strip out the benchmark interest rate risk while continuing to hold the spread exposure until the bonds can be sold at a reasonable cost.",
+            "C": "The bond position is long both spread duration and benchmark duration, so the appropriate hedge is a short-duration, pay-fixed and receive-floating asset swap rather than a receive-fixed swap. Size matters as much as direction: holding the full swap until the bond sale is complete leaves the hedge mismatched against a shrinking bond position, which exposes the investor to benchmark interest rate risk on the portion already sold. Unwinding the swap over time in proportion to the amount of the bond sold keeps the offsetting position matched to the benchmark interest rate risk of the bonds that remain."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.e",
@@ -930,17 +930,17 @@
         {
           "id": "r9_cs_los_e_q6",
           "number": 6,
-          "stem": "The reading identifies bond dealers' bid-ask spreads on illiquid bonds are most likely:",
+          "stem": "Relative to dealers' quotes on liquid bonds, their bid-ask spreads on illiquid bonds are most likely:",
           "options": {
-            "A": "Wider because dealers must finance inventories, less liquid bonds remain in inventory longer, and dealers seek to cover funding/holding costs and profit through the spread.",
-            "B": "Dealers quote narrower bid-ask spreads on illiquid bonds to compensate buyers for holding them.",
-            "C": "Bid-ask spreads on illiquid bonds are identical to those on liquid bonds under competitive quoting. That specification would be used as-is, with no forward-looking overlay."
+            "A": "wider.",
+            "B": "narrower.",
+            "C": "unchanged."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: wider because dealers must finance inventories, less liquid bonds remain in inventory longer, and dealers seek to cover funding/holding costs and profit through the spread; some illiquid bonds won't have quotes.\n\nCorrect. Per the reading, dealers cover their costs and make a profit through the bid-ask spread — the spread will be higher for illiquid bonds that are likely to remain in inventory longer. Bond dealers often carry inventory because buy/sell orders don't arrive simultaneously. Riskier bonds have higher bid-ask spreads due to dealers' aversion to hold them. Government bond spreads are lowest of all; conventional corporate spreads lower than complex/embedded-option corporates.",
-            "B": "Incorrect. The direction is opposite — illiquidity WIDENS quoted spreads.",
-            "C": "Incorrect. Spreads vary systematically with liquidity: longer inventory residence and financing costs are passed into wider quotes."
+            "A": "Dealers carry inventory because buy and sell orders do not arrive at the same time, and inventory has to be financed. A bond that is likely to remain in inventory longer costs more to carry and is riskier to hold, and the dealer recovers those funding and holding costs, plus a profit, through the bid-ask spread. The same logic ranks the whole market: government bond spreads are the narrowest of all, conventional corporate spreads are narrower than those on complex bonds or bonds with embedded options, and the least liquid bonds may carry no quote at all.",
+            "B": "This has the direction backwards. The bid-ask spread is the dealer's compensation, not the investor's: a wider spread means the investor sells lower and buys higher. Nothing obliges a dealer to subsidize the holder of a hard-to-trade bond, and a dealer who quoted the illiquid name more tightly than the liquid one would be paid least for taking on the inventory risk that is hardest to lay off.",
+            "C": "Competition narrows spreads but does not abolish the cost of carrying a position. The dealer's expected holding period, financing cost and risk of being unable to offload the bond all vary systematically with liquidity, and all of them are passed into the quote, so the quote varies with liquidity too. At the extreme the cost is not expressed as a wide spread at all: some illiquid bonds simply have no quote."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.e",
@@ -965,17 +965,17 @@
         {
           "id": "r9_cs_los_f_q1",
           "number": 1,
-          "stem": "Tail events are most likely:",
+          "stem": "In fixed-income risk management, tail events are most likely:",
           "options": {
-            "A": "Average market outcomes.",
-            "B": "Always positive.",
-            "C": "Extreme adverse outcomes that exceed those expected from a normally distributed portfolio."
+            "A": "average market outcomes.",
+            "B": "uniformly favorable outcomes.",
+            "C": "extreme adverse outcomes."
           },
           "correct": "C",
           "rationales": {
-            "A": "Tails are extreme, not average.",
-            "B": "Tail risk is specifically about losses.",
-            "C": "Full statement: extreme adverse outcomes that exceed those expected from a normally distributed portfolio — measurement and management of tail risk involves stress testing based on the key FI return factors.\n\nCorrect. Per the reading, 'Extreme adverse outcomes that exceed those to be expected from a normally distributed portfolio are often referred to as tail events. In the context of active fixed-income management, the measurement and management of tail risk involves stress testing a portfolio's value based on the key fixed-income returns factors in Equation 1.' VaR was introduced to measure minimum expected loss over a period at a specific confidence level."
+            "A": "Tail events sit in the tails of the return distribution, not at its center. Ordinary volatility measures already describe what happens near the average; the reason tail risk is examined separately is that those measures understate how bad the far left of the distribution can get.",
+            "B": "Tail risk as the term is used in active fixed-income management refers to losses. It names outcomes worse than a normally distributed portfolio would be expected to produce, which is why it is addressed through stress testing and loss limits rather than welcomed. An unusually good outcome is not the thing a risk budget is built against.",
+            "C": "Extreme adverse outcomes that exceed those to be expected from a normally distributed portfolio are referred to as tail events. The normal distribution is the benchmark the definition is stated against, and the point is that real fixed-income return distributions are fatter in the left tail than it allows, because defaults, spread shocks and liquidity dry-ups arrive together rather than independently. In active fixed-income management, measuring and managing tail risk means stress testing the portfolio's value against the key fixed-income return factors. Value at risk measures the minimum expected loss over a period at a specified confidence level, and stress testing complements it by asking what happens past that threshold."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.f",
@@ -990,17 +990,17 @@
         {
           "id": "r9_cs_los_f_q2",
           "number": 2,
-          "stem": "A 5% daily VaR of €8.7 million most likely implies:",
+          "stem": "A portfolio has a 5% daily value at risk of €8.7 million. This most likely implies that the portfolio:",
           "options": {
-            "A": "A portfolio manager should expect a daily portfolio loss of at least €8.7 million on 5% of all trading days.",
-            "B": "The maximum possible daily loss is €8.7 million.",
-            "C": "The portfolio always loses €8.7M daily."
+            "A": "loses at least €8.7 million on 5% of trading days.",
+            "B": "cannot lose more than €8.7 million on any day.",
+            "C": "loses exactly €8.7 million on every trading day."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: a portfolio manager should expect a daily portfolio loss of at least €8.7 million on 5% of all trading days; assuming normally distributed returns, 5% confidence = at least 1.65 SD below mean, and 1% confidence = at least 2.33 SD below mean.\n\nCorrect. Per the reading, 'a 5% daily VaR of €8.7 million implies that a portfolio manager should expect a daily portfolio loss of at least €8.7 million on 5% of all trading days. Assuming normally distributed portfolio returns, the 5% confidence level translates to an outcome at least 1.65 standard deviations below the mean, while a 1% confidence interval lies at least 2.33 standard deviations below the mean.' Risk managers use expected returns, volatilities, and correlations for parametric VaR, historical simulation, or Monte Carlo methods.",
-            "B": "VaR is a minimum loss at the stated probability, not a maximum — on 5% of trading days losses of at least €8.7 million occur, and tail losses can far exceed it.",
-            "C": "VaR is a probabilistic minimum loss, not certain."
+            "A": "A 5% daily value at risk of €8.7 million means a portfolio manager should expect a daily portfolio loss of at least €8.7 million on 5% of all trading days. The measure is a minimum loss at a stated probability, and it says nothing about how much worse the losses inside that 5% tail may be. Assuming normally distributed portfolio returns, the 5% confidence level corresponds to an outcome at least 1.65 standard deviations below the mean, while a 1% confidence level lies at least 2.33 standard deviations below it. The inputs are expected returns, volatilities and correlations under the parametric method, or a return history under historical simulation, or a generated set of paths under Monte Carlo methods.",
+            "B": "This reads value at risk as a worst case, which is the standard misreading of the statistic. €8.7 million is the threshold the daily loss reaches or exceeds with 5% probability, so losses larger than that figure are precisely what the tail contains, and they can be far larger. Treating it as a maximum understates exposure exactly where it matters, which is why tail risk is also examined through stress testing rather than through the value at risk number alone.",
+            "C": "Value at risk attaches a frequency to a threshold, not a prediction to a day. On roughly 95% of trading days the loss is smaller than €8.7 million, or the portfolio gains outright; the figure describes the 5% of days that go worse than that. Reading it as a certain daily loss would also imply a portfolio that never has a good day, which no risk measure claims."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.f",
@@ -1275,17 +1275,17 @@
         {
           "id": "r9_cs_los_g_q7",
           "number": 7,
-          "stem": "The reading's most frequently traded CDS index for US IG is most likely:",
+          "stem": "The most frequently traded credit default swap index on US investment-grade credit is most likely the:",
           "options": {
-            "A": "The most frequently traded US investment-grade CDS index is the S&P 500 index.",
-            "B": "Markit CDX North American Investment Grade index consisting of 125 equally weighted CDS contracts on entities, with six subindexes.",
-            "C": "The most frequently traded US investment-grade CDS index is the European iTraxx Crossover index."
+            "A": "S&P 500 index.",
+            "B": "Markit CDX North American Investment Grade index.",
+            "C": "European iTraxx Crossover index."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. The S&P 500 is an equity index; the CDX North American Investment Grade (125 equally weighted names) is the instrument.",
-            "B": "Full statement: Markit CDX North American Investment Grade index consisting of 125 equally weighted CDS contracts on entities (with six subindexes: High Volatility, Consumer Cyclical, Energy, Financials, Industrial, Telecom Media & Technology).\n\nCorrect. Per the reading: 'For example, the Markit CDX North American Investment Grade index consists of 125 equally weighted CDS contracts on entities, including six subindexes (High Volatility, Consumer Cyclical, Energy, Financials, Industrial, and Telecom, Media, and Technology).' The 5-year tenor is generally the most frequently traded contract.",
-            "C": "Incorrect. iTraxx Crossover covers European sub-investment-grade names."
+            "A": "The S&P 500 is an equity index. It references share prices, pays no protection on default, and has no spread to trade, so it cannot be a credit default swap index at all. The instrument that fills this role in North America is the Markit CDX North American Investment Grade index.",
+            "B": "The Markit CDX North American Investment Grade index consists of 125 equally weighted credit default swap contracts on North American investment-grade entities, and it carries six subindexes: High Volatility, Consumer Cyclical, Energy, Financials, Industrial, and Telecom, Media and Technology. Of its tenors, the five-year contract is generally the most frequently traded, which is why index quotes are usually shown at five years. Credit strategies reading, section on CDS index products.",
+            "C": "The iTraxx Crossover index is wrong on both counts: it references European entities rather than North American ones, and its constituents are sub-investment-grade (crossover) names rather than investment-grade names. The European investment-grade equivalent is a different iTraxx index, and neither is the US investment-grade benchmark."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1300,17 +1300,17 @@
         {
           "id": "r9_cs_los_g_q8",
           "number": 8,
-          "stem": "For a credit curve steepening view (expecting near-term default probability to decline), a duration-weighted single-name CDS curve strategy most likely involves:",
+          "stem": "An investor expects an issuer's credit curve to steepen because its near-term default probability is declining while its longer-term outlook is unchanged. A duration-weighted single-name credit default swap curve strategy to express that view most likely involves:",
           "options": {
-            "A": "Only buying short-term protection.",
-            "B": "Selling short-term protection and buying long-term protection using the same reference entity.",
-            "C": "Buying short-term protection and selling long-term protection on the same reference entity."
+            "A": "buying short-term protection without a long-term leg.",
+            "B": "selling short-term protection and buying long-term protection.",
+            "C": "buying short-term protection and selling long-term protection."
           },
           "correct": "B",
           "rationales": {
-            "A": "Missing the long-term protection buy.",
-            "B": "Full statement: selling short-term protection and buying long-term protection using the same reference entity — requires duration matching of the positions.\n\nCorrect. Per the reading: 'An upward-sloping credit curve implies relatively low near-term expected default probability that rises over time. An investor might expect an issuer's CDS curve to steepen if its near-term default probability declines as a result of higher than expected profits and stable leverage. This investor can capitalize on this view by selling short-term protection using a single-name CDS contract and buying long-term protection on that same reference entity.' Capitalizing on spread changes for different maturities requires duration matching (Example 25 duration-weighted single-name CDS curve steepener uses 5y and 10y CDS contracts).",
-            "C": "That is a curve flattener — it profits if near-term default probability rises relative to the long term. A steepening view (near-term default probability declining) requires the opposite legs: sell short-term protection, buy long-term protection."
+            "A": "A single leg is a directional position, not a curve trade. With no long-term leg there is nothing to offset a parallel move in the whole curve, so the position's profit depends on the level of spreads rather than on the slope. The direction of the one leg is wrong as well: buying short-term protection gains if near-term spreads widen, and the stated view is that near-term default probability is falling.",
+            "B": "An upward-sloping credit curve implies a relatively low near-term expected default probability that rises with time. If the issuer's near-term default probability falls, on higher than expected profits and stable leverage, the short end of its curve narrows relative to the long end and the curve steepens. Selling short-term protection gains as the near-term spread narrows; buying long-term protection is the offsetting leg. Both legs use the same reference entity, and the notionals are set so that the two legs have the same spread basis point value, typically with five-year and 10-year contracts, so that a parallel shift nets out and only the change in slope drives the result.",
+            "C": "These are the legs of a curve flattener. Buying short-term protection and selling long-term protection profits when near-term default probability rises relative to the long term, which flattens or inverts the curve. It is the right trade for the opposite view of the one given, so the two legs are reversed."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1335,17 +1335,17 @@
         {
           "id": "r9_cs_los_h_q1",
           "number": 1,
-          "stem": "Under a static credit curve view (constant spreads over horizon), the buy-and-hold credit strategy most likely rewards:",
+          "stem": "Credit spreads and benchmark yields are expected to remain stable over the investment horizon. Under a buy-and-hold credit strategy, the return a manager earns is most likely:",
           "options": {
-            "A": "The same return regardless of spread duration, since spreads are assumed constant over the horizon.",
-            "B": "Greater return from higher spread duration — buying risky bonds with durations above the benchmark without active trading.",
-            "C": "Greater return from lower spread duration."
+            "A": "identical at any spread duration.",
+            "B": "greater at higher spread duration.",
+            "C": "greater at lower spread duration."
           },
           "correct": "B",
           "rationales": {
-            "A": "Constant spreads do not equalize returns — with an upward-sloping credit curve, higher-spread-duration bonds carry wider spreads and roll down the curve, so the manager earns greater return from the higher spread duration.",
-            "B": "Full statement: greater return from higher spread duration — buying risky bonds with durations above the benchmark without active trading; if the relationship between long- and short-term spreads remains stable, the manager is rewarded with greater return from the higher spread duration.\n\nCorrect. Per the reading, 'The first involves buying risky bonds with durations above the benchmark without active trading during a subsequent period. If the relationship between long- and short-term credit spreads remains stable over the investment horizon, the manager is rewarded with greater return from the higher spread duration.' 'Rolling down' the credit curve generates incremental coupon income (adjusted for any price difference from par) due to wider spreads, plus return from time passage.",
-            "C": "Higher duration is rewarded under stable curves."
+            "A": "Stability describes the curve, not the returns. A static curve does not make returns equal across durations, because the spread the bond pays still depends on where it sits on an upward-sloping credit curve: a longer-spread-duration bond earns a wider spread for the whole horizon and rolls down a steeper section of the curve as its maturity shortens. Equal returns would require a flat credit curve, which is a different assumption.",
+            "B": "Buy-and-hold under a static credit curve means buying risky bonds with spread durations above the benchmark and not trading them during the period. If the relationship between long-term and short-term credit spreads holds over the horizon, the manager is rewarded with the greater return from the higher spread duration. The return has two parts: incremental coupon income, adjusted for any price difference from par, and the price gain from rolling down the credit curve as time passes and the remaining maturity shortens. Both parts increase with spread duration, which is why the strategy deliberately runs long of the benchmark.",
+            "C": "This reverses the relationship. Shortening spread duration gives up spread income and roll-down gain, and it is the right position only when spreads are expected to widen, since a shorter spread duration limits the price loss. Under a stable curve there is no widening to protect against, so the lower spread duration simply earns less."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -1360,17 +1360,17 @@
         {
           "id": "r9_cs_los_h_q2",
           "number": 2,
-          "stem": "In Example 26 (AUD static credit curve, roll 15y to 14.5y over 6 months on AUD 50M face), rolling-down total gain is $506,500. The portion attributable to credit spread roll-down is most likely:",
+          "stem": "A manager holds a corporate bond and expects stable benchmark yields and credit spreads over the next six months, during which the bond rolls from 15 years to 14.5 years remaining. Both the government yield curve and the credit spread curve are upward sloping. The resulting roll-down gain is most likely attributable to:",
           "options": {
-            "A": "The full $506,500 gain is attributable to credit spread roll-down, with no benchmark contribution.",
-            "B": "None of the $506,500 rolldown gain is attributable to credit spreads; the entire amount reflects the government curve.",
-            "C": "$292,250 (= $217,250 from price appreciation + $75,000 from incremental coupon income due to credit spreads)."
+            "A": "the credit spread curve only.",
+            "B": "the government yield curve only.",
+            "C": "the two curves together."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. $506,500 is the TOTAL; the spread portion is $292,250 ($217,250 price appreciation plus $75,000 incremental spread-driven coupon).",
-            "B": "Incorrect. The credit component is substantial — $292,250 of the total.",
-            "C": "Correct. Per Example 26: The total incremental roll-down strategy generates $506,500 (= $344,000 price appreciation + $162,500 coupon income), of which $292,250 (= $217,250 + $75,000) is estimated to be due to credit spread curve roll down. The $75,000 is the credit-spread portion of incremental coupon ($225,000 − $150,000). The $217,250 is half the 0.07% YTM decline attributable to yield spread narrowing (from 0.85% to 0.815% at 14.5y)."
+            "A": "This assigns the whole gain to credit. The government curve is upward sloping too, so the benchmark component of the bond's yield also declines as the remaining maturity shortens, and that decline produces price appreciation of its own. In the curriculum's worked example the credit spread portion is $292,250 of a $506,500 total gain, with the remainder coming from the government curve.",
+            "B": "This treats the credit spread curve as flat. It is not: spreads narrow as maturity shortens along an upward-sloping credit curve, from 0.85% at 15 years to 0.815% at 14.5 years in the curriculum's example, and the bond's coupon income includes a spread component as well. Both effects are credit driven, and together they account for $292,250 of the $506,500 total.",
+            "C": "A corporate bond's yield is the benchmark government yield plus a credit spread. When both curves slope upward, both components fall as the bond rolls toward maturity, so the roll-down gain has a government source and a credit source, each contributing price appreciation and incremental coupon income. In the curriculum's example, a six-month roll from 15 years to 14.5 years on AUD 50 million face produces a total gain of $506,500, made up of $344,000 of price appreciation and $162,500 of coupon income. Of that, $292,250 is estimated to come from the credit spread roll-down: $217,250 of price appreciation, which is the half-year effect of the 0.07% yield decline attributable to the spread narrowing from 0.85% to 0.815%, plus $75,000 of incremental spread-driven coupon ($225,000 less $150,000). The rest is the government curve."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -1385,17 +1385,17 @@
         {
           "id": "r9_cs_los_h_q3",
           "number": 3,
-          "stem": "For tactical credit spread strategies, a manager expecting widening HY vs IG spreads in an economic slowdown most likely:",
+          "stem": "An active manager expects a weaker economy and a widening of high-yield credit spreads relative to investment-grade spreads. To capitalize on that view, the manager most likely:",
           "options": {
-            "A": "Expecting relative spread widening, the manager makes no portfolio changes.",
-            "B": "Sells (goes short in) HY bonds and buys (goes long in) IG bonds, or synthetically: buys protection on HY CDS index and sells protection on IG CDS index.",
-            "C": "Expecting HY spreads to widen versus IG, the manager buys HY bonds and sells IG bonds."
+            "A": "makes no change to the portfolio.",
+            "B": "shorts high-yield bonds and buys investment-grade bonds.",
+            "C": "buys high-yield bonds and shorts investment-grade bonds."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. The view demands positioning: short HY/long IG in cash, or buy HY index protection and sell IG index protection synthetically.",
-            "B": "Full statement: sells (goes short in) HY bonds and buys (goes long in) IG bonds, or synthetically: buys protection on HY CDS index and sells protection on IG CDS index (Example 29 — CDX HY vs CDX IG).\n\nCorrect. Per the reading: 'an active manager expects a weaker economy and a widening of high-yield versus investment-grade credit spread levels. The manager can capitalize on this view by buying five-year protection on a high-yield CDS index and selling protection on an investment-grade CDS index for the same tenor.' Example 29 shows this: sell CDX IG protection, buy CDX HY protection; under an economic downturn where IG spreads rise 50% and HY spreads double, the strategy gains $697,000.",
-            "C": "Incorrect. Long HY loses as HY spreads widen — the position is backwards for the view."
+            "A": "A tactical view earns nothing unless it is positioned for. The expectation here is a relative one, so it does not require an outright bet on the direction of credit: going short high yield and long investment grade expresses the spread view while leaving broad credit exposure roughly neutral, so the trade pays off on the relative move whether overall spreads rise or fall.",
+            "B": "Widening spreads mean falling prices, so the manager must be short the credit whose spread widens more. A weaker economy widens high-yield spreads by more than investment-grade spreads, which makes the trade short high yield and long investment grade. The same position is available synthetically and more cheaply: buy five-year protection on a high-yield CDS index and sell protection on an investment-grade index at the same tenor, since buying protection is short risk and selling protection is long risk. In the curriculum's downturn scenario, where investment-grade spreads rise by 50% and high-yield spreads double, that pair of index positions gains $697,000.",
+            "C": "Both legs are backwards. A long high-yield position loses as high-yield spreads widen, and the short investment-grade leg gains too little to offset it, precisely because investment-grade spreads widen by less. This pair profits only if high-yield spreads narrow relative to investment grade, which is the recovery case rather than the slowdown described."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -1410,17 +1410,17 @@
         {
           "id": "r9_cs_los_h_q4",
           "number": 4,
-          "stem": "Example 30 (tactical portfolio 33.3% each Ba/B, remaining 33.3% split A/Baa) under expected 33% spread narrowing scenario. The tactical portfolio most likely:",
+          "stem": "Credit spreads and expected loss rates are expected to fall by one-third across the A, Baa, Ba and B rating categories as the economy recovers. A tactical portfolio holds one-third in Ba rated bonds, one-third in B rated bonds and the remaining third split between A and Baa, against a passive portfolio equally weighted across the four ratings. Over that scenario, the tactical portfolio most likely:",
           "options": {
-            "A": "Returns 7.795% vs 7.059% for the passive equally weighted portfolio.",
-            "B": "Underperforms.",
-            "C": "Matches the equally weighted portfolio."
+            "A": "outperforms the passive portfolio.",
+            "B": "underperforms the passive portfolio.",
+            "C": "matches the passive portfolio."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: returns 7.795% vs 7.059% for the passive equally weighted portfolio — the tilt toward HY (with steeper spread compression) generates outperformance in the recovery scenario.\n\nCorrect. Per Example 30: With spreads and expected loss rates falling by one-third: A → 3.898%, Baa → 5.80%, Ba → 8.705%, B → 9.832%. Passive portfolio (equally weighted): 7.059% = (3.898% + 5.80% + 8.705% + 9.832%)/4. Tactical portfolio (33.3% Ba, 33.3% B, 33.3% split A/Baa): 7.795% = 3.898%/6 + 5.80%/6 + 8.705%/3 + 9.832%/3. Overweight to HY captures more of the recovery spread compression.",
-            "B": "The tactical trumps passive.",
-            "C": "Recovery differentially benefits HY."
+            "A": "A proportional narrowing is a larger absolute narrowing where the starting spread is widest, so the lower-rated bonds gain the most price, and their expected loss rates fall by a third as well. With spreads and expected loss rates each down by one-third, the curriculum's scenario returns are 3.898% for A, 5.80% for Baa, 8.705% for Ba and 9.832% for B. The equally weighted passive portfolio returns 7.059%, the simple average of the four. The tactical portfolio, one-third in Ba and one-third in B with the remaining third split between A and Baa, returns 7.795% (3.898%/6 + 5.80%/6 + 8.705%/3 + 9.832%/3). The overweight to high yield captures more of the recovery's spread compression.",
+            "B": "Underperformance would require the lower-rated bonds to gain less than the higher-rated ones, which is the slowdown case where spreads widen and the high-yield tilt is punished. The higher expected loss rates on Ba and B names do not reverse the result here, because the scenario cuts those loss rates by a third along with the spreads. On the stated scenario the tilted portfolio returns 7.795% against the passive 7.059%.",
+            "C": "The two portfolios match only if every rating earns the same return in the scenario. They do not: a one-third narrowing of a wider starting spread is a larger move, so Ba at 8.705% and B at 9.832% outrun A at 3.898% and Baa at 5.80%. Any portfolio weighted toward the lower-rated names therefore beats the equally weighted 7.059%, and weights only stop mattering if returns are equal across ratings."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -1435,17 +1435,17 @@
         {
           "id": "r9_cs_los_h_q5",
           "number": 5,
-          "stem": "A duration-neutral CDX HY curve steepener (Example 31 — expected economic recovery, 5y CDX HY 450 bps, 10y 375 bps) most likely involves:",
+          "stem": "An investor expecting an economic recovery wants a duration-neutral credit curve steepener on the CDX High Yield index, where the five-year spread is 450 bps and the 10-year spread is 375 bps. The position most likely involves:",
           "options": {
-            "A": "Selling protection on both maturities.",
-            "B": "Selling protection on 5y CDX HY (with notional adjusted to BPV-match) and buying protection on 10y CDX HY.",
-            "C": "Buying protection on both maturities."
+            "A": "selling five-year protection and selling 10-year protection.",
+            "B": "selling five-year protection and buying 10-year protection.",
+            "C": "buying five-year protection and buying 10-year protection."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Selling protection on both maturities is a directional long-credit position: the two legs' spread BPVs add rather than offset, so it is neither duration-neutral nor a curve trade.",
-            "B": "Full statement: selling protection on 5y CDX HY (with notional adjusted to BPV-match) and buying protection on 10y CDX HY — capitalizes on expected steepening (5y spread declining more than 10y).\n\nCorrect. Per Example 31: 'The appropriate strategy is to sell protection on the 5-year CDX HY and buy protection on the 10-year CDX HY.' Calculate 5y notional to match BPV of 10y: (EffSpreadDur_10y / EffSpreadDur_5y) × $10M = (8.656/4.637) × $10M = $18,667,000. For 175 bp fall in 5y and 25 bp fall in 10y: 5y gain = $1,514,780, 10y loss = −$216,400, portfolio gain = $1,298,380.",
-            "C": "Same-direction on both would not be duration-neutral or steepener."
+            "A": "Selling protection at both maturities is a directional long-credit position rather than a curve trade. Because both legs are long risk, their spread basis point values add instead of offsetting, so the position is not duration neutral and it gains on any narrowing of spreads, whatever happens to the slope. It expresses the recovery view but takes no view at all on the shape of the curve.",
+            "B": "The five-year spread of 450 bps sits above the 10-year spread of 375 bps, so this credit curve is inverted. A recovery cuts near-term default risk most, pulling the five-year spread down by more than the 10-year and steepening the curve. The trade is therefore to sell protection on the five-year CDX High Yield, which gains as the five-year spread narrows, and buy protection on the 10-year, which is the offsetting leg. To make it duration neutral, the five-year notional is scaled by the ratio of effective spread durations: (8.656/4.637) times $10 million gives $18,667,000 against a $10 million 10-year leg. On a 175 bp fall in the five-year spread and a 25 bp fall in the 10-year, the five-year leg gains $1,514,780 and the 10-year leg loses $216,400, for a position gain of $1,298,380.",
+            "C": "Buying protection at both maturities is the directional short-credit position: it profits only if spreads widen, which is the opposite of the recovery view given. Like any same-direction pair, its two legs' spread basis point values add rather than offset, so it is neither duration neutral nor sensitive to the slope of the curve."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -1460,17 +1460,17 @@
         {
           "id": "r9_cs_los_h_q6",
           "number": 6,
-          "stem": "For credit spread carry-and-roll-down strategies to be effective, the reading identifies the manager must most likely assume:",
+          "stem": "For a credit carry-and-roll-down strategy to be effective, the manager must most likely assume that, over the investment horizon:",
           "options": {
-            "A": "Spreads move dramatically.",
-            "B": "Credit spreads and benchmark yields remain stable over the horizon.",
-            "C": "Spread carry-and-roll-down strategies to be effective, the reading identifies the manager must benchmark yields rise while credit spreads remain stable."
+            "A": "credit spreads move sharply over the horizon.",
+            "B": "credit spreads and benchmark yields are both stable.",
+            "C": "benchmark yields rise while credit spreads are stable."
           },
           "correct": "B",
           "rationales": {
-            "A": "Stability is the key assumption.",
-            "B": "Full statement: credit spreads and benchmark yields remain stable over the horizon; if spreads widen unexpectedly, the position suffers price losses.\n\nCorrect. Per the reading, static credit curve strategies (buy-and-hold, carry-and-roll-down) require the assumption of stable benchmark yields and credit spreads over the horizon. If spreads widen unexpectedly during the investment horizon, the position experiences unrealized losses. The reading uses Example 26 explicitly with 'an investor expects stable benchmark yields and credit spreads over the next six months.' Deviations from static assumption drive risk.",
-            "C": "Rising benchmark yields would generate price losses on the position; carry-and-roll-down requires stable benchmark yields as well as stable credit spreads over the horizon."
+            "A": "A sharp move in spreads is what this strategy is exposed to, not what it requires. Widening spreads produce unrealized price losses that can easily exceed the carry earned, and sharply narrowing spreads would mean the manager should have taken an outright long-credit or curve position instead of a static one. Both static credit curve strategies, buy-and-hold and carry-and-roll-down, assume the curve holds still.",
+            "B": "Carry-and-roll-down is a static credit curve strategy. Its return is the coupon income collected over the horizon plus the price gain earned as the bond rolls down an upward-sloping curve toward maturity, and both components are computed on the assumption that the curve itself does not move. Stability is needed in both parts of the bond's yield, the benchmark yield and the credit spread, because a rise in either produces an unrealized price loss. The curriculum sets out the assumption explicitly in its worked example, where the investor expects stable benchmark yields and credit spreads over the next six months; deviations from that static assumption are the strategy's main risk.",
+            "C": "This keeps only half the assumption. Rising benchmark yields generate price losses on the position just as widening spreads would, and those losses work against the coupon income and roll-down gain the strategy is built on. The benchmark curve has to be assumed stable alongside the credit spread curve."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -1520,7 +1520,7 @@
         {
           "id": "r9_cs_los_i_q1",
           "number": 1,
-          "stem": "In Example 32, an investor holds a US corporate bond portfolio (equally weighted A/Baa/Ba/B) with a 3.30% return and adds an iTraxx-Xover position weighted at one-half of the US portfolio. The iTraxx-Xover position returns 4.077% in EUR terms, and the EUR appreciates 1% versus the USD over the period. The total portfolio USD return is most likely:",
+          "stem": "An investor holds a US corporate bond portfolio, equally weighted across A, Baa, Ba and B rated issues, that returns 3.30%. Alongside it the investor adds an iTraxx Crossover index position sized at one-half of the US portfolio. That position returns 4.077% in euro terms, and the euro appreciates 1% against the US dollar over the period. The total portfolio return in US dollar terms is closest to:",
           "options": {
             "A": "1.5%.",
             "B": "3.30%.",
@@ -1528,9 +1528,9 @@
           },
           "correct": "C",
           "rationales": {
-            "A": "Only reflects FX return.",
-            "B": "That's just the US portfolio return.",
-            "C": "comprising US 3.30% return + iTraxx-Xover USD return of 5.118% weighted at half of US portfolio (or 5.118%/2 = 2.559%): 3.30% + 2.559% ≈ 5.86%.\n\nCorrect. Per Example 32: 'Return on the equally weighted portfolio is equal to 3.30%. We solve for US dollar iTraxx-Xover returns as 5.118% (= (1 + 4.077%) × (1 + 1.00%) − 1). Given that iTraxx-Xover carries a weight equal to one-half of the US corporate bond portfolio, the strategy returns 5.86% (or 3.30% + 5.118%/2).' The iTraxx-Xover 5-year gains 4.077% in EUR terms (= (1.085 − 1.0425)/1.0425), converted to USD at 5.118% via R_DC = (1+R_FC)(1+R_FX) − 1."
+            "A": "A figure this small picks up little more than the currency move. The 1% appreciation of the euro is not a portfolio return: it applies only to the iTraxx Crossover leg, and only as an adjustment to that leg's euro return. Taking the currency effect on its own discards both the 3.30% earned on the US bonds and the 4.077% earned on the index, which together account for almost all of the result.",
+            "B": "3.30% is the US corporate bond portfolio on its own. It ignores the overlay entirely. The iTraxx Crossover leg earns 5.118% in dollars and is held at half the size of the US portfolio, so it adds a further 2.559% on top of the 3.30%.",
+            "C": "The index leg's return has to be converted to US dollars before it can be combined with the domestic return: R_DC = (1 + R_FC)(1 + R_FX) − 1, so (1 + 4.077%) × (1 + 1.00%) − 1 = 5.118%. The leg carries a weight equal to one-half of the US corporate bond portfolio, so it contributes 5.118%/2 = 2.559%, and the strategy returns 3.30% + 2.559% ≈ 5.86%. The 4.077% euro return on the index itself comes from its price move over the period, (1.085 − 1.0425)/1.0425, and the currency gain is multiplicative rather than additive because the euro return is earned on a position whose value is then translated at the stronger rate."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1545,17 +1545,17 @@
         {
           "id": "r9_cs_los_i_q2",
           "number": 2,
-          "stem": "The reading's Bloomberg SRSK model estimates sovereign credit risk using most likely:",
+          "stem": "The Bloomberg sovereign risk (SRSK) model estimates a sovereign issuer's one-year probability of default. Its inputs are most likely:",
           "options": {
-            "A": "A combination of quantitative and qualitative factors — external debt to GDP, currency reserves, GDP growth, and political risk — to estimate a sovereign issuer's one-year POD.",
-            "B": "The Bloomberg SRSK model estimates sovereign credit risk using political risk as its only input.",
-            "C": "The SRSK model relies only on historical default rates, extrapolating past sovereign defaults forward."
+            "A": "macro-financial ratios alongside a qualitative political assessment.",
+            "B": "a qualitative assessment of political risk on its own.",
+            "C": "an extrapolation of past sovereign default experience."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: a combination of quantitative and qualitative factors — external debt to GDP, currency reserves, GDP growth, and political risk — to estimate a sovereign issuer's one-year POD; similar to DRSK, users can change model inputs.\n\nCorrect. Per the reading, 'The Bloomberg Sovereign Risk (SRSK) model shown in Exhibit 30 combines quantitative and qualitative factors such as external debt to GDP, currency reserves, GDP growth, and political risk to estimate a sovereign issuer's one-year POD. Similar to the DRSK model discussed earlier, the SRSK model allows users to change model inputs and also derives a \"model\" CDS spread, which could be compared to the market CDS spread.' Costa Rica example: 1.28% one-year default risk.",
-            "B": "Incorrect. Political risk is one factor among several — external debt/GDP, currency reserves, and GDP growth join it.",
-            "C": "Incorrect. The model is forward-looking, combining quantitative macro-financial variables with qualitative factors."
+            "A": "The model combines quantitative and qualitative factors to produce a one-year probability of default. The quantitative inputs are macro-financial: external debt to GDP, currency reserves as a share of GDP, and GDP growth. Political risk is the qualitative input layered on top of them. As with the Bloomberg DRSK model for corporates, the user can change the model inputs, and the model also derives a model CDS spread that can be set against the market spread to see whether the market is pricing the sovereign more or less harshly than the fundamentals imply. In the curriculum's Costa Rica illustration the model returns a 1.28% one-year default risk.",
+            "B": "Political risk is one input among several, not the whole model. A model built on political judgement alone would ignore the sovereign's external balance sheet, which is where capacity to pay actually sits: a politically stable sovereign with thin reserves and heavy external debt can still default, and a politically fraught one with ample reserves may not. The error here is mistaking the qualitative overlay for the model.",
+            "C": "This has the model pointing backwards. Realized default history is close to useless for sovereigns, most of which have never defaulted and so would be scored risk-free by extrapolation. The SRSK model is forward-looking, mapping current macro-financial variables and a political assessment onto a probability of default over the coming year."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1570,17 +1570,17 @@
         {
           "id": "r9_cs_los_i_q3",
           "number": 3,
-          "stem": "For assessing a sovereign borrower's short-term (12-month) liquidity position (ability to meet interest payments on USD-denominated bonds), the most appropriate ratio is most likely:",
+          "stem": "A sovereign has US dollar-denominated bonds outstanding. Its ability to meet the next twelve months of interest payments on those bonds is most appropriately assessed by:",
           "options": {
-            "A": "External debt/GDP.",
-            "B": "Currency reserves/GDP.",
-            "C": "Government budget deficit/GDP."
+            "A": "external debt to GDP.",
+            "B": "currency reserves to GDP.",
+            "C": "the government budget deficit to GDP."
           },
           "correct": "B",
           "rationales": {
-            "A": "That's financial leverage to foreign lenders, not near-term liquidity.",
-            "B": "Correct. Per Example 33: 'The government budget deficit as a percentage of GDP is a gauge of fiscal stability for the domestic economy, while the external debt-to-GDP ratio is a measure of financial leverage to foreign lenders. Currency reserves as a percentage of GDP measure the available liquidity in foreign currency to meet external obligations.' For USD-denominated obligations, the sovereign must have USD/foreign currency reserves to service the debt.",
-            "C": "That's fiscal stability, not liquidity."
+            "A": "External debt to GDP is a measure of financial leverage to foreign lenders: the stock of what the sovereign owes abroad relative to the size of the economy standing behind it. It speaks to solvency over years, not to whether the dollars for the next coupon are on hand. A sovereign can carry a modest external debt ratio and still be short of foreign currency at a payment date, and a high ratio does not by itself mean a missed payment.",
+            "B": "Currency reserves as a percentage of GDP measure the liquidity available in foreign currency to meet external obligations, which is exactly what a twelve-month horizon on a dollar obligation calls for. The obligation is payable in dollars, so the sovereign cannot discharge it by taxing or printing in its own currency; it must have foreign currency to hand or be able to earn or borrow it. Reserves are the stock it can draw on immediately, which makes this the near-term liquidity gauge among the three.",
+            "C": "The government budget deficit as a percentage of GDP gauges fiscal stability in the domestic economy. It is a flow measure, largely in local currency terms, and a deficit can be financed domestically without any call on foreign currency at all. Fiscal strain and foreign currency illiquidity often arrive together, but the deficit ratio measures the first and the question asks about the second."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1595,17 +1595,17 @@
         {
           "id": "r9_cs_los_i_q4",
           "number": 4,
-          "stem": "The sovereign ceiling is most likely:",
+          "stem": "The sovereign ceiling is best described as:",
           "options": {
-            "A": "The concept that a company's rating is typically no higher than the sovereign credit rating of its domicile.",
-            "B": "The sovereign ceiling is an upper bound on all corporate spreads. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "A US federal debt limit."
+            "A": "an upper bound on a corporate issuer's rating, set by its sovereign's rating.",
+            "B": "an upper bound on a corporate issuer's credit spread, set by its sovereign's spread.",
+            "C": "a statutory limit on the amount a government may borrow."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: the concept that a company's rating is typically no higher than the sovereign credit rating of its domicile — reflects that emerging market corporates often concentrate in lower investment-grade and upper high-yield due to their sovereign's ceiling.\n\nCorrect. Per the reading: 'Credit quality in the emerging market credit universe exhibits a high concentration in lower investment-grade and upper high-yield ratings categories. This concentration of credit ratings is largely a reflection of the sovereign ratings of emerging markets but also reflects the fact that a \"sovereign ceiling\" is usually applied to corporate issuers globally. This ceiling implies that a company's rating is typically no higher than the sovereign credit rating of its domicile.'",
-            "B": "Not a spread concept.",
-            "C": "Sovereign ceiling is a rating concept."
+            "A": "The sovereign ceiling is a rating convention, applied to corporate issuers globally: a company's rating is typically no higher than the sovereign credit rating of the country it is domiciled in. The logic is that the sovereign controls the currency the company earns and pays in, the taxes it bears, and whether capital may leave the country at all, so a corporate claim cannot be reliably stronger than the sovereign's. This is a large part of why credit quality in the emerging market universe concentrates in the lower investment-grade and upper high-yield categories: the corporates are capped by their sovereigns' ratings. Exceptions exist, typically exporters with hard-currency revenue held offshore, but they are rare enough that the ceiling is the working assumption.",
+            "B": "This takes a rating concept and applies it to spreads. Nothing caps a corporate spread at its sovereign's: corporate issues routinely trade well wide of the sovereign curve, and a strong exporter can trade through it. Ratings are assigned by agencies that apply the ceiling as policy, while spreads are set by the market with no such rule.",
+            "C": "That describes a legislated debt ceiling, a constraint on a government's own borrowing authority, such as the US federal debt limit. It is a question of domestic law and the sovereign's own issuance, not a rating convention applied to the corporate issuers domiciled there. The two share the word 'ceiling' and nothing else."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1622,15 +1622,15 @@
           "number": 5,
           "stem": "Emerging markets are most likely characterized by:",
           "options": {
-            "A": "Higher, more volatile, and less balanced economic growth than developed markets, greater geopolitical risk, currency restrictions, and capital controls.",
-            "B": "Emerging markets exhibit lower economic growth but more stable credit fundamentals than developed markets, given IMF support programs.",
-            "C": "Emerging market investments carry no currency risk because local currencies are pegged to the dollar."
+            "A": "higher, more volatile, and less balanced growth than developed markets.",
+            "B": "lower growth and steadier credit fundamentals than developed markets.",
+            "C": "less currency risk than developed markets, given widespread dollar pegs."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: higher, more volatile, and less balanced economic growth than developed markets, greater geopolitical risk, currency restrictions, and capital controls — sovereign credit risk is a critical starting point.\n\nCorrect. Per the reading, 'Emerging markets are characterized by higher, more volatile, and less balanced economic growth than developed markets, often in addition to greater geopolitical risk, currency restrictions, and capital controls. Sovereign credit risk is therefore a critical starting point in considering fixed-income investments in emerging markets, where both the ability and willingness of issuers to repay debt is of importance.' Institutional considerations include political stability, transparency, adherence to property rights and contract law.",
-            "B": "Incorrect. EM growth is typically higher — not lower — as well as more volatile and less balanced, and greater geopolitical risk, currency restrictions, and capital controls make credit fundamentals less stable than in developed markets.",
-            "C": "Incorrect. EM currencies are often volatile, and currency restrictions and controls add to — rather than remove — FX risk."
+            "A": "Emerging market growth is higher, more volatile, and less balanced than developed market growth, and it usually comes with greater geopolitical risk, currency restrictions, and capital controls. That combination is why sovereign credit risk is the starting point for any emerging market fixed-income decision: both the ability and the willingness of issuers to repay matter, and the institutional questions behind willingness are political stability, transparency, adherence to property rights, and enforcement of contract law. Growth that is less balanced, concentrated in a few sectors or commodities, also makes the credit cycle sharper than the growth rate alone suggests.",
+            "B": "This inverts the growth comparison. Emerging market growth is typically higher than developed market growth, not lower, and the volatility, geopolitical risk, currency restrictions and capital controls that accompany it make credit fundamentals less stable, not more. Multilateral support programmes are evidence of that instability rather than a cure for it: a sovereign under an IMF programme is a sovereign that has already lost market access.",
+            "C": "Pegs are far from universal, and where one exists it does not remove currency risk so much as store it up. Emerging currencies are often volatile, and currency restrictions and capital controls add to foreign exchange risk rather than remove it by making positions hard to hedge or exit. Under a pegged regime, what is common in a crisis is not a small deviation but a regime change, central bank intervention, or outright devaluation."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1645,17 +1645,17 @@
         {
           "id": "r9_cs_los_i_q6",
           "number": 6,
-          "stem": "Emerging market currency risk is most likely:",
+          "stem": "For a foreign investor in emerging markets, currency risk is most likely:",
           "options": {
-            "A": "Emerging market currency risk is fully mitigated by holding USD-denominated EM debt, which eliminates currency considerations for foreign investors.",
-            "B": "Offset by interest rate parity, since higher EM yields exactly compensate for expected currency depreciation.",
-            "C": "Significant — restrictive currency regimes and derivative markets amplify volatility."
+            "A": "eliminated by holding the sovereign's US dollar-denominated debt.",
+            "B": "offset by the higher yields that interest rate parity implies.",
+            "C": "significant, given restrictive currency regimes and derivative markets."
           },
           "correct": "C",
           "rationales": {
-            "A": "USD-denominated EM debt removes direct FX exposure on cash flows, but currency weakness still pressures the sovereign's capacity to service external debt, and local-currency EM markets carry significant FX risk — currency considerations are not eliminated.",
-            "B": "Higher EM YTMs typically suggest depreciation, but divergence from interest rate parity (the forward rate bias) is common — investors exploit it rather than rely on it — and crises bring regime changes, intervention, and devaluations, so FX risk is not offset.",
-            "C": "Full statement: significant — restrictive currency regimes and derivative markets amplify volatility; higher YTMs in EM currencies typically suggest depreciation over time (interest rate parity), but investors exploit divergence (forward rate bias); during crises: exchange rate regime change, central bank intervention, and/or devaluation are common.\n\nCorrect. Per the reading, 'Currency volatility can be particularly significant in emerging markets as a result of restrictive currency regimes and derivative markets. Higher YTMs available in emerging market currencies versus developed markets typically suggest that these emerging currencies will depreciate over time. That said, emerging markets offer investors the opportunity to exploit divergence from interest rate parity conditions (known as the forward rate bias) by investing in higher-yielding currencies. Although temporary deviations from a fixed exchange rate are possible under such regimes, what is more common during economic crises is exchange rate regime change, central bank intervention, and/or devaluation.'"
+            "A": "Dollar-denominated debt removes direct foreign exchange exposure on the cash flows, which is a real benefit, but it does not remove currency risk from the position. A weakening local currency raises the sovereign's cost of servicing external debt in dollar terms and so raises its default risk, which the investor experiences as spread widening on the very bond that was supposed to be insulated. Local-currency emerging market debt carries the exposure directly, so for an investor active in both, currency considerations are not eliminated either way.",
+            "B": "This treats uncovered interest rate parity as though it held period by period. Higher yields to maturity in emerging market currencies do typically signal expected depreciation, but realized depreciation routinely diverges from that expectation, and the divergence is the forward rate bias, which investors deliberately try to exploit rather than rely on being absent. Parity is a benchmark expectation about averages, not a hedge on any one position, and a crisis can deliver a move far larger than any yield advantage.",
+            "C": "Currency volatility can be particularly significant in emerging markets, and the reasons are structural: restrictive currency regimes and thin derivative markets make hedging expensive or unavailable and leave positions exposed. Higher yields to maturity in these currencies typically suggest they will depreciate over time, consistent with interest rate parity, though emerging markets also give investors the chance to exploit divergence from parity by holding higher-yielding currencies. Under a pegged or managed regime, temporary deviations are possible but what is more common in an economic crisis is exchange rate regime change, central bank intervention, or devaluation, and any of the three can move the currency more in a week than the yield pays in a year."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1670,17 +1670,17 @@
         {
           "id": "r9_cs_los_i_q7",
           "number": 7,
-          "stem": "For a US-based investor choosing between an EM local-currency bond (higher YTM) and a US-dollar-denominated bond (lower YTM) of the same issuer, the choice most likely depends on:",
+          "stem": "A US-based investor can buy either a local-currency bond with a higher yield to maturity or a US dollar-denominated bond with a lower yield, both from the same emerging market issuer. Maximizing the return in US dollar terms most likely depends on:",
           "options": {
-            "A": "The choice depends only on the issuer's credit risk, which differs between the two bonds.",
-            "B": "The relationship between the higher local currency YTM, the lower USD bond YTM, and the local currency's expected depreciation vs USD over the investment horizon.",
-            "C": "The choice between the local-currency and USD bond depends only on the yield-to-maturity differential. The higher local yield can be consumed by currency depreciation."
+            "A": "the difference in credit risk between the issuer's two bonds.",
+            "B": "the yield gap set against the local currency's expected depreciation.",
+            "C": "the yield gap between the two bonds alone."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. The issuer is the SAME; the decision weighs the YTM gap against expected local-currency depreciation versus USD.",
-            "B": "Full statement: the relationship between the higher local currency YTM, the lower USD bond YTM, and the local currency's expected depreciation vs USD over the investment horizon; if bullish on the emerging economy's growth prospects, the investor may earn higher USD return from the unhedged local currency bond if the local currency depreciates less than expected under interest rate parity conditions (forward rate bias).\n\nCorrect. Per Example 34 solution: 'A United States-based investor seeking to maximize US-dollar-denominated return must consider the relationship between the higher local currency bond YTM, the lower US dollar bond YTM, and the local currency's expected depreciation (or appreciation) versus the US dollar over the investment horizon. While uncovered interest rate parity suggests that local currency depreciation vs the US dollar would offset any benefit of a higher YTM, an investor with a bullish view of the emerging economy's growth prospects would benefit from forward rate bias and earn a higher return in US dollar terms from an unhedged investment in the local currency bond if the local currency were to depreciate less than expected.'",
-            "C": "Incorrect. The higher local yield can be consumed by currency depreciation — the FX view is essential."
+            "A": "The issuer is the same in both cases, so this is not a comparison between two borrowers and the ability to pay is one credit story, not two. What differs between the bonds is the currency the obligation is written in, and the yield gap between them reflects that currency, not a materially different probability of default. Treating the decision as a credit comparison leads the investor to look for a difference that is not driving the yield gap, and to ignore the exchange rate, which is.",
+            "B": "Maximizing a dollar-denominated return means weighing three things together: the higher local-currency yield to maturity, the lower dollar yield, and the local currency's expected depreciation or appreciation against the dollar over the investment horizon. Uncovered interest rate parity says the expected depreciation offsets the yield advantage exactly, which would make the two bonds a wash. But an investor with a bullish view on the emerging economy's growth prospects can still earn more in dollar terms from the unhedged local-currency bond, provided the currency depreciates by less than parity implies. That is the forward rate bias, and it is the whole reason the choice is a judgement rather than an arithmetic identity.",
+            "C": "The yield gap is only half of the comparison. A local-currency yield advantage can be entirely consumed by depreciation of that currency against the dollar, leaving the investor worse off than the lower-yielding dollar bond. Without a view on the exchange rate over the horizon, the higher yield says nothing about the dollar return it will actually deliver."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.i",
@@ -1705,17 +1705,17 @@
         {
           "id": "r9_cs_los_j_q1",
           "number": 1,
-          "stem": "The reading identifies five categories of structured financial instruments as alternatives to corporate bonds (Exhibit 31). Which is least likely one of them?",
+          "stem": "Of the following credit instruments, the one least likely to be a structured financial instrument is:",
           "options": {
-            "A": "Mortgage-Backed Securities (MBS), Asset-Backed Securities (ABS), and Covered Bonds. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "Individual corporate bonds.",
-            "C": "Collateralized Debt Obligations (CDOs) and Collateralized Loan Obligations (CLOs)."
+            "A": "a mortgage-backed security.",
+            "B": "an individual corporate bond.",
+            "C": "a collateralized loan obligation."
           },
           "correct": "B",
           "rationales": {
-            "A": "All three are per Exhibit 31.",
-            "B": "Correct. Individual corporate bonds are NOT structured instruments — they are the alternative that structured products offer diversification from. Per Exhibit 31, the five structured alternatives to corporate bonds are: (1) Collateralized Debt Obligations (CDOs) — backed by diversified pool of debt; (2) Collateralized Loan Obligations (CLOs) — backed by diversified floating-rate leveraged loans; (3) Mortgage-Backed Securities (MBS) — commercial or residential mortgage pool; (4) Asset-Backed Securities (ABS) — credit card, auto, and other loans; (5) Covered Bonds — senior debt backed by real estate/public sector assets with dual recourse.",
-            "C": "Both are structured instruments per Exhibit 31."
+            "A": "A mortgage-backed security is one of the five structured categories. A pool of commercial or residential mortgages is assembled and its cash flows are repackaged and sold on, which is precisely what makes an instrument structured rather than direct.",
+            "B": "An individual corporate bond is a direct claim on a single operating company, senior or subordinated in that company's own capital structure. Nothing has been pooled and nothing has been tranched, so there is no structure between the investor and the borrower. Corporate bonds are the instrument structured products are offered as an alternative to, which is why they diversify a corporate credit portfolio at all. The five structured categories are collateralized debt obligations, backed by a diversified pool of debt; collateralized loan obligations, backed by a diversified pool of floating-rate leveraged loans; mortgage-backed securities, backed by a commercial or residential mortgage pool; asset-backed securities, backed by credit card, auto and other loans; and covered bonds, senior debt backed by real estate or public sector assets with dual recourse.",
+            "C": "A collateralized loan obligation is a structured instrument, backed by a diversified pool of floating-rate leveraged loans and issued as tranches of differing seniority against that pool's cash flows. The pooling and the tranching are both present, so it belongs on the list rather than off it."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.j",
@@ -1730,17 +1730,17 @@
         {
           "id": "r9_cs_los_j_q2",
           "number": 2,
-          "stem": "Structured products most likely offer active credit managers:",
+          "stem": "Compared with corporate bonds, structured products most likely offer an active credit manager:",
           "options": {
-            "A": "Structured products offer only lower returns than corporate bonds of comparable rating, because the costs of structuring and servicing consume any yield advantage the underlying collateral provides.",
-            "B": "Structured products offer active credit managers no additional benefits over corporate bonds, since securitized cash flows carry the same risk-return profile as the issuing institutions' senior unsecured debt.",
-            "C": "The ability to access fixed-income cash flows (commercial/residential real estate, consumer loans), enhance returns by increasing exposure to interest rate volatility (via mortgage prepayment/extension risk), and add debt exposure created by redistribution of default risk into tranches across the credit spectrum."
+            "A": "lower returns than corporate bonds of comparable rating.",
+            "B": "the same risk and return as the issuing institution's senior unsecured debt.",
+            "C": "exposure to real estate and consumer cash flows, tranched by credit risk."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Tranche selection and structural leverage can ENHANCE returns relative to comparable corporates.",
-            "B": "Incorrect. Access to distinct cash-flow pools (real estate, consumer loans) and exposure tailoring are genuine benefits.",
-            "C": "Correct. Per the reading, 'Structured financial instruments can offer active credit managers the ability to access fixed-income cash flows such as commercial or residential real estate, enhance returns by increasing portfolio exposure to interest rate volatility (via mortgage prepayment and extension risk), and add debt exposure created by the redistribution of default risk into different tranches across the credit spectrum.'"
+            "A": "Structuring and servicing costs are real, but they do not swallow the yield advantage as a rule. Tranche selection and the structural leverage inside a securitization can lift the return on a given pool well above a comparably rated corporate bond, which is exactly why a manager with a constructive view buys a mezzanine or subordinate tranche rather than the senior one. The error is treating the cost of the structure as though it were the only thing the structure does.",
+            "B": "A securitization moves the asset pool into a special purpose vehicle, so its cash flows and their risk are legally separated from the sponsoring institution's balance sheet. What determines the risk and return of a given tranche is the composition of the pool, the credit enhancement applied to it and the tranche's place in the loss waterfall, none of which describe the sponsor's senior unsecured debt. Securitized cash flows and the issuer's own unsecured obligations are different instruments with different risk-return profiles.",
+            "C": "Structured financial instruments give an active credit manager three things a corporate bond portfolio cannot reproduce. First, access to fixed-income cash flows that corporates do not generate: commercial and residential real estate, credit card, auto and other consumer loans. Second, a way to enhance returns by deliberately increasing exposure to interest rate volatility, through the prepayment and extension risk embedded in mortgage pools. Third, debt exposure anywhere on the credit spectrum, because the redistribution of the pool's default risk into tranches creates claims from highly rated senior paper down to first-loss equity, letting the manager pick the point on that spectrum its view supports."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.j",
@@ -1755,17 +1755,17 @@
         {
           "id": "r9_cs_los_j_q3",
           "number": 3,
-          "stem": "Tranching in ABS and CDO transactions most likely:",
+          "stem": "Tranching in an asset-backed security or collateralized debt obligation most likely:",
           "options": {
-            "A": "Tranching gives all tranches in an ABS or CDO identical risk, differing only in coupon convention. Stratification is the point — senior tranches are protected by subordination while lower tranches absorb losses first.",
-            "B": "Tranching eliminates default risk entirely from the securitization structure.",
-            "C": "Establishes higher-rated tranches via internal credit enhancement or overcollateralization, with successively lower-rated tranches absorbing a greater proportion of the associated default risk."
+            "A": "gives every tranche the same exposure to default risk.",
+            "B": "removes default risk from the structure.",
+            "C": "concentrates default risk in the lower-rated tranches."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Stratification is the point — senior tranches are protected by subordination while lower tranches absorb losses first.",
-            "B": "Incorrect. Default risk is REDISTRIBUTED across the capital structure, not eliminated.",
-            "C": "Full statement: establishes higher-rated tranches via internal credit enhancement or overcollateralization, with successively lower-rated tranches absorbing a greater proportion of the associated default risk — an SPV owns the underlying asset pool and issues debt across several tranches backed by the asset pool cash flows.\n\nCorrect. Per the reading and Exhibit 32: 'This is achieved by establishing higher-rated tranches via internal credit enhancement or overcollateralization, with successively lower-rated tranches absorbing a greater proportion of the associated default risk. An active investor might overweight default risk by choosing a lower-rated ABS tranche based on a tactical view. Alternatively, a portfolio manager might underweight credit exposure using a higher-rated tranche in a downturn.' The ABS issuer is a special purpose vehicle (SPV) that owns the underlying asset pool."
+            "A": "Stratification is the entire point of tranching. Senior tranches are protected by the subordination sitting beneath them, while the lower tranches absorb losses first, so claims drawn on one and the same asset pool carry very different default risk and very different ratings. If every tranche had the same exposure there would be no reason to tranche at all, and no senior paper for ratings-constrained buyers to hold.",
+            "B": "Tranching redistributes the pool's default risk across the capital structure; it does not destroy it. The expected loss on the underlying assets is a property of the borrowers in the pool and is unchanged by how the claims against them are sliced. What the structure decides is the order in which that loss is borne, and someone holds the first-loss position.",
+            "C": "An SPV owns the underlying asset pool and issues debt in several tranches backed by the pool's cash flows. Higher-rated tranches are established through internal credit enhancement or overcollateralization, with successively lower-rated tranches absorbing a greater proportion of the associated default risk because losses strike them first and the senior claims are paid before them. That stratification is what makes tranches useful to an active manager: it can overweight default risk by buying a lower-rated tranche on a tactical view, or underweight credit exposure by moving up to a higher-rated tranche going into a downturn, without changing its view on the collateral itself."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.j",
@@ -1780,17 +1780,17 @@
         {
           "id": "r9_cs_los_j_q4",
           "number": 4,
-          "stem": "Covered bonds differ from ABS most likely because:",
+          "stem": "A covered bond differs from an asset-backed security most likely in:",
           "options": {
-            "A": "Covered bonds offer dual recourse (i.e., to both the issuing financial institution and the underlying asset pool) as well as substitution of non-performing assets.",
-            "B": "Covered bonds differ from ABS in offering no recourse to the issuing institution.",
-            "C": "Covered bonds differ from ABS in always carrying the highest yield among secured instruments. That specification would be used as-is, with no forward-looking overlay."
+            "A": "offering recourse to the issuing institution as well as to the asset pool.",
+            "B": "offering recourse to the asset pool but not to the issuing institution.",
+            "C": "offering the highest yield among secured instruments."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: covered bonds offer dual recourse (i.e., to both the issuing financial institution and the underlying asset pool) as well as substitution of non-performing assets — this results in lower credit risk and lower yield than ABS.\n\nCorrect. Per the reading, 'While covered bonds offer real estate cash flow exposure similar to that of ABS, given the dual recourse (i.e., to both the issuing financial institution and the underlying asset pool), as well as the substitution of non-performing assets, covered bonds usually involve lower credit risk and a lower yield.' Covered bonds are senior debt obligations backed by a pool of commercial/residential mortgages or public sector assets.",
-            "B": "Incorrect. DUAL recourse — to issuer AND asset pool — is the covered bond's defining feature.",
-            "C": "Incorrect. Their stronger protections typically produce LOWER yields, not the highest."
+            "A": "A covered bond is a senior debt obligation of a financial institution, backed by a ring-fenced pool of commercial or residential mortgages or public sector assets. The holder therefore has dual recourse: a claim on the issuing institution itself and a claim on the pool. The issuer is also obliged to substitute performing assets for any in the pool that go non-performing, so the collateral is maintained rather than left to deteriorate. Both features cut credit risk relative to an asset-backed security written on similar collateral, and lower credit risk is why covered bonds usually carry a lower yield than ABS despite offering comparable real estate cash flow exposure.",
+            "B": "That describes the asset-backed security, not the covered bond. In an ABS the assets are sold into a special purpose vehicle and the investor's claim runs to the pool alone, with no recourse to the institution that originated the loans. Dual recourse is the covered bond's defining feature, so stripping out the claim on the issuer removes the very distinction the question asks about.",
+            "C": "The protections run the other way. Dual recourse and the substitution of non-performing assets lower a covered bond's credit risk, and lower credit risk means a lower yield than an ABS backed by comparable collateral, not the highest yield among secured instruments. Reaching for yield is a reason to prefer an ABS tranche over a covered bond, not the reverse."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.j",

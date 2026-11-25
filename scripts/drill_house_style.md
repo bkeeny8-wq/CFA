@@ -80,6 +80,19 @@ option runs to 125 against the distractors' 91.
    likely*, *is closest to*, *best describes*, *is least likely*, *is most
    appropriate*. It may hold data. It may not hold a worked calculation.
 
+   It also has to be a **sentence**. Two shapes both qualify — the verb can sit
+   after the qualifier, or before it:
+
+   ```
+   Explicit trading costs most likely include:
+   Santos is short a variance swap. At expiration, Santos most likely:
+   ```
+
+   Neither is a defect. What is a defect is neither: `The LDI Model most
+   likely:` and `Market impact (price impact) most likely:` are headings with
+   a colon after them. 693 drill stems are built that way, against 1 of the
+   case bank's 270.
+
 9. **The item must be answerable from the item.** A drill has no vignette —
    the data model has no exhibit field and the app shows one question at a
    time — so "In Example 14 scenario analysis…" points at a table the learner

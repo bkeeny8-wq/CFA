@@ -17,15 +17,15 @@
           "number": 1,
           "stem": "Market-capitalization-weighted indexing is most likely based on:",
           "options": {
-            "A": "Arbitrary weights.",
-            "B": "A single-factor model — the capital asset pricing model (CAPM).",
-            "C": "No theoretical basis."
+            "A": "an arbitrary weighting scheme.",
+            "B": "the capital asset pricing model.",
+            "C": "no underlying asset pricing theory."
           },
           "correct": "B",
           "rationales": {
-            "A": "Cap-weighted.",
-            "B": "Full statement: a single-factor model — the capital asset pricing model (CAPM); investors seek market return (beta exposure) and do not seek outperformance (alpha).\n\nCorrect. Per the reading: 'Investors in index-based strategies may seek market return, otherwise known as beta exposure, and do not seek outperformance, known as alpha. A focus on beta is based on a single-factor model: the capital asset pricing model (CAPM). Index-based strategies based on more than a single factor (and a single factor other than beta) are becoming more popular as investors gain an understanding of what drives investment returns.'",
-            "C": "CAPM basis."
+            "A": "Capitalization weights are not chosen arbitrarily. Each security is held in proportion to its own market value, which is what makes the resulting portfolio the market portfolio. Arbitrary weighting describes a scheme with no pricing logic behind the weights, such as holding every constituent in equal amount.",
+            "B": "An investor in an index-based strategy seeks the market return, known as beta exposure, and does not seek outperformance, known as alpha. That focus on beta rests on a single-factor model, the capital asset pricing model, in which the capitalization-weighted market portfolio is the efficient risky holding, so cap weights reproduce the portfolio the theory points to. Index-based strategies built on more than a single factor, or on a single factor other than beta, have become more popular as investors have come to understand what drives returns.",
+            "C": "Cap weighting has an explicit theoretical basis. The capital asset pricing model identifies the capitalization-weighted market portfolio as the one investors should hold to earn the market risk premium, which is why it is the default for index-based strategies rather than one weighting choice among many."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -40,17 +40,17 @@
         {
           "id": "r15_index_los_a_q2",
           "number": 2,
-          "stem": "Fama and French (2015) five-factor model most likely explains US equity returns via:",
+          "stem": "The Fama and French (2015) model most likely explains US equity returns using:",
           "options": {
-            "A": "The Fama-French (2015) model explains US equity returns with a single market factor, refining the CAPM's beta estimate.",
-            "B": "The five factors are market, size, value, momentum, and low volatility.",
-            "C": "(1) market risk premium from CAPM, (2) size, (3) book-to-market ratio (value vs growth), (4) operating profitability, (5) investment intensity (total asset growth)."
+            "A": "market risk alone, with a more refined estimate of beta.",
+            "B": "market, size, value, momentum, and low volatility.",
+            "C": "market, size, value, profitability, and investment intensity."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. The 2015 model is a FIVE-factor extension, not a single-factor refinement.",
-            "B": "Incorrect. Momentum and low volatility are not among the five; profitability and investment intensity complete the set.",
-            "C": "Correct. Per the reading: 'Index-based strategies based on more than a single factor (and a single factor other than beta) are becoming more popular as investors gain an understanding of what drives investment returns... the five discussed in Fama and French (2015) that explain US equity market returns: the market risk premium from the CAPM, size, book-to-market ratio (value or growth style classification), operating profitability, and investment intensity (total asset growth).'"
+            "A": "The 2015 model is a five-factor extension of the capital asset pricing model, not a sharper single-factor one. The market risk premium is only the first of its five factors, and index-based strategies built on more than a single factor have grown as investors have come to understand what drives investment returns.",
+            "B": "Momentum and low volatility are real factor exposures, and both appear on the smart beta menu alongside value, size and quality, but neither is part of this model. The two that complete the Fama and French set are operating profitability and investment intensity.",
+            "C": "The five factors are the market risk premium from the capital asset pricing model, size, the book-to-market ratio that sorts a stock into the value or growth style, operating profitability, and investment intensity, measured as total asset growth. Momentum and low volatility are available as factor exposures elsewhere but are not among these five."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -65,17 +65,17 @@
         {
           "id": "r15_index_los_a_q3",
           "number": 3,
-          "stem": "'Smart beta' strategies most likely refer to:",
+          "stem": "Strategies marketed as smart beta are most likely:",
           "options": {
-            "A": "Smart beta refers to pure alpha generation uncorrelated with any systematic factor exposure.",
-            "B": "Smart beta describes leverage applied to a capitalization-weighted index to amplify market beta.",
-            "C": "Factor investing — provides expected return based on exposure to various factors like Value, Size, Momentum, Volatility, Quality."
+            "A": "alpha generation uncorrelated with any factor exposure.",
+            "B": "leverage on a cap-weighted index that amplifies market beta.",
+            "C": "low-cost index exposure to factors such as value and quality."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Smart beta is systematic FACTOR exposure (value, size, momentum, volatility, quality) — the opposite of factor-free alpha.",
-            "B": "Incorrect. Leverage on cap-weighted beta is not the concept; alternative factor-based weighting is.",
-            "C": "Full statement: factor investing — provides expected return based on exposure to various factors like Value, Size, Momentum, Volatility, Quality; maintains low-cost advantage of index funds; concepts long known but use grew dramatically.\n\nCorrect. Per the reading: 'Although the concepts underlying factor investing, sometimes marketed as \"smart beta,\" have been known for a long time, investors' use of the technique increased dramatically over time. There are many indexes and index-based investment vehicles that allow access to such factors as Value, Size, Momentum, Volatility, and Quality... These strategies maintain the low-cost advantage of index funds but provide an expected return based on exposure to various factors.'"
+            "A": "Smart beta is systematic factor exposure, which is the opposite of a return stream uncorrelated with every factor. Value, size, momentum, volatility and quality are all systematic exposures, so a strategy that buys them is taking identifiable risk and collecting the return that comes with it, not generating factor-free alpha.",
+            "B": "Leverage scales the exposure a capitalization-weighted index already has; it does not change which factors are being bought. Smart beta reweights holdings away from market capitalization and toward other factors, so the exposure differs in kind rather than in size.",
+            "C": "Smart beta is a marketing label for factor investing: indexes and index-based vehicles that give access to factors such as value, size, momentum, volatility and quality, with an expected return that comes from those exposures while keeping the low-cost advantage of index funds. The underlying concepts have been known for a long time, but investors' use of the technique increased dramatically over time."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -90,17 +90,17 @@
         {
           "id": "r15_index_los_a_q4",
           "number": 4,
-          "stem": "Growth stocks most likely are associated with:",
+          "stem": "Growth stocks are most likely associated with:",
           "options": {
-            "A": "High dividend yields.",
-            "B": "Companies with above-average net income growth rate and high P/Es.",
-            "C": "Cyclical downturn."
+            "A": "high dividend yields.",
+            "B": "above-average net income growth.",
+            "C": "a cyclical downturn in earnings."
           },
           "correct": "B",
           "rationales": {
-            "A": "Not growth typically.",
-            "B": "Correct. Per Exhibit 1: 'Growth: Growth stocks are generally associated with companies with an above-average net income growth rate and high P/Es.' Value stocks by contrast have low price-to-book, low P/E, and high dividend yields.",
-            "C": "Growth vs value."
+            "A": "High dividend yields sit on the value side of the style taxonomy. A mature or cyclically depressed company generates cash it cannot reinvest at an attractive return, so it pays that cash out, and its shares also tend to trade at low price-to-book and low price-to-earnings multiples. A growth company retains earnings to fund expansion, so its dividend yield is normally low or zero.",
+            "B": "Growth stocks are generally associated with companies whose net income is growing faster than average, and the market prices that expected growth into a high price-to-earnings multiple. Above-average net income growth and high P/Es are the two markers the curriculum's factor taxonomy uses to define the growth style; value is defined by the mirror set of low price-to-book, low P/E and high dividend yields.",
+            "C": "A cyclical downturn in earnings is a value characteristic, not a growth one. When earnings fall the share price usually falls with them, and the company screens into the value bucket alongside mature firms with stable net income. Choosing this option reverses the growth and value definitions."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -115,17 +115,17 @@
         {
           "id": "r15_index_los_a_q5",
           "number": 5,
-          "stem": "Value stocks most likely are associated with:",
+          "stem": "Value stocks are most likely associated with:",
           "options": {
-            "A": "Mature companies with stable net incomes or experiencing cyclical downturn.",
-            "B": "High growth rates. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "High P/Es."
+            "A": "mature companies with stable or cyclically depressed earnings.",
+            "B": "companies with above-average net income growth rates.",
+            "C": "companies trading at high price-to-earnings multiples."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: mature companies with stable net incomes or experiencing cyclical downturn; frequently have low price-to-book and price-to-earnings ratios as well as high dividend yields.\n\nCorrect. Per Exhibit 1: 'Value: Value stocks are generally associated with mature companies that have stable net incomes or are experiencing a cyclical downturn. Value stocks frequently have low price-to-book and price-to-earnings ratios as well as high dividend yields.'",
-            "B": "Value = mature.",
-            "C": "Low P/Es typical."
+            "A": "Value stocks are generally associated with mature companies that have stable net income or are experiencing a cyclical downturn. Because the market prices little growth into them, they frequently trade at low price-to-book and low price-to-earnings ratios, and because they distribute rather than reinvest earnings, they tend to carry high dividend yields.",
+            "B": "Above-average net income growth defines the growth style, not the value style. A company growing faster than average is normally priced at a premium multiple, which is the opposite of the low-multiple screen that identifies a value stock.",
+            "C": "A high price-to-earnings multiple is a growth marker. Value stocks are identified by low price-to-earnings and low price-to-book ratios, so this option has the direction of the valuation screen backwards."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -140,17 +140,17 @@
         {
           "id": "r15_index_los_a_q6",
           "number": 6,
-          "stem": "The Size factor tilt toward smaller size most likely involves:",
+          "stem": "A Size factor tilt toward smaller size most likely involves buying stocks with:",
           "options": {
-            "A": "Buying largest-cap stocks.",
-            "B": "Buying stocks with low float-adjusted market capitalization.",
-            "C": "Buying stocks with low prices per share regardless of market capitalization."
+            "A": "high float-adjusted market capitalizations.",
+            "B": "low float-adjusted market capitalizations.",
+            "C": "low prices per share, regardless of market capitalization."
           },
           "correct": "B",
           "rationales": {
-            "A": "Opposite direction.",
-            "B": "Correct. Per Exhibit 1: 'Size: A tilt toward smaller size involves buying stocks with low float-adjusted market capitalization.'",
-            "C": "Incorrect. The Size factor is defined by low float-adjusted market capitalization, not by a low price per share."
+            "A": "This points the tilt the wrong way. Holding the largest-capitalization names is what broad market-cap weighting already does, and overweighting them is a tilt toward large size rather than small.",
+            "B": "A tilt toward smaller size involves buying stocks with low float-adjusted market capitalization. Float adjustment counts only the shares actually available to public investors, excluding closely held and restricted blocks, so the measure captures investable size rather than headline shares outstanding.",
+            "C": "Price per share is not size. A company can trade at a low price per share and still be very large if it has many shares outstanding, and a high-priced share can belong to a small company. The Size factor is defined by float-adjusted market capitalization, not by the level of the share price."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -165,17 +165,17 @@
         {
           "id": "r15_index_los_a_q7",
           "number": 7,
-          "stem": "The Momentum factor most likely attempts to capture:",
+          "stem": "The Momentum factor most likely attempts to capture returns from stocks whose prices have recently:",
           "options": {
-            "A": "Returns from stocks that have recently underperformed the market.",
-            "B": "Further returns from stocks that have experienced an above-average increase in price during the prior period.",
-            "C": "Reversion effects."
+            "A": "lagged the market.",
+            "B": "outpaced the market.",
+            "C": "reversed their prior trend."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Buying recent underperformers describes a contrarian/reversal strategy; momentum buys stocks with above-average price increases in the prior period.",
-            "B": "Full statement: further returns from stocks that have experienced an above-average increase in price during the prior period; example: MSCI's Momentum Index uses stock's most recent 12-month and 6-month price performance to weight securities.\n\nCorrect. Per Exhibit 1: 'Momentum: Momentum attempts to capture further returns from stocks that have experienced an above-average increase in price during the prior period.' Per the reading: 'Another return-oriented strategy is momentum, which is generally defined by the amount of a stock's excess price return relative to the market over a specified time period. Momentum can be determined in various ways. One example is MSCI's Momentum Index family, in which a stock's most recent 12-month and 6-month price performance are determined and then used to weight the securities in the index.'",
-            "C": "Incorrect. Reversion is the opposite of momentum, which seeks a continuation of returns from recent winners rather than a reversal."
+            "A": "Buying stocks that have recently lagged the market is a contrarian or reversal strategy, which bets that the recent move will unwind. Momentum bets the other way, that recent relative strength persists into the next period.",
+            "B": "Momentum attempts to capture further returns from stocks that have already experienced an above-average increase in price during the prior period. It is generally defined by the amount of a stock's excess price return relative to the market over a specified window, and it can be measured in several ways. MSCI's momentum index family, for example, takes each stock's most recent 12-month and 6-month price performance and uses those to weight the constituents.",
+            "C": "Reversion is the opposite of momentum. A reversion strategy expects recent winners to give back their gains and recent losers to recover, while momentum seeks continuation of the prior move."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -190,17 +190,17 @@
         {
           "id": "r15_index_los_a_q8",
           "number": 8,
-          "stem": "Quality stocks most likely include:",
+          "stem": "Quality stocks most likely are companies with:",
           "options": {
-            "A": "Unprofitable firms.",
-            "B": "Stocks with high leverage. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "Stocks with consistent earnings and dividend growth, high cash flow to earnings, and low debt-to-equity ratios."
+            "A": "little or no profitability.",
+            "B": "high debt-to-equity ratios.",
+            "C": "consistent earnings growth."
           },
           "correct": "C",
           "rationales": {
-            "A": "Profitable required.",
-            "B": "Not high leverage.",
-            "C": "Correct. Per Exhibit 1: 'Quality: Quality stocks might include those with consistent earnings and dividend growth, high cash flow to earnings, and low debt-to-equity ratios.'"
+            "A": "Profitability is one of the screens a quality strategy applies. A firm with little or no profit cannot show the consistent earnings and dividend growth, or the strong cash flow relative to earnings, that the Quality factor looks for.",
+            "B": "A high debt-to-equity ratio points away from quality. Quality screens favor low leverage, because a heavily indebted balance sheet makes earnings and dividends less dependable, which is the very thing the factor is trying to avoid.",
+            "C": "Quality stocks might include those with consistent earnings and dividend growth, high cash flow relative to earnings, and low debt-to-equity ratios. The common thread is dependability of the earnings stream and of the balance sheet supporting it, rather than the valuation multiple or the growth rate itself."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -215,17 +215,17 @@
         {
           "id": "r15_index_los_a_q9",
           "number": 9,
-          "stem": "Low volatility factor strategies most likely are:",
+          "stem": "Low volatility factor strategies are most likely:",
           "options": {
-            "A": "Growth-oriented.",
-            "B": "Return-oriented. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Risk-oriented — investors seek to lower downside risk."
+            "A": "growth-oriented.",
+            "B": "return-oriented.",
+            "C": "risk-oriented."
           },
           "correct": "C",
           "rationales": {
-            "A": "Risk-focused.",
-            "B": "Risk-focused.",
-            "C": "Full statement: risk-oriented — investors seek to lower downside risk; volatility often measured as standard deviation of stock returns; volatility weighting can involve holding all index constituents weighted by inverse of relative price volatility.\n\nCorrect. Per Exhibit 1: 'Volatility: Low volatility is generally desired by investors seeking to lower their downside risk. Volatility is often measured as the standard deviation of stock returns.' Per the reading: 'Risk-oriented strategies take several forms, seeking to reduce downside volatility and overall portfolio risk. For example, risk-oriented factor strategies include volatility weighting, where all of an index's constituents are held and then weighted by the inverse of their relative price volatility.'"
+            "A": "Growth is a return-oriented tilt: it seeks companies expected to grow net income faster than average. It says nothing about the dispersion of returns, and in practice a growth tilt tends to raise portfolio volatility rather than lower it.",
+            "B": "Return-oriented strategies, such as value, growth, dividend yield and momentum, aim to raise return. Low volatility belongs to the other family, which aims to reduce the variability of the outcome rather than to lift its expected level.",
+            "C": "Low volatility is a risk-oriented strategy: investors use it to lower downside risk and overall portfolio risk rather than to raise expected return. Volatility is normally measured as the standard deviation of stock returns, and one common implementation, volatility weighting, holds all of the index's constituents but weights each by the inverse of its relative price volatility."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -240,17 +240,17 @@
         {
           "id": "r15_index_los_a_q10",
           "number": 10,
-          "stem": "Factor tilts by investors most likely:",
+          "stem": "Investors who apply factor tilts most likely:",
           "options": {
-            "A": "Intentionally overweight and underweight certain risk factors based on judgment of market conditions.",
-            "B": "Require continuous daily rebalancing to maintain exact factor weights.",
-            "C": "Guarantee outperformance whenever the tilted factor carries a long-run premium."
+            "A": "overweight and underweight factors on their own judgment.",
+            "B": "rebalance continuously to exact factor weights.",
+            "C": "are assured of outperformance by a long-run premium."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: intentionally overweight and underweight certain risk factors based on judgment of market conditions; index-based factor strategies can be used in place of or to complement more traditional market-cap-weighted indexed portfolio.\n\nCorrect. Per the reading: 'Many investors apply factor tilts — intentionally overweighting and underweighting certain risk factors — to their portfolios based on their judgment of market conditions. Index-based factor strategies can be used in place of or to complement a more traditional market-cap-weighted indexed portfolio.'",
-            "B": "Incorrect. Factor tilts are judgment-based overweights and underweights of risk factors; they do not require continuous daily rebalancing to exact factor weights.",
-            "C": "Incorrect. Factor premiums are not guaranteed over any given horizon; a tilt reflects the investor's judgment of market conditions, not assured outperformance."
+            "A": "A factor tilt is the deliberate overweighting and underweighting of certain risk factors, sized by the investor's own judgment of market conditions. Index-based factor strategies are the vehicle for it: they can be used in place of a traditional market-cap-weighted indexed portfolio or alongside one as a complement.",
+            "B": "Continuous rebalancing to exact factor weights is not what a tilt requires. An index-based factor strategy rebalances on a published, rules-based schedule, and the investor's decision is the direction and size of the exposure, not daily maintenance of a precise weight.",
+            "C": "No factor premium is assured over any given horizon. Even risk factors with strong long-run records go through extended stretches of underperformance, which is exactly why many investors move toward multi-factor approaches. A tilt expresses a judgment about market conditions, not a guaranteed result."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -265,17 +265,17 @@
         {
           "id": "r15_index_los_a_q11",
           "number": 11,
-          "stem": "Index-based factor strategies relative to broad market-cap weighting most likely:",
+          "stem": "Relative to broad market-cap weighting, index-based factor strategies most likely:",
           "options": {
-            "A": "Tend to concentrate risk exposures, leaving investors exposed during periods when a chosen risk factor is out of favor.",
-            "B": "Diversify identically. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "Spread risk more."
+            "A": "concentrate risk exposures.",
+            "B": "diversify to the same degree.",
+            "C": "spread risk more widely."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: tend to concentrate risk exposures, leaving investors exposed during periods when a chosen risk factor is out of favor; observation that even strong risk factors experience periods of underperformance has led many investors toward multi-factor approaches.\n\nCorrect. Per the reading: 'Relative to broad-market-cap weighting, factor-based strategies tend to concentrate risk exposures, leaving investors exposed during periods when a chosen risk factor is out of favor. The observation that even strong risk factors experience periods of underperformance has led many investors toward multi-factor approaches.'",
-            "B": "Concentrate risks.",
-            "C": "Concentration is trade-off."
+            "A": "Relative to broad market-cap weighting, factor-based strategies tend to concentrate risk exposures, which leaves the investor exposed during periods when the chosen risk factor is out of favor. The observation that even strong risk factors experience such periods is what has pushed many investors toward multi-factor approaches.",
+            "B": "A factor strategy deliberately departs from the cap-weighted opportunity set, so its diversification cannot match the broad market's. Treating the two as equivalent ignores the trade-off the tilt is making.",
+            "C": "This has the trade-off backwards. Screening or reweighting on a chosen factor narrows the set of exposures the portfolio holds; the breadth of the cap-weighted index is what is given up in exchange for the factor exposure."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -290,17 +290,17 @@
         {
           "id": "r15_index_los_a_q12",
           "number": 12,
-          "stem": "Fundamental factor indexing (Arnott, Hsu, and Moore 2005) most likely uses:",
+          "stem": "Fundamental factor indexing most likely sets each company's index weight using:",
           "options": {
-            "A": "Fundamental indexing assigns every constituent an equal weight to remove any dependence on company characteristics.",
-            "B": "Fundamental factor indexing weights each company by its current market price, so weights automatically track the market's valuation of each firm.",
-            "C": "A cluster of company fundamentals — book value, cash flow, revenue, sales, dividends, and employee count — as basis for weighting each company."
+            "A": "an equal share for every constituent.",
+            "B": "the company's current market price.",
+            "C": "a cluster of the company's fundamentals."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Equal weighting is a different scheme; fundamental indexing weights by book value, cash flow, revenue, sales, dividends, and similar measures.",
-            "B": "Incorrect. Market-price weighting is exactly what fundamental indexing rejects; it weights by company fundamentals instead.",
-            "C": "Full statement: a cluster of company fundamentals — book value, cash flow, revenue, sales, dividends, and employee count — as basis for weighting each company; weights averaged across fundamental measures; over 43 years fundamental index outperformed cap-weighted by ~200 bps/year (though may reflect Value and Size factor exposure).\n\nCorrect. Per the reading's boxed section: 'The idea advanced by Arnott, Hsu, and Moore is to use a cluster of company fundamentals — book value, cash flow, revenue, sales, dividends, and employee count — as a basis for weighting each company. A separate weighting is developed for each fundamental measure... For each company, the weightings are averaged across all of the fundamental measures... The authors show that over a 43-year period, a fundamental index would have outperformed a related cap-weighted index by an average of almost 200 basis points per year. They hasten to add that the result should not necessarily be considered alpha, because the fundamental portfolio provides heightened exposure to the Value and Size factors.'"
+            "A": "Equal weighting is a different scheme: it ignores company characteristics entirely and gives every constituent the same weight. Fundamental indexing is explicitly characteristic-based, weighting on reported financial measures.",
+            "B": "Weighting by current market price is the practice fundamental indexing was designed to replace. Price-based weights rise automatically as a stock's valuation rises; the fundamental approach anchors the weight to reported financial measures instead, so a stock's weight does not grow simply because the market has bid it up.",
+            "C": "Arnott, Hsu, and Moore (2005) proposed weighting each company by a cluster of fundamentals: book value, cash flow, revenue, sales, dividends and employee count. A separate weighting is developed for each measure, and each company's weightings are then averaged across all of them. Over a 43-year period such an index would have outperformed a related cap-weighted index by an average of almost 200 basis points per year, though the authors caution that this should not be read as alpha, because the fundamental portfolio carries heightened exposure to the Value and Size factors."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -350,17 +350,17 @@
         {
           "id": "r15_index_los_b_q1",
           "number": 1,
-          "stem": "Index-based strategies are most likely:",
+          "stem": "Index-based equity strategies are most likely:",
           "options": {
-            "A": "Rule-based, transparent strategies that do not involve identifying mispriced individual securities but instead seek to replicate the performance of an index.",
-            "B": "Index-based strategies are typically the highest-cost approach because of frequent reconstitution trading.",
-            "C": "Index-based strategies rely on the manager's discretionary identification of mispriced individual securities."
+            "A": "rule-based and transparent, replicating an index.",
+            "B": "high-cost, because of frequent reconstitution trading.",
+            "C": "discretionary, relying on security selection."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: rule-based, transparent strategies that do not involve identifying mispriced individual securities but instead seek to replicate the performance of an index; main advantages: low costs, diversification, and tax efficiency.\n\nCorrect. Per the reading: 'Index-based strategies are rule-based, transparent strategies that do not involve identifying mispriced individual securities but instead seek to replicate the performance of an index. Indexes include broad market indexes, such as the S&P 500 Index, Nikkei 225, and FTSE 100, as well as those tailored more to a factor exposure, such as the Russell 1000 Growth and Russell 1000 Value Indexes. The main advantages of index-based investing are low costs, diversification, and tax efficiency.'",
-            "B": "Incorrect. Low cost is a defining feature; reconstitution trading is modest relative to active turnover.",
-            "C": "Incorrect. They are rule-based and transparent, replicating index performance rather than picking mispricings."
+            "A": "An index-based strategy applies a published, mechanical rule set to track a chosen index rather than to hunt for mispriced securities, so its holdings and weights are transparent and known in advance. Because no research judgement is being bought and turnover is limited to index changes and cash flows, the strategy delivers low cost, broad diversification and tax efficiency. The indexes used run from broad market benchmarks such as the S&P 500, Nikkei 225 and FTSE 100 to benchmarks tailored to a factor exposure, such as the Russell 1000 Growth and Russell 1000 Value indexes.",
+            "B": "This confuses index tracking with active trading. Low cost is a defining feature of index-based investing, not an exception to it. The only trading the rules require is at reconstitution and to invest cash flows, which is modest next to the turnover an active manager generates acting on changing views.",
+            "C": "Discretionary identification of mispriced securities is the definition of active management. An index-based manager takes the index's constituents and weights as given and is judged on how closely the portfolio tracks them, not on security selection."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -375,17 +375,17 @@
         {
           "id": "r15_index_los_b_q2",
           "number": 2,
-          "stem": "Pooled investment vehicles for index exposure most likely include:",
+          "stem": "An investor seeking index exposure most likely obtains it by holding:",
           "options": {
-            "A": "Index exposure through pooled vehicles is achieved by purchasing the single largest stock in the index. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "Conventional open-end mutual funds and exchange-traded funds (ETFs) — Qualidex Fund started 1970 (first open-end index mutual fund tracking DJIA).",
-            "C": "No pooled vehicles exist for index exposure; investors must replicate indexes directly."
+            "A": "the single largest stock in the index.",
+            "B": "an open-end index mutual fund or an exchange-traded fund.",
+            "C": "the index constituents directly, as no pooled vehicle exists."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. A single stock cannot deliver index exposure; pooled funds hold the diversified basket.",
-            "B": "Full statement: conventional open-end mutual funds and exchange-traded funds (ETFs) — Qualidex Fund started 1970 (first open-end index mutual fund tracking DJIA); Vanguard S&P 500 Index Fund 1975 (first to attract investors on large scale); first ETF launched Canada 1990 tracking 35 large Toronto Stock Exchange stocks; US ETFs 1993.\n\nCorrect. Per the reading: 'The Qualidex Fund, started in 1970, was the first open-end index mutual fund available to retail investors. It was designed to track the Dow Jones Industrial Average. The Vanguard S&P 500 Index Fund, started in 1975, was the first retail fund to attract investors on a large scale... ETFs are another form of pooled investment vehicle. The first ETF was launched in the Canadian market in 1990 to track the return of 35 large stocks listed on the Toronto Stock Exchange. ETFs were introduced in the US market in 1993.'",
-            "C": "Incorrect. Open-end index mutual funds (since Qualidex, 1970) and ETFs are the standard pooled routes."
+            "A": "One stock, however large its index weight, carries that issuer's idiosyncratic risk and will not track the index. Index exposure requires the diversified basket, held in index weights, which is exactly what a pooled vehicle delivers for a small investment.",
+            "B": "Pooled vehicles have been the standard route to index exposure for more than fifty years. The Qualidex Fund, started in 1970 to track the Dow Jones Industrial Average, was the first open-end index mutual fund available to retail investors, and the Vanguard S&P 500 Index Fund, started in 1975, was the first to attract retail money on a large scale. Exchange-traded funds are the other pooled form: the first launched in Canada in 1990, tracking 35 large Toronto Stock Exchange listings, and ETFs reached the US market in 1993.",
+            "C": "Direct replication is feasible for an investor large enough to buy every constituent in its index weight and rebalance at every reconstitution, but it is not the only route. Open-end index mutual funds have existed since 1970 and ETFs since 1990, and both give the same exposure in a single security."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -400,17 +400,17 @@
         {
           "id": "r15_index_los_b_q3",
           "number": 3,
-          "stem": "Advantages of ETFs over conventional mutual funds most likely include:",
+          "stem": "Compared with a conventional open-end index mutual fund, an exchange-traded fund most likely offers:",
           "options": {
-            "A": "ETFs offer no advantages over conventional mutual funds beyond marketing novelty.",
-            "B": "Ease of trading throughout the day like stocks, low management fees, tax efficiency, ability to buy on margin, ability to short-sell, flexibility to track wide array of indexes.",
-            "C": "ETFs are always more expensive to own than equivalent conventional index mutual funds."
+            "A": "no advantage beyond its marketing novelty.",
+            "B": "intraday trading, margin buying and short selling.",
+            "C": "a higher total cost of ownership in every case."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Intraday trading, low fees, tax efficiency, margin eligibility, and shortability are substantive advantages.",
-            "B": "Full statement: ease of trading throughout the day like stocks, low management fees, tax efficiency, ability to buy on margin, ability to short-sell, flexibility to track wide array of indexes; ETFs use creation/redemption in-kind mechanism vs mutual funds' portfolio sales.\n\nCorrect. Per the reading: 'Advantages of the ETF structure include ease of trading, low management fees, and tax efficiency. Unlike with traditional open-end mutual funds, ETF shares can be bought by investors using margin borrowing; moreover, investors can take short positions in an ETF. ETFs offer flexibility in that they track a wide array of indexes... All else equal, for jurisdictions that require capital gains and losses to be passed through to investors like the US, an ETF has greater tax efficiency than a similarly managed mutual fund. Managers of mutual funds must sell their portfolio holdings to fulfill shareholder redemptions, creating a taxable event where gains and losses are realized. ETFs have the advantage of accommodating those redemptions through an in-kind delivery of stock.'",
-            "C": "Incorrect. ETF expense ratios are typically competitive or lower; the cost picture favors, not penalizes, ETFs."
+            "A": "This dismisses differences that are mechanical, not promotional. Exchange listing, margin eligibility, shortability and in-kind redemption follow from the structure of the wrapper and are available in no conventional open-end fund.",
+            "B": "ETF shares trade on an exchange throughout the day like a stock, can be bought with margin borrowing and can be sold short, none of which is possible in a conventional open-end fund that transacts once a day at net asset value. Management fees are low and the range of indexes tracked is wide. The structure is also more tax efficient where gains and losses must be passed through to investors, as in the US: a mutual fund manager meeting redemptions has to sell holdings and realise gains for everyone still in the fund, whereas an ETF can satisfy redemptions by delivering stock in kind.",
+            "C": "Expense ratios on ETFs are typically competitive with, and for long-term holders slightly below, those of otherwise equivalent open-end index funds, so the cost comparison generally favours the ETF. It can run the other way, but only for an investor who trades often enough that brokerage commissions and bid-offer spreads outweigh the expense ratio gap, which is not every case."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -425,17 +425,17 @@
         {
           "id": "r15_index_los_b_q4",
           "number": 4,
-          "stem": "Disadvantages of ETFs most likely include:",
+          "stem": "Compared with a conventional open-end index mutual fund, an exchange-traded fund most likely exposes the investor to:",
           "options": {
-            "A": "Need to buy at offer and sell at bid, commission costs, and risk of illiquid market when investor needs to buy or sell actual ETF shares.",
-            "B": "ETFs have no disadvantages relative to conventional mutual funds.",
-            "C": "ETF shares are guaranteed to trade in liquid markets at all times by the fund sponsor. That specification would be used as-is, with no forward-looking overlay."
+            "A": "bid-offer spreads, commissions and possible illiquidity.",
+            "B": "no additional transaction cost or liquidity risk.",
+            "C": "a liquid market guaranteed at all times by the sponsor."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: need to buy at offer and sell at bid, commission costs, and risk of illiquid market when investor needs to buy or sell actual ETF shares; brokerage fees for frequent trades can negate expense ratio advantage over open-end mutual funds.\n\nCorrect. Per the reading: 'Disadvantages of the ETF structure include the need to buy at the offer and sell at the bid price, commission costs, and the risk of an illiquid market when the investor needs to buy or sell the actual ETF shares... The decision of whether to use a conventional open-end mutual fund versus an ETF often comes down to cost and flexibility. Investors who seek to mimic an index must identify a suitable tracking security. Long-term investors benefit from the slightly lower expense ratios of ETFs than otherwise equivalent conventional open-end mutual funds. However, the brokerage fees associated with frequent investor trades into ETF shares can negate the expense ratio advantage.'",
-            "B": "Incorrect. Bid-offer spreads, commissions, and potential illiquidity at the moment of need are real costs.",
-            "C": "Incorrect. No liquidity guarantee exists; secondary-market liquidity can thin exactly when investors need to trade."
+            "A": "An ETF investor transacts with other market participants, buying at the offer and selling at the bid, and pays brokerage commission on each trade. Secondary-market liquidity is not assured, so the spread can widen precisely when the investor needs to trade. These costs are the counterweight to the ETF's lower expense ratio: for a long-term holder the expense saving dominates, but for an investor trading frequently the brokerage fees can negate it entirely, which is why the choice between the two wrappers comes down to cost and flexibility for the particular investor.",
+            "B": "Spreads, commissions and the possibility of a thin market at the moment of need are real costs, and they are specific to the ETF. A conventional open-end fund transacts directly with the fund at net asset value, so the investor crosses no spread and pays no commission to a broker.",
+            "C": "No sponsor guarantees secondary-market liquidity. Creation and redemption by the authorized participant keeps the ETF price close to the value of the underlying basket, but that is an arbitrage incentive acting on a market maker, not a promise to stand in the market at every moment."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -450,17 +450,17 @@
         {
           "id": "r15_index_los_b_q5",
           "number": 5,
-          "stem": "The authorized participant in ETF structure most likely:",
+          "stem": "In the structure of an exchange-traded fund, the authorized participant most likely:",
           "options": {
-            "A": "The authorized participant is a retail investor who buys ETF shares directly from the fund at NAV.",
-            "B": "Acts as market maker for the ETF and intermediary between investors and ETF fund manager when shares are created or redeemed.",
-            "C": "No intermediary exists in the ETF structure; the fund manager deals with all investors directly."
+            "A": "buys shares from the fund at net asset value, as a retail investor would.",
+            "B": "makes a market in the shares and handles creations and redemptions.",
+            "C": "plays no role, because the manager deals with investors directly."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Retail investors trade in the secondary market; the AP is the institutional market maker handling creations and redemptions.",
-            "B": "Full statement: acts as market maker for the ETF and intermediary between investors and ETF fund manager when shares are created or redeemed; delivers basket of underlying stocks to fund manager to create ETF shares (or reverses process for redemption); enables in-kind redemption mechanism.\n\nCorrect. Per the reading: 'ETFs have a unique structure that requires a fund manager as well as an authorized participant who can deliver the assets to the manager. The role of the authorized participant is to be the market maker for the ETF and the intermediary between investors and the ETF fund manager when shares are created or redeemed. To create shares of the ETF, the authorized participant delivers a basket of the underlying stocks to the fund manager and, in exchange, receives shares of the ETF that can be sold to the public. When an authorized participant needs to redeem shares, the process is reversed so that the authorized participant delivers shares of the ETF in exchange for a basket of the underlying stocks that can then be sold in the market.'",
-            "C": "Incorrect. The AP is the defining intermediary between investors and the ETF manager in the creation/redemption mechanism."
+            "A": "Retail investors buy and sell shares that already exist, from each other, on an exchange and at the market price. Transacting with the fund itself, in creation-unit size and by exchanging a basket of securities rather than cash, is the authorized participant's role and is not open to an individual.",
+            "B": "An ETF needs a fund manager and an authorized participant who can deliver assets to that manager. The authorized participant is the market maker in the shares and the intermediary between investors and the manager whenever shares are created or redeemed. To create shares it delivers a basket of the underlying stocks to the manager and receives ETF shares that it can sell to the public; to redeem, the process reverses, with ETF shares handed back in exchange for a basket of stocks the participant can then sell in the market. That in-kind exchange is what allows redemptions to be met without the fund selling holdings, and so is the source of the ETF's tax efficiency.",
+            "C": "The structure requires the intermediary. Without an authorized participant able to deliver and receive the underlying basket, no new shares could be created when demand rose and none could be retired when it fell, so the share price would be free to drift away from the value of the fund's holdings."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -475,17 +475,17 @@
         {
           "id": "r15_index_los_b_q6",
           "number": 6,
-          "stem": "Factor-based ETFs' share of the global equity ETF market most likely:",
+          "stem": "As of the fourth quarter of 2022, the share of global equity ETF assets under management held in factor-based ETFs was closest to:",
           "options": {
-            "A": "Accounted for approximately 3% of global equity ETF AUM as of Q4 2022.",
-            "B": "Accounted for 17% of approximately $7 trillion in global equity ETF AUM as of Q4 2022.",
-            "C": "Accounted for approximately 77% of global equity ETF AUM as of Q4 2022."
+            "A": "3%.",
+            "B": "17%.",
+            "C": "77%."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Approximately 3% was the share of actively managed ETFs as of Q4 2022; factor-based ETFs accounted for 17%.",
-            "B": "Full statement: accounted for 17% of approximately $7 trillion in global equity ETF AUM as of Q4 2022; index-tracking ETFs 77%, actively managed 3%, other 3%; provide exposure to single factors (Size, Value, Momentum, Quality, Volatility, Yield) or multifactor mixes.\n\nCorrect. Per the reading's Exhibit 2: 'Factor-based ETFs have become a large segment of the market, accounting for 17% of the approximately $7 trillion in global equity ETF assets under management as of the fourth quarter 2022. Factor-based ETFs provide exposure to such single factors as Size, Value, Momentum, Quality, Volatility, and Yield. There are also multifactor ETFs, such as the iShares U.S. Equity Factor ETF, which emphasizes exposure to the Size, Value, Momentum, Quality, and Volatility factors.' Distribution: Index 77%, Factor-based 17%, Actively managed 3%, Other 3%.",
-            "C": "Incorrect. Approximately 77% was the share of conventional index-tracking ETFs as of Q4 2022; factor-based ETFs accounted for 17%."
+            "A": "Roughly 3% was the share held by actively managed ETFs at that date, with a further 3% in other approaches. Factor-based funds were a much larger segment than either.",
+            "B": "Factor-based funds accounted for about 17% of the roughly 7 trillion US dollars of global equity ETF assets under management at the end of 2022, making them a large segment rather than a niche. The rest of the market split between conventional index-tracking ETFs at about 77%, actively managed ETFs at about 3% and other approaches at about 3%. Factor ETFs give exposure to a single factor such as size, value, momentum, quality, volatility or yield, or combine several of them in a multifactor mandate.",
+            "C": "About 77% was the share of conventional index-tracking ETFs, which remain the bulk of the market. Factor-based funds, which deliberately tilt toward a chosen factor rather than tracking a broad market-cap index, held about 17%."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -525,17 +525,17 @@
         {
           "id": "r15_index_los_b_q8",
           "number": 8,
-          "stem": "Regulatory frameworks for open-end mutual funds most likely:",
+          "stem": "Open-end mutual funds sold to retail investors are most likely governed by:",
           "options": {
-            "A": "US funds governed by UCITS and European funds by the Investment Company Act of 1940.",
-            "B": "Same globally.",
-            "C": "US governed by Investment Company Act of 1940."
+            "A": "the UCITS regime in the US and the Investment Company Act of 1940 in Europe.",
+            "B": "a single framework that applies worldwide.",
+            "C": "the Investment Company Act of 1940 in the US and the UCITS regime in Europe."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. The frameworks are reversed: the Investment Company Act of 1940 governs US mutual funds, while UCITS governs the management and sale of collective investment funds across EU borders.",
-            "B": "Regional frameworks.",
-            "C": "Full statement: US governed by Investment Company Act of 1940; Europe governed by UCITS (Undertakings for Collective Investment in Transferable Securities) — agreement among EU countries governing management and sale of collective investment funds across European borders.\n\nCorrect. Per the reading: 'In the United States, mutual funds are governed by provisions of the Investment Company Act of 1940. In Europe, Undertakings for Collective Investment in Transferable Securities (UCITS) is an agreement among countries in the European Union that governs the management and sale of collective investment funds (mutual funds) across European borders.'"
+            "A": "The two frameworks named are the right ones, but attached to the wrong markets. The Investment Company Act of 1940 is US federal legislation, and UCITS is the European arrangement; reversing them is the error this option tests.",
+            "B": "Fund regulation is regional. A fund organised under the US Investment Company Act of 1940 is not thereby eligible for sale in the European Union, and a UCITS fund is not registered for US retail distribution, which is why a manager wanting both investor bases runs parallel ranges.",
+            "C": "In the United States, mutual funds are governed by the provisions of the Investment Company Act of 1940. In Europe, Undertakings for Collective Investment in Transferable Securities, abbreviated UCITS, is an agreement among countries of the European Union that governs the management and sale of collective investment funds across European borders. The practical effect of UCITS is the passport: a fund authorised in one member state can be marketed in the others without separate authorisation in each, which is what makes a single European fund range possible."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -550,17 +550,17 @@
         {
           "id": "r15_index_los_b_q9",
           "number": 9,
-          "stem": "The needs analysis for selecting an index-based mutual fund most likely involves:",
+          "stem": "Selecting an index-based mutual fund most likely begins with:",
           "options": {
-            "A": "Same steps as active fund selection — decide investor's return and risk objectives + investment constraints, then find corresponding strategy.",
-            "B": "Index fund selection begins with picking the fund with the lowest expense ratio, with objectives considered afterward.",
-            "C": "Selecting an index fund requires no needs analysis because all index funds are interchangeable."
+            "A": "a needs analysis of the investor's objectives and constraints.",
+            "B": "a screen for the fund with the lowest expense ratio.",
+            "C": "no analysis at all, since index funds are interchangeable."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: same steps as active fund selection — decide investor's return and risk objectives + investment constraints, then find corresponding strategy; risk-averse investors may seek low volatility, broad-market investors may prefer all-cap market-cap-weighted strategy.\n\nCorrect. Per the reading: 'Investors who want to invest in an index-based mutual fund must take the same steps as those investing in actively managed ones. First, a needs analysis must be undertaken to decide on the investor's return and risk objectives as well as investment constraints, and then to find a corresponding strategy. For example, risk-averse equity investors may seek a low volatility strategy, while investors looking to match the broad market may prefer an all-cap market-cap-weighted strategy. Once the need has been identified, it is likely that a mutual fund can be found or built to match that need.'",
-            "B": "Incorrect. Return/risk objectives and constraints come FIRST; cost comparison follows within the matching strategy set.",
-            "C": "Incorrect. Indexes, tracking quality, costs, and structures differ; the analysis mirrors active-fund selection."
+            "A": "An investor choosing an index-based fund takes the same steps as one choosing an actively managed fund. The needs analysis comes first: the return objective, the risk objective and the investment constraints, and only then the search for a strategy that corresponds to them. A risk-averse equity investor may be matched to a low volatility strategy, while an investor wanting to match the broad market may prefer an all-cap market-cap-weighted strategy. Once the need is identified, a fund can usually be found, or built, to match it.",
+            "B": "Cost matters and index funds compete hard on it, but the expense ratio is a tiebreak among the strategies that already fit the investor's objectives, not the first filter. The cheapest fund on offer tracks whatever index it tracks, and that index may carry factor, sector or volatility exposure the investor does not want.",
+            "C": "Index funds are not interchangeable. They track different indexes, with different factor and sector exposures, and they differ in tracking quality, cost and wrapper. Those differences are exactly why the selection process mirrors the one used for active funds."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -575,17 +575,17 @@
         {
           "id": "r15_index_los_b_q10",
           "number": 10,
-          "stem": "Fund marketplace vs financial adviser most likely:",
+          "stem": "Compared with a financial adviser, a fund marketplace most likely:",
           "options": {
-            "A": "A fund marketplace and a financial adviser provide identical services under different regulatory labels.",
-            "B": "Fund marketplaces provide personalized portfolio advice as their core offering.",
-            "C": "Fund marketplace = brokerage offering funds from different providers, streamlined record keeping in single account."
+            "A": "provides the same service under a different regulatory label.",
+            "B": "offers personalised portfolio advice as its core service.",
+            "C": "offers funds from many providers held in a single account."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. The marketplace is a brokerage aggregating funds from many providers; advisers provide advice — distinct value propositions.",
-            "B": "Incorrect. The marketplace's value is selection breadth and consolidated record keeping in one account, not advice.",
-            "C": "Full statement: fund marketplace = brokerage offering funds from different providers, streamlined record keeping in single account; financial adviser = personalized guidance for identifying strategy, single account for shares, potential access to lower-cost share classes not available to all investors.\n\nCorrect. Per the reading: 'A fund marketplace is a brokerage company that offers funds from different providers. The advantage of buying a mutual fund from a fund marketplace is the ease of purchasing a mutual fund from different providers while maintaining a single account for streamlined record keeping. A financial adviser can also help in purchasing a fund by offering the guidance needed to identify the strategy, providing the single account to house the fund shares, and gaining access to lower-cost share classes that may not be available to all investors.'"
+            "A": "The two offer different things. The marketplace sells access and administrative convenience, leaving the investment decision with the investor; the adviser sells judgement about which strategy fits the investor, and may reach share classes the investor cannot buy directly. Treating them as one service under two names misses what each is for.",
+            "B": "Advice is the adviser's offering, not the marketplace's. A marketplace competes on the breadth of providers it carries and on consolidating them into one account; it does not undertake to identify the strategy that suits the investor.",
+            "C": "A fund marketplace is a brokerage company that offers funds from different providers. The advantage is the ease of buying funds from several managers while keeping a single account, and so a single set of records, for all of them. A financial adviser helps in a different way: by providing the guidance needed to identify the strategy, by housing the fund shares in one account, and by giving access to lower-cost share classes that may not be available to all investors."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -600,17 +600,17 @@
         {
           "id": "r15_index_los_b_q11",
           "number": 11,
-          "stem": "Mutual fund manager responsibilities for index-based funds most likely include:",
+          "stem": "The responsibilities of an index-based mutual fund's portfolio manager most likely:",
           "options": {
-            "A": "Trading securities, managing cash, deciding how to proceed with corporate actions, voting proxies, and reporting performance.",
-            "B": "Index fund manager duties are limited to computing and reporting the fund's performance.",
-            "C": "Index fund managers have no trading responsibilities because index membership never changes."
+            "A": "span trading, cash management, proxy voting and reporting.",
+            "B": "stop at computing and reporting fund performance.",
+            "C": "exclude trading, because index membership never changes."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: trading securities, managing cash, deciding how to proceed with corporate actions, voting proxies, and reporting performance; rebalancing, reconstitution, and other changes to keep portfolio in line with index; registration, custodial, and audit costs similar to actively managed funds.\n\nCorrect. Per the reading: 'Index-based strategies require constant maintenance and care to reinvest cash from dividends and to execute the buys and sells required to match the additions and deletions of securities to the index. The portfolio manager of an index-based mutual fund also has most of the same responsibilities as a direct investor. These include trading securities, managing cash, deciding how to proceed with corporate actions, voting proxies, and reporting performance. Moreover, index-based mutual funds bear costs in such areas as registration, custodial, and audit, which are similar to those for actively managed mutual funds.'",
-            "B": "Incorrect. Reporting is one duty among several — trading, cash management, corporate actions, and proxy voting are the others.",
-            "C": "Incorrect. Reconstitutions, rebalancings, flows, and corporate actions all generate trading the manager must execute."
+            "A": "An index mandate is passive in its investment decisions, not in its operations. Dividends and investor flows arrive as cash that has to be reinvested, and index additions and deletions have to be bought and sold, so the manager trades securities, manages cash, decides how to respond to corporate actions, votes proxies and reports performance - most of what a direct holder of the constituents would have to do. The fund also carries registration, custodial and audit costs similar to those of an actively managed fund, which is why an index fund's expense ratio is low rather than zero.",
+            "B": "Performance reporting is one duty among several. Treating it as the whole job ignores the trading that reconstitution and rebalancing force, the cash management that dividends and investor flows require, the corporate-action decisions and the proxy votes, all of which fall to the index fund's manager.",
+            "C": "This assumes an index is a fixed list. Indexes reconstitute and rebalance on a published schedule, and constituents also leave and enter between those dates through mergers, acquisitions and delistings. Investor flows and reinvested dividends force further trades. Keeping the portfolio in line with the index therefore requires constant trading."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -625,17 +625,17 @@
         {
           "id": "r15_index_los_b_q12",
           "number": 12,
-          "stem": "Primary benefits of index-based mutual funds most likely are:",
+          "stem": "The primary benefits of an index-based mutual fund are most likely:",
           "options": {
-            "A": "The primary benefit of index mutual funds is intraday tradability on exchanges.",
-            "B": "Index mutual funds primarily attract investors through performance fees aligned with index outperformance. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "Low costs and convenience of the fund structure — investment manager handles all needed rebalancing, reconstitution, and other changes to keep investment portfolio in line with index."
+            "A": "intraday tradability on an exchange.",
+            "B": "performance fees tied to index outperformance.",
+            "C": "low cost and the convenience of the fund structure."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Intraday trading is the ETF's feature; the mutual fund's benefits are low cost plus the manager handling rebalancing and reconstitution.",
-            "B": "Incorrect. Index funds charge low flat fees and do not pursue outperformance; low cost and structural convenience are the draws.",
-            "C": "Full statement: low costs and convenience of the fund structure — investment manager handles all needed rebalancing, reconstitution, and other changes to keep investment portfolio in line with index; primary advantage is ease of investing and record keeping.\n\nCorrect. Per the reading: 'No matter how mutual fund shares are purchased, the primary benefits of index-based mutual funds are low costs and the convenience of the fund structure. The investment manager handles all the needed rebalancing, reconstitution, and other changes that are required to keep the investment portfolio in line with the index.' Also: 'The primary advantage provided by a mutual fund purchase is its ease of investing and record keeping.'"
+            "A": "Intraday tradability belongs to the exchange-traded fund, whose shares trade on an exchange throughout the session. Mutual fund shares transact at the net asset value struck once at the end of the day, so this attributes the ETF's distinguishing feature to the mutual fund. The mutual fund's own benefits are low cost and the manager absorbing rebalancing and reconstitution.",
+            "B": "An index fund is built to track an index, not to beat it, so there is no outperformance for a fee to be tied to. These funds compete on low flat fees; a performance fee would contradict the mandate. The draws are cost and structural convenience.",
+            "C": "However the shares are purchased, the benefits are low costs and the convenience of the fund structure. The investment manager handles all the rebalancing, reconstitution and other changes needed to keep the portfolio in line with the index, so the investor does not have to trade constituents, track corporate actions or reinvest dividends. The primary advantage of the mutual fund route is this ease of investing and record keeping in a single vehicle."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.b",
@@ -660,17 +660,17 @@
         {
           "id": "r15_index_los_c_q1",
           "number": 1,
-          "stem": "Derivatives-based approaches to index-based investing most likely offer:",
+          "stem": "Compared with holding the underlying securities, a derivatives-based approach to index exposure most likely:",
           "options": {
-            "A": "Derivatives-based index approaches offer no advantages over holding the underlying securities.",
-            "B": "Derivatives-based approaches are always inferior because they cannot provide leverage.",
-            "C": "Low cost, easy to implement, and leverage — but introduce counterparty default risk for OTC derivatives not traded on exchanges or cleared through clearing house."
+            "A": "offers no advantage of any kind.",
+            "B": "lowers cost but cannot provide leverage.",
+            "C": "lowers cost and adds leverage, but carries counterparty risk."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Low cost, easy implementation, and leverage are genuine advantages — traded off against counterparty risk on uncleared OTC positions.",
-            "B": "Incorrect. Leverage is one of their principal ADVANTAGES.",
-            "C": "Full statement: low cost, easy to implement, and leverage — but introduce counterparty default risk for OTC derivatives not traded on exchanges or cleared through clearing house; can be relatively difficult for individual investors to access.\n\nCorrect. Per the reading: 'Beyond purchasing a third-party-sponsored pooled investment and building it themselves, investors can access index performance through derivatives, such as options, swaps, or futures contracts. Derivative strategies are advantageous in that they can be low cost, easy to implement, and provide leverage. However, they also present a new set of risks, including counterparty default risk for derivatives that are not traded on exchanges or cleared through a clearing house. Derivatives can also be relatively difficult to access for individual investors.'"
+            "A": "Low cost, ease of implementation and leverage are genuine advantages of the derivatives route, so dismissing it outright is wrong. The correct framing is a trade-off: those advantages are set against a new set of risks, chiefly counterparty default risk on over-the-counter contracts that are neither exchange-traded nor cleared, plus the fact that derivatives expire and can be relatively hard for individual investors to access.",
+            "B": "Leverage is one of the principal advantages of the derivatives route, not something it lacks. Notional exposure can be many times the initial cash outlay, which is exactly where the leverage comes from. The limitation that does bite is counterparty default risk on uncleared over-the-counter positions, not an absence of leverage.",
+            "C": "Investors can reach index performance through options, swaps or futures as well as through a pooled fund or direct replication. The derivative route can be low cost, is quick to implement, and provides leverage because notional exposure can greatly exceed the cash committed. It also brings risks the cash position does not have: counterparty default risk for derivatives that do not trade on an exchange or clear through a clearing house, and limited access for individual investors."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -685,17 +685,17 @@
         {
           "id": "r15_index_los_c_q2",
           "number": 2,
-          "stem": "Options and futures vs equity swaps on indexes most likely differ in:",
+          "stem": "Relative to an equity swap on the same index, exchange-traded index options and futures most likely:",
           "options": {
-            "A": "Options and futures traded on exchanges and processed through clearing house (eliminates virtually all default risk since exchange is effective counterparty).",
-            "B": "Exchange-traded index derivatives and OTC equity swaps carry identical counterparty risk profiles.",
-            "C": "Options, futures, and equity swaps are structurally identical instruments under different names."
+            "A": "carry almost no counterparty default risk.",
+            "B": "carry the same counterparty default risk.",
+            "C": "differ in name only, not in structure."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: options and futures traded on exchanges and processed through clearing house (eliminates virtually all default risk since exchange is effective counterparty); equity swaps generally executed with single counterparty, adding counterparty default risk.\n\nCorrect. Per the reading: 'Options, swaps, and futures contracts can be found on many of the major indexes, such as the MSCI EAFE Index and the S&P 500 Index. Options and futures are traded on exchanges and so are processed through a clearing house. This is important because a clearing house eliminates virtually all of the default risk present in having a contract with a single counterparty. Equity swaps, on the other hand, are generally executed with a single counterparty and so add the risk of default by that counterparty.'",
-            "B": "Incorrect. Exchange clearing effectively eliminates default risk on listed options and futures; uncleared swaps retain bilateral counterparty exposure.",
-            "C": "Incorrect. Payoff structures, trading venues, and clearing arrangements all differ across the instruments."
+            "A": "Options and futures on major indexes trade on exchanges and are processed through a clearing house. The clearing house becomes the effective counterparty to both sides, which eliminates virtually all of the default risk present in a contract with a single named counterparty. An equity swap, by contrast, is generally executed bilaterally with one counterparty and therefore adds that counterparty's default risk. The clearing arrangement, not the payoff, is the distinction being tested.",
+            "B": "The clearing arrangement is precisely what differs. On the listed contracts the exchange's clearing house stands between the two sides and holds margin, so default risk is largely removed; the swap leaves the exposure with one named counterparty for the life of the contract. Treating the two risk profiles as identical ignores that structure.",
+            "C": "These are not one instrument under three names. An option has a nonlinear payoff and is bought for a premium; a futures contract has a linear payoff and requires margin to be posted and maintained; a swap exchanges cash flows between two parties. Trading venue and clearing differ as well, and it is the clearing difference that drives the counterparty risk comparison."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -710,17 +710,17 @@
         {
           "id": "r15_index_los_c_q3",
           "number": 3,
-          "stem": "Derivatives leverage through notional value most likely means:",
+          "stem": "For a derivatives position, the notional value of the contracts most likely:",
           "options": {
-            "A": "Notional value of contracts can be many times greater than initial cash outlay.",
-            "B": "Leverage is capped at 2x by exchange rules.",
-            "C": "Notional value equals the margin the buyer must post. That specification would be used as-is, with no forward-looking overlay."
+            "A": "exceeds the initial cash outlay many times over.",
+            "B": "is capped at twice the initial cash outlay by exchange rule.",
+            "C": "equals the margin the buyer must post."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: notional value of contracts can be many times greater than initial cash outlay; but derivatives expire (stocks can be held indefinitely); risk of expiring options: complete loss of premium paid; futures and swaps can be extended by 'rolling' (selling expiring contract and buying longer-dated one).\n\nCorrect. Per the reading: 'Derivatives allow for leverage through their notional value amounts. Notional value of the contracts can be many times greater than the initial cash outlay. However, derivatives expire, whereas stocks can be held indefinitely. The risk of an expiring options contract is a complete loss of the relatively small premium paid to acquire the exposure. Futures and swaps can be extended by \"rolling\" the contract forward, which means selling the expiring contract and buying a longer dated one.'",
-            "B": "Incorrect. No such 2x cap exists; the notional value of derivative contracts can be many times greater than the initial cash outlay.",
-            "C": "Incorrect. Margin is a small fraction of notional value; the gap between the initial cash outlay and the much larger notional exposure is precisely the source of leverage."
+            "A": "Notional value measures the size of the exposure the contract controls, and it can be many times the cash required to open the position. That gap between a small outlay and a large exposure is what leverage means here. The offsetting feature is that derivatives expire while shares can be held indefinitely: an expiring option can cost the entire premium paid, and futures and swaps have to be rolled, which means selling the expiring contract and buying a longer-dated one.",
+            "B": "No such fixed cap exists. The ratio of notional exposure to cash committed is set by the contract's margin requirement, which can allow notional value many times the outlay. Exchanges do constrain derivatives use, but through margin levels and position limits on a particular contract rather than a uniform limit of twice the cash posted.",
+            "C": "Margin is collateral posted to protect the exchange against credit loss, and it is a small fraction of notional value. Setting the two equal removes the leverage altogether, when in fact the distance between the small initial outlay and the much larger notional exposure is exactly the source of that leverage."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -735,17 +735,17 @@
         {
           "id": "r15_index_los_c_q4",
           "number": 4,
-          "stem": "Overlays are most likely:",
+          "stem": "An overlay is most likely:",
           "options": {
-            "A": "Derivative positions typically used to adjust a pre-existing portfolio to move closer to meeting its objectives.",
-            "B": "Cash-market trades used to permanently restructure the portfolio.",
-            "C": "Primary strategy."
+            "A": "a derivative position that adjusts an existing portfolio.",
+            "B": "a cash-market trade that permanently restructures a portfolio.",
+            "C": "a primary strategy for obtaining index exposure."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: derivative positions typically used to adjust a pre-existing portfolio to move closer to meeting its objectives; three types: completion overlay (correct diverged exposure), rebalancing overlay (need to sell some securities and buy others), currency overlay (hedge foreign currency exposure back to home currency).\n\nCorrect. Per the reading: 'It is uncommon for index-based portfolio managers to use derivatives in the long term to synthetically mimic the return from the underlying securities. Derivatives are typically used to adjust a pre-existing portfolio to move closer to meeting its objectives. These derivative positions are often referred to as an overlay. A completion overlay addresses an indexed portfolio that has diverged from its proper exposure. A common example is a portfolio that has built up a surplus of cash from investor flows or dividends, causing the portfolio's beta to be significantly less than that of the benchmark... A rebalancing overlay addresses a portfolio's need to sell certain constituent securities and buy others. Particularly in the context of a mixed stock and bond portfolio, using equity index derivatives to rebalance toward investment policy target weights can be efficient and cost-effective. A currency overlay assists a portfolio manager in hedging the returns of securities that are held in a foreign currency back to the home country's currency.'",
-            "B": "Incorrect. Overlays are derivative positions, not cash-market trades, and they are typically used to adjust an existing portfolio toward its objectives rather than to permanently restructure it.",
-            "C": "Adjustment tools."
+            "A": "Index-based managers rarely use derivatives over the long term to synthetically mimic the return of the underlying securities. They use them to move a portfolio that already exists closer to its objectives, and a derivative position used that way is called an overlay. There are three types. A completion overlay restores exposure that has drifted, the common case being cash built up from investor flows or dividends that has pulled portfolio beta below the benchmark's. A rebalancing overlay moves a portfolio back toward investment policy target weights, which is efficient in a mixed stock and bond portfolio. A currency overlay hedges the returns of securities held in a foreign currency back to the home currency.",
+            "B": "An overlay is a derivative position, not a cash-market trade, and its purpose is adjustment rather than permanent restructuring. Transacting in the underlying securities is the alternative an overlay is meant to avoid, because the derivative achieves the same exposure shift more quickly and at lower cost, and can be unwound just as easily.",
+            "C": "An overlay sits on top of a portfolio that already holds the exposure; it is an adjustment tool rather than the vehicle for the exposure itself. Treating it as the primary strategy would require holding derivatives long term to replicate the index synthetically, which is uncommon for index-based managers because derivatives expire and have to be rolled."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -760,17 +760,17 @@
         {
           "id": "r15_index_los_c_q5",
           "number": 5,
-          "stem": "Equity index derivative advantages over cash-based portfolio construction most likely include:",
+          "stem": "Relative to cash-market transactions, an advantage of equity index derivatives most likely is:",
           "options": {
-            "A": "Unlimited position sizes with no exchange-imposed limits.",
-            "B": "Increase/decrease exposure to entire index portfolio in single transaction.",
-            "C": "Elimination of all tracking error versus the index."
+            "A": "unlimited position size, free of exchange limits.",
+            "B": "a single transaction that shifts exposure to the whole index.",
+            "C": "the removal of all tracking error against the index."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Exchanges impose position limits and margin requirements; the advantage is efficient, liquid, single-transaction exposure adjustment, not unlimited size.",
-            "B": "Full statement: increase/decrease exposure to entire index portfolio in single transaction; managers make tactical adjustments more efficiently than cash-market transactions; many derivatives contracts highly liquid (sometimes more than underlying cash assets); adjustment quick and low cost.\n\nCorrect. Per the reading: 'Equity index derivatives offer several advantages over cash-based portfolio construction approaches. A portfolio manager can increase or decrease exposure to the entire index portfolio in a single transaction. Managers who want to make tactical adjustments to portfolio exposure often find derivatives to be a more efficient tool than cash-market transactions for achieving their goals. Many derivatives contracts are highly liquid, sometimes more so than the underlying cash assets. Especially in this case, portfolio exposures can be tactically adjusted quickly and at low cost.'",
-            "C": "Incorrect. Derivatives allow quick, low-cost exposure adjustment, but futures/spot basis risk means tracking error is not eliminated."
+            "A": "Size is not unlimited. Exchanges impose position limits on listed contracts, and margin has to be posted and maintained as prices move. Those position limits are one of the reasons cash instruments are preferred for large strategic holdings. The real advantage of derivatives is the efficiency of the exposure change, not an absence of constraints on how large it can be.",
+            "B": "One transaction in an index derivative raises or lowers exposure to the entire index portfolio, where the cash-market equivalent means trading every constituent at its index weight. That makes derivatives a more efficient tool than cash-market transactions for tactical adjustments to portfolio exposure. Many index derivative contracts are also highly liquid, sometimes more liquid than the underlying cash assets, so the adjustment can be made quickly and at low cost.",
+            "C": "Tracking error is not eliminated. A futures position introduces basis risk between the contract and the spot index, and rolling, margin movements and the cash held against the position all add deviations of their own. Derivatives change the sources of tracking error; they do not remove it."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -810,17 +810,17 @@
         {
           "id": "r15_index_los_c_q7",
           "number": 7,
-          "stem": "Equity index futures most likely are:",
+          "stem": "At expiration, an equity index futures contract is most likely settled by:",
           "options": {
-            "A": "Settled by physical delivery of the underlying index constituents.",
-            "B": "Settled by delivery of an ETF tracking the index.",
-            "C": "Cash-settled (unlike many commodity futures) — counterparties exchange cash rather than underlying shares."
+            "A": "delivery of the underlying index constituents.",
+            "B": "delivery of an exchange-traded fund that tracks the index.",
+            "C": "a cash payment between the counterparties."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Unlike many commodity futures, equity index futures involve no physical delivery; the counterparties exchange cash.",
-            "B": "Incorrect. Index futures are cash-settled; no ETF shares or underlying securities change hands at settlement.",
-            "C": "Full statement: cash-settled (unlike many commodity futures) — counterparties exchange cash rather than underlying shares; provide exposure to specific index; buyer obtains right to buy underlying on expiration date at futures price prevailing at purchase; buyer required to post margin (collateral) to decrease credit risk to exchange.\n\nCorrect. Per the reading: 'In addition to options, which have nonlinear payoffs, the two primary types of equity index derivatives contracts are futures and swaps. Equity index futures provide exposure to a specific index. Unlike many commodity futures contracts, index futures are cash-settled, which means the counterparties exchange cash rather than the underlying shares. The buyer of an equity index futures contract obtains the right to buy the underlying (in this case, an index) on the expiration date of the contract at the futures price prevailing at the time the derivative was purchased. For exchange-traded futures, the buyer is required to post margin (collateral) in the account to decrease the credit risk to the exchange, which is the effective counterparty.'"
+            "A": "Unlike many commodity futures contracts, equity index futures involve no physical delivery. Delivering several hundred constituents at their exact index weights would be impractical and expensive, so the counterparties exchange cash instead.",
+            "B": "No securities change hands at settlement, fund shares included. The contract references the level of the index itself, and the obligation is discharged in cash. A fund share is a separate instrument with its own price and its own tracking difference against the index.",
+            "C": "Index futures are cash-settled: the counterparties exchange cash rather than the underlying shares, which is what separates them from many commodity futures. The buyer of the contract obtains the right to buy the underlying, here an index, on the expiration date at the futures price prevailing when the position was opened, and gains or loses the difference between that price and the settlement level in cash. For an exchange-traded contract the buyer must also post margin as collateral, which reduces credit risk to the exchange, the effective counterparty."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -835,17 +835,17 @@
         {
           "id": "r15_index_los_c_q8",
           "number": 8,
-          "stem": "The S&P 500 Index futures contract multiplier on CME is most likely:",
+          "stem": "For the S&P 500 Index futures contract traded on the Chicago Mercantile Exchange, the contract multiplier is closest to:",
           "options": {
             "A": "$1.",
             "B": "$250.",
-            "C": "The S&P 500 Index futures contract multiplier on CME is $5."
+            "C": "$5."
           },
           "correct": "B",
           "rationales": {
-            "A": "Not $1.",
-            "B": "every USD change in futures price produces $250 change in contract value; for example if September S&P 500 futures settles at 2,159.30 after previous day 2,157, contract value change = 250 × ($2,159.30 − $2,157) = $575.\n\nCorrect. Per the reading: 'For S&P 500 Index futures contracts as traded on the Chicago Mercantile Exchange, every USD change in the futures price produces a USD250 change in the contract value (thus a \"multiplier\" of 250). For example, if the September S&P 500 futures contract settled at a price of 2,159.30 after settling at 2,157 the day before, then the change in contract value would be 250 × (USD2,159.30 − USD2,157) = USD575.' Exhibit 4 lists other multipliers: Dow Jones mini USD 5, S&P 500 mini USD 50, NASDAQ 100 mini USD 20, Euro STOXX 50 EUR 10, FTSE 100 GBP 10, DAX 30 EUR 25, Nikkei 225 JPY 1,000, KOSPI 200 KRW 500,000.",
-            "C": "Not $5 for full contract."
+            "A": "A multiplier of one would make the contract's value equal the index level itself, a few thousand dollars of notional exposure. No listed S&P 500 futures contract is specified that way; the multiplier exists precisely to scale the index level up to a usable contract size.",
+            "B": "The multiplier is 250, meaning every one-dollar change in the futures price produces a $250 change in the contract's value. If the September S&P 500 contract settles at 2,159.30 having settled at 2,157 the day before, the change in contract value is 250 x ($2,159.30 - $2,157) = $575. Multipliers vary by contract and have to be matched to the one being traded: among the mini contracts, the S&P 500 mini uses 50, the Dow Jones mini 5, the NASDAQ 100 mini 20.",
+            "C": "Five is the Dow Jones mini contract's multiplier, not the full S&P 500 contract's. Applying it would understate the position's notional value and the profit or loss per index point by a factor of fifty."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -860,17 +860,17 @@
         {
           "id": "r15_index_los_c_q9",
           "number": 9,
-          "stem": "Futures commission merchant (FCM) role most likely is:",
+          "stem": "An equity index futures position is initiated with a futures commission merchant (FCM), which is most likely:",
           "options": {
-            "A": "The exchange employee who sets initial and maintenance margin levels.",
-            "B": "Self-clearing only.",
-            "C": "Clearing house member assigned to trade on behalf of investor for futures positions."
+            "A": "an exchange employee who sets margin levels.",
+            "B": "a clearing house member that clears only its own trades.",
+            "C": "a clearing house member that trades for the investor."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Margin levels are set by the clearing house, not the FCM; the FCM is a clearing house member that trades on the investor's behalf and posts the required margin for the client.",
-            "B": "Essential intermediary.",
-            "C": "Full statement: clearing house member assigned to trade on behalf of investor for futures positions; posts initial margin required to open position; settles daily to comply with maintenance margin required by clearing house; helps close position at expiration; futures accounts require management of daily cash flows (adding or drawing down).\n\nCorrect. Per the reading: 'Futures positions must be initiated with a futures commission merchant (FCM), a clearing house member assigned to trade on behalf of the investor. The FCM posts the initial margin required to open the position and then settles on a daily basis to comply with the maintenance margin required by the clearing house. The FCM also helps close the position upon expiration. However, futures accounts are not free of effort on the client's part. Having a futures account requires the management of daily cash flows, sometimes committing additional money and sometimes drawing it down.'"
+            "A": "Initial and maintenance margin levels are set by the clearing house, not by the futures commission merchant. The FCM is a clearing house member that posts the initial margin required to open the client's position and then settles daily to comply with the maintenance margin the clearing house requires. Confusing the body that sets the margin requirement with the body that posts it against the client's account produces this answer.",
+            "B": "A self-clearing firm clears only its own trades, which is precisely why an investor that is not itself a clearing house member needs an intermediary. The FCM is that essential intermediary: it is assigned to trade on behalf of the investor, posts the initial margin to open the position, settles on a daily basis to meet the maintenance margin, and helps close the position at expiration.",
+            "C": "Futures positions must be initiated with a futures commission merchant, a clearing house member assigned to trade on behalf of the investor. The FCM posts the initial margin required to open the position, settles on a daily basis to comply with the maintenance margin required by the clearing house, and helps close the position upon expiration. The arrangement is not free of effort for the client: having a futures account requires the management of daily cash flows, sometimes committing additional money and sometimes drawing it down."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -885,17 +885,17 @@
         {
           "id": "r15_index_los_c_q10",
           "number": 10,
-          "stem": "Relative to short-selling stocks, opening a short equity index futures position most likely:",
+          "stem": "Relative to short selling the underlying stocks, opening a short equity index futures position most likely:",
           "options": {
-            "A": "Is not subject to the short-sale constraints many institutional investors face on stock positions.",
-            "B": "Is subject to the same short-sale constraints that apply to stock positions. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Is prohibited for most institutional investors."
+            "A": "avoids many institutions' short-sale constraints.",
+            "B": "faces the same short-sale constraints as the stocks.",
+            "C": "is prohibited for most institutional investors."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: many institutional investors face short-sale constraints on stocks; but many do NOT face constraints on opening a futures position with a sale of the contracts — futures market provides easy shorting mechanism relative to cash equities.\n\nCorrect. Per the reading: 'Unlike some institutional investors' short-sale constraints on stock positions, many investors do not face constraints on opening a futures position with a sale of the contracts. Among other benefits of futures is the high degree of liquidity in the market, as evidenced by low bid–ask spreads. Both commission and execution costs also tend to be low relative to the exposure achieved. The low cost of transacting makes it easy for portfolio managers to use futures contracts to modify the equity risk exposure of their portfolios.'",
-            "B": "Incorrect. Many institutional investors who face short-sale constraints on stock positions do not face constraints on opening a futures position with a sale of the contracts.",
-            "C": "Incorrect. Selling index futures is widely permitted and, with low bid-ask spreads and low transaction costs, provides an easy shorting mechanism relative to cash equities."
+            "A": "Many institutional investors face short-sale constraints on stock positions, but most face no such constraint on opening a futures position with a sale of the contracts, which makes the futures market an easy shorting mechanism relative to cash equities. The related advantages run the same way: a high degree of liquidity, evidenced by low bid-ask spreads, and commission and execution costs that are low relative to the exposure achieved. That low cost of transacting is what makes futures a convenient way for a portfolio manager to modify the equity risk exposure of a portfolio.",
+            "B": "This treats the two routes as identically constrained. The restrictions institutions face on short sales of stock do not generally extend to opening a futures position by selling contracts, since selling a contract is taking the other side of an agreement rather than disposing of a borrowed security.",
+            "C": "Selling index futures is widely permitted and is the ordinary way to open a short futures position. With low bid-ask spreads and low commission and execution costs, it is the easier of the two shorting routes rather than a prohibited one."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -910,17 +910,17 @@
         {
           "id": "r15_index_los_c_q11",
           "number": 11,
-          "stem": "Equity index swaps most likely:",
+          "stem": "An equity index swap used to obtain index exposure most likely:",
           "options": {
-            "A": "Exchange-traded.",
-            "B": "Cleared through a central clearing house that removes all counterparty risk.",
-            "C": "Over-the-counter contracts, generally executed with a single counterparty adding counterparty default risk."
+            "A": "trades on an exchange.",
+            "B": "clears through a clearing house that absorbs default risk.",
+            "C": "trades over the counter with a single counterparty."
           },
           "correct": "C",
           "rationales": {
-            "A": "OTC.",
-            "B": "Incorrect. Unlike exchange-traded futures backed by a clearing house, equity swaps are generally executed with a single counterparty, which adds counterparty default risk.",
-            "C": "Full statement: over-the-counter contracts, generally executed with a single counterparty adding counterparty default risk; unlike futures which are exchange-traded; sometimes used strategically to synthetically mimic index return; can be extended by rolling.\n\nCorrect. Per the reading: 'Equity swaps, on the other hand, are generally executed with a single counterparty and so add the risk of default by that counterparty.' Swaps are OTC, so counterparty selection matters; they may be used for tactical adjustments or currency hedging as overlays."
+            "A": "Equity swaps are over-the-counter contracts negotiated bilaterally; it is equity index futures that are exchange-traded. The distinction drives the rest of the comparison, because exchange trading is what brings standardised terms and a clearing house on the other side of every trade.",
+            "B": "A clearing house is what stands behind exchange-traded futures and removes exposure to the original counterparty. Equity swaps are generally executed with a single counterparty and are not centrally cleared in that way, so the risk of that counterparty defaulting stays with the investor.",
+            "C": "Equity swaps are generally executed with a single counterparty and so add the risk of default by that counterparty, which is the main contrast with exchange-traded futures backed by a clearing house. Because swaps are over-the-counter instruments, counterparty selection matters. They can be used to mimic an index return synthetically, extended by rolling, and used for tactical allocation changes or currency hedging as an overlay."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -935,17 +935,17 @@
         {
           "id": "r15_index_los_c_q12",
           "number": 12,
-          "stem": "The choice among pooled investments, derivatives, or SMAs for index exposure most likely depends on:",
+          "stem": "The choice among pooled investments, derivatives, and separate accounts for index exposure most likely depends on:",
           "options": {
-            "A": "Vehicle choice depends on a single factor: the investor's tax status.",
-            "B": "The choice among pooled funds, derivatives, and separate accounts is arbitrary and driven by no identifiable factors.",
-            "C": "Investor size — large investors find building their own portfolios via replication, sampling, or optimization more cost-effective, while smaller investors prefer pooled vehicles or ETFs."
+            "A": "only the investor's tax status.",
+            "B": "no identifiable factor.",
+            "C": "primarily the investor's size."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Taxes matter but sit among several considerations — investor size and cost-effectiveness of self-managed replication lead the list.",
-            "B": "Incorrect. Size, costs, horizon, expertise, and use case systematically drive the choice.",
-            "C": "Full statement: investor size (large investors find building their own portfolios via replication/sampling/optimization more cost-effective; smaller investors prefer pooled or ETF); cost/flexibility trade-offs; regulatory and IPS constraints; index availability; long-term vs tactical goals; individual investor access constraints.\n\nCorrect. Per the reading: 'Large investors find it more cost effective to build their own portfolios through replication, stratified sampling, and optimization... Other investors find ETFs to be a relatively low-cost method of tracking major indexes.' Trade-offs include: strategic (cash preferred) vs tactical (derivatives efficient); regulatory constraints on derivatives; availability of exchange-traded futures for tracked index; individual investor access difficulties for derivatives."
+            "A": "Tax status is a genuine consideration, and it is one reason a taxable investor may prefer a separate account to a pooled vehicle, but it sits among several considerations and is not the one that leads. Treating it as the sole determinant promotes a secondary factor to the whole decision.",
+            "B": "The decision is systematic rather than arbitrary. Investor size and the cost-effectiveness of self-managed replication lead; after them come the cost and flexibility trade-off, regulatory and investment policy constraints on derivatives use, whether an exchange-traded contract exists on the index being tracked, whether the exposure is strategic or tactical, and the access constraints individual investors face.",
+            "C": "Investor size comes first. Large investors find it more cost effective to build their own portfolios through replication, stratified sampling, and optimization, while other investors find ETFs and pooled vehicles a relatively low-cost method of tracking major indexes. The remaining considerations follow from there: a strategic, long-term exposure is usually taken in cash instruments, while a tactical adjustment is efficiently made with derivatives; some investors are barred from derivatives by regulation or by their investment policy statement; exchange-traded futures may not exist on the index being tracked; and individual investors often cannot access derivatives markets at all."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -960,17 +960,17 @@
         {
           "id": "r15_index_los_c_q13",
           "number": 13,
-          "stem": "Futures/spot basis risk most likely is:",
+          "stem": "An index fund manager holds equity index futures in place of the underlying shares. The basis risk in that position most likely:",
           "options": {
-            "A": "The risk that the clearing house defaults on the contract at settlement.",
-            "B": "Eliminated by daily marking to market of the futures position.",
-            "C": "Risk that futures and spot prices do not move in concert."
+            "A": "arises from possible default by the clearing house.",
+            "B": "disappears once the position is marked to market daily.",
+            "C": "arises when futures and spot prices move apart."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Clearing house default is counterparty/credit risk; basis risk is the risk that futures and spot prices do not move in concert.",
-            "B": "Incorrect. Daily settlement manages credit exposure; it does not prevent futures and spot prices from diverging, so basis risk remains.",
-            "C": "Full statement: risk that futures and spot prices do not move in concert — index fund managers use futures because instruments are expected to move in line with underlying index, but any divergence creates tracking error.\n\nCorrect. Per the reading: 'Equity index futures do come with some disadvantages. Futures are used by index fund managers because the instruments are expected to move in line with the underlying index. To the extent that the futures and spot prices do not move in concert, the manager may see performance divergence from the intended index-tracking outcome.' Even the excellent match between futures and spot is not perfect, creating basis risk."
+            "A": "Default by the clearing house is counterparty or credit risk, and it is the risk that exchange trading, margin and daily settlement exist to contain. Basis risk is a price risk: the risk that the futures price and the spot price of the index do not move in concert.",
+            "B": "Marking to market daily settles gains and losses as they accrue and so manages credit exposure between the parties. It does nothing to make the futures price and the spot index move together, so basis risk survives every variation margin payment.",
+            "C": "Index fund managers use futures because the instruments are expected to move in line with the underlying index. To the extent that the futures and spot prices do not move in concert, the manager may see performance diverge from the intended index-tracking outcome. Even the close match between an equity index future and its spot index is not perfect, and that residual divergence is basis risk, a source of tracking error for the fund."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.c",
@@ -995,17 +995,17 @@
         {
           "id": "r15_index_los_d_q1",
           "number": 1,
-          "stem": "Full replication most likely:",
+          "stem": "An index-based equity portfolio built by full replication most likely:",
           "options": {
-            "A": "Holds all constituents at equal weights.",
-            "B": "Holds ALL constituent securities of the index in the same proportion as the index — provides the tightest tracking.",
-            "C": "Samples 10 stocks."
+            "A": "holds every index constituent at equal weight.",
+            "B": "holds every index constituent at its index weight.",
+            "C": "holds a representative sample of the constituents."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Full replication holds every constituent in the same proportion as the index, not at equal weights.",
-            "B": "Full statement: holds ALL constituent securities of the index in the same proportion as the index — provides the tightest tracking; requires large-scale portfolio and high-quality information about constituent characteristics; portfolio manager must maintain portfolio according to index changes; trade at market-on-close price where available to match index calculation.\n\nCorrect. Per the reading: 'Full replication is a sensible and desirable approach... Building an index-based portfolio by full replication, meaning to hold all the index constituents, requires a large-scale portfolio and high-quality information about the constituent characteristics.' Additionally: 'A fully replicated portfolio must make those changes in a timely manner to maintain its performance tracking with the index. Again, a perfectly replicated index portfolio must trade at the market-on-close price where available to match the price used by the index provider in calculating the index performance.'",
-            "C": "Not sampling."
+            "A": "Full replication matches the index's proportions, and an index is rarely equally weighted. Holding every name at equal weight is a different weighting scheme altogether and would carry substantial active risk against a capitalization-weighted benchmark. Replication means matching the proportions, not equalising them.",
+            "B": "Full replication holds all the index constituents in the same proportion as the index, and it gives the tightest tracking of the three construction methods. It requires a large-scale portfolio and high-quality information about the constituent characteristics, and the manager must reflect index changes in a timely manner to maintain performance tracking with the index. Where available, trades should be done at the market-on-close price, to match the price the index provider uses in calculating index performance.",
+            "C": "Holding a subset of the constituents is sampling, whether by stratification or by optimization. Sampling accepts some tracking error in exchange for far fewer positions to buy and maintain, which is why it suits very broad indexes and small portfolios, but it is not replication."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1045,17 +1045,17 @@
         {
           "id": "r15_index_los_d_q3",
           "number": 3,
-          "stem": "Stratified sampling is most likely used when:",
+          "stem": "An index-based equity manager is most likely to use stratified sampling when:",
           "options": {
-            "A": "The portfolio manager wants to track indexes with many constituents (e.g., S&P Global Broad Market Index with >11,000 constituents) or when dealing with a relatively low level of AUM.",
-            "B": "Stratified sampling is chosen when the manager has unlimited trading resources and seeks zero tracking error. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "Stratified sampling is preferred for indexes with few, highly liquid constituents."
+            "A": "the index has thousands of names, or the portfolio is small.",
+            "B": "resources are unlimited and no tracking error is tolerated.",
+            "C": "the index has few names and all of them trade liquidly."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: the portfolio manager wants to track indexes with many constituents (e.g., S&P Global Broad Market Index with >11,000 constituents) or when dealing with a relatively low level of AUM — most investors reluctant to trade and maintain 11,000 securities when significantly smaller number would achieve most portfolios' tracking objectives.\n\nCorrect. Per the reading: 'In equity indexing, stratified sampling is most frequently used when the portfolio manager wants to track indexes that have many constituents or when dealing with a relatively low level of assets under management. Indexes with many constituents are usually multi-country or multi-cap indexes, such as the S&P Global Broad Market Index that consists of more than 11,000 constituents. Most investors are reluctant to trade and maintain 11,000 securities when a significantly smaller number of constituents would achieve most portfolios' tracking objectives. Regardless of the stratified sampling approach used, index-based equity managers tend to weight portfolio holdings proportionately to each stratum's weight in the index.'",
-            "B": "Incorrect. Unlimited resources point to replication; sampling accepts small tracking error to economize on trading.",
-            "C": "Incorrect. Few liquid names invite FULL replication; sampling earns its keep on broad indexes with thousands of names or illiquid segments."
+            "A": "In equity indexing, stratified sampling is most frequently used when the portfolio manager wants to track indexes that have many constituents or when dealing with a relatively low level of assets under management. Indexes with many constituents are usually multi-country or multi-cap: the S&P Global Broad Market Index consists of more than 11,000 constituents, and most investors are reluctant to trade and maintain 11,000 securities when a significantly smaller number would achieve most portfolios' tracking objectives. Whatever stratification approach is used, index-based equity managers tend to weight portfolio holdings proportionately to each stratum's weight in the index.",
+            "B": "Unlimited trading resources and no tolerance for tracking error point to full replication, which holds every constituent at its index weight and tracks the index most tightly. Sampling exists precisely to accept a small amount of tracking error in order to economise on the number of names traded and maintained.",
+            "C": "A short list of liquid names is the easy case for full replication: every position can be bought and maintained cheaply, so there is nothing to economise on. Sampling earns its keep on broad indexes with thousands of constituents, on illiquid segments, and on portfolios too small to hold the full constituent list in tradable size."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1070,17 +1070,17 @@
         {
           "id": "r15_index_los_d_q4",
           "number": 4,
-          "stem": "Optimization for index-based portfolios most likely:",
+          "stem": "The optimization approach to building an index-based equity portfolio most likely:",
           "options": {
-            "A": "Optimization is simply another name for stratified sampling.",
-            "B": "Index optimization runs unconstrained, letting the model choose any weights that minimize tracking error. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "Typically involves maximizing a desirable characteristic or minimizing an undesirable one, subject to constraints — e.g., minimize index tracking error subject to holding 50 or fewer constituents."
+            "A": "is another name for stratified sampling.",
+            "B": "minimizes tracking error without any constraint.",
+            "C": "minimizes tracking error subject to constraints."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Optimization solves a formal objective (e.g., minimize tracking error) rather than matching strata characteristics.",
-            "B": "Incorrect. Constraints — position limits, turnover, liquidity — are integral to the formulation.",
-            "C": "Full statement: typically involves maximizing a desirable characteristic or minimizing an undesirable one, subject to constraints — e.g., minimize index tracking error subject to holding 50 or fewer constituents; other common constraints: market-cap floor, style characteristics matching benchmark, round lots, low rebalancing costs.\n\nCorrect. Per the reading: 'Optimization typically involves maximizing a desirable characteristic or minimizing an undesirable characteristic, subject to one or more constraints. For an indexed portfolio, optimization could involve minimizing index tracking error, subject to the constraint that the portfolio holds 50 constituent securities or fewer. The desired output from the optimization process is identification of the 50 securities and their weights that results in the lowest possible tracking error. The number of security holdings is not the only possible constraint. Other common constraints include limiting portfolio membership to stocks that have a market capitalization above a certain specified level, style characteristics that mimic those of the benchmark, restricting trades to round lots, and using only stocks that will keep rebalancing costs low.'"
+            "A": "These are different methods. Stratified sampling divides the index into mutually exclusive, exhaustive strata and holds a representative sample within each, weighting the strata as the index does. Optimization instead solves a formal problem, searching for the holdings and weights that best meet a stated objective, such as the lowest achievable tracking error, within the limits imposed on the solution.",
+            "B": "Constraints are integral to the formulation rather than an optional extra. An unconstrained search for the lowest tracking error would simply reproduce the whole index, which defeats the purpose of optimizing; the point is to find the best attainable tracking error given limits on the number of holdings, eligibility, style, lot size and rebalancing cost.",
+            "C": "Optimization typically involves maximizing a desirable characteristic or minimizing an undesirable characteristic, subject to one or more constraints. For an indexed portfolio it could involve minimizing index tracking error subject to the constraint that the portfolio holds 50 constituent securities or fewer, the desired output being the identification of those 50 securities and the weights that result in the lowest possible tracking error. The number of security holdings is not the only possible constraint: others include limiting portfolio membership to stocks with a market capitalization above a specified level, style characteristics that mimic those of the benchmark, restricting trades to round lots, and using only stocks that will keep rebalancing costs low."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1095,17 +1095,17 @@
         {
           "id": "r15_index_los_d_q5",
           "number": 5,
-          "stem": "Roll (1992) and Jorion (2003) most likely demonstrate that:",
+          "stem": "An index-based fund is optimized to minimize its tracking error against the benchmark. The resulting portfolio most likely:",
           "options": {
-            "A": "Their work shows tracking error bears no relationship to portfolio volatility.",
-            "B": "Running an optimization to minimize tracking error can lead to portfolios that are mean-variance inefficient versus the benchmark — optimized portfolio may exhibit higher risk than benchmark.",
-            "C": "Roll and Jorion demonstrate that tracking-error minimization always produces mean-variance efficient portfolios."
+            "A": "has a total volatility unrelated to its tracking error.",
+            "B": "can be mean-variance inefficient relative to the benchmark.",
+            "C": "is always mean-variance efficient relative to the benchmark."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. The two are linked; the papers analyze how the TE constraint distorts the volatility/return trade-off.",
-            "B": "Full statement: running an optimization to minimize tracking error can lead to portfolios that are mean-variance inefficient versus the benchmark — optimized portfolio may exhibit higher risk than benchmark; useful way to address this is to add constraint on total portfolio volatility so optimized fund total volatility equals benchmark.\n\nCorrect. Per the reading: 'Roll (1992) and Jorion (2003) demonstrate that running an optimization to minimize tracking error can lead to portfolios that are mean–variance inefficient versus the benchmark. That is, the optimized portfolio may exhibit higher risk than the benchmark it is being optimized against. They show that a useful way to address this problem is to add a constraint on total portfolio volatility. Accordingly, the manager of an optimized index-based fund would aim to make its total volatility equal to that of the benchmark.'",
-            "C": "Incorrect. Their finding is the OPPOSITE — TE-minimizing portfolios can be mean-variance INEFFICIENT versus the benchmark."
+            "A": "The two are linked rather than independent: how far a portfolio's return can diverge from the benchmark's depends on the volatility of each and on their correlation. The research on this point analyses exactly that relationship, which is why constraining total volatility is the standard remedy for an optimization that targets tracking error alone.",
+            "B": "Roll (1992) and Jorion (2003) demonstrate that running an optimization to minimize tracking error can lead to portfolios that are mean-variance inefficient versus the benchmark. That is, the optimized portfolio may exhibit higher risk than the benchmark it is being optimized against, because the objective controls only the dispersion of the return difference and says nothing about the level of risk taken. They show that a useful way to address this problem is to add a constraint on total portfolio volatility; accordingly, the manager of an optimized index-based fund would aim to make its total volatility equal to that of the benchmark.",
+            "C": "This states the opposite of the finding. Minimizing tracking error carries no guarantee of mean-variance efficiency against the benchmark, and the optimized portfolio may end up with higher total risk than the benchmark, which is the reason a constraint on total portfolio volatility is added."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1120,17 +1120,17 @@
         {
           "id": "r15_index_los_d_q6",
           "number": 6,
-          "stem": "Optimization advantages over stratified sampling most likely include:",
+          "stem": "Relative to stratified sampling, the advantages of optimization most likely include:",
           "options": {
-            "A": "Lower tracking error than stratified sampling.",
-            "B": "No need for periodic re-estimation of inputs.",
-            "C": "Lower cost and less need for technical sophistication."
+            "A": "lower tracking error.",
+            "B": "no need for periodic re-estimation of inputs.",
+            "C": "lower cost and less need for technical sophistication."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: lower tracking error than stratified sampling; optimization process accounts explicitly for covariances among portfolio constituents — although two securities from different industry sectors may be included under stratified sampling, if their returns move strongly together one will likely be excluded from an optimized portfolio.\n\nCorrect. Per the reading: 'Advantages of optimization involve a lower amount of tracking error than stratified sampling. Also, the optimization process accounts explicitly for the covariances among the portfolio constituents. Although two securities from different industry sectors may be included in a portfolio under stratified sampling, if their returns move strongly together, one will likely be excluded from an optimized portfolio.'",
-            "B": "Incorrect. Optimization relies on estimated covariances among constituents, which must be re-estimated periodically as market relationships change.",
-            "C": "Incorrect. Optimization is more complex and data-intensive than stratified sampling; its advantages are lower tracking error and explicit treatment of covariances, not lower cost or simplicity."
+            "A": "Optimization selects constituents and weights so as to minimize tracking error subject to the manager's constraints, and in doing so it uses the covariances among the constituents directly. Stratified sampling only matches cell weights: two names drawn from different industry cells can both be held even though their returns move strongly together, whereas an optimizer would exclude one of them. For the same number of holdings, the optimized portfolio therefore tracks the index more closely. (Index-Based Equity Strategies, portfolio construction approaches.)",
+            "B": "This reverses one of optimization's costs. The inputs are estimated returns, variances and covariances, and those relationships shift over time, so the inputs must be re-estimated and the portfolio re-optimized periodically. Those re-runs, and the trades they generate, are a disadvantage of the method rather than an advantage of it.",
+            "C": "Optimization is the more demanding method on both counts. It is data-intensive and it requires an analyst familiar with optimization software and able to judge whether the output is sensible, which is why technical sophistication appears in the curriculum as a requirement of the method, not a saving. Its advantages over stratified sampling are lower tracking error and the explicit treatment of covariances."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1170,17 +1170,17 @@
         {
           "id": "r15_index_los_d_q8",
           "number": 8,
-          "stem": "Blended approach to index construction most likely combines:",
+          "stem": "A blended approach to indexed portfolio construction is best described as:",
           "options": {
-            "A": "Full replication for more-liquid issues + stratified sampling or optimization for less-liquid issues — useful for indexes spanning capitalization spectrum like Russell 3000, S&P 1500, Wilshire 5000.",
-            "B": "Blending construction approaches is prohibited; a fund must apply one method to the entire index.",
-            "C": "The blended approach means alternating between replication and sampling in alternating calendar quarters."
+            "A": "full replication of the liquid issues and sampling of the rest.",
+            "B": "a single construction method applied to every constituent.",
+            "C": "replication and sampling applied in alternating quarters."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: full replication for more-liquid issues + stratified sampling or optimization for less-liquid issues — useful for indexes spanning capitalization spectrum like Russell 3000, S&P 1500, Wilshire 5000; the ~1,000 largest constituents are quite liquid (low brokerage fees, tight spreads, low costs); full replication is sensible for large-cap portion.\n\nCorrect. Per the reading: 'For indexes that have few constituent securities, full replication is typically advisable. When the reverse is true, sampling or optimization are likely to be the preferred methods. But such indexes as the Russell 3000, the S&P 1500, and the Wilshire 5000 span the capitalization spectrum from large to small. For these indexes, the 1,000 or so largest constituents are quite liquid, which means that brokerage fees, bid–ask spreads, and trading costs are low. For the largest-cap portion of an indexed portfolio, full replication is a sensible and desirable approach. For the index constituents that have smaller market capitalizations or less liquidity, however, a stratified sampling or optimization approach can be useful for all the reasons mentioned previously in this section. Thus, an indexed portfolio can actually be managed using a blended approach consisting of full replication for more-liquid issues and one of the other methods for less-liquid issues.'",
-            "B": "Incorrect. Combining methods by liquidity segment is standard for indexes spanning capitalization tiers.",
-            "C": "Incorrect. The blend is cross-sectional — replication for liquid names, sampling/optimization for illiquid ones — not time-alternating."
+            "A": "Indexes such as the Russell 3000, the S&P 1500 and the Wilshire 5000 run from large caps to small. The largest thousand or so constituents are liquid, with low brokerage fees, tight bid-ask spreads and low trading costs, so holding them outright is both sensible and cheap. Further down the capitalization scale the same positions become expensive or hard to source, and stratified sampling or optimization covers that tail at far lower cost. The blend is cross-sectional: replication where liquidity allows it, sampling or optimization where it does not. (Index-Based Equity Strategies, portfolio construction approaches.)",
+            "B": "Nothing requires one method for the whole index, and for an index spanning the capitalization spectrum a single method is wrong in both directions. Replicating thousands of small, illiquid names is prohibitively costly, while sampling the large-cap tier gives up tracking accuracy that could have been bought cheaply. Mixing the two by liquidity segment is standard practice.",
+            "C": "The blend is across the index, not across time. Replication is applied to the liquid portion and sampling or optimization to the illiquid portion simultaneously, within one portfolio. Switching methods quarter by quarter would add turnover and trading cost without improving tracking."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1195,17 +1195,17 @@
         {
           "id": "r15_index_los_d_q9",
           "number": 9,
-          "stem": "Fabozzi, Focardi, and Kolm (2010) most likely note:",
+          "stem": "A manager runs a mean-variance optimization over all of an index's constituents, and the output assigns many of them very small weights. Common practice at that point is most likely to:",
           "options": {
-            "A": "No practitioner literature addresses how managers use mean-variance optimization for index portfolios. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "In practice, index-based portfolio managers often conduct mean-variance optimization using all index constituents (output shows highly diverse weightings).",
-            "C": "Fabozzi, Focardi, and Kolm describe optimization as a one-shot exercise with no follow-on adjustment."
+            "A": "hold every constituent at its optimized weight.",
+            "B": "delete the lowest-weighted constituents.",
+            "C": "raise the smallest weights to a common minimum."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Their work documents the practice directly.",
-            "B": "Full statement: in practice, index-based portfolio managers often conduct mean-variance optimization using all index constituents (output shows highly diverse weightings); given that investing in lowest-weight stocks may involve marginal transaction costs exceeding marginal diversification benefits, managers may then delete lowest-weighted stocks in a post-optimization stage.\n\nCorrect. Per the reading: 'Fabozzi, Focardi, and Kolm (2010) note that in practice, index-based portfolio managers often conduct a mean–variance optimization using all the index constituents, the output from which shows highly diverse weightings for the stocks. Given that investing in the lowest-weight stocks may involve marginal transaction costs that exceed marginal diversification benefits, in a second, post-optimization stage, the managers may then delete the lowest-weighted stocks.'",
-            "C": "Incorrect. The described practice optimizes over all constituents and then prunes the smallest weights — a two-stage process."
+            "A": "Holding the optimizer's output untouched means buying and maintaining the whole tail of near-zero positions. Each carries commissions, spread and rebalancing cost while adding almost nothing to diversification, which is the trade-off the post-optimization stage exists to resolve.",
+            "B": "Optimizing over the full constituent list produces highly diverse weights, with a long tail of positions so small that the marginal transaction cost of holding them exceeds the marginal diversification benefit they provide. Fabozzi, Focardi and Kolm (2010) document the practical response: a second, post-optimization stage in which the manager deletes the lowest-weighted stocks, leaving a portfolio that tracks nearly as well and costs less to hold and rebalance.",
+            "C": "Topping the tail up does the opposite of what the cost-benefit calls for. It puts more money into the positions whose marginal transaction cost already exceeds their marginal diversification benefit, and it pulls weight away from the larger positions doing the tracking. The practice is to delete the smallest positions, not to raise them."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1220,17 +1220,17 @@
         {
           "id": "r15_index_los_d_q10",
           "number": 10,
-          "stem": "The stratified sampling knowledge check example (S&P 500 Value Index tracking with $750,000 minimum) most likely recommends:",
+          "stem": "A client with $750,000 to invest wants a portfolio that tracks the S&P 500 Value Index, which holds more than 300 constituents. The manager's recommendation is most likely to:",
           "options": {
-            "A": "Hold all 300+ constituents.",
-            "B": "Set maximum number of constituents (e.g., 200) to limit average lot size and reduce commission costs.",
-            "C": "Select the 200 securities with the lowest price volatility rather than the largest market caps."
+            "A": "hold every one of the 300-plus constituents.",
+            "B": "cap the portfolio at roughly 200 of the largest-cap constituents.",
+            "C": "hold the 200 constituents with the lowest price volatility."
           },
           "correct": "B",
           "rationales": {
-            "A": "Sample and reweight.",
-            "B": "Full statement: set maximum number of constituents (e.g., 200) to limit average lot size and reduce commission costs; select securities based on largest market capitalizations; then match sector weightings of sampled portfolio to those of index by comparing and reweighting.\n\nCorrect. Per the reading's knowledge check solution: 'The manager recommends that the client set a maximum number of constituents (for example, 200) to limit the average lot size and to reduce commission costs. Next, the manager seeks to identify the constituents to hold based on their market capitalization. That is, the manager selects the 200 securities with the largest market capitalizations. Then the manager seeks to more closely match the performance of the index by matching the sector weightings of the sampled portfolio to the sector weightings of the index. After comparing sector weights, the manager reweights the sampled portfolio.'",
-            "C": "Incorrect. The example selects the 200 securities with the largest market capitalizations and then matches the sampled portfolio's sector weights to those of the index."
+            "A": "Full replication suits an index with few constituents, or a portfolio large enough to buy every name in sensible lots. Neither holds here: more than 300 names against $750,000 produces small odd lots whose commission cost outweighs the tracking accuracy gained.",
+            "B": "Spreading $750,000 across more than 300 names leaves average lot sizes small enough that commissions become a material drag, so the manager sets a maximum number of constituents, for example 200, to keep lot sizes up and commission costs down. The holdings are then identified by market capitalization, taking the 200 largest so the portfolio captures most of the index's value. Finally the manager compares the sampled portfolio's sector weights with the index's sector weights and reweights to close the gaps, which is what brings performance back in line with the index. (Index-Based Equity Strategies, stratified sampling.)",
+            "C": "Price volatility is not the sampling criterion. Selecting by market capitalization keeps the largest possible share of index value in a 200-name portfolio; sorting by volatility would tilt the holdings toward one risk profile and leave the sector weights, which the manager still has to match against the index, further out of line."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1245,17 +1245,17 @@
         {
           "id": "r15_index_los_d_q11",
           "number": 11,
-          "stem": "Full replication is most likely preferred when:",
+          "stem": "Full replication is most likely the preferred construction method when:",
           "options": {
-            "A": "Indexes have few constituents — full replication typically advisable.",
-            "B": "Many illiquid constituents.",
-            "C": "The index spans thousands of small-cap, illiquid names."
+            "A": "the index has few constituents.",
+            "B": "the index's constituents are mostly illiquid.",
+            "C": "the index spans thousands of small-cap names."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: indexes have few constituents — full replication typically advisable; when index has many constituents or hard-to-find securities, sampling/optimization become preferred; large-cap portions of broad indexes support full replication due to high liquidity and low costs.\n\nCorrect. Per the reading: 'For indexes that have few constituent securities, full replication is typically advisable. When the reverse is true, sampling or optimization are likely to be the preferred methods.' Full replication requires large-scale portfolio and high-quality information about constituents; when constituents are few and liquid, replication is straightforward and cost-effective.",
-            "B": "Few/liquid preferred.",
-            "C": "Incorrect. When an index has many constituents or hard-to-find, illiquid securities, sampling or optimization is the preferred method; full replication is advisable when constituents are few and liquid."
+            "A": "With few constituents, holding every one in index proportion is straightforward: the position count is manageable, the lots are of sensible size, and the manager needs no estimates of returns, variances or covariances, so residual tracking error comes down to cash drag and rebalancing timing. Replication still demands a portfolio large enough to buy every name and good information about the constituents, and both are far easier to satisfy on a short list. When the reverse is true, sampling or optimization becomes the preferred method. (Index-Based Equity Strategies, portfolio construction approaches.)",
+            "B": "Illiquidity is the case against replication, not for it. Buying every name when many trade thinly means wide spreads, market impact, and sometimes securities that cannot be sourced at all, which is precisely when stratified sampling or optimization is preferred.",
+            "C": "Breadth points the same way as illiquidity. An index of thousands of small-cap names cannot be replicated at reasonable cost; the manager samples or optimizes over the small end and may fully replicate only the liquid large-cap portion, which is the blended approach."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1270,17 +1270,17 @@
         {
           "id": "r15_index_los_d_q12",
           "number": 12,
-          "stem": "Model-portfolio matching using an OMS (order management system) most likely involves:",
+          "stem": "A manager matching an indexed portfolio to its model portfolio through an order management system most likely:",
           "options": {
-            "A": "Delivery of orders by email rather than FIX or SWIFT protocol.",
-            "B": "Post-trade compliance checks only, since pre-trade restrictions cannot be automated. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Using spreadsheet/database programs (Excel, Access) to compute current vs model weights variance and shares to trade."
+            "A": "transmits the resulting orders to the broker by email.",
+            "B": "checks client-specific restrictions only after the orders are filled.",
+            "C": "computes each holding's variance from its model weight in a spreadsheet."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. The OMS delivers buy and sell orders for execution using the FIX or SWIFT protocol, not email.",
-            "B": "Incorrect. The OMS is programmed to provide pre-trade compliance, checking client-specific restrictions, front-running issues, and other compliance rules before orders are sent.",
-            "C": "Full statement: using spreadsheet/database programs (Excel, Access) to compute current vs model weights variance and shares to trade; OMS provides pre-trade compliance checks for client-specific restrictions, front-running issues, and other compliance rules; OMS delivers buy and sell orders using FIX or SWIFT protocol; changes announced publicly by index provider must be tracked and applied timely.\n\nCorrect. Per the reading: 'This type of modeling can easily and cheaply be conducted using spreadsheet and database programs, such as Excel and Access. However, the modeling is only a part of the portfolio management process. The OMS should also be programmed to provide the investor with pre-trade compliance to check for client-specific restrictions, front-running issues, and other compliance rules. The OMS is also used to deliver the buy and sell orders for execution using FIX or SWIFT Protocol, as described previously. After initial creation of the indexed portfolio, the manager must maintain the portfolio according to any changes in the index. The changes are announced publicly by the index provider. Index fund managers use those details to update their models in the OMS and to determine the number of shares to buy or sell.'"
+            "A": "Orders leave the system over the FIX or SWIFT protocol, the messaging standards that carry order details to the executing broker in structured, machine-readable form. Email is neither structured nor reliably auditable, and it is not how an order management system routes trades.",
+            "B": "Compliance is run before the orders go out. The system is programmed to provide pre-trade compliance, checking client-specific restrictions, front-running issues and other rules, which is much of the point of routing orders through it: a restriction discovered after execution has already been breached.",
+            "C": "Model-portfolio matching compares each holding's current weight with its model weight and turns the variance into a number of shares to buy or sell. That modeling is simple enough to be done cheaply in spreadsheet and database programs such as Excel and Access. The order management system then adds what the spreadsheet cannot: pre-trade compliance for client-specific restrictions, front-running and other rules, and delivery of the buy and sell orders for execution over the FIX or SWIFT protocol. When the index provider publicly announces a change, the manager updates the model in the system and it sizes the resulting trades. (Index-Based Equity Strategies, portfolio construction.)"
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1295,17 +1295,17 @@
         {
           "id": "r15_index_los_d_q13",
           "number": 13,
-          "stem": "Choosing among the three approaches (full replication, stratified sampling, optimization) most likely depends on:",
+          "stem": "The choice among full replication, stratified sampling and optimization most likely depends on:",
           "options": {
-            "A": "The choice among replication, sampling, and optimization depends on a single factor: the fund's expense ratio target.",
-            "B": "There are no trade-offs among the three construction approaches, so the choice is stylistic.",
-            "C": "Number of index constituents, liquidity of constituents, AUM size, technical sophistication of manager, cost/tracking-error trade-off, and whether portfolio must accommodate specific covariance structures."
+            "A": "the fund's expense ratio target alone.",
+            "B": "the manager's preference among three equivalent methods.",
+            "C": "the index's constituent count and liquidity and the assets managed."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Constituent count, liquidity, AUM, manager sophistication, and the cost/tracking-error trade-off all drive the choice.",
-            "B": "Incorrect. Each approach trades tracking precision against trading cost and complexity differently.",
-            "C": "Full statement: number of index constituents, liquidity of constituents, AUM size, technical sophistication of manager, cost/tracking-error trade-off, and whether portfolio must accommodate specific covariance structures; blended approaches combining methods are common for broad indexes.\n\nCorrect. The reading emphasizes: many-constituent indexes call for sampling or optimization to reduce trading costs; illiquid constituents make replication expensive; small AUM makes replication impractical; optimization requires technical sophistication; blended approaches combine full replication (liquid large caps) with sampling/optimization (smaller/less liquid). Trade-offs between tracking error and cost drive method choice."
+            "A": "The expense ratio is an outcome of the choice, not the input to it. The same target can be met by any of the three methods depending on how many constituents the index holds, how liquid they are and how much money is being managed, and a method chosen on cost alone can leave tracking error well above what the mandate allows.",
+            "B": "The three are not interchangeable. Full replication gives the lowest tracking error at the highest trading cost; stratified sampling cuts the holding count and the cost while accepting tracking error from within-cell mismatch; optimization cuts tracking error further by using covariances, but demands estimation and periodic re-estimation. Choosing among them is a trade-off, not a matter of style.",
+            "C": "Several features of the index and the manager drive the decision together. Many constituents, or illiquid ones, make replication expensive and push toward sampling or optimization. A small asset base makes replication impractical, because the lots become too small and commissions too large a share of the portfolio. Optimization additionally requires a technically sophisticated manager who can run it and interpret the output, and a covariance structure the portfolio has to accommodate and that is stable enough to be worth estimating. Underlying all of it is the trade-off between tracking error and cost, which is why broad indexes are often handled with a blend: replicate the liquid large caps, sample or optimize the rest. (Index-Based Equity Strategies, portfolio construction approaches.)"
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",
@@ -1355,17 +1355,17 @@
         {
           "id": "r15_index_los_e_q2",
           "number": 2,
-          "stem": "Excess return most likely is:",
+          "stem": "Excess return is best described as:",
           "options": {
-            "A": "Always positive.",
-            "B": "The difference between portfolio returns and benchmark returns.",
-            "C": "Same as tracking error."
+            "A": "a difference that cannot be negative.",
+            "B": "the difference between portfolio and benchmark returns.",
+            "C": "another name for tracking error."
           },
           "correct": "B",
           "rationales": {
-            "A": "Can be positive or negative.",
-            "B": "Full statement: the difference between portfolio returns and benchmark returns; can be positive or negative and tells investor how manager performed relative to benchmark; index fund managers endeavor to have non-negative excess returns.\n\nCorrect. Per the reading: 'Excess return measures the difference between the portfolio returns and benchmark returns... Excess returnp = Rp – Rb. Tracking error and excess return are distinct measures; the terms should not be used interchangeably. Tracking error measures the manager's ability to closely track the benchmark over time. In principle, a manager whose return is identical to that of the index could have arrived at that point by lagging and subsequently leading the index, producing a net difference of zero. But being a standard deviation, tracking error cannot be zero in cases such as the one described. Excess returns can be positive or negative and tell the investor how the manager performed relative to the benchmark.'",
-            "C": "Distinct measures."
+            "A": "Non-negativity belongs to tracking error, which is a standard deviation and so cannot be below zero. The difference between portfolio and benchmark returns carries a sign: a manager who underperforms the benchmark posts a negative excess return, and index fund managers endeavour to avoid exactly that.",
+            "B": "Excess return is the portfolio return less the benchmark return over the period. It can be positive or negative, and it tells the investor how the manager performed relative to the benchmark, which is why index fund managers aim for an excess return that is not negative. It is a distinct measure from tracking error, which is the standard deviation of that same difference. (Index-Based Equity Strategies, tracking error and excess return.)",
+            "C": "The two terms should not be used interchangeably. Excess return is the signed difference between the portfolio and benchmark returns at a point in time; tracking error is the standard deviation of that difference over time. A manager who lags the benchmark and then leads it can show an excess return of zero for the period while showing a clearly positive tracking error."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1642,15 +1642,15 @@
           "number": 1,
           "stem": "The sources of return for an equity index replication portfolio most likely include:",
           "options": {
-            "A": "Only market return.",
-            "B": "Manager security-selection alpha, the dominant source for an index fund. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Company-specific returns, sector returns, country returns, and currency returns — same as for any actively managed fund."
+            "A": "only the return of the broad market index.",
+            "B": "mainly manager security-selection alpha.",
+            "C": "company, sector, country and currency returns."
           },
           "correct": "C",
           "rationales": {
-            "A": "Multiple sources.",
-            "B": "Incorrect. An index replication portfolio does not pursue security-selection alpha; its sources of return are company-specific, sector, country, and currency returns, as for any fund.",
-            "C": "Full statement: company-specific returns, sector returns, country returns, and currency returns — same as for any actively managed fund; can also group by portfolio objective (e.g., high dividend yield indexed portfolio grouped by dividend yield vs broad market benchmark; low volatility portfolio grouped by volatility buckets).\n\nCorrect. Per the reading: 'The sources of return for an equity index replication portfolio are the same as for any actively managed fund and include company-specific returns, sector returns, country returns, and currency returns. Beyond the traditional methods of grouping the risk and returns of the indexed portfolio, portfolio managers can group their indexed portfolios according to the stated portfolio objective. For example, a high dividend yield indexed portfolio may be grouped against the broad market benchmark by dividend yield. A low volatility portfolio could be grouped by volatility buckets.'"
+            "A": "An index replication portfolio's return decomposes into several sources, not one. A fund holding the index at index weights still earns company-specific returns, sector returns, country returns and currency returns; the broad market return is the aggregate of those components, not an alternative to them. Treating the market return as the only source leaves the manager with nothing to analyse when the portfolio and the index diverge.",
+            "B": "An index replication portfolio does not pursue security-selection alpha: its holdings and weights are set by the index, so there is no selection decision to generate alpha. This answer applies an active mandate's return driver to an indexed one. The portfolio's sources of return are company-specific, sector, country and currency returns, exactly as for any other fund.",
+            "C": "The sources of return for an equity index replication portfolio are the same as for any actively managed fund, and include company-specific returns, sector returns, country returns and currency returns. Beyond those traditional groupings, a manager can group an indexed portfolio's risk and return according to the portfolio's stated objective: a high dividend yield indexed portfolio may be grouped against the broad market benchmark by dividend yield, and a low volatility portfolio may be grouped by volatility buckets."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1667,15 +1667,15 @@
           "number": 2,
           "stem": "Portfolio attribution analysis for an index fund most likely:",
           "options": {
-            "A": "Is irrelevant, since an index fund takes no active positions.",
-            "B": "Helps understand sources of return.",
-            "C": "Is used to isolate the manager's stock-selection alpha, the main return driver of an index fund."
+            "A": "is unnecessary, since no active positions are taken.",
+            "B": "identifies the factors driving portfolio and index returns.",
+            "C": "isolates the manager's stock-selection alpha."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Even index fund managers need attribution to understand what factors drive the returns of the portfolio and its underlying index.",
-            "B": "Full statement: helps understand sources of return; index fund managers who track a broad market index need to understand what factors are driving returns of portfolio and underlying index; factor-based strategy managers should understand sources of return AND how those returns relate to broad market from which constituents were chosen — similar to actively managed funds since factor-based strategies are actively chosen.\n\nCorrect. Per the reading: 'Most portfolio managers will rely on their portfolio attribution system to help them in understanding the sources of return. Index fund managers who track a broad market index need to understand what factors are driving the returns of that portfolio and its underlying index. Index fund managers of factor-based strategies should understand both the sources of return for their indexed portfolios and how those returns relate to the broad market index from which the constituents were chosen. In this way, factor-based strategies are similar to actively managed funds in the sense that they are actively chosen.'",
-            "C": "Incorrect. An index fund does not pursue stock-selection alpha; attribution is used to understand the sources of return of the portfolio and its underlying index."
+            "A": "Index fund managers do need attribution. Taking no active positions removes the security-selection decision, not the need to explain where return came from: a manager tracking a broad market index still has to understand which factors are driving the returns of the portfolio and of the underlying index, and a manager running a factor-based index strategy has more to explain, not less. The absence of active positions is the reason attribution is used diagnostically rather than to score skill.",
+            "B": "Most portfolio managers rely on their attribution system to understand the sources of return. Index fund managers who track a broad market index need to understand what factors are driving the returns of that portfolio and its underlying index. Index fund managers of factor-based strategies should understand both the sources of return of their indexed portfolios and how those returns relate to the broad market index from which the constituents were chosen. In this sense factor-based strategies are similar to actively managed funds, because the factor exposure is actively chosen.",
+            "C": "An index fund does not pursue stock-selection alpha, so there is no selection alpha for attribution to isolate. This answer transplants the purpose attribution serves in an active fund onto a portfolio whose holdings and weights are determined by the index. Attribution's purpose here is to explain the return of the portfolio and its underlying index."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1690,17 +1690,17 @@
         {
           "id": "r15_index_los_f_q3",
           "number": 3,
-          "stem": "In Exhibit 8 attribution analysis example, Portfolio X return of 5.62% vs benchmark 5.65% most likely indicates:",
+          "stem": "Portfolio X is an index fund that seeks to replicate its benchmark. Over the period, Portfolio X returns 5.62% and the benchmark returns 5.65%. The result most likely indicates:",
           "options": {
-            "A": "Close replication — only 3 basis points of return difference; portfolio is undoubtedly tracking index closely.",
-            "B": "A positive excess return attributable to sector-selection skill. The portfolio trailed the benchmark by 3 bps.",
-            "C": "Poor index tracking that warrants restructuring the portfolio."
+            "A": "close tracking of the benchmark.",
+            "B": "positive excess return from sector selection.",
+            "C": "tracking error wide enough to warrant restructuring."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per the reading's Exhibit 8 section: 'Portfolio X is an index fund that seeks to replicate the performance of its benchmark. The manager of Portfolio X confirms that the portfolio, which has a return of 5.62%, is closely replicating the performance of the benchmark, which has a return of 5.65%. Using Exhibit 8, the manager analyzes the relative sector weights and sources of the three basis points of return difference. A portfolio that is within three basis points of its benchmark index is undoubtedly tracking the index closely.'",
-            "B": "Incorrect. The portfolio trailed the benchmark by 3 bps — a negative excess return — and an index fund does not pursue sector-selection skill; attribution is used to locate the sources of the small difference.",
-            "C": "Incorrect. A gap of only 3 basis points indicates very tight tracking; no corrective restructuring is warranted."
+            "A": "Portfolio X trails its benchmark by three basis points, 5.62% against 5.65%. A portfolio within three basis points of its index is undoubtedly tracking the index closely. The analytical work this result calls for is diagnostic rather than corrective: the manager examines relative sector weights to locate the sources of those three basis points of difference, which in a replication portfolio typically come from cash drag, transaction costs and the timing of index changes rather than from any deliberate position.",
+            "B": "Two errors here. First the sign: 5.62% against 5.65% is a shortfall of three basis points, a negative excess return, not a positive one. Second the attribution: an index replication portfolio does not take deliberate sector-selection positions, so there is no sector-selection skill on display. Attribution is used to locate the sources of the small difference, not to credit a decision that was never made.",
+            "C": "Three basis points is very tight tracking, not poor tracking. No corrective restructuring is warranted, and restructuring a portfolio this close to its index would add transaction costs that are themselves a leading cause of tracking difference. A replication mandate is judged on how small this gap is, and three basis points is at the tight end."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1717,15 +1717,15 @@
           "number": 4,
           "stem": "Securities lending by index fund managers most likely provides:",
           "options": {
-            "A": "Additional revenue offset against portfolio management costs — often resulting in lower net fees to investors.",
-            "B": "A benefit captured entirely by the lending agent, with no offset to fund fees.",
-            "C": "Revenue that must be passed through to the borrower along with dividends received on loaned shares."
+            "A": "revenue that offsets costs, lowering net fees.",
+            "B": "revenue captured in full by the lending agent.",
+            "C": "revenue that must be passed through to the borrower."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: additional revenue offset against portfolio management costs — often resulting in lower net fees to investors; example: iShares Russell 2000 ETF (IWM) $63.9B AUM lent $5.97B in securities as of 31 March 2021 (100% collateralized with cash); net securities lending income ~$63M nearly offset ~$90.7M in investment advisory fees.\n\nCorrect. Per the reading: 'A popular exchange-traded fund (ETF) represents a good example of how securities lending revenue can provide a benefit to investment beneficiaries. As of 31 March 2021, the USD63.9 billion iShares Russell 2000 ETF (IWM) had lent USD5.97 billion in securities to various counterparties. This amount was 100% collateralized with cash. An affiliated party, BlackRock Institutional Trust Company, served as the securities lending agent in exchange for 4 basis points of collateral investment fees annually. IWM's net securities lending income for the year was slightly above USD63 million, which nearly offset the approximately USD90.7 million in investment advisory fees charged by the portfolio managers.'",
-            "B": "Incorrect. Net lending income accrues to the fund and offsets management costs — IWM's roughly USD 63 million of net lending income nearly offset its approximately USD 90.7 million in advisory fees.",
-            "C": "Incorrect. The flow runs the other way: the lender earns lending fees, and the borrower compensates the lender for dividends paid on loaned shares."
+            "A": "Net securities lending income accrues to the fund and is offset against the cost of managing the portfolio, so the net fee borne by investors falls. The iShares Russell 2000 ETF shows the scale: as of 31 March 2021 the USD 63.9 billion fund had lent USD 5.97 billion of securities to various counterparties, an amount that was 100% collateralised with cash. Its net securities lending income for the year was slightly above USD 63 million, which nearly offset the approximately USD 90.7 million of investment advisory fees charged by the portfolio managers.",
+            "B": "The lending agent is paid for the service but does not keep the benefit. In the iShares Russell 2000 example an affiliated party, BlackRock Institutional Trust Company, acted as securities lending agent in exchange for four basis points of collateral investment fees annually; the net income, slightly above USD 63 million for the year, stayed with the fund and nearly offset approximately USD 90.7 million of advisory fees. This answer mistakes the agent's fee for the whole economics of the arrangement.",
+            "C": "This reverses the direction of the flow. The borrower takes formal legal title to the securities and receives all cash flows, so the borrower pays the lender an annualised borrowing fee and must also pay the lender cash in lieu of any cash dividends received on the loaned shares. Nothing is passed from the lending fund to the borrower."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1765,17 +1765,17 @@
         {
           "id": "r15_index_los_f_q6",
           "number": 6,
-          "stem": "Securities lending risks most likely include:",
+          "stem": "The risks a fund takes on by lending its securities most likely include:",
           "options": {
-            "A": "Always low risk.",
-            "B": "Only the risk that loaned shares lose their voting rights permanently.",
-            "C": "Credit risk (borrower credit quality), market risk (value of posted collateral), liquidity risk, operational risk."
+            "A": "uniformly low risk to the securities lender.",
+            "B": "only the permanent loss of voting rights.",
+            "C": "credit, market, liquidity and operational risk."
           },
           "correct": "C",
           "rationales": {
-            "A": "Multiple risks.",
-            "B": "Incorrect. Voting rights transfer only while shares are on loan, and shares can be recalled; the main risks are borrower credit risk and collateral market risk, with liquidity and operational risk as additional considerations.",
-            "C": "Full statement: credit risk (borrower credit quality), market risk (value of posted collateral), liquidity risk, operational risk; collateral investment risk (if lender invests cash collateral in long-term/risky securities, collateral value at risk of erosion); Sigma Finance Company 2008-2009 example: SIV downgraded, lost short-term borrowing ability, defaulted; investors who lent securities suffered substantial losses.\n\nCorrect. Per the reading: 'Securities lending carries risks that can offset the benefits. The main risks are the credit quality of the borrower (credit risk) and the value of the posted collateral (market risk), although liquidity risk and operational risk are additional considerations. Lenders are permitted to sell loaned securities at any time under the normal course of the portfolio management mandate, and the borrowed shares must be returned in time for normal settlement of that sale. However, there is no guarantee that the borrower can deliver on a timely basis. An additional risk is that lenders can invest cash held as collateral; and if a lender elects to invest the cash in long-term or risky securities, the collateral value is at risk of erosion... The example of Sigma Finance Company illustrates collateral investment risk. Sigma Finance was a structured investment vehicle... During the credit 2008–2009 global financial crisis, Sigma was downgraded by the rating agencies and lost its ability to borrow in the short-term markets, which led to default. Investors in Sigma's credit offerings, many of them security lenders, suffered substantial losses because of the default.'"
+            "A": "Securities lending carries risks that can offset its benefits, so it is not a costless source of return. This answer ignores the borrower's credit quality, the market value of the posted collateral, and the possibility that cash collateral has been invested in long-term or risky securities. Lending is usually well collateralised, which lowers the expected loss, but it does not make the exposure uniform or negligible.",
+            "B": "Voting rights do pass to the borrower, because the borrower takes formal legal title to the securities, but the transfer lasts only while the shares are on loan and the lender may sell and recall them at any time in the normal course of the portfolio mandate. The loss is temporary, not permanent, and it is not the principal risk. The main risks are the credit quality of the borrower and the value of the posted collateral.",
+            "C": "The main risks are the credit quality of the borrower (credit risk) and the value of the posted collateral (market risk), with liquidity risk and operational risk as additional considerations. Lenders may sell loaned securities at any time under the normal course of the mandate and the borrowed shares must be returned in time for normal settlement of that sale, but there is no guarantee the borrower can deliver on a timely basis. Collateral investment risk is a further exposure: a lender may invest cash held as collateral, and if it elects to invest that cash in long-term or risky securities, the collateral's value is at risk of erosion. Sigma Finance Company is the standing illustration. The structured investment vehicle was downgraded during the 2008-2009 global financial crisis, lost its ability to borrow in the short-term markets and defaulted, and investors in its credit offerings, many of them securities lenders, suffered substantial losses."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1790,17 +1790,17 @@
         {
           "id": "r15_index_los_f_q7",
           "number": 7,
-          "stem": "Institutional investors like index mutual funds and pension funds are most likely:",
+          "stem": "As counterparties in the securities lending market, index mutual funds and pension funds are most likely:",
           "options": {
-            "A": "Institutional index investors are considered unreliable lenders prone to abrupt recalls.",
-            "B": "Viewed as preferred lenders because they are long-term holders of shares and unlikely to claim their shares back abruptly from borrowers (Duffie, Gârleanu, and Pedersen 2002).",
-            "C": "Index funds and pension funds are avoided as securities lenders because their holdings turn over rapidly."
+            "A": "unreliable lenders, prone to abrupt recalls.",
+            "B": "preferred lenders, unlikely to recall abruptly.",
+            "C": "avoided as lenders, given their rapid turnover."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Long-term, low-turnover holders are the least likely to recall shares abruptly, making them preferred, not unreliable.",
-            "B": "Correct. Per the reading: 'According to Duffie, Gârleanu, and Pedersen (2002), institutional investors such as index mutual funds and pension funds are viewed as preferred lenders because they are long-term holders of shares and unlikely to claim their shares back abruptly from borrowers.'",
-            "C": "Incorrect. Their holdings are notably STABLE — that stability is why borrowers prefer them."
+            "A": "An abrupt recall is the borrower's main inconvenience, and it is least likely from a holder with a long horizon and low turnover. Index mutual funds and pension funds are the clearest examples of such holders, which is why borrowers seek them out rather than avoid them. This answer attaches the recall risk to exactly the investors least likely to create it.",
+            "B": "Duffie, Garleanu and Pedersen (2002) find that institutional investors such as index mutual funds and pension funds are viewed as preferred lenders, because they are long-term holders of shares and are unlikely to claim their shares back abruptly from borrowers. A lender is free to sell and recall at any time under its mandate, and the borrowed shares must then be returned for normal settlement, so the borrower places real value on a counterparty whose holding period makes recall improbable.",
+            "C": "This reverses the turnover argument. An index fund holds a constituent as long as the stock remains in the benchmark, and a pension fund holds for horizons measured in decades, so their holdings are unusually stable. That stability is precisely what makes them attractive lenders, not a reason to avoid them."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1815,17 +1815,17 @@
         {
           "id": "r15_index_los_f_q8",
           "number": 8,
-          "stem": "Borrowing cost for securities lending most likely is:",
+          "stem": "The annualised cost a borrower pays to borrow securities most likely is:",
           "options": {
-            "A": "Typically 2-10% annualized cost of borrowing depending on borrower's credit quality and how difficult the security is to borrow.",
-            "B": "Borrowing fees are fixed at 25% annualized for all securities regardless of borrowing difficulty.",
-            "C": "Securities lending generates no fees because shares are lent as a market courtesy."
+            "A": "2% to 10% a year, varying by security.",
+            "B": "a flat 25% a year for every security.",
+            "C": "zero, since shares are lent as a courtesy."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: typically 2-10% annualized cost of borrowing depending on borrower's credit quality and how difficult the security is to borrow; some securities are widely recognized as 'easy to borrow' (ETB); borrowers pay cash to lenders in lieu of any cash dividends received.\n\nCorrect. Per the reading: 'Borrowers take formal legal title to the securities, receive all cash flows and voting rights, and pay an annualized cost of borrowing (typically 2–10%). The borrowing cost depends on the borrower's credit quality and how difficult it is to borrow the security in question. Some securities are widely recognized as \"easy to borrow\" (ETB).' Also: 'Similarly, borrowers must pay cash to lenders in lieu of any cash dividends received.'",
-            "B": "Incorrect. Fees vary with borrower credit and how hard the security is to borrow; no fixed 25% exists.",
-            "C": "Incorrect. Lending is a fee business — typically 2%–10% annualized."
+            "A": "Borrowers take formal legal title to the securities, receive all cash flows and voting rights, and pay an annualised cost of borrowing that typically runs 2% to 10%. That cost depends on the borrower's credit quality and on how difficult the security in question is to borrow; some securities are widely recognised as easy to borrow (ETB) and price at the low end of the range, while scarce names price well above it. Borrowers must also pay cash to lenders in lieu of any cash dividends received on the loaned shares.",
+            "B": "There is no fixed rate, and no 25% rate. Variation is the whole substance of the pricing: the cost moves with the borrower's credit quality and with the scarcity of the security, which is why an easy-to-borrow name and a hard-to-borrow name do not cost the same to borrow. The typical annualised range is 2% to 10%.",
+            "C": "Lending is a fee business, not a courtesy. The borrower pays an annualised borrowing cost, typically 2% to 10%, and separately compensates the lender in cash for any dividends paid on the loaned shares while they are on loan. That fee income is what allows a fund's net lending revenue to offset part of its management costs and so reduce the net fee investors bear."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1840,17 +1840,17 @@
         {
           "id": "r15_index_los_f_q9",
           "number": 9,
-          "stem": "Investor activism by index-based fund managers most likely addresses:",
+          "stem": "Investor activism by index-based fund managers most likely:",
           "options": {
-            "A": "Index-based fund managers cannot engage in investor activism because they never choose their holdings.",
-            "B": "Governance policies, executive compensation, and social, environmental, and strategy issues — via voting shares (large influence in corporate elections) and access to private meetings with corporate management.",
-            "C": "Indexer engagement is limited to attending annual meetings without voting."
+            "A": "does not arise, since they do not choose their holdings.",
+            "B": "covers governance, executive pay, social and strategy issues.",
+            "C": "extends no further than attending meetings, without voting."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Holding choice is irrelevant to activism; large index managers wield major proxy-voting influence.",
-            "B": "Full statement: governance policies, executive compensation, and social, environmental, and strategy issues — via voting shares (large influence in corporate elections) and access to private meetings with corporate management; typical points of contact: investor relations specialists, general counsel/corporate secretary, board chair, CEO/CFO.\n\nCorrect. Per the reading: 'Institutional investors, especially index fund managers, are among the largest shareholders of many companies. The shares that they vote can have a large influence on corporate elections and outcomes of the proxy process. Their status as large shareholders often gives such investors access to private meetings with corporate management to discuss their concerns and preferences regarding corporate policies on board structure and composition, management compensation, operational risk management, the integrity of accounting statements, and other matters. Goldstein (2014) reports that in a survey, about two-thirds of public companies indicate investor engagement in 2014 was higher than it had been three years earlier. The typical points of contact were investor relations specialists, general counsel/corporate secretary, the board chair, and the CEO or CFO of the company. The respondents also reported that engagement is now covering more topics, but the subject matter is not principally financial. Governance policies, executive compensation, and social, environmental, and strategy issues are dominant.'",
-            "C": "Incorrect. Voting shares is the core mechanism, applied to governance, compensation, and social/environmental/strategy issues."
+            "A": "Choosing holdings and engaging with them are separate levers. Index fund managers are among the largest shareholders of many companies precisely because they hold the whole index, and the shares they vote can have a large influence on corporate elections and on the outcomes of the proxy process. Not selecting holdings removes the option to exit a company, which makes engagement more important to an indexer than to an active manager, not impossible.",
+            "B": "Institutional investors, and index fund managers in particular, are among the largest shareholders of many companies, and the shares they vote can have a large influence on corporate elections and proxy outcomes. Their standing as large shareholders also gives them access to private meetings with corporate management to discuss board structure and composition, management compensation, operational risk management, the integrity of accounting statements and other matters. Goldstein (2014) reports that in a survey about two-thirds of public companies said investor engagement in 2014 was higher than three years earlier, that the typical points of contact were investor relations specialists, the general counsel or corporate secretary, the board chair and the chief executive or chief financial officer, and that engagement now covers more topics whose subject matter is not principally financial: governance policies, executive compensation, and social, environmental and strategy issues dominate.",
+            "C": "Voting the shares is the core mechanism of index-manager activism, not something these managers forgo, and their engagement reaches well beyond the annual meeting into private discussions with management. The topics covered are governance policy, executive compensation, and social, environmental and strategy matters."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1867,15 +1867,15 @@
           "number": 10,
           "stem": "The rationale for governance activism by index-based managers most likely is:",
           "options": {
-            "A": "Governance is irrelevant to index-based managers because they cannot sell poorly governed companies. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class. No cycle overlay would be allowed to lift or cut that bound.",
-            "B": "Governance improvements aimed at improving effectiveness of operations, management, and board oversight — if resulting efficiency improvements evidenced in higher returns to index-constituent stocks, index performance rises and so does the performance of an index-tracking portfolio.",
-            "C": "Index managers pursue governance activism purely for regulatory credit, with no return rationale."
+            "A": "absent, because poorly governed holdings cannot be sold.",
+            "B": "higher returns, as better-governed constituents lift the index.",
+            "C": "regulatory credit, with no expected effect on fund returns."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Inability to sell is precisely why engagement matters — improvement is the indexer's only lever, and efficiency gains flow to fund returns.",
-            "B": "Full statement: governance improvements aimed at improving effectiveness of operations, management, and board oversight — if resulting efficiency improvements evidenced in higher returns to index-constituent stocks, index performance rises and so does the performance of an index-tracking portfolio; goal is to increase returns; may have higher duty than transient active managers since as long as stock is in benchmark index, index-based managers are permanent shareholders.\n\nCorrect. Per the reading: 'Why should governance matter for index-based investors in broadly diversified portfolios? Across such portfolios, governance quality is broadly diversified; moreover, by definition, index-based investors do not try to select the best-performing companies or avoid the worst. However, corporate governance improvements are aimed at improving the effectiveness of the operations, management, and board oversight of the business. If the resulting efficiency improvements are evidenced in higher returns to index-constituent stocks, the index performance rises and so does the performance of an index-tracking portfolio. Thus, a goal of activism is to increase returns. Index-based investors may even have a higher duty than more-transient active managers to use their influence to improve governance. As long as a stock has membership in the benchmark index, index-based managers can be considered permanent shareholders.'",
-            "C": "Incorrect. The rationale is return-enhancing: better operations, management, and oversight lift the value of held shares."
+            "A": "The inability to sell is the reason engagement matters, not a reason it is pointless. An active manager who dislikes a company's governance can simply exit the position; an index-based manager, a permanent shareholder for as long as the stock keeps its membership in the benchmark index, has improvement as its only available lever. The efficiency gains from that improvement flow into the returns of index constituents, into the index and so into the tracking portfolio's return.",
+            "B": "Across a broadly diversified portfolio governance quality is itself broadly diversified, and by definition index-based investors do not try to select the best-performing companies or avoid the worst, so the rationale cannot be a selection rationale. It is still a return rationale. Corporate governance improvements are aimed at improving the effectiveness of the operations, management and board oversight of the business, and if the resulting efficiency improvements are evidenced in higher returns to index-constituent stocks, the index's performance rises and so does the performance of an index-tracking portfolio. A goal of activism is therefore to increase returns. Index-based investors may even have a higher duty than more-transient active managers to use their influence to improve governance, since as long as a stock has membership in the benchmark index, index-based managers can be considered permanent shareholders.",
+            "C": "The rationale is return-enhancing rather than compliance-driven. Improvements in operations, management and board oversight raise the returns of index-constituent stocks, which raises the index and therefore the return of a portfolio tracking it. Regulatory or reputational credit may follow from a well-documented stewardship programme, but it is not the reason the curriculum gives for engaging."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
@@ -1915,17 +1915,17 @@
         {
           "id": "r15_index_los_f_q12",
           "number": 12,
-          "stem": "Time-phased voting rights most likely:",
+          "stem": "Some issuers assign voting power according to how long shares have been held. Time-phased voting rights most likely:",
           "options": {
-            "A": "Some companies give greater voting rights to long-term shareholders (Dallas and Barry 2016) — 12 US companies with voting rights that increase to four, five, or even ten votes per share if holding period exceeds three (and sometimes four) years.",
-            "B": "No company has ever implemented time-phased voting rights.",
-            "C": "Time-phased voting rights penalize long-term shareholders by diluting their votes over time."
+            "A": "raise an investor's votes per share as the holding period lengthens.",
+            "B": "remain untested, since no issuer has adopted them.",
+            "C": "cut an investor's votes per share as the holding period lengthens."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: some companies give greater voting rights to long-term shareholders (Dallas and Barry 2016) — 12 US companies with voting rights that increase to four, five, or even ten votes per share if holding period exceeds three (and sometimes four) years; reinforces permanence of index-based holders.\n\nCorrect. Per the reading: 'Reinforcing the concept of permanence, some companies even give greater voting rights to long-term shareholders. Dallas and Barry (2016) examine 12 US companies with voting rights that increase to four, five, or even ten votes per share if the holding period is greater than three and sometimes four years.'",
-            "B": "Incorrect. Documented US examples exist (a dozen companies per Dallas and Barry 2016).",
-            "C": "Incorrect. The structure REWARDS tenure — voting power increases with holding period."
+            "A": "Time-phased voting rights reward tenure. Dallas and Barry (2016) examine 12 US companies whose voting rights rise to four, five or even ten votes per share once shares have been held longer than three, and in some cases four, years. The structure reinforces the concept of permanence, which is why it matters to index-based managers: an index fund does not trade out of a constituent, so a tenure-weighted franchise hands it more influence than its economic stake alone would carry, and strengthens the case that even a passive manager should vote its shares in an informed way and press for governance change when warranted.",
+            "B": "The structure is documented in practice, not merely proposed. Dallas and Barry (2016) count a dozen US companies using it. Dismissing it as hypothetical also misses why the curriculum raises it at all, which is the leverage a tenure-weighted franchise gives permanent holders such as index funds.",
+            "C": "This has the direction backwards. Votes per share increase with the holding period rather than being diluted by it, and the whole point of the structure is to advantage the long-term holder over the short-term one. A franchise that decayed with tenure would create the opposite incentive, to trade rather than hold."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",
