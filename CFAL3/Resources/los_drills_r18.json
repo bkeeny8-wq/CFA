@@ -22,17 +22,17 @@
         {
           "id": "r18_currfx_los_a_q1",
           "number": 1,
-          "stem": "Domestic-currency return decomposition single foreign asset most likely:",
+          "stem": "A portfolio holds a single foreign asset. The domestic-currency return on that asset has two components: the foreign-currency return on the asset and the percentage appreciation of the foreign currency against the domestic currency. The domestic-currency return is most likely:",
           "options": {
-            "A": "The domestic-currency return equals R_FC × R_FX, the product of the two component returns.",
-            "B": "R_DC = (1 + R_FC)(1 + R_FX) - 1 where R_FC is foreign-currency return on foreign asset and R_FX is percentage change (appreciation) of foreign currency against domestic currency.",
-            "C": "The domestic-currency return on a single foreign asset is R_DC = R_FC + R_FX, a simple additive decomposition."
+            "A": "the product of the two component returns.",
+            "B": "the product of one plus each component return, less one.",
+            "C": "the sum of the two component returns."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Multiplying the returns themselves is not the relationship — the GROSS returns compound.",
-            "B": "Full statement: R_DC = (1 + R_FC)(1 + R_FX) - 1 where R_FC is foreign-currency return on foreign asset and R_FX is percentage change (appreciation) of foreign currency against domestic currency; two components are multiplicative not additive.\n\nCorrect. Per Equation 1: 'The domestic-currency return on foreign-currency assets can be broken into the foreign-currency asset return and the return on the foreign currency (the percentage appreciation or depreciation of the foreign currency against the domestic currency). These two components of the domestic-currency return are multiplicative.' Illustrated: 'the foreign-currency return on the USD-denominated bond was 10% and the USD appreciated by 5% against the EUR. In this example, the domestic-currency return for the Eurozone investor's holding in the USD-denominated bond was approximately equal to 10% + 5% = 15% (which is close to the exact value of 15.5%).'",
-            "C": "Incorrect. The simple sum omits the cross-term; the decomposition is multiplicative: (1 + R_FC)(1 + R_FX) − 1."
+            "A": "Multiplying the two returns themselves gives only their cross-product, R_FC × R_FX, which is the small residual that the additive approximation leaves out rather than the return itself. What multiplies is one plus each component: R_DC = (1 + R_FC)(1 + R_FX) − 1.",
+            "B": "The domestic-currency return on a foreign-currency asset breaks into the foreign-currency return on the asset, R_FC, and the return on the foreign currency, R_FX, which is the percentage appreciation or depreciation of the foreign currency against the domestic currency. Those two components are multiplicative rather than additive, and what multiplies is the gross returns, one plus each component: R_DC = (1 + R_FC)(1 + R_FX) − 1. Expanding it shows what compounding adds to simple addition: (1 + R_FC)(1 + R_FX) − 1 = R_FC + R_FX + R_FC × R_FX. For a eurozone investor whose USD-denominated bond returned 10% in USD while the USD appreciated 5% against the EUR, adding the components gives approximately 10% + 5% = 15%, close to the exact value of 15.5%.",
+            "C": "Adding the two returns omits the cross-term R_FC × R_FX. The omission is small when both components are small, which is why the sum is a serviceable approximation — approximately 15% against an exact 15.5% in the eurozone bond example — but it is not the decomposition: R_DC = (1 + R_FC)(1 + R_FX) − 1."
           },
           "type": "mc",
           "primary_los": "currency_management_an_introduction.a",
@@ -232,17 +232,17 @@
         {
           "id": "r18_currfx_los_b_q1",
           "number": 1,
-          "stem": "Two camps of thought on currency management most likely:",
+          "stem": "Beliefs about currency management among practitioners fall into two camps. Which statement about those camps is most likely correct?",
           "options": {
-            "A": "Both schools of thought agree that currency movements are predictable in the short run.",
-            "B": "One camp holds that in the long run currency effects cancel out to zero as exchange rates revert to historical means or fundamental values.",
-            "C": "A single unified view governs currency management: all currency risk should always be fully hedged."
+            "A": "Both camps treat short-run currency movements as predictable.",
+            "B": "One camp expects currency effects to cancel out to zero in the long run.",
+            "C": "Each camp prescribes hedging currency risk in full."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Short-run predictability is contested; the long-run-mean-reversion camp sees zero expected currency return, while the other sees exploitable opportunity in the interim.",
-            "B": "Full statement: one camp holds that in the long run currency effects cancel out to zero as exchange rates revert to historical means or fundamental values; efficient currency market is zero-sum game — no long-run gains overall to speculating in currencies, especially after netting management/transaction costs — so both currency hedging and actively trading currencies represent a cost to portfolio with little prospect of consistently positive active returns; other camp notes currency movements can have dramatic impact on short-run returns and return volatility and there are pricing inefficiencies — much of currency flow is need-to-do basis, some participants not profit-oriented (central banks, gov agencies) or are 'uninformed traders' (retail); marketplace diversity presents potential for 'harvesting alpha' through active trading.\n\nCorrect. Per the reading: 'Concerning beliefs, one camp of thought holds that in the long run currency effects cancel out to zero as exchange rates revert to historical means or their fundamental values. Moreover, an efficient currency market is a zero-sum game (currency \"A\" cannot appreciate against currency \"B\" without currency \"B\" depreciating against currency \"A\"), so there should not be any long-run gains overall to speculating in currencies, especially after netting out management and transaction costs. Therefore, both currency hedging and actively trading currencies represent a cost to a portfolio with little prospect of consistently positive active returns. At the other extreme, another camp of thought notes that currency movements can have a dramatic impact on short-run returns and return volatility and holds that there are pricing inefficiencies in currency markets.'",
-            "C": "Incorrect. TWO camps exist — and the full-hedge prescription belongs to only one of them."
+            "A": "Short-run predictability is the point in dispute, not common ground. The camp that expects long-run cancellation sees an efficient, zero-sum currency market in which there is no expected return to speculating and therefore nothing reliable to forecast. The other camp holds that currency movements can have a dramatic impact on short-run returns and return volatility and that currency markets contain pricing inefficiencies to exploit, because much currency flow is transacted on a need-to-do basis and many participants are either not profit-oriented, such as central banks and government agencies, or are uninformed retail traders.",
+            "B": "One camp holds that in the long run currency effects cancel out to zero as exchange rates revert to their historical means or to their fundamental values. On this view an efficient currency market is a zero-sum game — currency A cannot appreciate against currency B without currency B depreciating against currency A — so there should be no long-run gains overall to speculating in currencies, especially after netting out management and transaction costs; both currency hedging and actively trading currencies therefore represent a cost to the portfolio with little prospect of consistently positive active returns. At the other extreme, the second camp notes that currency movements can have a dramatic impact on short-run returns and return volatility and that there are pricing inefficiencies in currency markets, the diversity of market participants presenting the potential to harvest alpha through active trading. Because the two camps sit at opposite extremes, no statement that attributes a single belief to both of them can hold.",
+            "C": "There is no unified prescription. Full hedging is one position among several along the range of practice, and the view that currency exposure is a cost to be eliminated belongs to only one of the two camps; the other treats currency as a source of potential active return. The two beliefs mark the extremes of a range of practice rather than a settled rule."
           },
           "type": "mc",
           "primary_los": "currency_management_an_introduction.b",
@@ -382,17 +382,17 @@
         {
           "id": "r18_currfx_los_b_q7",
           "number": 7,
-          "stem": "Costs of currency hedging most likely:",
+          "stem": "The cost of currency hedging to a portfolio most likely consists of:",
           "options": {
-            "A": "Hedging costs come mainly in two forms: trading costs and opportunity costs.",
-            "B": "Currency hedging is essentially a free good once the forward is entered, with no ongoing cost.",
-            "C": "Hedging costs come mainly in two forms: bid-offer spreads and custodial fees."
+            "A": "trading costs and opportunity costs.",
+            "B": "nothing, once the forward is in place.",
+            "C": "bid-offer spreads and custodial fees."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: hedging costs come mainly in two forms: trading costs and opportunity costs; most immediate costs of hedging involve trading expenses in several forms: trading involves dealing on bid-offer spread offered by banks — profit margin based on spreads, more the client trades and 'pays away the spread' more profit is generated by dealer; maintaining 100% hedge and rebalancing frequently with every minor move will be expensive; currency hedges not a 'free good'; optimal hedging decisions balance benefits of hedging against these costs.\n\nCorrect. Per the reading: 'The costs of currency hedging also guide the strategic positioning of the portfolio. Currency hedges are not a \"free good\" and they come with a variety of expenses that must be borne by the overall portfolio. Optimal hedging decisions will need to balance the benefits of hedging against these costs. Hedging costs come mainly in two forms: trading costs and opportunity costs. The most immediate costs of hedging involve trading expenses, and these come in several forms: Trading involves dealing on the bid–offer spread offered by banks. Their profit margin is based on these spreads, and the more the client trades and \"pays away the spread,\" the more profit is generated by the dealer.'",
-            "B": "Incorrect — the reading stresses that hedges are NOT a free good and carry both trading and opportunity costs.",
-            "C": "Incorrect — the bid-offer spread is only one trading cost; the reading's two categories are trading costs and opportunity costs, not custodial fees."
+            "A": "Currency hedges are not a free good, and the expenses they bring are borne by the overall portfolio, so optimal hedging decisions balance the benefits of hedging against those costs. The reading groups those expenses into two forms: trading costs and opportunity costs. The most immediate are the trading expenses, which take several shapes. Trading means dealing on the bid-offer spread quoted by banks, whose profit margin is built on those spreads, so the more the client trades and pays away the spread, the more the dealer earns. Maintaining a full hedge and rebalancing it with every minor move in the underlying is expensive for the same reason. The second form, opportunity cost, is the upside the hedge gives away when the currency moves in the portfolio's favour. (Currency Management: An Introduction)",
+            "B": "A forward requires no premium to enter, which is what makes this answer tempting, but the cost of a hedge is not an upfront fee. It accrues in the spread paid at inception and again at every roll and rebalancing, in the cash that mark-to-market settlement of a hedging instrument can demand at awkward moments, and in the gain surrendered when the currency moves favourably. The reading is explicit that hedges are not a free good.",
+            "C": "The bid-offer spread is only one of several trading costs, and custodial and administrative charges are an operating expense of running the portfolio rather than one of the reading's categories. The two forms the reading identifies are trading costs, which include dealing on the dealer's spread and rebalancing a full hedge with every minor move in the underlying, and opportunity costs, the upside forgone when the hedged currency moves in the portfolio's favour. This answer names a single trading cost alongside an administrative fee and leaves the second form out altogether."
           },
           "type": "mc",
           "primary_los": "currency_management_an_introduction.b",

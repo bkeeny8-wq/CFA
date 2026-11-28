@@ -845,17 +845,17 @@
         {
           "id": "r10_tse_los_d_q7",
           "number": 7,
-          "stem": "For trading through the opening auction, the reading notes US opening auctions typically make up most likely:",
+          "stem": "As a share of a day's total trading volume, the US opening auction most likely accounts for:",
           "options": {
-            "A": "50% of daily volume.",
-            "B": "Over 30% of daily volume. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Between 1-1.25% of a day's volume."
+            "A": "about 50%.",
+            "B": "about 30%.",
+            "C": "about 1%."
           },
           "correct": "C",
           "rationales": {
-            "A": "Far too high.",
-            "B": "Auctions are much smaller.",
-            "C": "Full statement: between 1-1.25% of a day's volume — sending an entire order (e.g., 2% of expected volume) into the opening auction would result in the order being roughly the entire auction volume.\n\nCorrect. Per the reading's short-term alpha example: 'Since the order represents approximately 2% of expected volume, the trader would not likely place the full order into the opening auction. Research shows the US opening auction typically makes up between 1-1.25% of a day's volume, so sending the entire order into the opening auction would result in the ordering being roughly [equal to the entire auction].' Managers must size opening auction submissions relative to auction volume."
+            "A": "Far too high. Half a day's volume printing in a single auction would leave the continuous session a sideshow, which is not how US equity volume is distributed across the day. The practical consequence of the real figure is the opposite of what this answer implies: because the auction is small, it absorbs very little of a large order, and a trader who assumes this kind of depth will oversubmit and set the opening price against their own order.",
+            "B": "Still an order of magnitude too high. Even the US closing auction, which is substantially larger than the open, does not approach a third of a day's volume, and the opening auction is smaller again. Overestimating auction depth is the error that leads a trader to send far more of an order into the auction than it can absorb.",
+            "C": "Research puts the US opening auction at between 1% and 1.25% of a day's total volume, so on the order of 1%. That figure is what makes auction sizing a real constraint rather than a detail. Take an order that is approximately 2% of expected daily volume: sent in full to the opening auction, it would be roughly the entire auction volume, so the trader would be trading against themselves and setting the opening print. Opening auction submissions therefore have to be sized relative to expected auction volume, not relative to the day's volume, with the remainder worked in the continuous session. (Trade Strategy and Execution, LOS d)"
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.d",
@@ -1945,17 +1945,17 @@
         {
           "id": "r10_tse_los_i_q7",
           "number": 7,
-          "stem": "The reading emphasizes that optimal order execution arrangements most likely:",
+          "stem": "A firm's optimal order execution arrangements are most likely:",
           "options": {
-            "A": "May change over time as markets and securities evolve.",
-            "B": "Should never be changed once established.",
-            "C": "Need review only when a new broker or execution venue is added."
+            "A": "subject to change as markets and securities evolve.",
+            "B": "fixed once they have been established.",
+            "C": "reviewed only when a broker or execution venue is added."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: may change over time as markets and securities evolve — therefore continual monitoring of current arrangements is needed, with details of the monitoring process outlined in the trade policy document.\n\nCorrect. Per the reading: 'Optimal order execution arrangements may change over time as markets and securities evolve. Therefore, continual monitoring of current arrangements is needed. The details of the monitoring process should be outlined in a trade policy document.' Also, listing of eligible brokers and execution venues should allow flexibility across scenarios, with checks to ensure only reputable brokers meeting requirements for reliable and efficient execution are used (to reduce operational risk).",
-            "B": "Change is expected.",
-            "C": "Incorrect. Monitoring must be continual — markets and securities evolve even when the broker and venue list is unchanged, so periodic-only review tied to additions is insufficient."
+            "A": "Optimal order execution arrangements may change over time as markets and securities evolve, so continual monitoring of the current arrangements is needed, and the details of that monitoring process should be set out in the trade policy document. The listing of eligible brokers and execution venues should also allow flexibility across scenarios, with checks that only reputable brokers meeting the firm's requirements for reliable and efficient execution are used, which limits operational risk.",
+            "B": "Treating an arrangement as fixed ignores the evolution of markets and of the securities traded. The reason monitoring has to be continual is that an arrangement that is optimal today will not stay optimal, so an arrangement frozen at establishment stops being the optimal one.",
+            "C": "This makes review event-driven. Execution arrangements can degrade while the broker and execution venue list is unchanged, so review tied only to additions is insufficient; the requirement is continual monitoring of the arrangements themselves, with the monitoring process documented in the trade policy document."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.i",

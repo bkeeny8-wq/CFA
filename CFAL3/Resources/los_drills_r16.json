@@ -1457,17 +1457,17 @@
         {
           "id": "r16_opt_los_g_q5",
           "number": 5,
-          "stem": "Long vs short calendar spread — what benefits each most likely:",
+          "stem": "A calendar spread is sensitive both to movement in the underlying and to changes in implied volatility. Which statement about calendar spreads is most likely correct:",
           "options": {
-            "A": "A big move in the underlying market or a DECREASE in implied volatility will help a SHORT calendar spread.",
-            "B": "A big move in the underlying or an INCREASE in implied volatility will help a SHORT calendar spread. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "A stable market or a DECREASE in implied volatility will help a LONG calendar spread."
+            "A": "a large move in the underlying, or falling implied volatility, helps the short spread.",
+            "B": "a large move in the underlying, or rising implied volatility, helps the short spread.",
+            "C": "a stable underlying, or falling implied volatility, helps the long spread."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: a big move in the underlying market or a DECREASE in implied volatility will help a SHORT calendar spread; a stable market or an INCREASE in implied volatility will help a LONG calendar spread; calendar spreads are sensitive to movement of the underlying but also to changes in implied volatility.\n\nCorrect. Per Calendar Spread: 'In sum, a big move in the underlying market or a decrease in implied volatility will help a short calendar spread, whereas a stable market or an increase in implied volatility will help a long calendar spread. Thus, calendar spreads are sensitive to movement of the underlying but also sensitive to changes in implied volatility.'",
-            "B": "Rising implied volatility helps the LONG calendar spread; the short calendar benefits from falling volatility.",
-            "C": "A long calendar spread benefits from RISING implied volatility (it is net long the higher-vega distant option), not a decrease."
+            "A": "A long calendar spread buys the longer-dated option and sells the nearer-dated one. The distant option carries the larger vega, so the position is net long vega and gains when implied volatility rises; it also wants the underlying to sit near the strike, where the short near-dated leg decays faster than the long leg it is held against. The short calendar spread is the mirror image of that. It is net short vega, so falling implied volatility helps it, and because the long spread's profit is concentrated near the strike, a large move away from the strike is what damages the long spread and therefore what the short spread gains on. Both of the conditions named here work for the short position: in sum, a big move in the underlying market or a decrease in implied volatility helps a short calendar spread, whereas a stable market or an increase in implied volatility helps a long calendar spread. That is why a calendar spread has to be chosen on a view about volatility as well as a view about movement.",
+            "B": "Reverses the vega. The large-move half of this statement is right, which is what makes the volatility half easy to miss: rising implied volatility helps the long calendar spread, because the longer-dated option it holds has the greater vega. The short spread is net short vega and is hurt when implied volatility rises.",
+            "C": "Gets the volatility half backwards for the long spread. A long calendar spread does want a stable underlying, so that the short near-dated leg decays while the long leg holds its value, but because it is net long vega it needs implied volatility to rise, not fall. Falling implied volatility is what helps the short spread."
           },
           "type": "mc",
           "primary_los": "options_strategies.g",

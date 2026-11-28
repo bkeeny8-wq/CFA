@@ -660,17 +660,17 @@
         {
           "id": "r8_ycs_los_c_q4",
           "number": 4,
-          "stem": "For an 'index' Treasury portfolio equally weighted 2y/5y/10y (ModDur 5.299, Conv 40.8) vs a 20/20/60 'active' portfolio (ModDur 6.79, Conv 60.8), for a 40 bp rise in all yields, the active portfolio most likely declines by:",
+          "stem": "A $50 million index Treasury portfolio has a modified duration of 5.299 and convexity of 40.8; a $50 million active portfolio has a modified duration of 6.79 and convexity of 60.8. If all yields rise 40 bp, the active portfolio most likely declines by:",
           "options": {
-            "A": "$289,915 more than the index portfolio (on $50M).",
-            "B": "$181,197 more than the index portfolio. That specification would be used as-is, with no forward-looking overlay.",
+            "A": "$289,915 more than the index portfolio.",
+            "B": "$181,197 more than the index portfolio.",
             "C": "$289,915 less than the index portfolio."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per Example 5: for a 40 bp rise: Index %ΔPV = (−5.299 × 0.004) + [½ × 40.8 × (0.004)²] = −2.087%; Active %ΔPV = (−6.79 × 0.004) + [½ × 60.8 × (0.004)²] = −2.667%. Difference of −0.58% × $50M = −$289,915. The higher-duration active portfolio declines by $289,915 more than the index. This reinforces the danger of higher-duration positions if the manager's rate view proves wrong.",
-            "B": "Wrong magnitude.",
-            "C": "The active portfolio has higher duration and declines more."
+            "A": "Percentage price change is the duration effect plus the convexity effect: %ΔPV ≈ (−ModDur × Δy) + [½ × Convexity × (Δy)²]. Index portfolio: (−5.299 × 0.004) + [½ × 40.8 × (0.004)²] = −2.087%. Active portfolio: (−6.79 × 0.004) + [½ × 60.8 × (0.004)²] = −2.667%. A difference of about 0.58 percentage points on $50 million is the $289,915 by which the active portfolio declines more. Its greater convexity works in its favour, but the convexity term is second order at a shift this small and comes nowhere near offsetting the higher modified duration. That is the standing danger of a higher-duration active position: it is a levered bet on the manager's rate view, and the loss scales with duration when the view proves wrong.",
+            "B": "Wrong magnitude. Applying both terms to the 40 bp rise given in the stem gives −2.087% for the index portfolio and −2.667% for the active portfolio, so the gap on $50 million is $289,915. A gap of $181,197 is not what the stated durations, convexities and yield shift produce.",
+            "C": "The direction is backwards. The active portfolio carries the higher modified duration, 6.79 against 5.299, so a rise in yields costs it more, not less. Its higher convexity, 60.8 against 40.8, is the one term working in its favour, and at a 40 bp shift that term is second order: it trims the shortfall without reversing it. A higher-convexity portfolio comes out ahead only when the yield move is large or when the two portfolios have the same duration."
           },
           "type": "mc",
           "primary_los": "yield_curve_strategies.c",
@@ -685,7 +685,7 @@
         {
           "id": "r8_ycs_los_c_q5",
           "number": 5,
-          "stem": "A fixed-income manager positioning a portfolio on a divergent view of the level of interest rates most likely favors:",
+          "stem": "Most fixed-income managers taking a divergent view on the level of interest rates, rather than on interest rate volatility, most likely favor:",
           "options": {
             "A": "option-free bonds.",
             "B": "callable bonds.",
@@ -693,9 +693,9 @@
           },
           "correct": "A",
           "rationales": {
-            "A": "A divergent rate level view is a directional bet, and the manager wants the cleanest, most tradable expression of it. The curriculum notes that most fixed-income managers tend to favor option-free over callable bonds when taking a divergent rate level view, because of the greater liquidity of option-free bonds. An embedded option also makes the price response to a rate move non-linear and path-dependent, which blurs the very exposure the manager is trying to take. The stated exception is a strategy built on an expected change in interest rate volatility rather than in the level of rates, where the embedded option is the point of the trade.",
-            "B": "A callable bond is short an embedded call, so its price gain is truncated as yields fall and its effective duration shortens just when the manager wants it to pay off. It is also the less liquid of the two. Callables are the right instrument when the view is on volatility, not on the level of rates.",
-            "C": "A putable bond is long an embedded put, which again makes it a volatility position rather than a rate level position, and the putable universe is narrower and less liquid still. It suits a specific view on rising yields or rising volatility, not a general divergent view on the level of rates."
+            "A": "Option-free bonds are the more liquid of the two, and liquidity is what decides the choice when the view being expressed is on the level of rates: 'most fixed-income managers will tend to favor option-free over callable bonds if taking a divergent rate level view due to the greater liquidity of option-free bonds.' An embedded option also makes the price response to a rate move non-linear, which blurs the very exposure the manager is trying to take. The stated exception is a strategy built on expected changes in interest rate volatility rather than in the level of rates, where the embedded option is the point of the trade.",
+            "B": "A callable bond is short an embedded call, so its price gain is truncated as yields fall and its effective duration shortens just when a long position wants it to pay off. It is also the less liquid of the two, which is the reason the reading gives for preferring option-free bonds here. Callables suit a view on volatility, not on the level of rates.",
+            "C": "A putable bond is long an embedded put, which again makes it a position on volatility rather than on the level of rates. The liquidity argument that favours option-free bonds over callables tells against putables as well, so this is a specific choice for a specific view, not the general preference."
           },
           "type": "mc",
           "primary_los": "yield_curve_strategies.c",

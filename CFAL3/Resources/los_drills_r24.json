@@ -1015,17 +1015,17 @@
         {
           "id": "r9_cs_los_f_q3",
           "number": 3,
-          "stem": "The reading identifies key limitations of VaR as a tool for quantifying tail risk. Which is least likely one of them?",
+          "stem": "Which of the following is least likely a limitation of value at risk (VaR) as a measure of tail risk?",
           "options": {
             "A": "VaR provides no useful information about portfolio risk.",
-            "B": "VaR tends to underestimate the frequency and severity of extreme adverse events.",
-            "C": "VaR fails to capture the downside correlation and liquidity risks associated with market stress scenarios."
+            "B": "VaR understates the frequency and severity of extreme adverse events.",
+            "C": "VaR misses the downside correlation and liquidity risks of market stress."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. VaR does provide useful info — it just has specific limitations. Per the reading: 'The simplicity and transparency of VaR can be misleading if it is used as a tool for quantifying tail risk for several reasons. First, VaR tends to underestimate the frequency and severity of extreme adverse events. It also fails to capture the downside correlation and liquidity risks associated with market stress scenarios. Finally, although VaR addresses minimum loss for a specific confidence level, it fails to quantify the average or expected loss under an extreme adverse market scenario.' CVaR addresses this last limitation.",
-            "B": "This is one of the limitations.",
-            "C": "This is one of the limitations."
+            "A": "VaR is informative within its own stated terms: it gives the minimum loss expected at a specified confidence level over a specified period, and it does so simply and transparently. The valid criticisms are narrower than this statement. VaR understates how often and how severely extreme losses occur; it ignores the downside correlation and liquidity breakdowns that arrive together in a stress episode; and, although it fixes a minimum loss at a confidence level, it is silent on the average loss once that level is breached, which is the gap conditional VaR was built to close. Because this option overreaches rather than describing a real shortcoming, it is the one least likely to be cited.",
+            "B": "This is a genuine limitation. VaR is normally estimated either from a normal distribution or from a historical window containing few crises, so the tails of the estimated distribution are thinner than the tails of actual returns. Extreme adverse events then occur more often, and prove larger, than the measure implies.",
+            "C": "This is a genuine limitation. A VaR built from normal-period correlations assumes diversification holds, but under market stress credit spreads widen together and bid-ask spreads widen with them. Positions that looked independent move as one, and they cannot be exited at the prices the model assumed."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.f",
@@ -1040,17 +1040,17 @@
         {
           "id": "r9_cs_los_f_q4",
           "number": 4,
-          "stem": "Conditional VaR (CVaR) is most likely:",
+          "stem": "Conditional value at risk (CVaR) is most likely the:",
           "options": {
-            "A": "Same as VaR.",
-            "B": "Expected loss over a specific time period conditional on that loss exceeding the VaR threshold.",
-            "C": "Conditional VaR (CVaR) is a maximum gain measure. That specification would be used as-is, with no forward-looking overlay."
+            "A": "same measure as value at risk.",
+            "B": "average loss given that the loss exceeds the value at risk threshold.",
+            "C": "maximum gain over a specified time period."
           },
           "correct": "B",
           "rationales": {
-            "A": "CVaR and VaR differ.",
-            "B": "Full statement: expected loss over a specific time period conditional on that loss exceeding the VaR threshold — computationally more complex, often measured using historical simulation or Monte Carlo techniques.\n\nCorrect. Per the reading, 'Conditional value at risk (CVaR), or expected loss, measures the average loss over a specific time period conditional on that loss exceeding the VaR threshold. While computationally more complex and beyond the scope of this lesson, CVaR is often measured using historical simulation or Monte Carlo techniques.' CVaR addresses VaR's inability to quantify expected loss beyond the threshold.",
-            "C": "CVaR is about losses."
+            "A": "This confuses the two measures. VaR is the minimum loss expected at a given confidence level over a given period; CVaR is the average of the losses that exceed it. For the same portfolio and confidence level, CVaR is at least as large as VaR, and strictly larger whenever the tail carries any mass, so the two cannot be the same quantity.",
+            "B": "CVaR, also called expected loss, measures the average loss over a specified time period conditional on that loss exceeding the VaR threshold. VaR answers how little is lost in the worst cases at a chosen confidence level; CVaR answers how much is lost on average once the portfolio is in them. That is precisely the VaR limitation it addresses, since VaR quantifies a minimum loss at a confidence level but says nothing about the expected magnitude beyond it. CVaR is computationally more demanding and is usually estimated by historical simulation or Monte Carlo techniques rather than in closed form.",
+            "C": "CVaR is a loss measure, not a gain measure. The conditioning in its name refers to the loss already having breached the VaR threshold, so everything being averaged lies in the adverse tail of the distribution."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.f",
@@ -1065,17 +1065,17 @@
         {
           "id": "r9_cs_los_f_q5",
           "number": 5,
-          "stem": "For a manager considering increasing an overweight allocation to BBB health care, the most appropriate VaR measure is most likely:",
+          "stem": "A manager is deciding whether to add to an existing overweight in BBB rated health care credits. The most appropriate measure of that decision's effect on portfolio risk is:",
           "options": {
-            "A": "CVaR only.",
-            "B": "Relative VaR only.",
-            "C": "Incremental VaR (measures the impact of a specific portfolio position change on VaR)."
+            "A": "conditional value at risk.",
+            "B": "relative value at risk.",
+            "C": "incremental value at risk."
           },
           "correct": "C",
           "rationales": {
-            "A": "CVaR is for tail loss magnitude, not specific position impact.",
-            "B": "Relative VaR is for benchmark-relative analysis.",
-            "C": "Correct. Per Example 21: 'Incremental VaR measures the impact of a specific portfolio position change on VaR, while relative VaR in [A] evaluates all active portfolio positions versus the benchmark index and could be important for an active fixed-income mandate that aims to beat an index once the portfolio change has been made. CVaR in [C] measures a portfolio's average loss over a specific time period conditional on that loss exceeding the VaR threshold.' For a specific position change decision, incremental VaR is best."
+            "A": "Conditional VaR measures the average loss once the VaR threshold is breached. It describes the magnitude of tail loss for the portfolio as a whole and is the right tool for asking how bad a stress episode gets, but it attributes nothing to the single position the manager is considering sizing up.",
+            "B": "Relative VaR evaluates all of the active positions against the benchmark index. It matters for an active fixed-income mandate judged on beating that index, and it is the natural measure once the trade is in place, but it does not isolate the risk contributed by the one position being changed.",
+            "C": "Incremental VaR measures the effect of a specific change in a position on total portfolio VaR, which is exactly the question in front of a manager weighing an addition to an existing overweight. It prices the risk of the trade at the margin rather than the risk of the whole book, so it is the measure that speaks to the decision being made. The curriculum draws this contrast directly against relative VaR, which is benchmark-relative and portfolio-wide, and conditional VaR, which is about the size of tail loss."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.f",
@@ -1090,17 +1090,17 @@
         {
           "id": "r9_cs_los_f_q6",
           "number": 6,
-          "stem": "The three methods to assess portfolio tail risk (Exhibit 24) are most likely:",
+          "stem": "The three methods used to assess portfolio tail risk are most likely:",
           "options": {
-            "A": "The three methods to assess portfolio tail risk (Exhibit 24) are parametric method, delta-normal mapping, and factor decomposition.",
-            "B": "Historical simulation, stress testing, and incremental VaR.",
-            "C": "Parametric method, historical simulation, and Monte Carlo analysis."
+            "A": "parametric method, delta-normal mapping, and factor decomposition.",
+            "B": "historical simulation, stress testing, and incremental value at risk.",
+            "C": "parametric method, historical simulation, and Monte Carlo analysis."
           },
           "correct": "C",
           "rationales": {
-            "A": "Delta-normal mapping and factor decomposition are not among Exhibit 24's methods; the three are the parametric method, historical simulation, and Monte Carlo analysis.",
-            "B": "Stress testing and scenario analyses supplement the three methods, and incremental VaR measures position changes; Exhibit 24's three methods are the parametric method, historical simulation, and Monte Carlo analysis.",
-            "C": "Correct. Per Exhibit 24, three methods to assess portfolio tail risk are: (1) Parametric Method — uses expected value and standard deviation of risk factors assuming normal distribution; simple and transparent; not well suited for non-normal distributions or option-based portfolios. (2) Historical Simulation — prices existing portfolio using historical parameters and ranking results; actual results, accommodates options; highly dependent on historical period. (3) Monte Carlo Analysis — generates random outcomes using portfolio measures and sensitivities; accommodates options; highly dependent on model assumptions. Hypothetical scenario analyses often supplement these methods."
+            "A": "The parametric method belongs on the list, but the other two members do not. Delta-normal mapping and factor decomposition are ways of representing a portfolio's exposures so that they can be fed into a risk calculation; they are not alternative methods of estimating the loss distribution itself. The two that are missing are historical simulation and Monte Carlo analysis.",
+            "B": "Historical simulation belongs on the list, but the other two members do not. Stress testing and hypothetical scenario analysis supplement the three methods rather than being one of them, and incremental VaR answers a different question entirely, namely the effect of one position change on portfolio VaR.",
+            "C": "The three are the parametric method, historical simulation, and Monte Carlo analysis. The parametric method builds the loss distribution from the expected value and standard deviation of the risk factors under an assumption of normality: it is simple and transparent, but poorly suited to non-normal distributions or to option-based portfolios. Historical simulation reprices the existing portfolio using parameters actually realised over a past window and ranks the outcomes, so it accommodates options and captures real non-normality, but it depends heavily on which historical period is chosen. Monte Carlo analysis generates random outcomes from assumed portfolio measures and sensitivities, also accommodates options, and depends heavily on the model assumptions behind it. Hypothetical scenario analyses often supplement all three."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.f",
@@ -1125,17 +1125,17 @@
         {
           "id": "r9_cs_los_g_q1",
           "number": 1,
-          "stem": "The reading's CDS price at contract inception (Equation 14) is most likely approximated by:",
+          "stem": "A newly struck credit default swap carries a fixed coupon above the reference entity's current market credit spread. At inception, the contract's price per unit of notional is most likely:",
           "options": {
-            "A": "CDS Price = notional × spread.",
-            "B": "CDS Price ≈ 1 + ((Fixed Coupon − CDS Spread) × EffSpreadDur_CDS).",
-            "C": "CDS Price = 1 always."
+            "A": "the market spread itself, with no reference to par.",
+            "B": "par plus that difference scaled by effective spread duration.",
+            "C": "par, regardless of the size of that difference."
           },
           "correct": "B",
           "rationales": {
-            "A": "Not the reading's formula.",
-            "B": "Full statement: CDS Price ≈ 1 + ((Fixed Coupon − CDS Spread) × EffSpreadDur_CDS); if CDS Spread < Fixed Coupon, protection buyer *receives* upfront payment; if CDS Spread > Fixed Coupon, protection buyer *pays* upfront.\n\nCorrect. Per Equation 14: CDS Price ≈ 1 + ((Fixed Coupon − CDS Spread) × EffSpreadDur_CDS). Per Exhibit 26: If CDS Spread = Fixed Coupon → no upfront. If CDS Spread < Fixed Coupon → the contract trades at a premium (price above par) and the protection buyer receives ((Fixed Coupon − CDS Spread) × EffSpreadDur_CDS) upfront, in exchange for paying the above-market coupon. If CDS Spread > Fixed Coupon → the contract trades at a discount and the protection buyer pays ((CDS Spread − Fixed Coupon) × EffSpreadDur_CDS) upfront.",
-            "C": "Price varies with spread differential."
+            "A": "This prices the contract off the spread alone. The spread enters only through its difference from the fixed coupon, and the result is expressed relative to par rather than in place of it. A contract whose market spread happened to equal its fixed coupon would price at par under the correct relation, but would price at the spread under this one, which shows the error plainly.",
+            "B": "The CDS price at inception, per unit of notional, is approximately par plus the fixed coupon less the market CDS spread, multiplied by the effective spread duration of the contract. With the coupon above the market spread, the contract trades at a premium to par: the protection buyer is committing to pay an above-market coupon over the life of the contract and is compensated with an upfront receipt equal to that difference scaled by spread duration. Reverse the inequality and the price falls below par, with the protection buyer paying upfront instead. When coupon and spread are equal, there is no upfront payment in either direction.",
+            "C": "This mistakes the special case for the general rule. The price equals par only when the fixed coupon happens to equal the market spread. Because coupons are fixed by market convention while spreads move continuously, a gap between the two is the normal condition, and that gap scaled by effective spread duration is settled upfront."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1150,17 +1150,17 @@
         {
           "id": "r9_cs_los_g_q2",
           "number": 2,
-          "stem": "In Example 22 (5y IG CDS at 0.5% spread, EffSpreadDur_CDS 4.75, fixed coupon 1.00%), the protection buyer most likely:",
+          "stem": "A five-year investment-grade credit default swap has a market spread of 0.50%, a fixed coupon of 1.00%, and an effective spread duration of 4.75. At inception, the protection buyer most likely:",
           "options": {
-            "A": "Receives 2.375% upfront (= (1.00% − 0.50%) × 4.75) because CDS spread is below the standard IG coupon of 1.00%.",
-            "B": "The protection buyer receives 0.5% upfront, equal to the CDS spread itself.",
-            "C": "The protection buyer pays 2.375% upfront because the CDS spread exceeds the standard coupon."
+            "A": "receives 2.375% of notional upfront.",
+            "B": "receives 0.50% of notional upfront.",
+            "C": "pays 2.375% of notional upfront."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per Example 22: 'Because investment-grade CDS contracts have a fixed coupon of 1.00% p.a. versus the 0.50% p.a. CDS market spread, the investor buying protection should receive the difference from par upfront in exchange for paying an above-market coupon under the contract.' Upfront premium: 2.375% of CDS notional = (1.00% − 0.50%) × 4.75. Standard fixed coupons post-2008 are 1.00% for IG and 5.00% for HY.",
-            "B": "Incorrect. The upfront applies the spread-coupon gap times EffSpreadDur: (1.00% − 0.50%) × 4.75 = 2.375%.",
-            "C": "Incorrect. The buyer RECEIVES the upfront — the 0.50% spread is BELOW the 1.00% standard IG coupon."
+            "A": "The buyer of protection is obliged to pay the standardised fixed coupon of 1.00% per annum against a market spread of only 0.50%, so the contract is worth more than par to the seller and the buyer must be compensated at the outset. The upfront premium is the gap between coupon and spread scaled by effective spread duration: 0.50% times 4.75, which is 2.375% of the CDS notional, received by the buyer in exchange for paying the above-market running coupon. Standard fixed coupons since 2008 are 1.00% for investment grade and 5.00% for high yield, which is why a gap of this kind is routine rather than exceptional.",
+            "B": "This takes the market spread itself as the upfront payment. The spread matters only through its 0.50% gap to the fixed coupon, and that gap is an annual rate, so converting it into a present value requires scaling by the 4.75 effective spread duration. Doing so gives 2.375% rather than 0.50%.",
+            "C": "The magnitude is right but the direction is reversed. The protection buyer pays upfront only when the market spread exceeds the fixed coupon, because the buyer is then underpaying on the running coupon. Here the 0.50% spread sits below the 1.00% coupon, so it is the buyer who is compensated."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1175,17 +1175,17 @@
         {
           "id": "r9_cs_los_g_q3",
           "number": 3,
-          "stem": "CDS price changes for a given spread change are most likely quantified as (Equation 15):",
+          "stem": "A credit default swap's market credit spread widens. The contract's price most likely:",
           "options": {
-            "A": "Δ(CDS Price) ≈ −(Δ(CDS Spread) × EffSpreadDur_CDS).",
-            "B": "CDS price changes for a given spread change are Δ(CDS Price) = Δ(CDS Spread).",
-            "C": "Δ(CDS Price) = 0."
+            "A": "falls in proportion to effective spread duration.",
+            "B": "rises one for one with the spread change.",
+            "C": "remains unchanged."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per Equation 15: Δ(CDS Price) ≈ −(Δ(CDS Spread) × EffSpreadDur_CDS). A widening CDS spread reduces the CDS price. Active FI managers buy or sell CDS protection across issuers, maturities, and/or sectors to alter portfolio exposure.",
-            "B": "Missing duration and sign.",
-            "C": "CDS prices are highly sensitive to spread changes."
+            "A": "The change in CDS price per unit of notional is approximately the negative of the spread change multiplied by the contract's effective spread duration. Two things follow. The sign is negative, because a wider spread makes protection more valuable to own, so the buyer of protection gains and the quoted price of the contract falls. And the magnitude is levered by effective spread duration, so a multi-year contract moves by a multiple of the spread change rather than by the spread change itself. This is the relation active fixed-income managers rely on when they buy or sell protection across issuers, maturities, or sectors to shift portfolio credit exposure without trading cash bonds.",
+            "B": "This drops both the sign and the multiplier. The price moves opposite to the spread rather than with it, and the move is magnified by effective spread duration rather than being one for one. It is the same pair of errors as treating a bond's price change as equal to its yield change.",
+            "C": "A CDS price is highly sensitive to the spread, which is the only variable the contract prices. Insensitivity would make the instrument useless for expressing a credit view, which is its principal use in active fixed-income management."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1200,17 +1200,17 @@
         {
           "id": "r9_cs_los_g_q4",
           "number": 4,
-          "stem": "In Example 23, a European manager underweighting a BBB French media issuer (5y CDS at 110 bps, EffSpreadDur_CDS 4.595, €10M notional). If spreads widen 15 bps (to 125 bps), her position most likely:",
+          "stem": "A manager underweights a BBB rated French media issuer in the credit default swap market, using a five-year contract with an effective spread duration of 4.595 on a notional of €10 million. The issuer's spread widens from 110 bps to 125 bps. The position most likely:",
           "options": {
-            "A": "Loses €68,925.",
-            "B": "Gains €68,925 = −€10,000,000 × (−0.15% × 4.595).",
-            "C": "Gains €150,000."
+            "A": "loses €68,925.",
+            "B": "gains €68,925.",
+            "C": "gains €150,000."
           },
           "correct": "B",
           "rationales": {
-            "A": "Buying protection gains from spread widening.",
-            "B": "Correct. Per Example 23: 'The manager can underweight the issuer's credit by purchasing protection in the CDS market. This short risk position will realize a gain if the issuer's spreads widen. If the issuer's credit spreads widen from 110 bps to 125 bps, we can estimate the change in CDS contract value by multiplying (−Δ(CDS Spread) × EffSpreadDur_CDS) from Equation 15 by the CDS notional to get €68,925 (= −€10,000,000 × (−0.15% × 4.595)).'",
-            "C": "Formula applies duration multiplier."
+            "A": "The direction is reversed. Underweighting an issuer's credit in the CDS market means purchasing protection, which is a short risk position: the protection becomes more valuable as the issuer's spread widens, so the 15 bp widening produces a gain of this amount rather than a loss of it. Losing here would require having sold protection, which would have overweighted the issuer instead of underweighting it.",
+            "B": "Underweighting the issuer means buying protection, so this is a short risk position that profits when the issuer's spreads widen. The change in contract value is the negative of the spread change multiplied by effective spread duration, applied to the notional: the 15 bp widening is 0.15%, times 4.595 gives 0.68925% of €10 million, or €68,925. The sign comes out positive for the buyer because the spread moved against the issuer's credit while the position was short that credit.",
+            "C": "This omits the effective spread duration multiplier and misplaces a decimal along the way. The spread change is an annual rate and must be scaled by the 4.595 effective spread duration before being applied to the €10 million notional; 15 bps is 0.15%, so even an unscaled figure would come out far smaller than this. The correct result is €68,925."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1225,17 +1225,17 @@
         {
           "id": "r9_cs_los_g_q5",
           "number": 5,
-          "stem": "The reading identifies four CDS strategy types (Exhibit 27). These most likely include:",
+          "stem": "Of the four credit default swap strategies a manager can use to alter portfolio credit exposure, one is most likely:",
           "options": {
-            "A": "Only OTC forwards.",
-            "B": "Only interest rate swaps.",
-            "C": "Single-name CDS, Index-based CDS, Payer Option on CDS Index, Receiver Option on CDS Index."
+            "A": "an over-the-counter forward on the reference bond.",
+            "B": "an interest rate swap with the reference issuer.",
+            "C": "a receiver option on a credit default swap index."
           },
           "correct": "C",
           "rationales": {
-            "A": "OTC forwards different from CDS.",
-            "B": "IRS are separate from CDS.",
-            "C": "Correct. Per Exhibit 27, the four CDS strategies are: (1) Single-Name CDS — protection buyer pays premium in exchange for payment if credit event occurs; short (buyer) or long (seller) single-name credit spread. (2) Index-Based CDS — similar but on CDS index members. (3) Payer Option on CDS Index — right to buy protection at a future date; payoff Max(Credit Spread at expiration − Strike, 0) − Option Premium; short exposure. (4) Receiver Option on CDS Index — right to sell protection at a future date; payoff Max(Strike − Spread at expiration, 0) − Premium; long exposure. Markit CDX North American Investment Grade index consists of 125 equally weighted CDS contracts."
+            "A": "A forward on the reference bond is a different instrument. It transfers price risk on one specific security rather than the issuer's default and spread risk, and over-the-counter forwards are not among the four CDS strategies, each of which prices credit protection directly.",
+            "B": "An interest rate swap exchanges fixed for floating interest and alters duration exposure, not credit exposure. It sits alongside the CDS toolkit within active fixed-income management rather than inside it, and none of the four CDS strategies is a rate swap.",
+            "C": "The four strategies are single-name CDS, index-based CDS, payer options on a CDS index, and receiver options on a CDS index. A receiver option conveys the right to sell protection at a future date, with a payoff of the strike less the spread at expiration, floored at zero, net of the option premium, making it a long credit risk position taken for a premium. Its mirror, the payer option, conveys the right to buy protection and is a short risk position. A single-name contract pays the protection buyer if a credit event befalls one issuer, in exchange for a premium, and the index version does the same across the members of an index, such as the Markit CDX North American Investment Grade index of 125 equally weighted contracts."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1250,17 +1250,17 @@
         {
           "id": "r9_cs_los_g_q6",
           "number": 6,
-          "stem": "In Example 24 long-short strategy (buy French protection at 110 bps EffSpreadDur 4.697, sell German protection at 130 bps EffSpreadDur 4.669, €10M each), if French spread widens 10 bps and German spread narrows 25 bps, total gain most likely:",
+          "stem": "A manager buys five-year protection on a French issuer at 110 bps with an effective spread duration of 4.697, and sells five-year protection on a German issuer at 130 bps with an effective spread duration of 4.669, each on €10 million of notional. The French spread then widens 10 bps and the German spread narrows 25 bps. The combined result is most likely a:",
           "options": {
-            "A": "€163,695 = short risk gain €46,970 (French widens) + long risk gain €116,725 (German narrows).",
-            "B": "Loss of €70,000.",
-            "C": "€46,970 only."
+            "A": "gain of €163,695.",
+            "B": "loss of €70,000.",
+            "C": "gain of €46,970."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per Example 24: 'Short risk (French issuer): €46,970 = −€10,000,000 × (−0.10% × 4.697). Long risk (German issuer): €116,725 = €10,000,000 × (−(−0.25%) × 4.669). The total gain on the long-short strategy is €163,695 (= €46,970 + €116,725).' The manager purchases protection on the French issuer (short risk) and simultaneously sells protection on the German issuer (long risk).",
-            "B": "Both trades are profitable in this scenario.",
-            "C": "Missing the long-risk German gain."
+            "A": "Each leg is valued as the negative of its spread change multiplied by its effective spread duration, applied to notional, signed by the direction of the position. The purchased French protection is a short risk position, so the 10 bp widening gives 0.10% times 4.697 on €10 million, a gain of €46,970. The sold German protection is a long risk position, so the 25 bp narrowing gives 0.25% times 4.669 on €10 million, a gain of €116,725. Both legs profit because the manager was positioned for exactly this relative move, long the German credit and short the French one, and the total is €163,695.",
+            "B": "Both legs profit in this scenario, so there is no net loss to be had. A loss would require the opposite move on at least one leg: the purchased French protection loses if that spread narrows, and the sold German protection loses if that spread widens. Summing two positive leg values cannot produce a negative total.",
+            "C": "This counts only the short risk leg. The €46,970 gain on the purchased French protection is correctly computed, but the sold German protection is a second, independent position, and its 25 bp narrowing earns €116,725 as a long risk position. A long-short credit trade is sized and judged on both legs together, and the leg omitted here is the larger of the two."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",

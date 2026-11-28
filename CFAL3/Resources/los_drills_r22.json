@@ -72,17 +72,17 @@
         {
           "id": "r18_ldi_los_a_q3",
           "number": 3,
-          "stem": "Coupon bond immunization via Macaulay duration matching most likely:",
+          "stem": "The point in time at which a coupon-bearing bond's price effect and coupon reinvestment effect offset each other is most likely the bond's:",
           "options": {
-            "A": "At the bond's maturity date, price effect and coupon reinvestment effect cancel each other out.",
-            "B": "At the modified duration point in time, price effect and coupon reinvestment effect cancel each other out.",
-            "C": "At the Macaulay duration point in time, price effect and coupon reinvestment effect cancel each other out."
+            "A": "Maturity.",
+            "B": "Modified duration.",
+            "C": "Macaulay duration."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. At maturity there is no remaining price effect to offset — the price has been pulled to par — while the reinvestment effect is fully realized; the two effects offset earlier, at the Macaulay duration point, not at maturity.",
-            "B": "Incorrect. The offset occurs at the Macaulay duration, not the modified duration; modified duration (Macaulay duration divided by one plus the periodic yield) measures price sensitivity and is shorter than the point at which the effects cancel.",
-            "C": "Full statement: at the Macaulay duration point in time, price effect and coupon reinvestment effect cancel each other out; therefore investor having investment horizon equal to bond's Macaulay duration is effectively protected (immunized) from interest rate risk (price and coupon reinvestment effects offset for either higher or lower rates); rising rates → bond price falls (measured by money duration) but future value of reinvested coupons goes up.\n\nCorrect. Per the reading: 'Assume that the bond is currently priced at par value. Then, an instantaneous, one-time, upward (parallel) shift occurs in the yield curve. The bond's value falls. That drop in value is estimated by the money duration of the bond. Recall that the money duration is the bond's modified duration statistic multiplied by the price. Subsequently, the bond price will be \"pulled to par\" as the maturity date nears... But another factor is at work. Assuming interest rates remain higher, the future value of reinvested coupon payments goes up... The key detail to note in Exhibit 1 is that at some point in time, the two effects — the price effect and the coupon reinvestment effect — cancel each other out. The remarkable result is that this point in time turns out to be the bond's Macaulay duration (for a zero-coupon bond, its Macaulay duration is its maturity). Therefore, an investor having an investment horizon equal to the bond's Macaulay duration is effectively protected, or immunized, from interest rate risk in that price, and coupon reinvestment effects offset for either higher or lower rates.'"
+            "A": "At maturity the price effect has already run its course, the price having been pulled to par, while the reinvestment effect is fully realized, so nothing remains to offset. The two effects cancel earlier, at the Macaulay duration. Only for a zero-coupon bond, whose Macaulay duration equals its maturity, do the two dates coincide.",
+            "B": "Modified duration equals Macaulay duration divided by one plus the periodic yield, so it is always shorter than the Macaulay duration. Modified duration measures the bond's price sensitivity to a yield change; it is not the horizon at which the price and coupon reinvestment effects offset.",
+            "C": "Take a bond priced at par and an instantaneous upward parallel shift in the curve. The bond's value falls, by roughly its money duration, which is modified duration multiplied by price, and the price is then pulled to par as the maturity date nears. Working the other way, if rates stay higher the future value of the reinvested coupons rises. At one point in time the price effect and the coupon reinvestment effect exactly cancel, and that point is the bond's Macaulay duration; for a zero-coupon bond, its maturity. An investor whose investment horizon equals the bond's Macaulay duration is therefore immunized against interest rate risk, the two effects offsetting for either higher or lower rates."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.a",
@@ -97,17 +97,17 @@
         {
           "id": "r18_ldi_los_a_q4",
           "number": 4,
-          "stem": "Money duration vs modified duration most likely:",
+          "stem": "A bond's money duration is most likely:",
           "options": {
-            "A": "Money duration = modified duration ÷ price.",
-            "B": "Money duration = Macaulay duration × price.",
-            "C": "Money duration = modified duration × price."
+            "A": "Modified duration divided by its price.",
+            "B": "Macaulay duration multiplied by its price.",
+            "C": "Modified duration multiplied by its price."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect; it inverts the relationship — money (dollar) duration MULTIPLIES modified duration by price rather than dividing.",
-            "B": "Incorrect; it substitutes Macaulay duration for modified duration, whereas money duration uses the MODIFIED duration statistic.",
-            "C": "Full statement: money duration = modified duration × price; drop in bond value from rate shift is estimated by money duration; money duration also known as 'dollar duration' — modified duration multiplied by market value; basis point value (BPV) is money duration multiplied by 1 bp (or 0.0001); closely related risk measure is present value of a basis point (PVBP), also called PV01 in North America (DV01).\n\nCorrect. Per the reading: 'That drop in value is estimated by the money duration of the bond. Recall that the money duration is the bond's modified duration statistic multiplied by the price.' Also: 'Money duration, or \"dollar duration,\" is the portfolio modified duration multiplied by the market value... To keep the numbers manageable, we use the basis point value (BPV) measure for money duration. This measure is the money duration multiplied by 1 bp. The BPV is EUR117,824 (= EUR1,178,237,935 × 0.0001)... A closely related risk measure is the present value of a basis point (PVBP), also called the PV01 (present value of an \"01,\" meaning 1 bp) and, in North America, the DV01 (dollar value of an \"01\").'"
+            "A": "Money duration multiplies modified duration by price; dividing inverts the relationship. It would also make the measure fall as the bond's market value rises, the opposite of what a currency measure of interest rate risk does.",
+            "B": "Money duration is built on the modified duration statistic, not on Macaulay duration. Modified duration is the measure of price sensitivity to a yield change, so multiplying it by price converts a percentage sensitivity into a currency amount; Macaulay duration multiplied by price has no such interpretation.",
+            "C": "Money duration, also called dollar duration, is the modified duration multiplied by the price, or for a portfolio the modified duration multiplied by the market value, and it estimates in currency terms the drop in value from a rate shift. The basis point value is the money duration multiplied by 1 bp, that is 0.0001: on a market value of EUR 1,178,237,935 the BPV is EUR 117,824. The closely related measure is the present value of a basis point, also called the PV01 and, in North America, the DV01."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.a",
@@ -122,17 +122,17 @@
         {
           "id": "r18_ldi_los_a_q5",
           "number": 5,
-          "stem": "A portfolio of coupon-bearing bonds is assembled to immunize a single EUR 250 million liability due in six years. The essential property the portfolio must exhibit most likely is:",
+          "stem": "A portfolio of coupon-bearing bonds is assembled to immunize a single EUR 250 million liability due in six years. The portfolio statistic that must be set equal to the six-year horizon is most likely:",
           "options": {
-            "A": "A portfolio Macaulay duration matched to the 6-year investment horizon.",
-            "B": "A weighted average maturity of the component bonds equal to the 6-year horizon.",
-            "C": "A portfolio modified duration matched to the 6-year investment horizon."
+            "A": "Macaulay duration.",
+            "B": "Weighted average maturity.",
+            "C": "Modified duration."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Immunizing a single liability with coupon bonds requires matching the portfolio's Macaulay duration to the horizon date (with market value at least equal to the liability's present value and dispersion/convexity minimized). At the Macaulay duration point the price and coupon reinvestment effects offset, locking in the cash flow yield. In the reading's Exhibit 3 example, the EUR 250M liability due 15 Feb 2027 (6-year horizon from 15 Feb 2021) is immunized with a three-bond portfolio (market value EUR 200,052,250, cash flow yield 3.7608%) whose Macaulay duration is matched to the 6-year horizon.",
-            "B": "Incorrect. Matching average maturity does not align the timing of the portfolio's cash flows with the horizon; it is the Macaulay duration — not maturity — that must be matched to the 6-year investment horizon.",
-            "C": "Incorrect. It is the Macaulay duration, not the modified duration, that is set equal to the horizon; modified duration equals Macaulay duration divided by one plus the periodic yield, so matching modified duration to 6 years would leave the Macaulay duration above target."
+            "A": "Immunizing a single liability with coupon-bearing bonds requires matching the portfolio's Macaulay duration to the horizon date, with market value at least equal to the present value of the liability and the dispersion of cash flows, hence convexity, kept low. At the Macaulay duration point the price and coupon reinvestment effects offset, which locks in the cash flow yield. In the curriculum's worked example, a EUR 250 million obligation six years out is immunized with a three-bond portfolio of market value EUR 200,052,250 and cash flow yield 3.7608%, whose Macaulay duration is set to the six-year horizon.",
+            "B": "Matching the weighted average maturity of the holdings does not align the timing of the portfolio's cash flows with the horizon: maturity ignores the size and timing of the coupons, and two portfolios with the same average maturity can have very different durations. It is the Macaulay duration, not maturity, that must equal the six-year horizon.",
+            "C": "Modified duration equals Macaulay duration divided by one plus the periodic cash flow yield, so it is always the smaller of the two. Setting modified duration to six years leaves the Macaulay duration longer than six years, so the price and coupon reinvestment effects would offset only after the obligation came due and the liability would not be immunized."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.a",
@@ -717,17 +717,17 @@
         {
           "id": "r18_ldi_los_c_q6",
           "number": 6,
-          "stem": "Strategic hedging most likely:",
+          "stem": "Strategic hedging in a liability-driven mandate is best described as:",
           "options": {
-            "A": "Maintaining a fixed hedging ratio of 100% regardless of the interest rate outlook.",
-            "B": "Active management of the hedging ratio.",
-            "C": "Hedging only the plan's strategic asset allocation while leaving tactical positions unhedged."
+            "A": "maintaining a full hedge regardless of the rate outlook.",
+            "B": "actively managing the hedging ratio within a permitted range.",
+            "C": "hedging the strategic asset allocation and leaving tactical positions unhedged."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect; a static full hedge is the opposite of strategic hedging, which actively varies the ratio within a permitted range based on the rate view.",
-            "B": "Full statement: active management of the hedging ratio; plan sponsor allows manager flexibility in selecting hedging ratio (e.g., mandate to stay within range of 25% to 75%); when manager anticipates lower market rates and gains on receive-fixed swaps, prefers to be at top of allowable range; if market swap rates expected to go up, could reduce hedging ratio to lower end; performance measured against strategy of maintaining preset hedging ratio (e.g., 50%).\n\nCorrect. Per the reading: 'One possibility is that the plan sponsor allows the manager some flexibility (called \"strategic hedging\") in selecting the hedging ratio. For example, the mandate could be to stay within a range of 25% to 75%. When the manager anticipates lower market rates and gains on receive-fixed interest rate swaps, the manager prefers to be at the top of an allowable range. On the other hand, if market (swap) rates are expected to go up, the manager could reduce the hedging ratio to the lower end of the range. The performance of the strategic hedging decisions can be measured against a strategy of maintaining a preset hedging ratio, for instance, 50%.'",
-            "C": "Incorrect; it conflates strategic hedging with strategic asset allocation — strategic hedging means actively managing the hedging ratio itself."
+            "A": "A full hedge held whatever the manager thinks rates will do is a static immunization, which is the opposite of strategic hedging. Strategic hedging exists so that the ratio can move with the rate view inside an agreed band; a preset, unchanging ratio is in fact the benchmark against which the strategic decisions are judged.",
+            "B": "Strategic hedging is the flexibility a plan sponsor grants the manager in selecting the hedging ratio, typically inside a mandated band such as 25% to 75%. When the manager anticipates lower market rates, and therefore gains on receive-fixed interest rate swaps, the preferred position is the top of the allowable range; if market swap rates are expected to rise, the manager reduces the ratio toward the lower end. Performance is measured against the alternative of maintaining a preset ratio, 50% for instance, so the manager is judged on the value added by varying the ratio rather than on the hedge itself.",
+            "C": "This confuses strategic hedging with strategic asset allocation. The term refers to active management of the hedging ratio itself, not to hedging one slice of the asset allocation while leaving another slice uncovered."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.c",
@@ -767,17 +767,17 @@
         {
           "id": "r18_ldi_los_c_q8",
           "number": 8,
-          "stem": "Choosing among receive-fixed swap, receiver swaption, and swaption collar most likely:",
+          "stem": "A pension plan can hedge its duration gap with a receive-fixed interest rate swap, a purchased receiver swaption, or a swaption collar. The choice among the three most likely:",
           "options": {
-            "A": "Depends in part on pension fund manager's view on future interest rates.",
-            "B": "Depends solely on the relative transaction costs of the three instruments.",
-            "C": "Depends only on the size of the plan's funding surplus."
+            "A": "depends in part on the manager's view on future interest rates.",
+            "B": "depends solely on the relative transaction costs of the three instruments.",
+            "C": "depends only on the size of the plan's funding surplus."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: depends in part on pension fund manager's view on future interest rates; if rates expected to be low, receive-fixed swap typically preferred derivative; if rates expected to go up, receiver swaption can become attractive; if rates projected to reach certain threshold that depends on option costs and strike rates, swaption collar can become favored choice.\n\nCorrect. Per the reading Summary: 'The choice among hedging with the receive-fixed swap, the purchased receiver swaption, and the swaption collar depends in part on the pension fund manager's view on future interest rates. If rates are expected to be low, the receive-fixed swap typically is the preferred derivative. If rates are expected to go up, the receiver swaption can become attractive. And if rates are projected to reach a certain threshold that depends on the option costs and the strike rates, the swaption collar can become the favored choice.'",
-            "B": "Incorrect; the choice hinges primarily on the manager's view of future rates, not on transaction costs alone.",
-            "C": "Incorrect; the surplus governs contingent immunization capacity, whereas the instrument choice turns on the interest rate outlook."
+            "A": "All three instruments can close the same duration gap, so what separates them is the rate view. If rates are expected to be low, the receive-fixed swap is typically the preferred derivative, since it delivers the hedge without an option premium. If rates are expected to go up, the purchased receiver swaption can become attractive. And if rates are projected to reach a certain threshold, one that depends on the option costs and the strike rates, the swaption collar can become the favored choice. The rate view is therefore what the choice depends on, in part.",
+            "B": "Costs do enter the comparison, and the option costs and strike rates are precisely what set the threshold at which the collar becomes the favored instrument. But the choice does not depend on them solely, because whether that threshold is reached depends on where rates are expected to go. Rank the instruments by cost alone and the swap wins every time, which is not the conclusion the reading draws.",
+            "C": "The funding surplus governs how much risk the plan can afford to run, and so its capacity for contingent immunization and the hedging ratio the sponsor will tolerate. The choice among the three hedging instruments does not depend only on it; that choice turns on the interest rate outlook."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.c",

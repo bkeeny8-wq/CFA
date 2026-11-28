@@ -1380,17 +1380,17 @@
         {
           "id": "r15_index_los_e_q3",
           "number": 3,
-          "stem": "The number of constituents effect on tracking error most likely is:",
+          "stem": "A fund tracking an index with a large number of constituents, relative to one tracking an index with fewer, most likely reports tracking error that is:",
           "options": {
-            "A": "The number of index constituents has no effect on tracking error.",
-            "B": "Indexes with fewer constituents produce higher tracking error than broad indexes. The relationship runs the other way — MANY constituents (with illiquid tails) make faithful tracking harder and raise TE.",
-            "C": "An index with a large number of constituents tends to create higher tracking error than one with fewer constituents — because large numbers may prevent full replication."
+            "A": "the same.",
+            "B": "lower.",
+            "C": "higher."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Constituent count is a systematic driver of tracking difficulty.",
-            "B": "Incorrect. The relationship runs the other way — MANY constituents (with illiquid tails) make faithful tracking harder and raise TE.",
-            "C": "Full statement: an index with a large number of constituents tends to create higher tracking error than one with fewer constituents — because large numbers may prevent full replication; sampled portfolios typically report greater tracking error than fully replicated.\n\nCorrect. Per the reading: 'An index that contains a large number of constituents will tend to create higher tracking error than those with fewer constituents. This is because a large number of constituents may prevent the manager from fully replicating the index... Sampled portfolios typically report greater tracking error than those that are fully replicated.'"
+            "A": "Constituent count is a systematic driver of tracking difficulty, not a neutral feature of an index. A broad index carries a tail of small, thinly traded names that cannot be held at index weight without excessive cost, so the count does change the deviation the fund reports.",
+            "B": "This reverses the relationship. Fewer constituents are easier to hold in full; it is the many-name index, with its illiquid tail, that prevents full replication and forces the manager to sample.",
+            "C": "A large number of constituents may prevent the manager from fully replicating the index, so the portfolio is sampled rather than replicated, and sampled portfolios typically report greater tracking error than fully replicated ones. The unheld names move independently of the fund, and that difference is exactly what tracking error measures."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1405,17 +1405,17 @@
         {
           "id": "r15_index_los_e_q4",
           "number": 4,
-          "stem": "The primary causes of tracking error most likely include:",
+          "stem": "A primary cause of tracking error in an indexed equity fund is most likely:",
           "options": {
-            "A": "Benchmark index turnover, which affects the index but not the fund. That specification would be used as-is, with no forward-looking overlay.",
-            "B": "Securities-lending income, which always raises tracking error.",
-            "C": "Fees charged (always negative, drive down excess return)."
+            "A": "benchmark turnover, because the index changes constituents and the fund does not.",
+            "B": "securities lending, because lending income raises the deviation.",
+            "C": "fees, because they make excess return more negative."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Index constituent changes affect the fund as well — the manager must trade to match them. The primary causes are fees, number of securities held versus the benchmark, intra-day trading prices versus closing prices, commissions, and cash holdings.",
-            "B": "Incorrect. Securities-lending income offsets management costs and can reduce negative excess return; it is not among the primary causes of tracking error.",
-            "C": "Full statement: (1) fees charged (always negative, drive down excess return); (2) number of securities held vs benchmark (sampled portfolios have higher TE); (3) intra-day trading price differences from close prices; (4) commission costs; (5) cash holdings (equity indexes don't have cash allocation).\n\nCorrect. Per the reading: 'Tracking error in an indexed equity fund can arise for several reasons. A major reason involves the fees charged... higher fees will contribute to lower excess returns and higher tracking error. A second issue to consider is the number of securities held by the portfolio versus the benchmark index... Sampled portfolios typically report greater tracking error than those that are fully replicated. The intra-day trading of the constituent stocks of an indexed portfolio also presents an important issue... The price levels used to report index returns are struck at the close of the trading day, so any securities that are bought or sold at a different price than that of the index will contribute to portfolio tracking error... A secondary component of trading costs that contributes to tracking error is the trading commission paid to brokers... Another issue to consider is the cash holding of the portfolio. Equity indexes do not have a cash allocation, so any cash balance creates tracking error.'"
+            "A": "Index constituent changes reach the fund as well: when the index reconstitutes, the manager has to trade to match it, and that trading is itself one of the costs that creates deviation. The primary causes are fees, the number of securities held versus the benchmark, intra-day execution prices versus closing prices, commissions, and cash holdings.",
+            "B": "Securities-lending income runs the other way. It offsets management costs and can make a fund's negative excess return smaller, so it is not among the primary causes of tracking error.",
+            "C": "Fees are charged every period and are always negative to the investor, so they drive excess return down and feed directly into tracking error. They sit alongside four other primary causes: the number of securities held versus the benchmark, where sampled portfolios deviate more than replicated ones; execution at intra-day prices when index returns are struck at the close; broker commissions; and cash balances, which an equity index does not have at all."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1430,17 +1430,17 @@
         {
           "id": "r15_index_los_e_q5",
           "number": 5,
-          "stem": "Cash drag most likely refers to:",
+          "stem": "Cash drag most likely refers to the:",
           "options": {
-            "A": "Tracking error caused by temporarily uninvested cash — cash can be accumulated from dividends received, sale proceeds, investor contributions.",
-            "B": "Cash drag always increases fund returns because cash is riskless.",
-            "C": "Cash drag refers to the excess return an index fund earns on its cash reserves."
+            "A": "tracking error caused by temporarily uninvested cash.",
+            "B": "gain in fund return produced by holding riskless cash.",
+            "C": "excess return an index fund earns on its cash reserves."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: tracking error caused by temporarily uninvested cash — cash can be accumulated from dividends received, sale proceeds, investor contributions; effect on portfolio value is NEGATIVE when market is rising and POSITIVE when it is falling.\n\nCorrect. Per the reading: 'Equity indexes do not have a cash allocation, so any cash balance creates tracking error for the index fund manager. Cash can be accumulated in the portfolio from a variety of sources, such as dividends received, sale proceeds, investor contributions, and other sources of income. Cash flows from investors and from the constituent companies may not be invested immediately, and investing them often entails a commission cost. Both may affect tracking error. The tracking error caused by temporarily uninvested cash is known cash drag. The effect of cash drag on portfolio value is negative when the market is rising and positive when it is falling.'",
-            "B": "Incorrect. In rising markets uninvested cash lags the index — the classic drag; direction aside, the deviation itself is the problem.",
-            "C": "Incorrect. The term names the TRACKING ERROR caused by uninvested cash, not a return bonus."
+            "A": "Cash accumulates from dividends received, sale proceeds, investor contributions and other income, and it is rarely invested the moment it arrives, since investing it carries a commission cost. An equity index holds no cash, so any balance makes the fund's return differ from the index's, and the deviation that temporarily idle cash creates is cash drag. Its effect on portfolio value is negative when the market is rising and positive when it is falling; either way it is deviation, which is why managers minimize cash and equitize what is left.",
+            "B": "This treats cash as a return enhancer. In a rising market uninvested cash lags the index, and in any market the term names the deviation itself rather than a gain.",
+            "C": "This inverts the term. Cash drag is the tracking error that uninvested cash creates, not a return the fund earns on reserves."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1455,17 +1455,17 @@
         {
           "id": "r15_index_los_e_q6",
           "number": 6,
-          "stem": "Trading at market-on-close most likely helps because:",
+          "stem": "Transacting at the market-on-close price most likely affects an indexed portfolio's tracking error by:",
           "options": {
-            "A": "Executing at the market close has no effect on a fund's tracking error.",
-            "B": "Market-on-close execution worsens tracking because closing auctions are volatile. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "The price levels used to report index returns are struck at close of trading day — securities bought or sold at different prices from those of the index create tracking error."
+            "A": "leaving it unchanged, because execution timing does not affect deviation.",
+            "B": "raising it, because the closing auction is volatile.",
+            "C": "lowering it, because index returns are struck at closing prices."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Index returns are struck at closing prices; matching that print directly reduces deviation.",
-            "B": "Incorrect. Whatever auction volatility exists, transacting at the same prices the index uses aligns fund and index returns.",
-            "C": "Full statement: the price levels used to report index returns are struck at close of trading day — securities bought or sold at different prices from those of the index create tracking error; index fund managers minimize this by transacting at market-on-close price or as near to closing as feasible.\n\nCorrect. Per the reading: 'The intra-day trading of the constituent stocks of an indexed portfolio also presents an important issue to consider when attributing tracking error. The effect of intra-day trading can be positive or negative for a portfolio's returns compared to its benchmark index. The price levels used to report index returns are struck at the close of the trading day, so any securities that are bought or sold at a different price than that of the index will contribute to portfolio tracking error. Index fund managers can minimize this type of tracking error by transacting at the market-on-close price or as near to the closing time as feasible.'"
+            "A": "Execution timing is a documented source of deviation. Index returns are computed from closing prices, so a fund that buys or sells intra-day at a price other than the one the index uses records a difference, positive or negative; matching the closing print removes that difference.",
+            "B": "Auction volatility is beside the point. Whatever the price does at the close, it is the price the index itself uses, so transacting there aligns fund and index returns rather than widening the gap.",
+            "C": "The price levels used to report index returns are struck at the close of the trading day. Any security bought or sold at a different price than the index's contributes to tracking error, and the effect of intra-day trading can run either way, so index fund managers minimize this source by transacting at the market-on-close price or as near to the close as is feasible."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1480,17 +1480,17 @@
         {
           "id": "r15_index_los_e_q7",
           "number": 7,
-          "stem": "Equitization using derivatives most likely addresses:",
+          "stem": "An index fund manager who equitizes the portfolio's uninvested cash with futures or ETFs most likely:",
           "options": {
-            "A": "Cash drag — Hill and Cheong (1996) discuss how to equitize a portfolio that would otherwise suffer from cash drag.",
-            "B": "Commission costs on constituent trades.",
-            "C": "Worsens tracking."
+            "A": "reduces cash drag.",
+            "B": "reduces commission costs.",
+            "C": "increases tracking error."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: cash drag — Hill and Cheong (1996) discuss how to equitize a portfolio that would otherwise suffer from cash drag; one method uses futures contracts (widely used); ETFs also used; portfolio managers establish FCM relationship to offset cash positions with futures contract representing replicated index and calculate accrued dividends to hedge dividend drag.\n\nCorrect. Per the reading: 'Hill and Cheong (1996) discuss how to equitize a portfolio that would otherwise suffer from cash drag. One method is to use futures contracts. ETFs have been used widely for this purpose. Some portfolio managers establish a futures commission merchant relationship to offset their cash positions with a futures contract that represents the replicated index. When a manager does this, she will calculate the accrued dividends as well to hedge the dividend drag, which is cash drag attributable to accrued cash dividends paid to shareholders.'",
-            "B": "Incorrect. Equitization addresses cash drag — the tracking error created by uninvested cash — using futures or ETFs; it does not address commission costs.",
-            "C": "Solves cash drag."
+            "A": "Equitization converts an idle cash balance into index exposure, which is precisely what cash drag costs the fund. Futures are the common tool and ETFs are widely used for the same purpose; a manager may establish a futures commission merchant relationship to offset cash positions with a contract on the replicated index, and will accrue the expected dividends as well, to hedge the dividend drag that accrued cash dividends paid to shareholders create. Hill and Cheong (1996) set out the approach.",
+            "B": "Commissions are a separate cause of tracking error, paid to brokers on trades in the constituent securities. Equitizing the cash balance does not reduce them; it addresses the deviation the uninvested cash itself creates.",
+            "C": "This has the sign backwards. The cash balance is the source of deviation, because an equity index holds no cash, so taking index exposure against that balance moves the fund toward the index rather than away from it."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1505,17 +1505,17 @@
         {
           "id": "r15_index_los_e_q8",
           "number": 8,
-          "stem": "Perold and Salomon (1991) most likely find that:",
+          "stem": "Compared with the trading costs of active managers whose counterparties suspect them of an information advantage, the trading costs of index-based managers are most likely:",
           "options": {
-            "A": "Trading cost for index-based portfolio managers is likely to be lower than trading cost for active managers who are suspected by their counterparties to possess an information advantage.",
-            "B": "Their research finds no cost difference between index and active trading.",
-            "C": "Perold and Salomon find active managers pay lower trading costs than index managers."
+            "A": "lower.",
+            "B": "the same.",
+            "C": "higher."
           },
           "correct": "A",
           "rationales": {
-            "A": "Correct. Per the reading: 'A secondary component of trading costs that contributes to tracking error is the trading commission paid to brokers. Commission costs make excess returns more negative and also affect tracking error. According to Perold and Salomon (1991), the trading cost for index-based portfolio managers is likely to be lower than the trading cost for active managers who are suspected by their counterparties to possess an information advantage.'",
-            "B": "Incorrect. A difference exists: index managers' uninformed flow trades cheaper.",
-            "C": "Incorrect. The finding runs the other way — counterparties fearing informed trading charge active managers more."
+            "A": "An index-based manager trades to track the benchmark, not on private information, so counterparties do not have to price in the risk of being on the wrong side of an informed trade and the index manager's order executes more cheaply. This is the finding in Perold and Salomon (1991). Commissions still make excess return more negative and still contribute to tracking error; the point is only that the index manager pays less for the same liquidity.",
+            "B": "This denies a difference the research finds. The suspicion of an information advantage is itself priced into what a counterparty charges, so uninformed index flow and suspected-informed active flow do not trade at the same cost.",
+            "C": "This reverses the finding. It is the active manager suspected of trading on information who is charged more, because the counterparty demands compensation for adverse selection."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1530,17 +1530,17 @@
         {
           "id": "r15_index_los_e_q9",
           "number": 9,
-          "stem": "Controlling tracking error most likely involves trade-offs. Portfolio managers most likely:",
+          "stem": "To control tracking error, an index-based portfolio manager most likely:",
           "options": {
-            "A": "Target a portfolio beta slightly above 1.0 to offset fee drag.",
-            "B": "Minimize cash held (creates undesirable TE).",
-            "C": "Hold much cash."
+            "A": "targets a portfolio beta above the benchmark's.",
+            "B": "minimizes the cash the portfolio holds.",
+            "C": "holds a large cash balance."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Managers aim to maintain a beta of 1.0 relative to the benchmark while keeping other risk factor exposures similar to the index; deliberately running beta above 1.0 adds tracking error rather than controlling it.",
-            "B": "Full statement: minimize cash held (creates undesirable TE); invest cash flows at same valuations used by benchmark index provider (not always feasible); aim to maintain beta of 1.0 relative to benchmark index while keeping other risk factor exposures similar to index; net investor cash inflows/redemptions; use equitization tools.\n\nCorrect. Per the reading: 'The process of controlling tracking error involves trade-offs between the benefits and costs of maintaining complete faithfulness to the benchmark index... Portfolio managers who are unconstrained would keep the number of constituent securities and their weights as closely aligned to the benchmark index as possible. Even so, trading costs and other fees cause actual investment performance to deviate from index performance. Managers trade to accommodate inflows and outflows of cash from investors, to reinvest dividends, and to reflect changes in constituents of the underlying index. Most index-based portfolio managers attempt to minimize cash held because a cash position generally creates undesirable tracking error. To keep tracking error low, portfolio managers need to invest cash flows received at the same valuations used by the benchmark index provider. Of course, because this is not always feasible, portfolio managers aim to maintain a beta of 1.0 relative to the benchmark index, while keeping other risk factor exposures similar to those of the index.'",
-            "C": "Beta = 1 target."
+            "A": "The target is a beta of 1.0 relative to the benchmark index, with the other risk factor exposures kept similar to the index's. Running beta deliberately above 1.0 to make up for fee drag introduces a systematic return difference and so adds tracking error rather than controlling it.",
+            "B": "An equity index has no cash allocation, so a cash position generally creates undesirable tracking error and managers hold as little as they can. The rest of the toolkit follows from the same aim: invest cash flows at the valuations the benchmark index provider uses where that is feasible, net investor inflows against redemptions, equitize the residual with futures or ETFs, and hold beta at 1.0 with factor exposures close to the index's. Control is a trade-off, because each of those trades costs something, and an unconstrained manager would otherwise hold every constituent at index weight.",
+            "C": "This is the position the manager is trying to avoid. A large cash balance guarantees deviation from an index that holds no cash, which is why cash is minimized and any remainder is equitized."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1555,17 +1555,17 @@
         {
           "id": "r15_index_los_e_q10",
           "number": 10,
-          "stem": "The effect of data frequency on measured tracking error is most likely that:",
+          "stem": "Measured tracking error for an index fund most likely:",
           "options": {
-            "A": "Monthly data always produce higher measured tracking error than daily data.",
-            "B": "Annualized tracking error is identical whether computed from daily or monthly data, because annualization removes the frequency effect.",
-            "C": "Value will differ depending on whether data frequency is daily or less frequent."
+            "A": "is always higher when measured from monthly data than from daily data.",
+            "B": "is the same once annualized, whatever the data frequency.",
+            "C": "is different at daily frequency than at lower frequencies."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. There is no fixed ordering; the point is that the measured value differs with data frequency and fluctuates over time.",
-            "B": "Incorrect. Annualization does not remove the frequency effect; the tracking error value will differ depending on whether the data frequency is daily or less frequent.",
-            "C": "Full statement: value will differ depending on whether data frequency is daily or less frequent; for an index fund, degree of tracking error fluctuates over time.\n\nCorrect. Per the reading: 'For an index fund, the degree of tracking error fluctuates over time. Also, the value will differ depending on whether the data frequency is daily or less frequent.' Daily vs monthly vs annual measurement produces different TE values because return volatility scales with time period."
+            "A": "There is no fixed ordering between frequencies. What holds is that the measured value depends on the frequency of the return data; it is not that one frequency always reads higher than another, and the degree of tracking error also fluctuates over time.",
+            "B": "Annualizing does not neutralize the frequency effect. Scaling a standard deviation of daily return differences up to a year does not reproduce the standard deviation computed from monthly differences, because the two sample different patterns of lead and lag.",
+            "C": "For an index fund the degree of tracking error fluctuates over time, and the value will differ depending on whether the data frequency is daily or less frequent. Return volatility and the lead-lag pattern that tracking error measures both depend on the measurement interval, so a reported figure is comparable only with another computed at the same frequency over the same window."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1580,17 +1580,17 @@
         {
           "id": "r15_index_los_e_q11",
           "number": 11,
-          "stem": "The knowledge check example (Australia funds' TE < 1/10 Korean funds' TE) most likely is because:",
+          "stem": "A set of Australian index funds reports annualized tracking error less than one-tenth that of a set of Korean index funds, each group tracking its own local benchmark. The difference is most likely explained by the Australian funds:",
           "options": {
-            "A": "Australian funds have far more constituents than Korean funds and lower explicit fund fees.",
-            "B": "The Korean funds hold more constituents than their index, which mechanically raises tracking error.",
-            "C": "Identical portfolios."
+            "A": "replicating their index almost fully and charging lower fees.",
+            "B": "holding more constituents than their index contains.",
+            "C": "holding portfolios identical to those of the Korean funds."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: Australian funds have far more constituents than Korean funds and lower explicit fund fees; Korean funds hold ~80% of index constituents (using sampling) while Australian funds hold more like ~100% (replication); Australian negative excess returns close to management fees of 18-20 bps.\n\nCorrect. Per the reading's knowledge check solution: 'Based on the number of stocks in the fund compared to the index constituent number, it appears most funds are attempting to replicate. Two of the funds (Macquarie True Index and KIM Cruise Index) have 80% to 90% of the stocks in the index, which indicates they are more likely to be using sampling. One fund (Samsung Index Premium) actually holds more than the index, which can happen if buffering is used. No fund contains the same number of stocks as constituents in the index. Thus, it is not surprising that the funds failed to track their respective indexes perfectly. On an annualized basis, tracking error for the Australian funds is less than one-tenth the level of the Korean funds. However, the Korean funds' excess return—which is fund return less the benchmark index return—is positive in all three cases. The negative excess returns for two of the Australian funds are relatively close and possibly attributable to their management fees of 18–20 basis points.'",
-            "B": "Incorrect. Only one Korean fund (using buffering) held more names than its index; the driver is that the Australian funds hold nearly all constituents (close to full replication) with low, stable fees, while the Korean funds sample.",
-            "C": "Sampling vs replication."
+            "A": "Comparing each fund's holdings with its index's constituent count puts the Australian funds close to full replication, while two of the Korean funds hold only 80% to 90% of the index names and are therefore sampling. A sampled portfolio is exposed to the part of the index it does not hold, and that is the larger source of deviation. Fees point the same way: the negative excess returns of two Australian funds are close to their management fees of 18 to 20 basis points, a small and steady drag, whereas the Korean funds' excess returns were positive and variable. Note that low tracking error is not high return; it is a small standard deviation of the difference.",
+            "B": "Holding more names than the index is what one Korean fund did, which can happen when buffering is used, and in any case it does not reduce deviation. The Australian advantage is holding nearly all of the index's names, not more than all of them.",
+            "C": "Identical portfolios would produce identical tracking error, which contradicts the ten-to-one gap. No fund in either group held exactly the index's constituent count, and the two groups differ in whether they replicate or sample."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",
@@ -1605,17 +1605,17 @@
         {
           "id": "r15_index_los_e_q12",
           "number": 12,
-          "stem": "Perfect zero tracking error is most likely impossible because:",
+          "stem": "An index fund's return over the year equals its benchmark's exactly. Its tracking error is most likely:",
           "options": {
-            "A": "Perfect zero tracking error is routinely achievable with modern trading technology.",
-            "B": "Even a manager whose return equals the index could have lagged then led producing net difference of zero — but being a standard deviation, tracking error cannot be zero in such cases.",
-            "C": "Tracking error has no mathematical property that prevents it from reaching zero."
+            "A": "zero, because modern trading technology removes deviation.",
+            "B": "above zero, because the fund may have lagged and then led.",
+            "C": "zero, because nothing prevents a standard deviation from reaching zero."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Costs, timing differences, and cash frictions ensure some deviation always exists.",
-            "B": "Full statement: even a manager whose return equals the index could have lagged then led producing net difference of zero — but being a standard deviation, tracking error cannot be zero in such cases; only truly perfect replication with zero timing differences produces zero TE.\n\nCorrect. Per the reading: 'In principle, a manager whose return is identical to that of the index could have arrived at that point by lagging and subsequently leading the index, producing a net difference of zero. But being a standard deviation, tracking error cannot be zero in cases such as the one described.' Any per-period deviations, even if they average to zero, contribute to non-zero TE.",
-            "C": "Incorrect. As a standard deviation of return differences, any lead-lag variation registers even when cumulative difference nets to zero."
+            "A": "Technology does not remove the frictions. Fees, commissions, execution at prices other than the close, index reconstitution trades and uninvested cash all produce period-by-period differences, so a fund that matches the index over a year will still have deviated inside it.",
+            "B": "Tracking error is the standard deviation of the periodic return differences, not the cumulative difference. A manager whose return is identical to the index's could have arrived there by lagging the index and subsequently leading it, producing a net difference of zero, and both the lag and the lead register in the standard deviation. Only genuinely perfect replication, with no timing difference in any period, would give zero.",
+            "C": "A standard deviation is zero only when every observation is identical, which here would mean a return difference of zero in every single period. Matching the annual total is a much weaker condition, so the lead-and-lag path still leaves tracking error above zero."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.e",

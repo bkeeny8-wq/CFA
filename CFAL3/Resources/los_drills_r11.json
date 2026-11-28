@@ -990,17 +990,17 @@
         {
           "id": "r14_trading_los_f_q1",
           "number": 1,
-          "stem": "High-frequency traders (HFTs) most likely:",
+          "stem": "High-frequency traders (HFTs) most likely complete their round trips:",
           "options": {
-            "A": "High-frequency traders typically hold positions for months, harvesting slow-moving premia.",
-            "B": "Generally complete round trips composed of a purchase followed by a sale (or sale then purchase) within a minute and often as quickly as a few milliseconds.",
-            "C": "High-frequency traders trade only once a year at index reconstitution."
+            "A": "over a period of months.",
+            "B": "within a minute.",
+            "C": "once a year, at index reconstitution."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Month-long holding is conventional investing; HFT round trips complete within a MINUTE, often milliseconds.",
-            "B": "Full statement: generally complete round trips composed of a purchase followed by a sale (or sale then purchase) within a minute and often as quickly as a few milliseconds; may trade in and out of an actively traded security more than a thousand times per day but usually only in small sizes.\n\nCorrect. Per the reading: 'High-frequency traders (HFTs) generally complete round trips composed of a purchase followed by a sale (or a sale followed by a purchase) within a minute and often as quickly as a few milliseconds. During a day, they may trade in and out of an actively traded security or contract more than a thousand times — but usually only in small sizes.'",
-            "C": "Incorrect. HFT activity is continuous and extremely short-horizon."
+            "A": "Holding for months is conventional investing, not high-frequency trading. The horizon is the defining feature here: an HFT round trip, a purchase followed by a sale or a sale followed by a purchase, completes within a minute and often as quickly as a few milliseconds. The error is treating high turnover as if it were a long-horizon premium-harvesting strategy.",
+            "B": "High-frequency traders generally complete round trips, a purchase followed by a sale or a sale followed by a purchase, within a minute and often as quickly as a few milliseconds. During a single day they may trade in and out of an actively traded security or contract more than a thousand times, but usually only in small sizes. The small size is as characteristic as the speed: the strategy accumulates many small round-trip gains rather than carrying risk, which is also what distinguishes HFTs from low-latency traders, who are defined by how fast they must act rather than by how briefly they hold.",
+            "C": "Reconstitution trading is a scheduled, once-a-year event driven by index changes, and it is close to the opposite of the HFT pattern. HFT activity is continuous through the trading day and extremely short-horizon, with round trips repeated many times over in a single security. The error is associating speed of execution with rarity of trading."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.f",
@@ -1017,15 +1017,15 @@
           "number": 2,
           "stem": "Low-latency traders most likely include:",
           "options": {
-            "A": "News traders (trade on electronic news feeds) and certain parasitic traders (speculators who base predictions on information about orders others intend to fill).",
-            "B": "Low-latency traders are exclusively high-frequency market-making firms. That specification would be used as-is, with no forward-looking overlay. Applied uniformly, it would bind at every horizon and every asset class.",
-            "C": "No category of low-latency traders exists in modern markets."
+            "A": "news traders and certain parasitic traders.",
+            "B": "high-frequency market-making firms and no others.",
+            "C": "no identifiable group of traders in modern markets."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: news traders (trade on electronic news feeds) and certain parasitic traders (speculators who base predictions on information about orders others intend to fill); parasitic traders include front runners (trade in front of liquidity demanders) and quote matchers (trade in front of liquidity suppliers); may hold positions for as long as a day or longer, unlike HFTs.\n\nCorrect. Per the reading: 'Low-latency traders include news traders who trade on electronic news feeds and certain parasitic traders. Parasitic traders are speculators who base their predictions about future prices on information they obtain about orders that other traders intend, or will soon intend, to fill. Parasitic traders include front runners, who trade in front of traders who demand liquidity, and quote matchers, who trade in front of traders who supply liquidity. When trying to open or close positions, low-latency traders often need to send or cancel orders very quickly in response to new information. In contrast to HFTs, low-latency traders may hold their positions for as long as a day and sometimes longer.'",
-            "B": "Incorrect. HFTs are a subset; NEWS traders and certain parasitic traders also compete on latency.",
-            "C": "Incorrect. The category is defined and populated — speed-dependent strategies beyond pure HFT."
+            "A": "Low-latency traders include news traders, who trade on electronic news feeds, and certain parasitic traders, who are speculators basing their predictions about future prices on information they obtain about orders that other traders intend, or will soon intend, to fill. Parasitic traders divide into front runners, who trade in front of traders who demand liquidity, and quote matchers, who trade in front of traders who supply liquidity. When opening or closing positions, all of them often need to send or cancel orders very quickly in response to new information, which is what makes latency the binding constraint. In contrast to HFTs, low-latency traders may hold their positions for as long as a day and sometimes longer, so speed of execution rather than brevity of holding period is what defines the group. The question asks what the category includes, not what exhausts it, so this answer does not shut out high-frequency market makers, who compete on latency as well.",
+            "B": "High-frequency market-making firms are one subset of the low-latency traders, not the whole of the category, and the question asks what the category includes. News traders and certain parasitic traders compete on latency as well, and in contrast to HFTs they may hold their positions for as long as a day and sometimes longer. The error is treating one member of the category as if it were the category.",
+            "C": "The category is both defined and populated. It covers the speed-dependent strategies that are not pure high-frequency trading: news traders working electronic feeds, front runners, and quote matchers. Denying that it exists loses the distinction the reading is drawing, between traders defined by how fast they must act and traders defined by how briefly they hold."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.f",

@@ -297,17 +297,17 @@
         {
           "id": "r17_swf_los_a_q12",
           "number": 12,
-          "stem": "Decreasing duration with futures — MDUR from 9.50 to 8.50 on €49,531,000 portfolio most likely:",
+          "stem": "A manager holds a €49,531,000 bond portfolio with a modified duration of 9.50 and wants to lower it to 8.50 using Euro-Bund futures. The cheapest-to-deliver bond has a basis point value of €84.63 and the conversion factor is 0.619489. The portfolio's current basis point value and the futures position required are most likely:",
           "options": {
-            "A": "Buy 36 Euro-Bund futures contracts.",
-            "B": "BPV_P = 9.50 × 0.0001 × €49,531,000 = €47,054.45.",
-            "C": "BPV_P = 8.50 × 0.0001 × €49,531,000 = €42,101.35."
+            "A": "€47,054.45 and long 36 contracts.",
+            "B": "€47,054.45 and short 36 contracts.",
+            "C": "€42,101.35 and short 36 contracts."
           },
           "correct": "B",
           "rationales": {
-            "A": "Incorrect. Sign flip: [(€42,101.35 − €47,054.45)/€84.63] × 0.619489 = −36.26, a NEGATIVE hedge ratio — the manager must SELL (short) 36 Euro-Bund futures to reduce duration from 9.50 to 8.50; buying would increase it.",
-            "B": "Full statement: BPV_P = 9.50 × 0.0001 × €49,531,000 = €47,054.45; BPV_T = 8.50 × 0.0001 × €49,531,000 = €42,101.35; N_futures = [(€42,101.35 − €47,054.45)/€84.63] × 0.619489 = −36.26 ≈ −36 contracts (short); need to sell 36 Euro-Bund futures.\n\nCorrect. Per Example 6: 'the portfolio's target basis point value (BPVT) will be BPVT = 8.50 × 0.0001 × €49,531,000 = €42,101.35... To achieve the target modified duration of 8.50, the portfolio manager must implement a short position in Euro-Bund futures. Using the same cheapest-to-deliver bond with a BPVCTD of €84.63 and a conversion factor of 0.619489, the number of Euro-Bund futures to sell to decrease the portfolio's duration is calculated using Equation 9.' (Note: the curriculum prints the portfolio BPV as €47,054.50, a rounding artifact; the exact product is €47,054.45. The hedge count of −36.26 ≈ sell 36 is unchanged either way.)",
-            "C": "Incorrect. This applies the TARGET duration (8.50) to compute the portfolio's current BPV. The current BPV uses the existing modified duration of 9.50: BPV_P = 9.50 × 0.0001 × €49,531,000 = €47,054.45. (€42,101.35 is BPV_T, the target, not BPV_P.)"
+            "A": "The basis point value is right; the direction is backwards. Sizing the hedge gives [(€42,101.35 − €47,054.45)/€84.63] × 0.619489 = −36.26 contracts, and the negative sign is the instruction: the manager sells, or shorts, about 36 Euro-Bund futures. A long futures position adds basis point value to the portfolio and pushes modified duration above 9.50, moving away from the 8.50 target rather than toward it. Whenever the target basis point value sits below the current one, the hedge ratio is negative and the futures position must be short.",
+            "B": "The portfolio's current basis point value uses the duration the portfolio actually has: 9.50 × 0.0001 × €49,531,000 = €47,054.45. The target applies the 8.50 duration to the same market value: 8.50 × 0.0001 × €49,531,000 = €42,101.35. The hedge is sized on the gap between the two, converted into contracts by the cheapest-to-deliver bond's basis point value and the conversion factor: [(€42,101.35 − €47,054.45)/€84.63] × 0.619489 = −36.26, so the manager shorts about 36 Euro-Bund futures. The negative result follows from the target basis point value being below the current one, which is what reducing duration means; the position has to be short, and buying futures would raise duration instead. (The curriculum prints the portfolio basis point value as €47,054.50; the exact product is €47,054.45, and the rounding leaves the contract count unchanged.)",
+            "C": "€42,101.35 is the target basis point value, not the current one: it applies the 8.50 modified duration the portfolio is moving toward rather than the 9.50 it has today. The current figure is 9.50 × 0.0001 × €49,531,000 = €47,054.45. The short position of about 36 contracts is correct, since the hedge ratio [(€42,101.35 − €47,054.45)/€84.63] × 0.619489 = −36.26 is negative, but the two basis point values are not interchangeable: the current one is what the portfolio's exposure is measured from, and the target is what the hedge is sized to reach."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.a",
@@ -1337,17 +1337,17 @@
         {
           "id": "r17_swf_los_e_q2",
           "number": 2,
-          "stem": "Tundra Scenario A calc — €0.10 dividend, price +1%, six months, reference 0.34% most likely:",
+          "stem": "A client pays the total return on €1.4 million of Tundra shares and receives a reference rate return of 0.34% a year under a six-month total return swap. The shares begin the period at €14, rise 1% over the six months and pay a dividend of €0.10. The total return on the equity leg is closest to:",
           "options": {
-            "A": "Total return on stock = [(14 × 1.01) - 14 + 0.10]/14 = 1.71%.",
-            "B": "The client receives €21,620 from the swap counterparty. That specification would be used as-is, with no forward-looking overlay.",
-            "C": "Total return on stock = [(14 × 1.01) − 14]/14 = 1.00%."
+            "A": "1.71%.",
+            "B": "−1.71%.",
+            "C": "1.00%."
           },
           "correct": "A",
           "rationales": {
-            "A": "Full statement: total return on stock = [(14 × 1.01) - 14 + 0.10]/14 = 1.71%; six-month reference rate return = 0.17% (half of 0.34%); Tundra total return exceeds reference rate: (1.71% - 0.17%) × €1.4M = €21,620 positive, so client pays swap counterparty €21,620.\n\nCorrect. Per Scenario A: 'Over the six months, Tundra pays a €0.10 dividend and the share price rises 1%. The total return on the stock is [(14 × 1.01) − 14 + 0.10]/14 = 1.71%. For a six-month period, the reference rate return would be half the annual rate, or 0.17%. Tundra's total return exceeds the six-month reference rate return: (1.71% − 0.17%) × €1.4 million = €21,620, which is a positive amount, so Steinbacher's client would need to pay the swap counterparty.'",
-            "B": "Incorrect. The €21,620 amount is right but the direction is reversed: (1.71% − 0.17%) × €1.4 million = +€21,620 is positive, so the client must PAY the swap counterparty €21,620, not receive it.",
-            "C": "Incorrect. This ignores the €0.10 dividend. A total return swap passes through dividends as well as price change: total return = [(14 × 1.01) − 14 + 0.10]/14 = 1.71%, not 1.00%."
+            "A": "The equity leg of a total return swap passes through both price performance and dividends: [(14 × 1.01) − 14 + 0.10]/14 = (14.14 − 14 + 0.10)/14 = 0.24/14 = 1.71% over the six months. The leg the client receives is half the annual reference rate, or 0.17%. The equity leg is the larger of the two, so the client owes the difference: (1.71% − 0.17%) × €1.4 million = €21,620, a positive amount, which the client pays to the swap counterparty. Having swapped the stock's return away, the client pays when the stock does well; that is the cost of the protection, not a failure of it.",
+            "B": "−1.71% is the right magnitude with the sign reversed, what comes out of subtracting in the wrong order, [14 − (14 × 1.01) − 0.10]/14. The shares rose and paid a dividend, so the equity leg is positive: [(14 × 1.01) − 14 + 0.10]/14 = +1.71%. The sign decides who pays, so reversing it reverses the settlement as well: a solver who reads the leg as negative concludes that the client receives €21,620 from the counterparty, when in fact (1.71% − 0.17%) × €1.4 million = €21,620 is positive and the client must pay that amount.",
+            "C": "1.00% is the price return alone. A total return swap passes dividends through as well as price change, and the €0.10 dividend on a €14 share is worth another 0.10/14, or 0.71 of a percentage point: [(14 × 1.01) − 14 + 0.10]/14 = 1.71%, not 1.00%."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.e",
@@ -1362,17 +1362,17 @@
         {
           "id": "r17_swf_los_e_q3",
           "number": 3,
-          "stem": "Tundra Scenario B — €0.10 dividend, price -1% most likely:",
+          "stem": "A client pays the total return on €1.4 million of Tundra shares and receives a reference rate return of 0.34% a year under a six-month total return swap. The shares begin the period at €14, fall 1% over the six months and pay a dividend of €0.10. The total return on the equity leg is closest to:",
           "options": {
-            "A": "The client pays the swap counterparty €6,380.",
-            "B": "Total return on stock = [(14 × 0.99) − 14]/14 = −1.00%.",
-            "C": "Total return on stock = [(14 × 0.99) - 14 + 0.10]/14 = -0.29%."
+            "A": "0.29%.",
+            "B": "−1.00%.",
+            "C": "−0.29%."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. Direction reversed: (−0.29% − 0.17%) × €1.4 million = −€6,380 is negative, so the client RECEIVES the negative return plus the reference-rate return from the counterparty — a positive cash inflow of €6,380 to the client.",
-            "B": "Incorrect. This ignores the €0.10 dividend: total return = [(14 × 0.99) − 14 + 0.10]/14 = −0.29%, not −1.00%. The dividend partially offsets the 1% price decline.",
-            "C": "Full statement: total return on stock = [(14 × 0.99) - 14 + 0.10]/14 = -0.29%; Tundra total return less than six-month reference rate return: (-0.29% - 0.17%) × €1.4M = -€6,380 negative; client receives negative return + reference rate return from counterparty = positive cash inflow of €6,380.\n\nCorrect. Per Scenario B: 'Over the six months, Tundra pays a €0.10 dividend and the share price falls 1%. The total return on the stock is [(14 × 0.99) − 14 + 0.10]/14 = −0.29%. Tundra's total return is less than the six-month reference rate return: (−0.29% − 0.17%) × €1.4 million = −€6,380, which is a negative amount, so Steinbacher's client would receive the negative return and the reference rate return from the swap counterparty (meaning the client will receive a positive cash inflow of €6,380).'"
+            "A": "+0.29% is the right magnitude with the sign reversed, what comes out of subtracting in the wrong order, [14 − (14 × 0.99) − 0.10]/14. The dividend offsets most of the price fall but does not overcome it, so the equity leg is negative: [(14 × 0.99) − 14 + 0.10]/14 = −0.29%. The sign decides who pays, so reversing it reverses the settlement as well: a solver who reads the leg as positive concludes that the client pays the counterparty €6,380, when (−0.29% − 0.17%) × €1.4 million = −€6,380 is negative and the client receives that amount as a cash inflow.",
+            "B": "−1.00% is the price return alone. The equity leg of a total return swap includes dividends, and the €0.10 dividend on a €14 share, 0.10/14 or 0.71 of a percentage point, offsets most of the 1% price decline: [(14 × 0.99) − 14 + 0.10]/14 = −0.29%, not −1.00%.",
+            "C": "[(14 × 0.99) − 14 + 0.10]/14 = (13.86 − 14 + 0.10)/14 = −0.04/14 = −0.29% over the six months, the dividend offsetting most of the price fall. The reference leg the client receives is half of 0.34%, or 0.17%. The equity leg falls short of the reference leg: (−0.29% − 0.17%) × €1.4 million = −€6,380, a negative amount, so the client receives the negative equity return and the reference rate return from the counterparty, a cash inflow of €6,380. This is the hedge working: having swapped the stock's return away, the client is paid when the shares fall."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.e",
@@ -1437,17 +1437,17 @@
         {
           "id": "r17_swf_los_e_q6",
           "number": 6,
-          "stem": "Rossi rebalancing €500M portfolio — reduce stocks 70%→60%, rebalance between Italian/German shares, increase Italian bonds 30%→40% most likely:",
+          "stem": "Rossi manages a €500 million portfolio of stocks and bonds. Over the next three months he is bearish on eurozone stocks other than German shares and bullish on Italian government bonds, so he wants to cut the stock allocation by 10 percentage points, to 60%, held in equal weights of Italian and German shares, and to raise the bond allocation by 10 percentage points, to 40%. Which of the following statements about Rossi's portfolio and his planned rebalancing is most likely correct?",
           "options": {
-            "A": "The Rossi portfolio holds 60% German equities and 40% French government bonds before rebalancing.",
-            "B": "Rossi's rebalancing program requires liquidating the underlying Italian shares and BTPs in the cash market.",
-            "C": "€500M portfolio 70% stocks (all Italian, β=1.1 vs FTSE MIB) / 30% Italian govt bonds (BTPs, MDUR 6.45)."
+            "A": "The portfolio starts at 60% German shares with a beta of 0.9 and 40% French government bonds.",
+            "B": "Reaching the 60% stock and 40% bond targets requires selling Italian shares and BTPs in the cash market.",
+            "C": "The portfolio starts at 70% Italian shares with a beta of 1.1 and 30% BTPs with a 6.45 modified duration."
           },
           "correct": "C",
           "rationales": {
-            "A": "Incorrect. The starting book is 70% ITALIAN stocks (β 1.1 vs FTSE MIB) and 30% Italian government bonds (BTPs, MDUR 6.45).",
-            "B": "Incorrect. The derivatives overlay accomplishes the shift — futures on equities and bonds — without disturbing the cash positions.",
-            "C": "Full statement: €500M portfolio 70% stocks (all Italian, β=1.1 vs FTSE MIB) / 30% Italian govt bonds (BTPs, MDUR 6.45); target: 60% stocks split €150M Italian/€150M German (β 0.9 vs DAX) / 40% Italian bonds €200M; needs to remove €100M Italian stock exposure, add €50M German stock exposure, add €50M Italian bond exposure; can use futures on FTSE MIB, DAX, and BTP.\n\nCorrect. Per the reading: 'Mario Rossi manages a €500 million portfolio that is allocated 70% to stocks and 30% to bonds. Over the next three-month horizon, he is bearish on eurozone stocks, except for German shares, and is bullish on Italian bonds. So, Rossi wants to reduce the overall allocation to stocks by 10%, to 60%, and achieve the same weight (30%) in Italian stocks (which have a beta of 1.1 with respect to the FTSE MIB Index) and German stocks (which have a beta of 0.9 with respect to the DAX index). He also wants to increase the overall allocation to Italian government bonds (BTPs) by 10%, to 40%. The bond portion of his portfolio has a modified duration of 6.45. In summary... Rossi needs to remove €100 million of exposure to Italian stocks, add €50 million of exposure to German stocks, and add €50 million of exposure to Italian bonds in his portfolio.'"
+            "A": "The starting book is Italian on both sides. Stocks are 70% of the €500 million portfolio and are all Italian shares, which carry a beta of 1.1 against the FTSE MIB; bonds are the remaining 30% and are Italian government bonds (BTPs) with a modified duration of 6.45. The stem gives the weights away: an allocation cut by 10 percentage points to 60% began at 70%, and one raised by 10 points to 40% began at 30%, so 60/40 is where the portfolio is going, not where it is. French government bonds are nowhere in the book, and German shares, whose beta of 0.9 is measured against the DAX, are what Rossi wants to add rather than something he already holds.",
+            "B": "Nothing in the rebalancing requires a cash market trade. The whole point of a futures overlay is that the target exposures are reached while the shares and bonds stay on the books: Rossi sells FTSE MIB futures to shed €100 million of Italian equity exposure, buys DAX futures to add €50 million of German equity exposure, and buys BTP futures to add €50 million of bond exposure, sizing the bond leg from the 6.45 modified duration of the bond holding. Selling the Italian shares and BTPs outright would realize gains, give up the voting rights attached to the shares, and pay a full round trip of commissions and spreads, all for a three-month tactical view the manager expects to reverse.",
+            "C": "The portfolio is €500 million, allocated 70% to stocks, which are all Italian shares with a beta of 1.1 against the FTSE MIB, and 30% to Italian government bonds (BTPs), whose modified duration is 6.45. The three-month view is bearish on eurozone equities apart from German shares and bullish on Italian bonds, so the target book is 60% stocks split €150 million Italian and €150 million German (the German shares having a beta of 0.9 against the DAX) and 40%, or €200 million, in BTPs. Measured against the starting weights, that means removing €100 million of Italian equity exposure, adding €50 million of German equity exposure and adding €50 million of Italian bond exposure, which futures on the FTSE MIB, the DAX and BTPs accomplish without touching the underlying positions."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.e",
