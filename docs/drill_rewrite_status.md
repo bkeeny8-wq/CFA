@@ -1,13 +1,17 @@
 # Drill rewrite pass — where it stands
 
-The corpus is `CFAL3/Resources/los_drills_r*.json`: 2,667 multiple-choice
-drills across 247 LOS groups. This file records what has been rewritten, what
-has been checked, and what is still outstanding, because the work ran across
-several sessions in ephemeral containers and the scratchpad does not survive.
+The corpus is `CFAL3/Resources/los_drills_r*.json`: 2,859 multiple-choice
+drills across 247 LOS groups — the 2,667 this pass rewrote, plus the 192 added
+since it ran, chiefly computational drills. This file records what has been
+rewritten, what has been checked, and what is still outstanding, because the
+work ran across several sessions in ephemeral containers and the scratchpad
+does not survive.
 
 ## State: the rewrite and its audit are both complete
 
-All 2,667 drills are rewritten, applied and audited. Nothing is held back.
+All 2,667 drills the pass covered are rewritten, applied and audited. Nothing
+was held back. The 192 drills added since were authored in house style rather
+than rewritten by this pass, and the measurements below cover all 2,859.
 
 | pass | drills | sound | fatal | rate |
 |---|---|---|---|---|
@@ -34,11 +38,18 @@ these defects.
 Corpus measurements, all from `scripts/drill_style_lint.py` and
 `scripts/drill_ratchets.py`:
 
-- clean questions 2,598 / 2,667 (97.4%), from 341 (12.8%) before the pass
+- clean questions 2,794 / 2,859 (97.7%), from 341 of 2,667 (12.8%) before the
+  pass — 65 drills carry a defect, 62 one and 3 two
 - boilerplate, dangling references, over-long options and equations all at 0
-- best knowledge-free strategy 0.4372, from 0.735
-- keys 889 / 889 / 889; answer-position transitions 0.3463 / 0.3463 / 0.3074,
-  longest run 3
+- best knowledge-free strategy 0.4299, from 0.735
+- keys 953 / 953 / 953; answer-position transitions 0.3503 backward / 0.3461
+  forward / 0.3036 same over 2,612 pairs, longest run 3
+
+Recomputed at `f777ef7` over 2,859 drills. The earlier readings in this list
+were taken over the 2,667 the pass covered: clean 2,598 / 2,667 (97.4%), best
+strategy 0.4372, keys 889 / 889 / 889. Every house-style ceiling is unchanged
+between the two, and `scripts/drill_ratchets.py` now agrees with the Swift
+suite on all six surface-cue scores to four decimals.
 
 ## What is outstanding
 
