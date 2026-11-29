@@ -1146,6 +1146,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q15",
+          "number": 11,
+          "stem": "A portfolio has a standard deviation of 14.0%. One asset class is 20% of the portfolio by market value, has its own standard deviation of 18.0%, and shows an absolute contribution to total risk of 3.36%. The asset class's beta with respect to the portfolio is closest to:",
+          "options": {
+            "A": "0.93.",
+            "B": "1.20.",
+            "C": "16.80."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.93 divides the 3.36% contribution by the weight and by the asset class's own 18.0% standard deviation. Marginal contribution to total risk is beta times the portfolio's volatility, so the asset's standalone volatility has no place in the calculation.",
+            "B": "Since the absolute contribution is the weight times beta times portfolio volatility, beta is 3.36 / (0.20 * 14.0), or 1.20. A beta above one says the asset class amplifies portfolio moves, so it consumes more risk budget than its 20% weight suggests.",
+            "C": "16.80 divides the contribution by the 20% weight only and stops there, which recovers the marginal contribution to total risk expressed in percentage points rather than beta. Beta is a unitless sensitivity, so the marginal contribution must still be divided by the portfolio's 14.0% volatility."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q16",
+          "number": 12,
+          "stem": "A three-asset portfolio has a standard deviation of 10.0%. Equities show an absolute contribution to total risk of 7.20% and bonds show 1.30%, with alternatives supplying the remainder of the portfolio's risk. The percentage contribution of alternatives to total portfolio risk is closest to:",
+          "options": {
+            "A": "1.50%.",
+            "B": "28.00%.",
+            "C": "15.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.50% is the alternatives' absolute contribution to total risk, found as 10.0 less 7.20 less 1.30, but it is not yet a share of the total. A percentage contribution requires dividing that absolute contribution by the portfolio's standard deviation.",
+            "B": "28.00% subtracts only the equities' 72% share of risk and forgets that bonds also consume part of the budget. All three absolute contributions must be accounted for, since together they sum to the portfolio's standard deviation.",
+            "C": "Absolute contributions sum to portfolio volatility, so alternatives contribute 10.0 - 7.20 - 1.30, or 1.50%, and dividing by 10.0 gives 15.00%. Percentage contributions show how the risk budget is actually spent, which rarely matches the capital weights."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1551,6 +1601,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r4_paa_calc_q17",
+          "number": 6,
+          "stem": "A defined benefit plan reports a funded ratio of 0.88 against liabilities with a present value of 1500 million. The one-time sponsor contribution needed today to bring the plan to fully funded status is closest to:",
+          "options": {
+            "A": "180.00 million.",
+            "B": "204.55 million.",
+            "C": "1320.00 million."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Assets are the funded ratio times the liabilities, 0.88 * 1500, or 1320 million, so the deficit is 1500 - 0.88 * 1500, or 180 million. The funded ratio is the plan's starting point for asset allocation, since an underfunded plan must take surplus risk or receive contributions to close the gap.",
+            "B": "204.55 million divides the liabilities by 0.88 to get assets of 1704.55 million and nets off the liabilities. Dividing inflates the asset figure and turns a deficit into a surplus; the funded ratio multiplies the liabilities to recover plan assets.",
+            "C": "1320.00 million is the market value of plan assets, not the shortfall. Full funding requires only the difference between the present value of the liabilities and the assets already held."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.j",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

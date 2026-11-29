@@ -521,6 +521,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q20",
+          "number": 12,
+          "stem": "An endowment's long-run expected portfolio return is 7.50%, expected inflation is 2.50%, and investment and operating costs run at 0.50% of assets each year. Using the compounded formulation of the required return, the highest spending rate that preserves the fund's real value is closest to:",
+          "options": {
+            "A": "4.36%.",
+            "B": "4.50%.",
+            "C": "4.88%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Inverting the compounded relation gives a sustainable spending rate of 1.075/(1.025 x 1.005) - 1, or 4.36%. Only what is left after inflation and costs have been compounded out of the expected return can be spent without eroding purchasing power.",
+            "B": "4.50% subtracts the two drags additively, 7.50% - 2.50% - 0.50%. The additive form ignores the cross-product terms, so it overstates the spending the portfolio can actually support; the stem specifies the compounded formulation.",
+            "C": "4.88% compounds out inflation but omits the cost term, giving 1.075/1.025 - 1. Investment and operating costs are a genuine claim on the portfolio alongside inflation, so dropping that factor inflates the sustainable payout."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.b",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q22",
+          "number": 13,
+          "stem": "A university endowment sets spending with a rolling-average rule applied to the average market value of its past three fiscal year-ends, which were 1,020 million, 1,080 million and 1,140 million. Spending for the coming year has been set at 54.0 million and the endowment's current market value is 1,200 million. The spending rate the rule applies is closest to:",
+          "options": {
+            "A": "4.50%.",
+            "B": "5.00%.",
+            "C": "4.74%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4.50% divides spending by the current market value of 1,200 million. The rule deliberately applies the rate to a multi-year average rather than the current value, so the current market value is not the base and using it understates the stated rate.",
+            "B": "The three-year average market value is (1,020 + 1,080 + 1,140)/3, or 1,080 million, so the rate is 54.0/1,080, or 5.00%. Averaging the base is what makes spending stable, since the rate is applied to a smoothed value rather than a volatile year-end figure.",
+            "C": "4.74% divides spending by the most recent year-end value of 1,140 million, using one observation instead of the three-year average. A single year-end carries the full market swing the averaging rule exists to dampen."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.b",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q25",
+          "number": 14,
+          "stem": "A foundation sets spending with a geometric smoothing rule that blends prior-year spending grown by inflation with a spending rate applied to current market value. Prior-year spending was 50.0 million, inflation was 2.0%, the spending rate is 5.0%, the current market value is 1,200 million, and spending for the coming year works out to 54.60 million. The weight the rule places on prior-year inflation-adjusted spending is closest to:",
+          "options": {
+            "A": "0.54.",
+            "B": "0.60.",
+            "C": "0.40."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.54 solves the blend using prior-year spending of 50.0 million without growing it by the 2.0% inflation rate. The smoothing term is last year's spending in today's money, so omitting the inflation step misstates the anchor and therefore the weight.",
+            "B": "The smoothing term is 50.0 x 1.02, or 51.0 million, and the market term is 0.05 x 1,200, or 60.0 million; solving 54.60 as a blend of the two gives (60.0 - 54.60)/(60.0 - 51.0), or 0.60. The higher this weight, the more spending is anchored to last year and the less it swings with markets.",
+            "C": "0.40 attaches the weight to the market term rather than the smoothing term, so it is the complement of the correct answer. Spending of 54.60 million sits nearer the 51.0 million smoothing term than the 60.0 million market term, so the smoothing weight must exceed one half."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.b",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1686,6 +1761,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r13_inst_calc_q21",
+          "number": 9,
+          "stem": "A private foundation's investment committee states a required return of 8.40% in its investment policy statement, built up with the additive approximation from a spending rate of 5.25% and expected inflation of 2.60%. The allowance for investment and operating costs implied by the statement is closest to:",
+          "options": {
+            "A": "3.15%.",
+            "B": "0.38%.",
+            "C": "0.55%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.15% is 8.40% less the spending rate alone, omitting expected inflation. Preserving real value requires the portfolio to earn inflation on top of spending, so inflation belongs in the build-up and its omission leaves far too much residual for costs.",
+            "B": "0.38% backs the cost term out of the compounded form, 1.084/(1.0525 x 1.026) - 1. The statement is built additively, so part of the return the compounded form assigns to cross-product terms is in fact the committee's cost allowance.",
+            "C": "Under the additive approximation the required return is the sum of spending, inflation and costs, so costs are 8.40% - 5.25% - 2.60%, or 0.55%. The residual is the drag from management fees and operating expenses that the portfolio must also cover."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.f",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2421,6 +2521,56 @@
             "A": "The money-duration difference is 6,300 less 9,000, and negating that times 0.005 leaves surplus higher by 13.50 million. A negative leverage-adjusted gap like this one means falling rates, not rising rates, are the threat to the insurer's surplus.",
             "B": "-13.50 million has the correct magnitude but the wrong sign, the result of assuming assets are the longer side. Liability money duration of 9,000 exceeds asset money duration of 6,300, so a rate rise cuts the liabilities by more than the assets.",
             "C": "15.75 million applies the 3.0 duration shortfall to the asset total of 1,050 million. Liabilities stand at 1,000 million, not 1,050 million, so each side's money duration has to be computed on its own balance."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q23",
+          "number": 16,
+          "stem": "A bank holds assets of 2,400 million with an average duration of 6.0 and liabilities of 1,800 million, and reports a leverage-adjusted duration gap of 2.25. The average duration of the bank's liabilities is closest to:",
+          "options": {
+            "A": "3.75 years.",
+            "B": "2.81 years.",
+            "C": "5.00 years."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.75 years simply subtracts the gap from the asset duration, skipping the leverage adjustment. Liability duration enters the gap scaled by the ratio of liabilities to assets, so ignoring that scaling understates the liability duration needed to produce the reported gap.",
+            "B": "2.81 years divides by the inverted leverage ratio, using assets over liabilities rather than liabilities over assets. The weight on liability duration must be the share of the balance sheet that is debt-funded, which is less than one for a solvent bank.",
+            "C": "The gap is the asset duration less (L/A) times liability duration, so liability duration is (6.0 - 2.25)/(1,800/2,400), or 5.00 years. The leverage-adjusted gap of 2.25 means assets still reprice more slowly than the liabilities funding them, so rising rates cut surplus."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q24",
+          "number": 17,
+          "stem": "A life insurer holds assets of 3,200 million with a duration of 4.8 against policy liabilities of 2,400 million whose duration is currently 5.5. The asset portfolio cannot be changed, so management plans to restructure the liability book instead. The liability duration that would immunize surplus against a small parallel shift in rates is closest to:",
+          "options": {
+            "A": "6.40 years.",
+            "B": "4.80 years.",
+            "C": "3.60 years."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Immunization matches money durations, so the required liability duration is 4.8 x 3,200/2,400, or 6.40 years. Because the liability base is smaller than the asset base, it must carry the longer duration for the two money durations to offset and leave surplus unmoved by a rate shift.",
+            "B": "4.80 years sets liability duration equal to asset duration. Matching durations alone does not immunize surplus when assets and liabilities differ in size, since the larger asset base would still dominate the money-duration comparison.",
+            "C": "3.60 years inverts the ratio, computing 4.8 x 2,400/3,200. That scales the asset duration down rather than up and would leave the insurer with an even larger positive money-duration gap than the 5.5 it starts from."
           },
           "type": "mc",
           "primary_los": "portfolio_management_for_institutional_investors.h",

@@ -436,6 +436,106 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q25",
+          "number": 18,
+          "stem": "A bond trades at a price of 96.00 and pays an annual coupon of 4.32 per 100 of par. On a yield curve assumed to be unchanged over the coming year, the analyst's model produces a rolldown return of 1.25%. The price at which the bond would trade one year from now is closest to:",
+          "options": {
+            "A": "97.25.",
+            "B": "97.20.",
+            "C": "101.52."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "97.25 applies the 1.25% rolldown to par of 100 and adds the resulting 1.25 to the purchase price. Rolldown return is a percentage of the price actually paid, not of par, so a bond bought at a discount rolls up by less than 1.25 in price terms.",
+            "B": "Rolldown return is the price change on an unchanged curve divided by the current price, so the future price is 96.00 x (1 + 0.0125), or 97.20. Rolldown is the pull-to-par return earned purely from the passage of time with the curve held still, before any yield-view effect is added.",
+            "C": "101.52 treats the whole rolling yield as price appreciation: yield income of 4.32/96.00, or 4.50%, plus 1.25% rolldown gives 5.75%, and 96.00 x 1.0575 is 101.52. Yield income is coupon cash, not capital appreciation, so it must not be built into the forecast price."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q26",
+          "number": 19,
+          "stem": "An analyst is specifying a bond for a forecast in which yield income must contribute 4.25% over the coming year. The bond would be purchased at a price of 104.00 and pays a single annual coupon. The annual coupon per 100 of par that delivers this yield income is closest to:",
+          "options": {
+            "A": "4.42.",
+            "B": "4.25.",
+            "C": "4.09."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Yield income is the annual coupon divided by the current price, so the coupon must be 104.00 x 4.25%, or 4.42. Yield income measures the coupon cash return on the money actually invested, which is why a bond bought at a premium needs a larger coupon to deliver the same yield income.",
+            "B": "4.25 divides by par of 100 rather than by the purchase price, which is the current-yield-versus-coupon-rate confusion. Yield income is defined on the price paid, and at a premium price of 104.00 a coupon of 4.25 would yield only about 4.09%.",
+            "C": "4.09 inverts the relationship, dividing the target yield income by the price ratio instead of multiplying the price by the target. That reverses the direction of the premium adjustment, understating rather than overstating the coupon required."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q27",
+          "number": 20,
+          "stem": "A domestic investor decomposes the expected one-year return on a foreign-currency bond. Yield income is 4.10%, the rolldown return is 0.80%, the price change from her yield view is negative 0.45%, and expected credit losses are 0.35%. Her total expected return on the position is 3.90%, so the expected contribution from currency movements is closest to:",
+          "options": {
+            "A": "0.20%.",
+            "B": "-0.90%.",
+            "C": "-0.20%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.20% has the right magnitude but the wrong sign, treating the residual as a currency gain. The local-currency components already sum to 4.10%, which is above the 3.90% total, so the currency leg must subtract from the return.",
+            "B": "-0.90% adds expected credit losses instead of subtracting them, giving local-currency components of 4.80% and a residual of -0.90%. Expected credit losses are a deduction that converts a promised yield into an expected return, so they can never raise the forecast.",
+            "C": "The local-currency components sum to 4.10 + 0.80 - 0.45 - 0.35, or 4.10%, so currency must supply 3.90 - 4.10, a loss of 0.20%. The currency term captures the expected appreciation or depreciation of the bond's currency against the investor's own and appears only for unhedged foreign-currency positions."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q28",
+          "number": 21,
+          "stem": "An analyst's credit work implies an expected annual credit loss of 0.84% on a corporate bond, and she assumes a recovery rate of 65% of par in the event of default. The annual probability of default implied by these assumptions is closest to:",
+          "options": {
+            "A": "2.40%.",
+            "B": "1.29%.",
+            "C": "0.55%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Loss severity is 1 - 0.65, or 35%, so the default probability is 0.84%/0.35, which is 2.40%. Expected credit losses are the product of default probability and loss severity, and it is this product, not the promised yield, that must be deducted to reach an expected return.",
+            "B": "1.29% divides the credit loss by the recovery rate rather than by loss severity. The recovery rate is the part of par the investor keeps, so it is the complement, 35%, that measures the loss actually suffered per unit of default.",
+            "C": "0.55% multiplies the credit loss by the recovery rate instead of dividing by loss severity. Multiplying moves in the wrong direction entirely: the implied default probability must exceed the credit loss whenever severity is less than 100%."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1181,6 +1281,131 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q29",
+          "number": 21,
+          "stem": "An analyst's Grinold-Kroner forecast puts the expected nominal return on an equity market at 6.80%. Her inputs are a dividend yield of 2.4%, expected inflation of 2.1%, expected real earnings growth of 1.6%, and expected repricing of the price-to-earnings multiple of positive 0.3%. The expected net change in shares outstanding embedded in her forecast is closest to:",
+          "options": {
+            "A": "0.40%.",
+            "B": "-0.70%.",
+            "C": "-0.40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.40% carries the right magnitude with the sign reversed, implying net issuance. Net issuance would subtract from the income return, which would leave expected return below 6.40% rather than above it.",
+            "B": "-0.70% drops the repricing term, solving 2.4 + 2.1 + 1.6 - 6.80. Expected multiple expansion of 0.3% is part of the return the model explains, so omitting it forces the share-count term to absorb it.",
+            "C": "With income return (2.4 - %dS), nominal growth 3.7% and repricing 0.3%, the identity gives %dS of 2.4 + 2.1 + 1.6 + 0.3 - 6.80, or -0.40%. A negative net share change means net buybacks, which shrink the share count and so add to the per-share income return."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q30",
+          "number": 22,
+          "stem": "Using the Grinold-Kroner model, an analyst's expected nominal equity return is 7.60%. Shares outstanding are expected to rise 0.5% a year on net issuance, expected inflation is 2.3%, expected real earnings growth is 2.0%, and the price-to-earnings multiple is expected to contract 0.4% a year. The dividend yield implied by her forecast is closest to:",
+          "options": {
+            "A": "3.20%.",
+            "B": "4.20%.",
+            "C": "3.40%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.20% subtracts the 0.5% net issuance instead of adding it back when isolating the dividend yield. Dilution is already a drag inside the income return, so recovering the dividend yield from the total requires adding it back, not deducting it again.",
+            "B": "Rearranging gives D/P of 7.60 + 0.5 - 2.3 - 2.0 + 0.4, or 4.20%. The income return of 3.70% plus nominal earnings growth of 4.30% less 0.40% of multiple contraction reproduces the 7.60% forecast.",
+            "C": "3.40% treats the multiple contraction as a positive contribution, so it is deducted rather than added back. A contracting price-to-earnings multiple lowers expected return, which means the dividend yield must be higher, not lower, to reach 7.60%."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q31",
+          "number": 23,
+          "stem": "An analyst backs out the growth rate embedded in current equity prices using a Gordon growth framework. The implied equity risk premium is 3.60%, the index is expected to pay a dividend yield of 2.0% over the coming year, and the default-free government bond yields 3.2%. The implied sustainable dividend growth rate is closest to:",
+          "options": {
+            "A": "4.80%.",
+            "B": "8.80%.",
+            "C": "-1.60%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The implied premium is (D1/P) + g - Rf, so g is 3.60 - 2.0 + 3.2, or 4.80%. The market's required return is 6.80%, of which 2.0% arrives as dividends and the remaining 4.80% must come from growth in those dividends.",
+            "B": "8.80% adds the forward dividend yield rather than subtracting it. The dividend yield is part of the return the price already delivers, so it reduces the growth the price must be embedding, not increases it.",
+            "C": "-1.60% subtracts the risk-free rate instead of adding it back. The premium is measured net of the risk-free rate, so recovering growth from the premium requires restoring that rate to the total required return."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q32",
+          "number": 24,
+          "stem": "An analyst applies the Singer-Terhaar model to an equity market whose standard deviation is 20%. The global market portfolio carries a risk premium of 4.5% with a standard deviation of 15%, and the market's fully integrated risk premium works out at 4.20%. The correlation of this market with the global market portfolio is closest to:",
+          "options": {
+            "A": "0.93.",
+            "B": "1.43.",
+            "C": "0.70."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.93 divides by the global market's 15% volatility in place of the market's own 20%. In the integrated premium the asset's own volatility is what gets priced through the global Sharpe ratio; the global volatility already sits inside that Sharpe ratio.",
+            "B": "1.43 inverts the ratio, dividing the 6.00% fully segmented premium by the 4.20% integrated premium. The result exceeds 1.0, which is impossible for a correlation and is the quickest signal that the ratio has been flipped.",
+            "C": "The global Sharpe ratio is 4.5/15, or 0.30, so the segmented premium is 0.30 x 20, or 6.00%, and the correlation is 4.20/6.00, or 0.70. Correlation is the only thing separating the integrated premium from the segmented one, since integration rewards only the part of an asset's risk that is undiversifiable globally."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q33",
+          "number": 25,
+          "stem": "A market's standard deviation is 25% and its correlation with the global market portfolio is 0.60. The global market portfolio's Sharpe ratio is 0.32, and the analyst's blended Singer-Terhaar risk premium for this market is 5.76%. The degree of market integration implied by her blended premium is closest to:",
+          "options": {
+            "A": "0.30.",
+            "B": "0.70.",
+            "C": "1.20."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.30 reverses the blending weights, putting the integration parameter on the segmented premium and its complement on the integrated one. The integration parameter weights the integrated premium by construction, and the mirror-image weighting returns the complement of the true answer.",
+            "B": "The integrated premium is 0.60 x 25 x 0.32, or 4.80%, and the segmented premium is 25 x 0.32, or 8.00%, so 5.76% implies an integration parameter of (8.00 - 5.76)/(8.00 - 4.80), or 0.70. Blending by the degree of integration recognises that a partly segmented market is priced partly on its standalone volatility, which lifts its premium above the fully integrated level.",
+            "C": "1.20 simply divides the blended premium by the integrated premium. That ratio is not a weight at all, and a value above 1.0 is inadmissible because the integration parameter is bounded between 0 and 1."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1751,6 +1976,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q34",
+          "number": 15,
+          "stem": "An analyst forecasts the expected return on a core real estate portfolio. The current capitalization rate is 6.25%, net operating income is expected to grow 1.75% a year, and cap rates are expected to compress by 0.75% over the horizon. The expected return on the portfolio is closest to:",
+          "options": {
+            "A": "8.75%.",
+            "B": "7.25%.",
+            "C": "5.25%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Expected return is the cap rate plus NOI growth less the change in the cap rate, or 6.25 + 1.75 - (-0.75), which is 8.75%. Compressing cap rates mean investors are paying more per unit of income, so the repricing is a capital gain rather than a drag.",
+            "B": "7.25% subtracts the 0.75% compression, applying the sign mechanically. The minus sign in the decomposition attaches to the change in the cap rate, so a falling cap rate enters as a positive contribution.",
+            "C": "5.25% subtracts NOI growth instead of adding it. Growing net operating income raises both the income stream and the value it supports, so it is unambiguously additive to expected return."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.e",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q35",
+          "number": 16,
+          "stem": "A real estate analyst expects a total return of 4.60% on an office portfolio over her horizon. The portfolio's current capitalization rate is 5.80% and she expects net operating income to grow 2.30% a year. Given her return forecast, the increase in cap rates she must be assuming is closest to:",
+          "options": {
+            "A": "1.20%.",
+            "B": "-1.10%.",
+            "C": "3.50%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.20% omits NOI growth, solving 5.80 - 4.60. Growth adds 2.30% of return that the repricing drag has to offset as well, so leaving it out understates the cap-rate rise the forecast requires.",
+            "B": "-1.10% subtracts NOI growth instead of adding it, which flips the sign and implies compression. A total return below the current cap rate can only come from a repricing loss, so the implied cap-rate change must be positive.",
+            "C": "Rearranging the decomposition gives the cap-rate change as 5.80 + 2.30 - 4.60, a rise of 3.50%. Income and growth together would deliver 8.10%, so a 4.60% forecast is a bet that rising cap rates will strip 3.50% out of values."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.e",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2036,6 +2311,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q36",
+          "number": 12,
+          "stem": "The one-year interest rate is 1.75% in an investor's domestic market and 6.25% in a foreign market. Under uncovered interest rate parity, the expected change in the value of the foreign currency against the domestic currency over the coming year is closest to:",
+          "options": {
+            "A": "4.50%.",
+            "B": "-4.50%.",
+            "C": "-8.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4.50% differences the rates the wrong way round, foreign less domestic. Uncovered parity says the high-yielding currency is expected to depreciate by the differential, exactly offsetting the yield pickup.",
+            "B": "Uncovered interest rate parity sets the expected currency change at the domestic rate less the foreign rate, or 1.75 - 6.25, a depreciation of 4.50%. It is a theory rather than an arbitrage condition, and its failure at short horizons is precisely what has made the carry trade profitable.",
+            "C": "-8.00% adds the two interest rates rather than differencing them. Parity is driven by the gap between the rates, since only that gap can be arbitraged away by an expected currency move."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.f",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q37",
+          "number": 13,
+          "stem": "A carry trader borrows for one year at a domestic funding rate of 0.90% and invests the proceeds at a foreign rate of 4.65%. Over the year the foreign currency depreciates 1.50% against the domestic currency. The return earned on the carry position is closest to:",
+          "options": {
+            "A": "2.25%.",
+            "B": "3.75%.",
+            "C": "5.25%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The carry earns the 3.75% interest differential less the 1.50% currency loss, or 2.25%. The trade only pays while the funding currency fails to appreciate by the differential, which is why it is described as picking up pennies in front of a steamroller.",
+            "B": "3.75% is the interest differential alone and ignores the currency move. The position is unhedged by design, so any depreciation of the high-yielding currency comes straight off the return.",
+            "C": "5.25% adds the depreciation as though it were a gain. The trader is long the foreign currency, so its depreciation against the funding currency is a loss on the position."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.f",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2293,6 +2618,56 @@
           "area_id": "asset_allocation",
           "difficulty": "medium",
           "curriculum_ref": "Capital Market Expectations, Part 2 - Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q38",
+          "number": 11,
+          "stem": "An analyst fits a GARCH(1,1) model with a constant term of 0.000020, a coefficient of 0.10 on the lagged squared return shock, and a coefficient of 0.85 on the lagged variance. The current-period variance estimate is 0.000280 and last period's return shock was negative 3.0%. The volatility estimate for last period implied by the model is closest to:",
+          "options": {
+            "A": "1.75%.",
+            "B": "1.20%.",
+            "C": "1.41%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.75% omits the shock term, solving (0.000280 - 0.000020)/0.85 before taking the square root. The 3.0% shock contributes 0.000090 of the current variance, and ignoring it loads that variance onto the lagged term instead.",
+            "B": "1.20% multiplies the 0.000170 residual by 0.85 instead of dividing by it. The coefficient scales the lagged variance on its way into the current variance, so recovering the lagged variance requires dividing it out.",
+            "C": "The lagged variance is (0.000280 - 0.000020 - 0.10 x 0.0009)/0.85, or 0.000200, whose square root is 1.41%. The sign of the shock is irrelevant because it enters squared, which is how GARCH produces volatility clustering: a large move in either direction raises the next period's variance."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.g",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q39",
+          "number": 12,
+          "stem": "An analyst estimates a GARCH(1,1) model in which the constant term is 0.000015 and the coefficient on the lagged variance is 0.80. Last period's variance was 0.000360, last period's return shock was positive 2.5%, and the model's current-period variance is 0.000378. The coefficient on the lagged squared return shock is closest to:",
+          "options": {
+            "A": "0.14.",
+            "B": "0.12.",
+            "C": "0.21."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.14 drops the constant term, solving (0.000378 - 0.000288)/0.000625. The constant is the floor the model places under variance, and attributing it to the shock overstates how strongly recent news moves the variance.",
+            "B": "The shock contributes 0.000378 - 0.000015 - 0.80 x 0.000360, or 0.000075, and the squared shock is 0.000625, so the coefficient is 0.12. That coefficient measures how much of a fresh return surprise feeds into current variance, while 0.80 measures how persistently past variance carries forward.",
+            "C": "0.21 divides the 0.000075 shock contribution by the lagged variance of 0.000360 rather than by the squared shock. The coefficient multiplies the squared shock, so the squared shock is the correct divisor when solving for it."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.g",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true

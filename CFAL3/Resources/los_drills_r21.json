@@ -2078,6 +2078,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q17",
+          "number": 18,
+          "stem": "An unconstrained manager whose portfolio reflects her forecasts fully has an information coefficient of 0.05 and wants an expected information ratio of 0.70. Using the basic form of the fundamental law, the number of independent active decisions per year she needs is closest to:",
+          "options": {
+            "A": "14 decisions.",
+            "B": "196 decisions.",
+            "C": "280 decisions."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "14 decisions divides 0.70 by 0.05 and stops, which treats the information ratio as the information coefficient times breadth. Breadth enters through its square root, so the ratio of the two must be squared to recover the required number of bets.",
+            "B": "Because the information ratio is the information coefficient times the square root of breadth, breadth is (0.70 / 0.05) squared, or 196 decisions. Skill is scarce, so a modest information coefficient only produces a respectable information ratio when it is applied across many independent bets.",
+            "C": "280 decisions divides 0.70 by the squared information coefficient of 0.0025. Squaring the skill measure instead of taking the square root of breadth overstates how many independent decisions the target requires."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q18",
+          "number": 19,
+          "stem": "A manager's expected information ratio is 0.36 from 64 independent active bets a year. If she widens her process to 144 independent bets a year with an unchanged information coefficient and no new constraints, her expected information ratio is closest to:",
+          "options": {
+            "A": "0.24.",
+            "B": "0.81.",
+            "C": "0.54."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.24 multiplies 0.36 by the square root of 64 over 144, inverting the breadth ratio. More independent bets raise the information ratio rather than lowering it, because added uncorrelated bets diversify away noise.",
+            "B": "0.81 scales 0.36 by the breadth ratio of 144 to 64 itself. Breadth enters the fundamental law only through its square root, so scaling by the raw ratio exaggerates the benefit of adding bets.",
+            "C": "The information ratio scales with the square root of breadth, so it becomes 0.36 times the square root of 144 over 64, or 0.54. The square root is why doubling an information ratio demands four times the breadth, and why it only holds if the extra bets are genuinely independent."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2353,6 +2403,31 @@
             "A": "100% is the fund's net exposure, found by subtracting the short book from the long book: 250 million less 50 million, over 200 million of capital. Netting the two legs is the right way to measure market exposure, and it is why a long extension keeps roughly benchmark beta, but gross exposure adds the legs rather than netting them because both carry active risk and both have to be financed.",
             "B": "The long book is the original 200 million plus the 50 million of short proceeds, or 250 million, which is 125% of capital; the short book is 50 million, or 25% of capital. Gross exposure sums the absolute size of both legs: 125% + 25% = 150%. This is a 125/25 structure, the same mechanics as a 130/30, and the 50% of gross exposure above capital is the leverage the manager has taken on.",
             "C": "125% is the long book alone, 250 million over 200 million of capital. It omits the short leg entirely. The 50 million short position is an exposure in its own right, requiring stock borrow and margin, so its absolute size has to be added to the long book when measuring how much total exposure the capital supports."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.h",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q19",
+          "number": 12,
+          "stem": "A directional long/short equity fund has 250 million of client capital, long positions with a market value of 340 million and short positions with a market value of 60 million. The fund's net exposure, as a percentage of client capital, is closest to:",
+          "options": {
+            "A": "112%.",
+            "B": "136%.",
+            "C": "160%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Net exposure nets the short book against the long book, so (340 - 60) / 250 gives 112%. Net exposure measures the market beta the fund actually carries, which is why a directional long/short book can sit above or below the 100% of a long extension.",
+            "B": "136% is the long book of 340 million over capital, treating the shorts as if they added no offsetting exposure. Short positions reduce market exposure, so ignoring them overstates the fund's directional bet.",
+            "C": "160% adds the two legs instead of netting them, which gives gross exposure, the measure of leverage and of total capital at work. Gross exposure says how much shorting and financing the structure uses, not how much market risk remains."
           },
           "type": "mc",
           "primary_los": "active_equity_investing_portfolio_construction.h",

@@ -833,6 +833,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q22",
+          "number": 12,
+          "stem": "A manager's benchmark holds 30% in industrials, and the industrials sector returns 12.0% in the benchmark. The portfolio's own industrials holdings return 13.5%. Under the Brinson model the allocation effect from the industrials decision is a positive 0.60%. The portfolio's weight in industrials is closest to:",
+          "options": {
+            "A": "35.0%.",
+            "B": "34.4%.",
+            "C": "25.0%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The allocation effect is the active weight times the benchmark's sector return, so 0.60% divided by 12.0% gives a 5 percentage point overweight, and 30% plus 5% is 35.0%. Allocation isolates the weighting decision, which is why only the benchmark's sector return enters it.",
+            "B": "34.4% divides the allocation effect by the portfolio's own 13.5% sector return. The allocation term deliberately applies the benchmark's return to the active weight so that the manager's security choice is held out of the figure and measured separately in selection.",
+            "C": "25.0% reads the positive allocation effect as a 5 percentage point underweight. In a sector with a positive benchmark return, a positive allocation effect can only come from holding more of the sector than the benchmark does."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.e",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q23",
+          "number": 13,
+          "stem": "A benchmark holds 25% in utilities, and the utilities sector returns 6.0% in the benchmark. The portfolio holds 20% in utilities. Under the Brinson model the selection effect from utilities is -0.45%. The portfolio's return on its utilities holdings is closest to:",
+          "options": {
+            "A": "3.75%.",
+            "B": "4.20%.",
+            "C": "7.80%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.75% divides the selection effect by the portfolio weight of 20%. Selection is weighted at the benchmark weight precisely so that the allocation decision is held constant and only security choice inside the sector is measured.",
+            "B": "Selection is the benchmark weight times the manager's return gap, so the gap is -0.45% divided by 0.25, or -1.8 percentage points, and the portfolio return is 6.0% minus 1.8%, or 4.20%. A negative selection effect says the manager's utilities holdings lagged the utilities benchmark.",
+            "C": "7.80% drops the minus sign and adds 1.8 percentage points to the sector benchmark return. A loss attributed to selection requires the portfolio's sector return to sit below the benchmark sector return, not above it."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.e",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q24",
+          "number": 14,
+          "stem": "A portfolio holds 18% in materials against a benchmark weight of 30%. Materials return 4.0% in the benchmark and 5.1% in the portfolio. Under the Brinson-Fachler model the allocation effect from materials is a positive 0.36%. The total benchmark return is closest to:",
+          "options": {
+            "A": "1.00%.",
+            "B": "8.10%.",
+            "C": "7.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.00% subtracts the 3.0 percentage point gap from the sector return instead of adding it, which amounts to dropping the sign of the negative active weight. An underweight earns a positive allocation effect only when the sector return falls below the total benchmark return, so that total has to exceed 4.0%.",
+            "B": "8.10% substitutes the portfolio's 5.1% return on materials for the benchmark's sector return. The Brinson-Fachler allocation term is built from benchmark returns alone; the portfolio's own sector return belongs to the selection and interaction terms.",
+            "C": "Brinson-Fachler multiplies the active weight by the sector return less the total benchmark return, so 0.36% divided by the -0.12 active weight gives -3.0 percentage points, and the total benchmark return is 4.0% plus 3.0%, or 7.00%. The underweight was rewarded precisely because materials lagged the benchmark as a whole."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.e",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -983,6 +1058,56 @@
             "A": "-0.10% treats the currency result as a positive 0.09% rather than a loss, giving identified effects of 0.41% + 0.18% + 0.14% + 0.09% = 0.82% and a residual of 0.72% - 0.82% = -0.10%. An adverse currency result lowers the sum of the other effects, which leaves more for spread, not less.",
             "B": "0.22% leaves the 0.14% selection effect out of the sum: 0.72% - (0.41% + 0.18% - 0.09%) = 0.72% - 0.50% = 0.22%. Every identified effect has to enter the reconciliation, otherwise return that came from issue selection is misread as a spread contribution.",
             "C": "The effects sum to the total active return with no residual, so spread = 0.72% - (0.41% + 0.18% + 0.14% - 0.09%) = 0.72% - 0.64% = 0.08%. Fixed-income attribution decomposes active return into income and carry, yield curve, spread, currency and selection, and the reconciliation property is what lets a missing effect be backed out."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.f",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q25",
+          "number": 7,
+          "stem": "A global bond manager's attribution for the year reports income and carry of 38 bps, yield-curve positioning of -14 bps, spread of 22 bps, currency of -9 bps, and security selection of 11 bps. The portfolio's total return for the year was 5.40%. The manager's active return is closest to:",
+          "options": {
+            "A": "48 bps.",
+            "B": "94 bps.",
+            "C": "57 bps."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The fixed-income effects sum to the active return, so 38 - 14 + 22 - 9 + 11 gives 48 bps. The total return of 5.40% is not needed, because attribution decomposes the return earned relative to the benchmark rather than the absolute return.",
+            "B": "94 bps adds every effect as a positive contribution. The yield-curve and currency effects were losses, and reversing their signs reports value destroyed by duration and currency decisions as value added.",
+            "C": "57 bps leaves the -9 bps currency effect out of the sum. Currency exposure on non-domestic bonds is one of the standard fixed-income effects, so it belongs in a reconciliation that is supposed to leave no residual."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.f",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q26",
+          "number": 8,
+          "stem": "A fixed-income portfolio's active return for the year is 0.52%. The attribution assigns 0.21% to income and carry, a loss of 0.08% to spread, a gain of 0.05% to currency, and 0.16% to security selection. The yield-curve effect is closest to:",
+          "options": {
+            "A": "0.28%.",
+            "B": "0.18%.",
+            "C": "0.02%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.28% enters the currency result as a loss rather than the stated gain. Pushing the identified effects down to 0.24% leaves too much of the active return to be explained by duration and curve positioning.",
+            "B": "The effects reconcile to the active return with no residual, so the yield-curve effect is 0.52% - (0.21% - 0.08% + 0.05% + 0.16%), which is 0.52% - 0.34%, or 0.18%. That reconciliation property is exactly what allows one missing effect to be backed out of a complete attribution.",
+            "C": "0.02% treats the spread result as a positive 0.08% instead of a loss. An adverse spread call lowers the sum of the other effects and therefore leaves more, not less, of the active return for yield-curve positioning."
           },
           "type": "mc",
           "primary_los": "portfolio_performance_evaluation.f",
@@ -2248,6 +2373,131 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q27",
+          "number": 15,
+          "stem": "A fund returned 13.5% over the period against a minimum acceptable return of 4.0%, while the risk-free rate was 2.0% and the fund's total standard deviation of returns was 12.0%. The fund's Sortino ratio was 1.25. The fund's downside deviation is closest to:",
+          "options": {
+            "A": "9.20%.",
+            "B": "11.88%.",
+            "C": "7.60%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "9.20% measures the excess return over the 2.0% risk-free rate rather than over the minimum acceptable return. The Sortino ratio is defined against the investor's MAR, which is what makes it a loss-aversion measure rather than a Sharpe variant.",
+            "B": "11.88% multiplies the 9.5 percentage point excess return by the ratio instead of dividing by it. Inverting the relationship would imply that a higher Sortino ratio goes with more downside risk, when in fact it signals less.",
+            "C": "Sortino divides the excess over the MAR by downside deviation, so downside deviation is (13.5% - 4.0%) divided by 1.25, or 7.60%. Only returns below the MAR enter that denominator, which is why it comes out well below the 12.0% total standard deviation."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q28",
+          "number": 16,
+          "stem": "A manager's appraisal ratio for the period is 0.60. The portfolio's residual, nonsystematic risk is 5.0% and its total standard deviation of returns is 12.5%. The manager's annualized alpha is closest to:",
+          "options": {
+            "A": "3.00%.",
+            "B": "7.50%.",
+            "C": "0.12%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The appraisal ratio is alpha divided by nonsystematic risk, so alpha is 0.60 times 5.0%, or 3.00%. The ratio states the reward earned per unit of the residual, idiosyncratic risk the manager chose to take on.",
+            "B": "7.50% applies the ratio to the portfolio's 12.5% total standard deviation. Total risk is the Sharpe ratio's denominator, whereas the appraisal ratio uses only the residual standard deviation left once systematic exposure is stripped out.",
+            "C": "0.12% divides the ratio by residual risk instead of multiplying. Given a ratio and the risk measure it was scaled by, alpha has to be recovered by multiplication, and an alpha of about one basis point could not support a ratio of 0.60."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q29",
+          "number": 17,
+          "stem": "In down-market periods a fund returned -6.4% and its downside capture was 0.80. In up-market periods the same fund returned 9.2%. The benchmark's average return in down-market periods is closest to:",
+          "options": {
+            "A": "-5.12%.",
+            "B": "-8.00%.",
+            "C": "11.50%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "-5.12% multiplies the fund's loss by the capture figure instead of dividing by it. That would put the benchmark's decline inside the fund's, which contradicts a downside capture below 1.0.",
+            "B": "Downside capture is the fund's down-market return divided by the benchmark's, so the benchmark's down-market return is -6.4% divided by 0.80, or -8.00%. Giving up only 80% of the benchmark's decline is the defensive half of an attractive capture profile.",
+            "C": "11.50% uses the 9.2% up-market return in place of the down-market return. Up-capture and down-capture are computed over separate subperiods, so the down-market relationship cannot be recovered from up-market data."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q30",
+          "number": 18,
+          "stem": "A fund reports a capture ratio of 1.25 for the period, with upside capture of 1.15. The fund's downside capture is closest to:",
+          "options": {
+            "A": "1.09.",
+            "B": "1.44.",
+            "C": "0.92."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.09 divides the capture ratio by upside capture, which inverts the relationship. Upside capture is the numerator of the capture ratio, so the downside figure is recovered by dividing it into the upside, not the reverse.",
+            "B": "1.44 multiplies the capture ratio by upside capture. That would place downside capture above upside capture, a profile that produces a capture ratio below 1.0 rather than the stated 1.25.",
+            "C": "The capture ratio is upside capture divided by downside capture, so downside capture is 1.15 divided by 1.25, or 0.92. Keeping 115% of the benchmark's gains while taking only 92% of its losses is the convex profile a capture ratio above 1.0 describes."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q31",
+          "number": 19,
+          "stem": "A portfolio's value peaks at 180.0 million before declining, and its maximum drawdown over the period is -35.0%. Using that drawdown, the portfolio's value at the trough is closest to:",
+          "options": {
+            "A": "117.0 million.",
+            "B": "243.0 million.",
+            "C": "145.0 million."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Maximum drawdown is the trough less the peak divided by the peak, so the trough is 180.0 million times 0.650, or 117.0 million. The measure reports the deepest peak-to-trough percentage decline, so in currency terms it scales with the peak value.",
+            "B": "243.0 million applies the 35.0% move as a gain on the peak. A drawdown is by definition a decline from the peak, so the trough value has to sit below 180.0 million.",
+            "C": "145.0 million subtracts 35.0 from the peak as though the drawdown were quoted in currency units. The drawdown is a percentage of the peak, and 35.0% of 180.0 million is a fall of 63.0 million."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2558,6 +2808,56 @@
             "A": "0.12 divides active return by total standard deviation. The information ratio's denominator is tracking error, the volatility of the active return itself.",
             "B": "1.50% is the active return before any risk adjustment. On its own it says nothing about how much benchmark-relative risk was run to earn it.",
             "C": "The information ratio is active return over tracking error: 1.5 percentage points over 2.5% gives 0.60. It measures active return per unit of the risk taken to pursue it."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.p",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q32",
+          "number": 9,
+          "stem": "A manager expects to deliver annual alpha of 2.0% against an annualized tracking error of 5.0%. Using the approximation that the t-statistic is the information ratio times the square root of the number of years, the record length needed for a t-statistic of 2.0 is closest to:",
+          "options": {
+            "A": "5.0 years.",
+            "B": "25.0 years.",
+            "C": "2.24 years."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.0 years treats the t-statistic as the information ratio times the number of years, with no square root. Because significance grows only with the square root of time, that figure is the required square root of n, and the record itself is its square.",
+            "B": "The information ratio is 2.0% over 5.0%, or 0.40, so the square root of n must be 2.0 divided by 0.40, which is 5.0, and n is 25.0 years. The arithmetic is the reading's central warning about skill: even a respectable information ratio needs decades of data to clear the rough 5% bar.",
+            "C": "2.24 years takes the square root of 5.0 rather than squaring it, reversing the adjustment. The required square root of n is itself 5.0, so the record length that delivers a t-statistic of 2.0 is 25.0 years."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.p",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q33",
+          "number": 10,
+          "stem": "A manager's information ratio for the period is 0.75. The benchmark returned 6.8%, the portfolio's tracking error is 2.4%, and the portfolio's total standard deviation of returns is 11.0%. The portfolio's return is closest to:",
+          "options": {
+            "A": "10.00%.",
+            "B": "15.05%.",
+            "C": "8.60%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "10.00% divides the tracking error by the information ratio instead of multiplying, implying active return of 3.2%. With a ratio below 1.0 the active return has to be smaller than the tracking error that produced it, not larger.",
+            "B": "15.05% scales the information ratio by the 11.0% total standard deviation. The information ratio's denominator is tracking error, the standard deviation of active return; total risk is the denominator of the Sharpe ratio instead.",
+            "C": "The information ratio is active return over tracking error, so active return is 0.75 times 2.4%, or 1.8%, and the portfolio return is 6.8% plus 1.8%, or 8.60%. The ratio measures active return earned per unit of the active risk taken against the benchmark."
           },
           "type": "mc",
           "primary_los": "portfolio_performance_evaluation.p",

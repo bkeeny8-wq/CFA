@@ -678,6 +678,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q33",
+          "number": 16,
+          "stem": "An investor owns a share bought at 38.00 and writes a call on that share struck at 42.00, collecting a premium of 1.60 per share. If the share price falls to zero by expiration, the maximum loss per share on this covered call position is closest to:",
+          "options": {
+            "A": "38.00.",
+            "B": "40.40.",
+            "C": "36.40."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "38.00 is the share's purchase price alone, ignoring the 1.60 premium received. The written call expires worthless when the share collapses, so the premium is kept and genuinely cushions the loss on the shares.",
+            "B": "40.40 subtracts the premium from the 42.00 strike rather than from the 38.00 purchase price. The strike fixes where the upside is capped, not the capital at risk, which is the price actually paid for the shares.",
+            "C": "The covered call's maximum loss is the purchase price less the premium received, so 38.00 - 1.60 gives 36.40 per share. The premium is the only downside protection a covered call offers, which is why it is an income strategy rather than a hedge."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.b",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1188,6 +1213,31 @@
             "A": "5400 adds 1400 to the share delta, dropping the minus sign on the put's delta. A long put gains when the underlying falls, so its delta is negative and must reduce, not increase, the position delta.",
             "B": "Net delta is 4000 plus 4000 times -0.35, which is 2600. The long put carries negative delta, so it reduces the +4000 of the shares, leaving a position that is still net long but less exposed than the shares alone.",
             "C": "1400 is 4000 times 0.35, the put leg's delta magnitude by itself. It omits the +4000 delta of the shares held, which is the dominant leg of a protective put."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.d",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q32",
+          "number": 8,
+          "stem": "A manager holds 8000 shares of a stock, each share carrying a delta of 1.0, and wants to reduce the position delta of the holding to 5000 by writing calls on that same stock, each call covering one share and carrying a delta of 0.60. The number of calls she must write is closest to:",
+          "options": {
+            "A": "3000 calls.",
+            "B": "5000 calls.",
+            "C": "1800 calls."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3000 calls is the required delta reduction of 8000 less 5000 treated as if each short call removed a full unit of delta. A call's delta is below 1.0, so each short call offsets only 0.60 of share delta and more calls than that are needed.",
+            "B": "The delta to be removed is 8000 - 5000, or 3000, and each short call supplies -0.60 of delta, so 3000 / 0.60 gives 5000 calls. Writing calls lowers a long position's delta toward zero, which is the covered call's defining trade-off: less upside participation in exchange for premium.",
+            "C": "1800 calls multiplies the 3000 delta reduction by 0.60 instead of dividing by it. Multiplying shrinks the hedge when the hedge instrument has a delta below one, so this understates the short call position and leaves the position delta well above the 5000 target."
           },
           "type": "mc",
           "primary_los": "options_strategies.d",
@@ -2008,6 +2058,31 @@
             "A": "4.00 is S0 minus the put strike, the answer for a ZERO-COST collar. Here the premiums do not offset, so the 1.50 net debit must be added to the loss.",
             "B": "Maximum loss is (S0 minus X_put) plus the net premium paid: (48 - 44) + (2.6 - 1.1), which is 5.50. The put cost more than the call brought in, so the collar carries a net cost of 1.50 that enlarges the worst case beyond the 4.00 fall to the floor.",
             "C": "2.50 subtracts the 1.50 net premium instead of adding it. A net premium PAID is an outflow, so it deepens the maximum loss; only a net premium received would reduce it."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.f",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q31",
+          "number": 27,
+          "stem": "A share trades at 50.00. Expecting a large move but unsure of its direction, an investor buys a put struck at 45.00 for a premium of 1.80 and a call struck at 55.00 for a premium of 2.20, both on that share and with the same expiry. The lower breakeven share price at expiration of this long strangle is closest to:",
+          "options": {
+            "A": "41.00.",
+            "B": "46.00.",
+            "C": "43.20."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The downside breakeven of a long strangle is the put strike less the total premium paid, so 45.00 - (1.80 + 2.20) gives 41.00. Below that price the put's intrinsic value more than covers the cost of both options, which is why a strangle needs a larger move than a straddle struck at the spot.",
+            "B": "46.00 takes the current share price of 50.00 less the 4.00 total premium, which is the straddle breakeven. A strangle's legs are struck away from the spot, so the downside breakeven is measured from the out-of-the-money put strike, not from where the share happens to trade today.",
+            "C": "43.20 subtracts only the 1.80 put premium from the 45.00 strike. Both premiums are paid up front and both must be recovered before the position profits, so the downside breakeven is pushed further below the put strike by the full 4.00 outlay."
           },
           "type": "mc",
           "primary_los": "options_strategies.f",

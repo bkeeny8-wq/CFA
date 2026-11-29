@@ -261,6 +261,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q20",
+          "number": 11,
+          "stem": "A corporate bond has a spread duration of 6.00, a modified duration of 7.50 and a current spread of 250 bp. Risk-free yields are unchanged over the period, while the bond's spread widens by 12% of its current level. The bond's price return over the period is closest to:",
+          "options": {
+            "A": "-1.80%.",
+            "B": "-0.72%.",
+            "C": "-2.25%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "A 12% proportional widening of a 250 bp spread is 30 bp, so the price return is -6.00 x 0.30%, or -1.80%. Expressing spread moves in proportional terms is the logic behind duration times spread, since wide-spread bonds experience larger absolute moves for the same percentage change.",
+            "B": "-0.72% reads the 12% proportional widening as an absolute 12 bp move and computes -6.00 x 0.12%. A percentage change in the spread must first be applied to the spread level before it is multiplied by spread duration.",
+            "C": "-2.25% applies the modified duration of 7.50 to the 30 bp spread move. Modified duration measures sensitivity to the risk-free yield, which is unchanged here; sensitivity to a change in the bond's own spread is captured by spread duration."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.a",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q22",
+          "number": 12,
+          "stem": "Over the quarter a corporate bond's price fell 3.70%. Government yields rose 15 bp over the same quarter, the bond's modified duration is 6.00, and its spread widened by 40 bp. The spread duration implied by the portion of the price move attributable to the spread is closest to:",
+          "options": {
+            "A": "7.00 years.",
+            "B": "9.25 years.",
+            "C": "11.50 years."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The rise in government yields explains 6.00 x 0.15%, or 0.90%, of the fall, leaving 2.80% from the spread, and 2.80% / 0.40% implies a spread duration of 7.00 years. Spread duration isolates sensitivity to the bond's own spread, so the rate-driven part of the price move must be stripped out first.",
+            "B": "9.25 years attributes the whole 3.70% price fall to the 40 bp spread widening. That double counts the 0.90% loss caused by the rise in government yields and so overstates the bond's sensitivity to spreads.",
+            "C": "11.50 years adds the 0.90% rate-driven loss to the price fall instead of removing it, giving 4.60% / 0.40%. The sign is wrong: higher government yields pushed the price down, so that loss is part of the observed 3.70%, not an addition to it."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.a",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1101,6 +1151,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_cs_calc_q18",
+          "number": 7,
+          "stem": "An illiquid corporate bond offers a spread of 1.80% over an otherwise comparable on-the-run Treasury. A round trip in the corporate costs 1.20% of market value, while a round trip in the Treasury costs 0.10%. For a manager who buys today and sells in one year, the corporate's one-year spread advantage net of the incremental round-trip trading cost is closest to:",
+          "options": {
+            "A": "0.50%.",
+            "B": "0.60%.",
+            "C": "0.70%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.50% subtracts both round trips, 1.80% - 1.20% - 0.10%, treating the Treasury's trading cost as an extra charge. The Treasury round trip is the cost the manager avoids by not buying the Treasury, so it reduces the cost disadvantage of the corporate rather than adding to it.",
+            "B": "0.60% charges the corporate's full 1.20% round trip against the spread and credits nothing back. The relevant comparison is against the liquid alternative, which would itself have cost 0.10% to trade, so only the incremental 1.10% should be deducted.",
+            "C": "The incremental round-trip cost of choosing the corporate is 1.20% - 0.10%, or 1.10%, leaving 1.80% - 1.10% of 0.70% of spread advantage over the one-year holding period. Illiquidity is a real cost that must be weighed against the extra spread, and it shrinks the apparent reward sharply over short holding periods."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.e",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1546,6 +1621,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q23",
+          "number": 11,
+          "stem": "An investor bought single-name CDS protection on a notional of 25 million, paying a premium of 250 bp a year. The reference entity then defaults, and the protection seller settles the contract by paying 17.5 million. The recovery rate implied by that settlement payment is closest to:",
+          "options": {
+            "A": "27.50%.",
+            "B": "30.00%.",
+            "C": "70.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "27.50% adds the 0.625 million annual premium to the settlement payment before solving for recovery. Premiums are the cost of the protection and do not form part of the default payout, so they must not be grossed up into the loss given default.",
+            "B": "The payout is notional times one minus recovery, so 17.5 / 25 of 70% is the loss given default and the implied recovery rate is 30.00%. Buying protection is a short credit position whose default payoff is set entirely by the notional and the recovery on the reference obligation.",
+            "C": "70.00% reports the payout as a share of notional and labels it the recovery rate. That figure is loss given default, the part of value not recovered; recovery is its complement, so the two must not be interchanged."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.g",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1846,6 +1946,56 @@
             "A": "Spread income of 1.60% less the spread-change loss of 0.25% x 4.0 = 1.00% less expected credit loss of 1.5% x 60% = 0.90% gives -0.30%. A negative expected excess return means the spread on offer does not pay for the expected widening and default losses under this view.",
             "B": "0.60% subtracts the spread-change loss but omits expected credit loss. Default losses are a separate deduction from spread income, and leaving them out makes almost any wide-spread bond look attractive.",
             "C": "1.70% adds the spread-change effect instead of subtracting it, treating the expected widening as a gain. A widening spread lowers the price of a long credit position, so the term must reduce the expected return."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.h",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q19",
+          "number": 13,
+          "stem": "A manager expects spreads to tighten and therefore wants her credit portfolio to carry a duration times spread of 12.00. The bonds she intends to buy have an average spread of 2.50%. The benchmark has a spread duration of 4.50, an average spread of 2.00% and a duration times spread of 9.00. The average spread duration the portfolio must carry is closest to:",
+          "options": {
+            "A": "3.60 years.",
+            "B": "4.80 years.",
+            "C": "6.00 years."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.60 years divides the benchmark's duration times spread of 9.00 by the 2.50% portfolio spread. That solves for the spread duration needed to match the benchmark's spread risk, not the raised 12.00 target the tightening view calls for.",
+            "B": "Duration times spread is spread duration times spread, so the required spread duration is 12.00 / 2.50%, or 4.80 years. Budgeting spread risk by DTS rather than spread duration alone recognises that higher-spread bonds move proportionally more, so less spread duration is needed to run the same spread risk.",
+            "C": "6.00 years divides the 12.00 target by the benchmark's 2.00% spread instead of the 2.50% spread of the bonds actually being bought. The DTS of a portfolio depends on its own spread level, and using the lower benchmark spread overstates the spread duration required."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.h",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q21",
+          "number": 14,
+          "stem": "Over a one-year horizon a bond offers a spread of 3.00% and has a spread duration of 6.00. Its probability of default over the year is 1.50% and loss given default is 40%. The amount of spread widening that would leave the expected excess return at zero is closest to:",
+          "options": {
+            "A": "25.0 bps.",
+            "B": "50.0 bps.",
+            "C": "40.0 bps."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "25.0 bps subtracts the 1.50% probability of default from the spread without multiplying it by loss given default. Default costs the investor only the fraction of value not recovered, so the expected loss is 1.50% x 40%, or 0.60%, not 1.50%.",
+            "B": "50.0 bps divides the full 3.00% spread by the spread duration and omits the expected credit loss term entirely. Spread income must first absorb expected default losses; only what is left over can cushion a widening in spreads.",
+            "C": "Spread income of 3.00% less expected credit loss of 1.50% x 40%, or 0.60%, leaves 2.40% to absorb a spread move, and 2.40% / 6.00 is 0.40%, or 40.0 bps. This breakeven widening shows how much adverse spread movement the carry can withstand before the position stops adding value."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
