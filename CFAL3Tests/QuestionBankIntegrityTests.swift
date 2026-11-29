@@ -1156,14 +1156,18 @@ final class QuestionBankIntegrityTests: XCTestCase {
     /// AMC `.a`–`.d`, PWM `.a`/`.c`, and alts `.b` now have original drill groups.
     ///
     /// Each was written with six drills, and five still hold exactly six. Two
-    /// have taken computational drills on top since -- PWM `.c` two
-    /// (`r9_pwm_calc_q3`, `r9_pwm_calc_q4`) and alts `.b` one
-    /// (`r8_altaa_calc_q10`), added by "Add 129 more computational drills" and
-    /// "Add 30 computational drills" -- so those two pin 8 and 7. The original
-    /// six `*_los_X_q1`–`q6` are still in place in both, which is what this
-    /// test exists to hold, and the whole-corpus 2,859 already counts the
-    /// extras. The `>= 6` floor below is the rule; these equalities only keep
-    /// the counts honest, and they failed as 6 on the first simulator run.
+    /// have taken computational drills on top: PWM `.c` seven, so it pins 13,
+    /// and alts `.b` two, so it pins 8. The original six `*_los_X_q1`–`q6` are
+    /// still in place in both, which is what this test exists to hold.
+    ///
+    /// These equalities count the WHOLE group, so they move every time a
+    /// computational drill is filed into one of these seven LOS. They have now
+    /// been corrected twice in a day for that reason -- 6 to 8/7 when the first
+    /// simulator run found them stale, then 8/7 to 13/8 when the parameterised
+    /// pass added more. The invariant worth holding is the one the `>= 6` floor
+    /// below states, plus the original six surviving; the exact totals are
+    /// bookkeeping, and if they keep costing more than they catch, pin the
+    /// count of `_los_`-id drills at six instead of the group total.
     func testPreviouslyEmptyOfficialLOSHaveOriginalDrills() throws {
         let content = ContentLoader()
         content.load()
@@ -1182,8 +1186,8 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "c"), 6)
         XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "d"), 6)
         XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "a"), 6)
-        XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "c"), 8)
-        XCTAssertEqual(try count(reading: "asset_allocation_to_alternative_investments", letter: "b"), 7)
+        XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "c"), 13)
+        XCTAssertEqual(try count(reading: "asset_allocation_to_alternative_investments", letter: "b"), 8)
     }
 
     func testAssetManagerCodeHasOriginalStudyNotes() throws {
