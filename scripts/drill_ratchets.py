@@ -151,43 +151,55 @@ print()
 
 # --- testDrillsCannotBeAnsweredWithoutReadingThem ------------------------
 def by_length(it, pool):
-    return max(pool, key=lambda k: len(it["options"][k])) if pool else it["correct"]
+    """Longest, and on a tie the earliest letter.
+
+    The tie-break matches the Swift suite's, which needed one: `options` is a
+    Dictionary there, so a key pool arrives in a per-process order and a
+    length-only comparator picks arbitrarily among equals. Three runs of the
+    real assertions over identical data scored "take the longest option"
+    0.4299, 0.4358 and 0.4334 against a ceiling of 0.44. Python dicts are
+    insertion-ordered so this file was stable and could not see it -- which is
+    exactly why a mirror is not a test.
+    """
+    if not pool:
+        return it["correct"]
+    return min(pool, key=lambda k: (-len(it["options"][k]), k))
 
 
 def longest(it):
-    return by_length(it, list(it["options"]))
+    return by_length(it, sorted(it["options"]))
 
 
 def shortest(it):
-    return min(it["options"], key=lambda k: len(it["options"][k]))
+    return min(it["options"], key=lambda k: (len(it["options"][k]), k))
 
 
 def middle(it):
-    return sorted(it["options"], key=lambda k: -len(it["options"][k]))[1]
+    return sorted(it["options"], key=lambda k: (-len(it["options"][k]), k))[1]
 
 
 def drop_multi(it):
-    live = [k for k, v in it["options"].items() if sentences(v) == 1]
+    live = sorted(k for k, v in it["options"].items() if sentences(v) == 1)
     if len(live) == 1:
         return live[0]
-    return by_length(it, live or list(it["options"]))
+    return by_length(it, live or sorted(it["options"]))
 
 
 def drop_bp(it):
-    live = [k for k, v in it["options"].items() if not BOILERPLATE.search(v)]
+    live = sorted(k for k, v in it["options"].items() if not BOILERPLATE.search(v))
     if len(live) == 1:
         return live[0]
-    return by_length(it, live or list(it["options"]))
+    return by_length(it, live or sorted(it["options"]))
 
 
 def odd_type(it):
-    num = [k for k, v in it["options"].items() if has_digit(v)]
+    num = sorted(k for k, v in it["options"].items() if has_digit(v))
     if len(num) == 1:
         return num[0]
-    prose = [k for k, v in it["options"].items() if not has_digit(v)]
+    prose = sorted(k for k, v in it["options"].items() if not has_digit(v))
     if len(prose) == 1:
         return prose[0]
-    return by_length(it, list(it["options"]))
+    return by_length(it, sorted(it["options"]))
 
 
 strategies = {

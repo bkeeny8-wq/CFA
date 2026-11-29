@@ -41,3 +41,7 @@ content_handoff/instrument_playbook/draft/
 
 # Personal Claude Code overrides (machine-specific paths, permission mode).
 .claude/settings.local.json
+
+# swift-checks copies the app sources in at build time; never commit the copy
+swift-checks/Sources/ContentCheck/_app/
+swift-checks/.build/

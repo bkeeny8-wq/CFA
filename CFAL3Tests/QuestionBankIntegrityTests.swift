@@ -531,34 +531,63 @@ final class QuestionBankIntegrityTests: XCTestCase {
         func isBoilerplate(_ s: String) -> Bool {
             boilerplate.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil
         }
+        // Longest, and on a tie the earliest letter.
+        //
+        // The tie-break is load-bearing, not tidiness. `item.options` is a
+        // Dictionary, so `Array(options.keys)` comes back in an order Swift
+        // randomizes per process, and `max(by:)` over a comparator that only
+        // looks at length returns whichever equal-length option happened to
+        // come last. Three runs over identical data scored this strategy
+        // 0.4299, 0.4358 and 0.4334, with the ceiling at 0.44 -- so the suite
+        // could fail the build, or pass a corpus it should have failed, on the
+        // hash seed. Comparing (length, letter) is a total order, which makes
+        // every pick below reproducible whatever order the keys arrive in.
         func byLength(_ item: DrillItem, _ pool: [String]) -> String {
-            pool.max { item.options[$0]!.count < item.options[$1]!.count } ?? item.correct
+            pool.sorted { a, b in
+                let la = item.options[a]!.count, lb = item.options[b]!.count
+                return la != lb ? la > lb : a < b
+            }.first ?? item.correct
         }
 
         var strategies: [String: (DrillItem) -> String] = [:]
         strategies["take the longest option"] = { byLength($0, Array($0.options.keys)) }
+        // Every pool below is `.sorted()`, and every length comparison carries
+        // the letter as a tie-break, for the reason given on byLength: a pool
+        // taken straight from a Dictionary arrives in a per-process order, and
+        // a comparator that sees only length then picks arbitrarily among
+        // equals.
         strategies["take the shortest option"] = { item in
-            item.options.keys.min { item.options[$0]!.count < item.options[$1]!.count }!
+            item.options.keys.sorted { a, b in
+                let la = item.options[a]!.count, lb = item.options[b]!.count
+                return la != lb ? la < lb : a < b
+            }.first!
         }
         strategies["take the middle-length option"] = { item in
-            item.options.keys.sorted { item.options[$0]!.count > item.options[$1]!.count }[1]
+            item.options.keys.sorted { a, b in
+                let la = item.options[a]!.count, lb = item.options[b]!.count
+                return la != lb ? la > lb : a < b
+            }[1]
         }
         strategies["drop the two-sentence option, then longest"] = { item in
-            let live = item.options.filter { self.sentenceCount($0.value) == 1 }.map(\.key)
+            let live = item.options.filter { self.sentenceCount($0.value) == 1 }
+                .map(\.key).sorted()
             if live.count == 1 { return live[0] }
-            return byLength(item, live.isEmpty ? Array(item.options.keys) : live)
+            return byLength(item, live.isEmpty ? item.options.keys.sorted() : live)
         }
         strategies["drop the boilerplate option, then longest"] = { item in
-            let live = item.options.filter { !isBoilerplate($0.value) }.map(\.key)
+            let live = item.options.filter { !isBoilerplate($0.value) }
+                .map(\.key).sorted()
             if live.count == 1 { return live[0] }
-            return byLength(item, live.isEmpty ? Array(item.options.keys) : live)
+            return byLength(item, live.isEmpty ? item.options.keys.sorted() : live)
         }
         strategies["take the odd option out by type"] = { item in
-            let numeric = item.options.filter { self.hasDigit($0.value) }.map(\.key)
+            let numeric = item.options.filter { self.hasDigit($0.value) }
+                .map(\.key).sorted()
             if numeric.count == 1 { return numeric[0] }
-            let prose = item.options.filter { !self.hasDigit($0.value) }.map(\.key)
+            let prose = item.options.filter { !self.hasDigit($0.value) }
+                .map(\.key).sorted()
             if prose.count == 1 { return prose[0] }
-            return byLength(item, Array(item.options.keys))
+            return byLength(item, item.options.keys.sorted())
         }
 
         var worst = (name: "", score: 0.0)
