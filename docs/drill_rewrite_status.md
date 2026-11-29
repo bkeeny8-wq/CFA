@@ -42,12 +42,42 @@ Corpus measurements, all from `scripts/drill_style_lint.py` and
 
 ## What is outstanding
 
-**The Swift test suite has never been run.**
-`CFAL3Tests/QuestionBankIntegrityTests.swift` holds every ratchet, and no
-container in this work had Xcode. `scripts/drill_ratchets.py` mirrors its logic
-exactly — same regexes, same sentence counting, same ASCII-only digit test —
-and reports every ceiling matched, but it is a mirror I wrote, not the test.
-This needs one run on macOS.
+**The Swift test suite has now been run.** On 2026-11-29, at `d255605`, on an
+iPhone 17 simulator (iOS 26.5, built with macOS 27.2.1) — the first execution
+of `CFAL3Tests/QuestionBankIntegrityTests.swift` in this work.
+
+29 tests, 158 assertion sites: 27 passed and 2 failed, on three stale count
+pins, all three corrected in the commit recording this. No ratchet moved. The
+house-style ceilings, the length shares, the three key counts and the six
+knowledge-free strategies all matched `scripts/drill_ratchets.py` and the Linux
+port, so the mirror was faithful to the test.
+
+The seven tests neither mirror could reach, because they run through
+`ContentLoader` — the notes parser, the review-card universe, LOS and topic
+resolution, and resource loading through `Bundle` at all — ran here for the
+first time. Six passed outright; the seventh failed only on its stale pin.
+
+The three pins were stale rather than defects, each left behind by a commit
+that added content:
+
+- `tagged.count` 149 → 152. "Add 37 compute-and-compare case questions" took
+  the bank from 227 essays to 241, covering three LOS no essay had reached.
+  No LOS lost an essay.
+- PWM `.c` 6 → 8 and alts `.b` 6 → 7. Computational drills were filed into two
+  of the seven groups. The original six drills are intact in both, and the
+  whole-corpus 2,859 already counted the extras.
+
+The nondeterminism fix is confirmed. Two runs over identical data returned the
+same six strategy scores to four decimals — best 0.4299 (drop the two-sentence
+option, then longest) against the 0.44 ceiling, shortest-option 0.2399 against
+the 0.20 floor. The three Linux runs before the fix scored 0.4299, 0.4358 and
+0.4334.
+
+One thing to know before the next run: the suite prints nothing on a pass, and
+`print` does not reach the console under Xcode 26, so scores are visible only
+through a failure message. All three pre-fix Linux scores sat *under* the 0.44
+ceiling, so comparing pass/fail across runs cannot by itself detect a return of
+the Dictionary-order bug — the scores have to be read.
 
 ## What the audit found, and why it could not be automated away
 

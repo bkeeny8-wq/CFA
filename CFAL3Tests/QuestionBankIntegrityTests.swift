@@ -64,7 +64,19 @@ final class QuestionBankIntegrityTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(tagged.count, 149)
+        // 149 when this was pinned, against 227 bank essays. "Add 37
+        // compute-and-compare case questions" took the bank to 241, and three
+        // of the added essays carry candidate_los tags reaching LOS no essay
+        // had covered before:
+        //
+        //   active_equity_investing_portfolio_construction.e
+        //   asset_allocation_with_real_world_constraints.b
+        //   fixed_income_active_management_credit_strategies.i
+        //
+        // No LOS lost an essay, and the per-essay assertions above hold on all
+        // three, so this is coverage rising rather than a tag going astray.
+        // First measured on a simulator at d255605, where the stale 149 failed.
+        XCTAssertEqual(tagged.count, 152)
         XCTAssertGreaterThan(total, 225, "essays can tag more than one LOS")
         XCTAssertEqual(content.essays(forLOS: "no.such.los").count, 0)
     }
@@ -1142,6 +1154,16 @@ final class QuestionBankIntegrityTests: XCTestCase {
     }
 
     /// AMC `.a`–`.d`, PWM `.a`/`.c`, and alts `.b` now have original drill groups.
+    ///
+    /// Each was written with six drills, and five still hold exactly six. Two
+    /// have taken computational drills on top since -- PWM `.c` two
+    /// (`r9_pwm_calc_q3`, `r9_pwm_calc_q4`) and alts `.b` one
+    /// (`r8_altaa_calc_q10`), added by "Add 129 more computational drills" and
+    /// "Add 30 computational drills" -- so those two pin 8 and 7. The original
+    /// six `*_los_X_q1`–`q6` are still in place in both, which is what this
+    /// test exists to hold, and the whole-corpus 2,859 already counts the
+    /// extras. The `>= 6` floor below is the rule; these equalities only keep
+    /// the counts honest, and they failed as 6 on the first simulator run.
     func testPreviouslyEmptyOfficialLOSHaveOriginalDrills() throws {
         let content = ContentLoader()
         content.load()
@@ -1160,8 +1182,8 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "c"), 6)
         XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "d"), 6)
         XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "a"), 6)
-        XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "c"), 6)
-        XCTAssertEqual(try count(reading: "asset_allocation_to_alternative_investments", letter: "b"), 6)
+        XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "c"), 8)
+        XCTAssertEqual(try count(reading: "asset_allocation_to_alternative_investments", letter: "b"), 7)
     }
 
     func testAssetManagerCodeHasOriginalStudyNotes() throws {
