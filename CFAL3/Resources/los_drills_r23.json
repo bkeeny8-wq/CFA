@@ -2096,6 +2096,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_ycs_calc_q7",
+          "number": 12,
+          "stem": "A barbell portfolio has a modified duration of 5.0, convexity of 100, and a rolling yield of 3.00%. A manager assigns a 25% probability to yields falling 60 basis points, a 50% probability to an unchanged curve, and a 25% probability to yields rising 60 basis points. There are no credit or currency effects. The probability-weighted expected total return is closest to:",
+          "options": {
+            "A": "3.09%.",
+            "B": "3.00%.",
+            "C": "3.12%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "In each scenario, total return = rolling yield + [-MD x delta-y + 1/2 x Convexity x (delta-y)^2]. Yields down 60 bps: 3.00% + [0.0300 + 0.5 x 100 x (0.0060)^2] = 3.00% + 3.18% = 6.18%. Unchanged: 3.00%. Yields up 60 bps: 3.00% + [-0.0300 + 0.0018] = 3.00% - 2.82% = 0.18%. Weighting: 0.25 x 6.18% + 0.50 x 3.00% + 0.25 x 0.18% = 1.545% + 1.500% + 0.045% = 3.09%. The 0.18% convexity term lifts both the up and the down case, which is why the expected return exceeds the unchanged-curve return even though the rate scenarios are symmetric.",
+            "B": "3.00% drops the convexity term from both rate scenarios, leaving a symmetric 6.00% gain and 0.00% outcome that weight back to the rolling yield. Because the convexity term is positive whichever way yields move, it raises the expected return above the unchanged-curve figure rather than cancelling out.",
+            "C": "3.12% is the simple average of the three scenario returns, 9.36% divided by 3. That weights each scenario equally and so gives the unchanged case one-third rather than the 50% probability the manager assigned, overweighting the two tails."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.g",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q8",
+          "number": 13,
+          "stem": "A bullet has a rolling yield of 3.80% and convexity of 40; a barbell has a rolling yield of 3.40% and convexity of 110. Both have a modified duration of 6.0, and both are expected to face a yield fall of 80 basis points. On expected total return, the amount by which the bullet exceeds the barbell is closest to:",
+          "options": {
+            "A": "0.22%.",
+            "B": "0.18%.",
+            "C": "0.40%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.22% is the barbell's convexity advantage computed on its own, 0.5 x (110 - 40) x (0.0080)^2 = 35 x 0.000064 = 0.00224. That figure favours the barbell rather than the bullet, and it ignores the 0.40% of rolling yield the barbell gives up to obtain the extra convexity.",
+            "B": "Bullet: 3.80% + [-6.0 x (-0.0080) + 0.5 x 40 x (0.0080)^2] = 3.80% + [4.80% + 0.128%] = 8.728%. Barbell: 3.40% + [4.80% + 0.5 x 110 x 0.000064] = 3.40% + [4.80% + 0.352%] = 8.552%. The bullet exceeds the barbell by 8.728% - 8.552% = 0.176%, or about 0.18%. The duration terms are identical, so the comparison reduces to the barbell's 0.224% convexity gain against its 0.40% yield give-up: at a move this size convexity does not pay for itself.",
+            "C": "0.40% is the difference in rolling yields alone, 3.80% less 3.40%. It treats the convexity the barbell bought as worthless, whereas its higher convexity returns 0.224% on an 80 basis point move and claws back more than half the yield give-up."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.g",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

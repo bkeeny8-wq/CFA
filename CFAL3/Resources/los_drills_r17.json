@@ -753,6 +753,131 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_curcalc_adjacent_q1",
+          "number": 14,
+          "stem": "A dollar-based fund buys a German government bond yielding 3.60% a year in euros and hedges the currency for one year by selling euros forward. The euro is quoted as USD/EUR, dollars per euro, so a rise in the quote means the euro has strengthened against the dollar; spot stands at 1.0800 and the one-year forward at 1.1016. The fund's hedged return in dollars is closest to:",
+          "options": {
+            "A": "1.57%.",
+            "B": "3.60%.",
+            "C": "5.67%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This is the direction inverted. Dividing by the forward factor rather than multiplying by it, 1.0360/1.0200 − 1, gives 1.5686%, roughly 1.57%. That is the answer a candidate reaches by reading a rise in a dollars-per-euro quote as a weaker euro and so treating the 2.00% forward differential as a cost of hedging. Under this quote the forward of 1.1016 buys more dollars per euro than the spot of 1.0800, so the euro trades at a forward premium against the dollar, and the dollar-based investor who sells euros forward collects that premium rather than paying it.",
+            "B": "3.60% is the bond's local-currency yield with the hedge treated as costless. A forward hedge is only costless when the forward equals the spot, which is to say when the two interest rates match. Here the forward of 1.1016 against a spot of 1.0800 embeds a 2.00% one-year differential, so the hedged dollar return must differ from the euro yield. The hedging cost or benefit is the forward premium or discount, and it has to be carried into the answer.",
+            "C": "The forward premium on the euro is the forward divided by the spot, 1.1016/1.0800, which is 1.0200, a 2.00% one-year premium on the euro in dollars-per-euro terms. Selling the euro forward at a premium adds to the hedged return, so the hedged dollar return is (1.0360)(1.0200) − 1, or 5.672%, about 5.67%. The additive shortcut used on the exam, 3.60% plus 2.00%, gives 5.60% and points to the same choice. The sign follows from the quote: because dollars per euro rises from spot to forward, the euro is dear forward, and a hedger who is short the euro forward earns the differential. Equivalently, covered interest parity puts the dollar rate about two percentage points above the euro rate, which is exactly the pickup a dollar investor keeps after hedging a euro bond."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.b",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_curcalc_adjacent_q2",
+          "number": 15,
+          "stem": "With sterling quoted against the dollar as USD/GBP, dollars per pound, so that a rise in the quote means the dollar has weakened against the pound, a London-based fund whose home currency is the pound buys a one-year US Treasury note yielding 4.40% in dollars. Spot stands at 1.2500 and the one-year forward at 1.2750, and the fund hedges by selling the dollar proceeds forward for one year. The fund's hedged return in pounds is closest to:",
+          "options": {
+            "A": "2.35%.",
+            "B": "4.40%.",
+            "C": "6.49%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Read the quote carefully. Dollars per pound rises from 1.2500 to 1.2750, so the forward buys more dollars for each pound, which makes the dollar cheap forward and the pound dear forward. In pounds per dollar the spot is 0.800000 and the forward is 1/1.2750, or 0.784314, so the dollar's forward factor is 0.784314/0.800000, which is 0.980392, a forward discount of 1.96% on the dollar. Selling dollars forward at a discount costs the hedger that amount, so the hedged sterling return is (1.0440)(0.980392) − 1, or 2.353%, about 2.35%. Equivalently, 1.0440/1.0200 − 1 gives the same figure, and the additive shortcut, 4.40% less 1.96%, gives 2.44% and points to the same choice.",
+            "B": "4.40% is the note's dollar yield left unadjusted, as though rolling a one-year forward hedge were free. The forward of 1.2750 against a spot of 1.2500 is a 2% move, so the hedge carries a real cost here and the sterling return cannot match the dollar yield. The forward premium or discount on the currency being sold is the hedging cost, and it must be applied.",
+            "C": "This is the convention inverted. Treating 1.2500 and 1.2750 as pounds per dollar makes a rise look like a stronger dollar, so the forward ratio 1.2750/1.2500 of 1.0200 is read as a 2.00% premium on the dollar and added, giving (1.0440)(1.0200) − 1, or 6.49%. The quote is dollars per pound, in which the pound is the base currency, so the rise belongs to the pound and the dollar is at a forward discount. A sterling investor selling dollars forward therefore gives up about 1.96% rather than gaining 2.00%, and the error is worth nearly four and a half percentage points."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.b",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_curcalc_adjacent_q3",
+          "number": 16,
+          "stem": "A company whose home currency is the dollar has issued EUR 60,000,000 of five-year euro-denominated bonds and enters a five-year currency swap at inception to turn the obligation into a dollar obligation, delivering the euro principal and receiving dollars at the spot rate on the trade date. Spot stands at 1.2000, quoted as USD/EUR, dollars per euro, so a rise in the quote would mean the euro had strengthened against the dollar. The dollar principal the company receives in the initial exchange is closest to:",
+          "options": {
+            "A": "50,000,000.",
+            "C": "60,000,000.",
+            "B": "72,000,000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This is the convention inverted. Dividing by the quote, 60,000,000/1.2000, gives 50,000,000 and is what a candidate gets by reading 1.2000 as euros per dollar. The quote is dollars per euro, so the euro is the base currency and each euro is worth 1.20 dollars, which means a euro principal converts into more dollars, not fewer. Dividing here understates the dollar leg by 22,000,000 and would leave the swap's two legs mismatched at inception.",
+            "C": "60,000,000 is the euro face amount of the bonds restated as dollars with no conversion at all. A currency swap's defining feature is that the two principals are different amounts in two different currencies, linked by the spot rate agreed at inception. Only when the quote is 1.0000 would the two legs be numerically equal, and the spot here is 1.2000.",
+            "B": "At inception the two parties exchange principals at the prevailing spot rate. The company delivers the EUR 60,000,000 it raised and receives the dollar equivalent, which under a dollars-per-euro quote of 1.2000 is 60,000,000 multiplied by 1.2000, or USD 72,000,000. Over the swap's life the company pays dollar interest on 72,000,000 and receives euro interest on 60,000,000, and at maturity the two principals are re-exchanged in the opposite direction at the same inception rate of 1.2000, which is what removes the currency risk from the euro bond issue. Note that the base currency is the euro in this quote, so the euro amount is multiplied by the quote to reach dollars."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.b",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_curcalc_adjacent_q4",
+          "number": 17,
+          "stem": "Quoted as SEK/USD, kronor per dollar, the krona-dollar spot rate stood at 9.0000 when a dollar-based fund entered a five-year currency swap, delivering USD 25,000,000 and receiving the krona equivalent as the swap's krona principal. Five years later the spot rate stands at 11.2500, a rise that under this quote means the krona has weakened against the dollar, and the two principals are now re-exchanged on the swap's original terms. The krona principal the fund delivers in the final exchange is closest to:",
+          "options": {
+            "A": "180,000,000.",
+            "B": "225,000,000.",
+            "C": "281,250,000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This is the direction inverted. Scaling the krona principal by the ratio of the inception rate to the maturity rate, 225,000,000 multiplied by 9.0000/11.2500, gives 180,000,000, which assumes fewer kronor are needed at maturity because the krona has strengthened. Under a kronor-per-dollar quote a rise from 9.0000 to 11.2500 means the krona has weakened, so that reading of the move is backwards. More fundamentally, the final exchange is not re-struck at any new rate at all.",
+            "B": "The krona principal is fixed at inception and re-exchanged unchanged. At inception the fund delivered USD 25,000,000 and received 25,000,000 multiplied by 9.0000, or SEK 225,000,000, since under a kronor-per-dollar quote the dollar is the base currency and the dollar amount is multiplied by the quote. At maturity the swap simply reverses that initial exchange on its original terms: the fund returns SEK 225,000,000 and receives back USD 25,000,000. The later spot of 11.2500 is irrelevant to the size of either leg, and that is precisely the point of the structure. The krona's 25% depreciation over the five years produces no principal gain or loss for either party, because the re-exchange rate was locked in at 9.0000 on the trade date.",
+            "C": "281,250,000 is the dollar principal converted at the maturity spot, 25,000,000 multiplied by 11.2500, as though the final exchange were marked to the rate prevailing at maturity. It is not. A currency swap's terminal principal exchange uses the rate agreed at inception, which is why the structure hedges the currency rather than leaving it open. Settling at the current spot would reintroduce the whole five-year currency move, here a loss of 56,250,000 kronor to the party delivering kronor."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.b",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_curcalc_adjacent_q5",
+          "number": 18,
+          "stem": "A fund whose home currency is the euro holds a US Treasury position with a market value of USD 64,000,000 and modified duration 8.0, and has already sold bond futures to bring the position's modified duration to 3.0. The manager now wants no dollar exposure and sells the position's full market value one year forward. Spot stands at 0.7840 and the one-year forward at 0.8000, quoted as EUR/USD, euros per dollar, so a rise in the quote means the dollar has strengthened against the euro. The euro amount the fund contracts to receive at the forward date is closest to:",
+          "options": {
+            "B": "19,200,000.",
+            "A": "51,200,000.",
+            "C": "80,000,000."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "19,200,000 sizes the currency hedge to the duration-adjusted exposure, three-eighths of the position, giving 0.375 multiplied by 51,200,000. The two overlays are sized on different bases and that is the lesson here. The bond futures overlay is sized on basis point value, so cutting modified duration from 8.0 to 3.0 scales the rate exposure down to three-eighths. The currency overlay is sized on the market value, because the full USD 64,000,000 is translated into euros whatever the position's duration happens to be. Hedging only 19,200,000 would leave almost 32,000,000 euros of dollar exposure open.",
+            "A": "The currency leg is sized to the position's market value and converted at the forward rate. Under a euros-per-dollar quote the dollar is the base currency, so the dollar amount is multiplied by the quote: selling USD 64,000,000 one year forward at 0.8000 euros per dollar contracts the fund to receive 64,000,000 multiplied by 0.8000, or EUR 51,200,000. The duration figures belong to the separate futures overlay and do not change the size of the currency hedge. Note the direction the quote implies: the forward of 0.8000 against a spot of 0.7840 is 1.020408, so the dollar carries a forward premium of about 2.04% against the euro, and the euro investor selling dollars forward is selling them at a better rate than today's.",
+            "C": "This is the convention inverted. Dividing by the quote, 64,000,000/0.8000, gives 80,000,000 and is the figure a candidate reaches by reading 0.8000 as dollars per euro. The quote is euros per dollar, in which the dollar is the base currency, so a dollar amount is multiplied by it. Since each dollar is worth less than one euro at this rate, the euro proceeds must be smaller than the dollar market value, not larger, and 80,000,000 fails that check on sight."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.b",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

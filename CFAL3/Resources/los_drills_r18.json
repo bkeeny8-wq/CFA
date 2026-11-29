@@ -293,6 +293,156 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_return_q1",
+          "number": 12,
+          "stem": "A US investor reports results in US dollars and holds a German equity fund that gained 7.50% measured in euros over the year. The spot exchange rate, quoted as USD/EUR and read as US dollars per euro, moved from 1.0500 at the start of the year to 1.0920 at the end. The investor's domestic-currency return on the fund for the year is closest to:",
+          "options": {
+            "A": "11.80%.",
+            "B": "11.50%.",
+            "C": "3.20%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "In a USD/EUR quote the euro is the base currency and the rate is the number of dollars one euro buys, so a rise from 1.0500 to 1.0920 is an appreciation of the euro against the dollar: R_FX = 1.0920/1.0500 - 1 = +4.00%. The two components then compound: R_DC = (1 + R_FC)(1 + R_FX) - 1 = (1.0750)(1.0400) - 1 = 1.1180 - 1 = 11.80%. A dollar-based investor in a euro asset is helped twice here, once by the asset and once by the currency.",
+            "B": "11.50% is the additive approximation R_FC + R_FX = 7.50% + 4.00%. Expanding the exact relationship gives R_DC = R_FC + R_FX + R_FC x R_FX, so the sum omits the cross-product 0.0750 x 0.0400 = 0.30%. That is the whole gap between 11.50% and the exact 11.80%, and it widens as the two components grow, so the shortcut is only safe for small moves.",
+            "C": "3.20% is the answer produced by reading the quote in the wrong direction: taking R_FX as -4.00% gives (1.0750)(0.9600) - 1 = 1.0320 - 1 = 3.20%. The rate quoted is dollars per euro, so more dollars per euro means a stronger euro, not a weaker one. The currency named second in a price/base quote is the base currency, and the base currency appreciates when the quoted number rises."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_return_q2",
+          "number": 13,
+          "stem": "Spot rates for the Brazilian real are quoted as BRL/GBP, the number of reais required to buy one pound sterling, and over the past year that rate rose from 6.0000 to 7.2000. A UK investor who measures performance in pounds held a Brazilian bond fund through the year, and the fund returned 9.00% measured in reais. The investor's domestic-currency return on the fund is closest to:",
+          "options": {
+            "A": "30.80%.",
+            "B": "-9.17%.",
+            "C": "-7.67%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "30.80% treats the rise in the quoted rate as a 20.00% gain on the real, 7.2000/6.0000 - 1, giving (1.0900)(1.2000) - 1 = 30.80%. The quote is reais per pound, so the pound is the base currency and the real is the price currency; when it takes more reais to buy a pound, the real has weakened. Inverting the convention here turns a loss of roughly nine percent into a gain of roughly thirty, which is the single most expensive error in this material.",
+            "B": "The real is the price currency in a BRL/GBP quote, so a rise from 6.0000 to 7.2000 means the real depreciated against the pound. Measured on the real, R_FX = 6.0000/7.2000 - 1 = -16.67%. Compounding: R_DC = (1 + R_FC)(1 + R_FX) - 1 = (1.0900)(0.8333) - 1 = 0.9083 - 1 = -9.17%. A healthy 9.00% local return is wiped out and reversed, because the currency loss applies to the whole ending value of the position, principal and return together.",
+            "C": "-7.67% is the additive approximation, 9.00% - 16.67%. It has the direction right but drops the cross-product R_FC x R_FX = 0.0900 x -0.1667 = -1.50%, and with a currency move this large the dropped term is worth 150 basis points. The exact calculation gives -9.17%, so the approximation understates the damage."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_return_q3",
+          "number": 14,
+          "stem": "A Canadian fund reports in Canadian dollars and holds 75% of its assets in a Japanese equity fund and 25% in an Australian equity fund. The Japanese fund returned 10.00% in yen while the spot rate quoted as CAD/JPY, Canadian dollars per yen, fell by 6.00%. The Australian fund returned 5.00% in Australian dollars while the rate quoted as Canadian dollars per Australian dollar rose by 9.00%. The portfolio's domestic-currency return is closest to:",
+          "options": {
+            "A": "6.50%.",
+            "B": "11.34%.",
+            "C": "6.16%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "6.50% weights the additive approximations rather than the compounded returns: 0.75(10.00% - 6.00%) + 0.25(5.00% + 9.00%) = 3.00% + 3.50%. Each leg is missing its cross-product, -0.60% on the Japanese holding and +0.45% on the Australian one, and the weighted shortfall is 34 basis points against the exact 6.16%.",
+            "B": "11.34% reverses both quote readings, treating the fall in Canadian dollars per yen as a stronger yen and the rise in Canadian dollars per Australian dollar as a weaker Australian dollar. That gives (1.1000)(1.0600) - 1 = 16.60% and (1.0500)(0.9100) - 1 = -4.45%, and 0.75(16.60%) + 0.25(-4.45%) = 11.34%. Both legs are quoted with the foreign currency as the base, so the foreign currency strengthens when the quoted number rises and weakens when it falls.",
+            "C": "Compute each holding in Canadian dollars, then weight. Both rates are quoted as Canadian dollars per unit of foreign currency, so the foreign currency is the base: the yen depreciated 6.00% and the Australian dollar appreciated 9.00%. Japanese leg: (1.1000)(0.9400) - 1 = 1.0340 - 1 = 3.40%. Australian leg: (1.0500)(1.0900) - 1 = 1.1445 - 1 = 14.45%. Portfolio: 0.75(3.40%) + 0.25(14.45%) = 2.55% + 3.61% = 6.16%. Weights are applied to the domestic-currency returns, not to the foreign returns and currency returns separately."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_return_q4",
+          "number": 15,
+          "stem": "A euro-based investor holds one US dollar denominated equity fund. The standard deviation of the fund's return measured in US dollars is 14.00% a year. The standard deviation of the dollar's appreciation against the euro is 10.00% a year, and the correlation between that appreciation and the fund's dollar return is positive at 0.25. Using the standard approximation for domestic-currency risk, the standard deviation of the investor's domestic-currency return is closest to:",
+          "options": {
+            "A": "15.03%.",
+            "B": "19.13%.",
+            "C": "17.20%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "15.03% subtracts the cross term instead of adding it: 0.0196 + 0.0100 - 0.0070 = 0.0226, and the square root of that is 15.03%. A negative cross term would be right only if the dollar tended to weaken against the euro when the fund did well. Here the correlation is positive, so asset and currency reinforce one another and total risk must exceed the 17.20% that zero correlation would give.",
+            "B": "sigma^2(R_DC) is approximately sigma^2(R_FC) + sigma^2(R_FX) + 2 rho sigma(R_FC) sigma(R_FX) = 0.14^2 + 0.10^2 + 2(0.25)(0.14)(0.10) = 0.0196 + 0.0100 + 0.0070 = 0.0366. Taking the square root gives 19.13%. Note that the cross term adds 70 basis points of variance, lifting the standard deviation from 17.20% to 19.13%: a positive correlation between the asset's local return and the appreciation of its currency makes the unhedged position riskier than either component alone.",
+            "C": "17.20% is the square root of 0.0196 + 0.0100 = 0.0296, which drops the cross term and so implicitly assumes the asset return and the currency return are uncorrelated. The correlation given is 0.25, not zero, so the covariance contribution of 2(0.25)(0.14)(0.10) = 0.0070 belongs in the variance; leaving it out understates risk by 193 basis points."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_return_q5",
+          "number": 16,
+          "stem": "Spot rates in a UK fund's risk system are quoted as CHF/GBP, Swiss francs per pound sterling, and the standard deviation of the percentage change in that quoted rate is 12.00% a year. The fund holds a Swiss equity portfolio whose return measured in francs has a standard deviation of 18.00% a year, and the correlation between that franc return and the percentage change in the quoted CHF/GBP rate is positive at 0.50. Using the standard approximation for domestic-currency risk, the standard deviation of the fund's domestic-currency return is closest to:",
+          "options": {
+            "B": "26.15%.",
+            "A": "15.87%.",
+            "C": "21.63%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "26.15% uses the correlation exactly as quoted, 0.18^2 + 0.12^2 + 2(0.50)(0.18)(0.12) = 0.0324 + 0.0144 + 0.0216 = 0.0684, whose square root is 26.15%. That is the convention-inversion error. The rate given is francs per pound, so a rise in it is a weaker franc; a positive correlation with that rate is a negative correlation with the franc's appreciation, which is the variable the formula needs. Choosing this answer overstates risk by more than a thousand basis points and would argue for hedging a position that is already partly self-hedging.",
+            "A": "The formula's R_FX is the appreciation of the foreign currency against the domestic currency, so it must be measured on the franc, not on the quoted francs-per-pound rate. A rise in CHF/GBP is a depreciation of the franc, so the correlation to use is the negative of the one given, -0.50; the standard deviation, 12.00%, is unaffected by which currency is treated as the base. Then sigma^2(R_DC) is approximately 0.18^2 + 0.12^2 + 2(-0.50)(0.18)(0.12) = 0.0324 + 0.0144 - 0.0216 = 0.0252, and the square root is 15.87%. The negative cross term removes 216 basis points of variance and cuts the standard deviation from 21.63% to 15.87%, so the franc exposure is a partial natural hedge for this portfolio.",
+            "C": "21.63% is the square root of 0.0324 + 0.0144 = 0.0468, the figure obtained by omitting the cross term altogether. The components are far from uncorrelated here, and ignoring a covariance this large overstates risk by 576 basis points. The cross term is the whole point of the approximation: it is what tells the manager whether the currency amplifies or offsets the asset's own volatility."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_return_q6",
+          "number": 17,
+          "stem": "A US investor holds a Mexican government bond fund and measures returns in US dollars, with the spot rate quoted as MXN/USD, Mexican pesos per US dollar. Over the year that quoted rate fell from 21.0000 to 20.0000, and the fund returned 6.00% measured in pesos. The investor's domestic-currency return on the fund is closest to:",
+          "options": {
+            "A": "0.95%.",
+            "B": "11.00%.",
+            "C": "11.30%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.95% applies the quoted rate's own percentage change, 20.0000/21.0000 - 1 = -4.76%, as though it were the peso's return: (1.0600)(0.9524) - 1 = 0.95%. The quote is pesos per dollar, so the dollar is the base and the peso is the price currency; a fall in the rate means fewer pesos buy a dollar, which is a stronger peso. The peso's return has to be measured on the reciprocal, and the sign has to flip.",
+            "B": "11.00% is the additive approximation, 6.00% + 5.00%. It gets the direction right but leaves out the cross-product 0.0600 x 0.0500 = 0.30%, and the exact answer is therefore 11.30%. The two components compound because the currency gain is earned on the ending peso value of the position, which already includes the 6.00% local return.",
+            "C": "A quote of pesos per dollar makes the dollar the base currency, so a fall from 21.0000 to 20.0000 means the peso appreciated against the dollar. Measured on the peso, R_FX = 21.0000/20.0000 - 1 = +5.00%. Then R_DC = (1 + R_FC)(1 + R_FX) - 1 = (1.0600)(1.0500) - 1 = 1.1130 - 1 = 11.30%. The practical check is a plain-language one: fewer pesos per dollar means the peso is worth more, and a US investor holding peso assets gains."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -998,6 +1148,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_curcalc_carry_q1",
+          "number": 11,
+          "stem": "A manager borrows Swiss francs for one year at 0.40% and places the proceeds in one-year New Zealand dollar deposits paying 5.15%. The spot rate is quoted as CHF/NZD, Swiss francs per New Zealand dollar, and a rise in that quote would mean the New Zealand dollar had strengthened against the franc; over the year the quote is unchanged. The return on the carry trade is closest to:",
+          "options": {
+            "C": "4.75%.",
+            "A": "0.00%.",
+            "B": "−4.75%."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "With the spot rate unchanged the currency leg contributes nothing and the whole return is the interest differential: the rate earned on the investment currency less the rate paid on the funding currency, 5.15% less 0.40%, or 4.75%. Compounding the two legs exactly gives 1.0515/1.0040 − 1, or 4.73%, which rounds to the same answer. That differential is the whole point of the carry trade: it borrows the low-yield currency and lends the high-yield one, and it is profitable precisely when uncovered interest rate parity fails to hold, i.e. when the high-yield currency does not depreciate by the interest differential. Note the sign convention: carry is positive here because the investment currency carries the higher rate, and it would be negative for a position funded in the higher-rate currency.",
+            "A": "An unchanged spot rate zeroes out the currency leg of the return, not the position itself. The deposit still accrues 5.15% and the loan still accrues 0.40%, so the trade earns the 4.75% differential. Zero is the return only on a fully hedged position whose forward points exactly offset the differential, which is the arbitrage-free outcome the carry trade is betting against.",
+            "B": "This is the direction error the carry trade is most often lost on: it is the differential read backwards, as though the franc were the investment currency and the New Zealand dollar the funding currency. Borrowing at 5.15% to lend at 0.40% is a negative-carry position costing 4.75% a year. The stem fixes which leg is which, and the CHF/NZD quote, francs per New Zealand dollar, is stated so that the New Zealand dollar is the base currency, the one being bought and held."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.d",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_carry_q2",
+          "number": 12,
+          "stem": "A manager funds one-year Mexican peso deposits yielding 9.10% by borrowing Japanese yen at 0.70%. Over that year the spot rate moves from 7.8000 to 8.1900; the quote is JPY/MXN, yen per peso, so the higher closing quote means the peso has strengthened against the yen. The total return on the carry trade, measured in yen, is closest to:",
+          "options": {
+            "A": "5.00%.",
+            "B": "3.40%.",
+            "C": "13.40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "5.00% is the currency return alone. The quote rose from 7.8000 to 8.1900 yen per peso, a 5.00% appreciation of the peso, but the position also earns the 8.40% interest differential (9.10% received on pesos less 0.70% paid on yen). A carry trade's return has two legs and this answer drops the one the strategy is named after.",
+            "B": "This is the convention inverted. Read as though a rising JPY/MXN quote meant a weaker peso, the currency leg becomes a 5.00% loss and the total falls to 8.40% less 5.00%, or 3.40%. The quote is yen per peso, so the peso is the base currency and more yen per peso is a stronger peso. The move is a gain to a yen-funded holder of pesos, not a loss, and the two legs add rather than offset.",
+            "C": "Total carry-trade return is the interest differential plus the currency move on the investment currency. The differential is 9.10% less 0.70%, or 8.40%; the peso appreciated from 7.8000 to 8.1900 yen per peso, a 5.00% gain, because the peso is the base currency in a JPY/MXN quote. Adding them gives roughly 13.40%. Compounding exactly, one yen buys 1/7.8000 of a peso, grows at 9.10% and converts back at 8.1900, leaving 1.14555 yen against a loan repayment of 1.0070, or 13.86% — the same answer to the nearest option, the small difference being the cross-term between the two legs. Here the currency move reinforces the carry, which is the benign case; the strategy's danger is that the same leg can run the other way several times as large."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.d",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_carry_q3",
+          "number": 13,
+          "stem": "The spot rate is quoted as JPY/EUR, Japanese yen per euro, so a rise in the quote means the yen has weakened against the euro. A euro-based manager places funds in one-year yen deposits paying 0.60%, financed by borrowing euros at 3.30%, and over the year the quote moves from 150.0000 to 156.2500. The total return on the position, measured in euros, is closest to:",
+          "options": {
+            "A": "1.30%.",
+            "B": "−6.70%.",
+            "C": "−1.30%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.30% is what the convention inverted produces. Read as though a rising JPY/EUR quote meant a stronger yen, the currency leg becomes a 4.00% gain and the total becomes 4.00% less the 2.70% negative carry, or 1.30%. The quote is yen per euro, so the yen is the price currency: more yen per euro is a cheaper yen. A euro-based holder of yen deposits loses on that move, and the loss compounds the negative carry instead of offsetting it.",
+            "B": "Both legs are negative here. The carry is the yen deposit rate less the euro funding rate, 0.60% less 3.30%, or −2.70%: funding a low-yield currency with a high-yield one is a negative-carry position from the outset. The currency leg is the move in the value of the yen, not in the quote. The quote rose 4.17%, from 150.0000 to 156.2500 yen per euro, but because the yen is the price currency its own return is the reciprocal move, 150.0000/156.2500 − 1, or −4.00%. The total is roughly −2.70% less 4.00%, or −6.70%. Compounding exactly, one euro buys 150 yen, grows to 150.90 yen and converts back at 156.2500 for 0.96576 euros against a 1.0330 repayment, or −6.72%.",
+            "C": "−1.30% comes from flipping the sign of the carry — treating the 2.70% differential as income rather than a cost, and netting the 4.00% currency loss against it. The yen deposit pays 0.60% while the euro borrowing costs 3.30%, so the differential is a 2.70% drag, not a credit. Both components work against this position and the correct figure is roughly their sum."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.d",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1443,6 +1668,281 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q1",
+          "number": 10,
+          "stem": "Quoted as USD/EUR, dollars per euro, the spot rate is 1.0850, so a rise in the quote means the euro has strengthened against the dollar. The one-year dollar interest rate is 5.40% and the one-year euro interest rate is 1.15%. Under covered interest rate parity, the one-year forward rate in dollars per euro is closest to:",
+          "options": {
+            "B": "0.8845.",
+            "C": "1.0413.",
+            "A": "1.1306."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "This is the direction error the drill is built around: the correct ratio is applied, but the result is reported in the inverted convention, euros per dollar, rather than the dollars per euro the stem asks for. It is simply 1/1.1306 = 0.8845. The quote named in the stem, USD/EUR, puts the dollar in the numerator, so the answer must be a number of dollars per euro and must sit near the 1.0850 spot, not near its reciprocal 0.9217. Whenever a computed forward lands nowhere near the given spot, the convention has been flipped somewhere.",
+            "C": "This swaps the two interest rates: 1.0850 × (1.0115/1.054) = 1.0413. That puts the base currency's rate in the numerator. In a P/B quote such as USD/EUR, the euro is the base currency and the dollar is the price currency, and it is the price currency's gross interest rate that belongs on top: F(P/B) = S(P/B) × (1 + i_price)/(1 + i_base). Because the dollar is the higher-yielding currency here, the euro must trade at a forward premium in dollar terms, so the forward has to exceed 1.0850; 1.0413 is below spot and so has the sign of the premium backwards.",
+            "A": "F(P/B) = S(P/B) × (1 + i_price)/(1 + i_base). The quote is USD/EUR, dollars per euro, so the dollar is the price currency and its rate goes in the numerator: 1.0850 × (1.0540/1.0115) = 1.0850 × 1.042017 = 1.1306. The dollar yields 4.25 percentage points more than the euro, so the euro trades at a forward premium of about 4.20% against the dollar, and the forward sits above the 1.0850 spot. A useful check: the higher-yielding currency always trades at a forward discount, and here that is the dollar, which buys fewer euros forward than spot."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q2",
+          "number": 11,
+          "stem": "A US investor holds Japanese equities. The spot rate is 147.50 when the pair is quoted as JPY/USD, yen per dollar, so a rise in the quote means the yen has weakened against the dollar. The one-year yen interest rate is 0.95% and the one-year dollar interest rate is 4.35%. Under covered interest rate parity, the one-year forward rate in yen per dollar is closest to:",
+          "options": {
+            "A": "142.69.",
+            "B": "152.47.",
+            "C": "155.38."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "In the quote JPY/USD the yen is the price currency and the dollar is the base currency, so the yen's gross rate goes in the numerator: F = 147.50 × (1.0095/1.0435) = 147.50 × 0.967422 = 142.69. The yen is the lower-yielding currency, so it trades at a forward premium, which in a yen-per-dollar quote means fewer yen per dollar forward than spot. The forward falls below 147.50. Note that the foreign currency for this investor, the yen, is the price currency here, the reverse of the usual dollars-per-euro layout, and the formula does not change: the numerator always belongs to whichever currency is quoted first.",
+            "B": "This is the inverted-convention answer: 147.50 × (1.0435/1.0095) = 152.47 puts the base currency's rate, the dollar's, in the numerator. It would be correct only if the quote were USD/JPY, dollars per yen. Read as given, it says the yen buys fewer dollars forward, meaning the higher-yielding dollar trades at a forward premium, which contradicts covered interest rate parity. The higher-yielding currency is always the one at a forward discount.",
+            "C": "This multiplies the two gross rates instead of taking their ratio: 147.50 × 1.0095 × 1.0435 = 155.38. Covered interest rate parity is a ratio, F = S × (1 + i_price)/(1 + i_base), because the forward price has to make lending in one currency and lending in the other, fully hedged, pay the same. Multiplying compounds both interest rates into the quote and pushes the forward far further from spot than a 3.40 percentage point differential can justify."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q3",
+          "number": 12,
+          "stem": "Prices in this market are quoted as CAD/USD, Canadian dollars per US dollar, so a rise in the quote means the US dollar has strengthened against the Canadian dollar. A Canadian investor observes a spot rate of 1.3720 and a one-year forward rate of 1.4100. The one-year forward premium or discount on the US dollar, as a percentage of its spot value in Canadian dollars, is closest to:",
+          "options": {
+            "A": "−2.70%.",
+            "B": "2.77%.",
+            "C": "3.80%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This is the premium on the wrong currency, and it is the inversion error this item exists to catch: 1.3720/1.4100 − 1 = −2.70% is the forward premium on the Canadian dollar measured in US dollars per Canadian dollar. The stem asks for the premium on the US dollar measured in Canadian dollars per US dollar, which is the base currency of the quote given. The two are not equal and opposite, because each is a percentage of a different starting value: 2.77% of 1.3720 against 2.70% of 1.4100. Pinning which currency is the base before dividing is the whole discipline here.",
+            "B": "The forward premium or discount on the base currency of a P/B quote is (F − S)/S, measured in the price currency: (1.4100 − 1.3720)/1.3720 = 0.0380/1.3720 = 2.77%. The quote is CAD/USD, so the US dollar is the base currency and it trades at a forward premium of 2.77% against the Canadian dollar: it buys more Canadian dollars forward than spot. By covered interest rate parity that implies Canadian rates sit roughly 2.8 percentage points above US rates over the year.",
+            "C": "This reads the 380 forward points as a percentage directly, treating a 0.0380 move as 3.80%. Forward points are an absolute move in the quote and must be divided by the spot rate to become a percentage, and the spot rate here is 1.3720, not 1.0000: 0.0380/1.3720 = 2.77%. Taking points as a percentage overstates the premium by the factor of the spot rate whenever the quote is above parity, and understates it whenever the quote is below."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q4",
+          "number": 13,
+          "stem": "The spot rate is 11.4500 and the one-year forward rate is 11.1900, both quoted as SEK/EUR, Swedish kronor per euro, so a fall in the quote means the krona has strengthened against the euro. Measured in euros per krona, the one-year forward premium or discount on the krona, as a percentage of its spot value, is closest to:",
+          "options": {
+            "A": "−2.27%.",
+            "B": "2.27%.",
+            "C": "2.32%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This is the figure for the other currency, with the stem's question inverted: (11.1900 − 11.4500)/11.4500 = −2.27% is the forward discount on the euro, the base currency of the SEK/EUR quote. The stem asks for the premium on the krona measured in euros per krona, where the krona is the base currency. Because the euro is at a forward discount against the krona, the krona must be at a forward premium against the euro, so the answer has to be positive. A negative answer here is a direction error, not an arithmetic one.",
+            "B": "The sign is right but the base is wrong. 2.27% is the size of the euro's forward discount, which is 0.2600 divided by the 11.4500 euro spot quote. The krona's premium must be measured against the krona's own spot value, which means inverting the quote first: euros per krona moves from 1/11.4500 to 1/11.1900. Dividing a move by two different starting values gives two different percentages, 2.27% and 2.32%, and only the second answers the question asked.",
+            "C": "Invert the quote so the krona becomes the base currency, then apply (F − S)/S. Spot in euros per krona is 1/11.4500 = 0.087336 and the forward is 1/11.1900 = 0.089366, so the premium is 0.089366/0.087336 − 1 = 2.32%, which is the same as 11.4500/11.1900 − 1. The krona buys more euros forward than spot, so it trades at a forward premium of 2.32%, and by covered interest rate parity Swedish one-year rates sit roughly 2.3 percentage points below euro rates."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q5",
+          "number": 14,
+          "stem": "A UK investor holds New Zealand government bonds and hedges the currency by selling New Zealand dollars one year forward, rolling the hedge each year. The one-year sterling interest rate is 4.15% and the one-year New Zealand dollar interest rate is 6.05%. The pair is quoted as GBP/NZD, pounds per New Zealand dollar, where a rise in the quote means the New Zealand dollar has strengthened. The annual roll yield on the hedge, as a percentage of the spot rate, is closest to:",
+          "options": {
+            "A": "−1.79%.",
+            "B": "1.82%.",
+            "C": "1.90%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Hedging means selling the foreign currency forward, so the roll yield is the forward premium or discount on that currency: (F − S)/S in pounds per New Zealand dollar. Since GBP/NZD puts sterling in the numerator, F/S = 1.0415/1.0605 = 0.982085, so the roll yield is −1.79% a year. The New Zealand dollar is the higher-yielding currency, so it trades at a forward discount, and selling it below spot each year costs roll yield. This is the case candidates reverse: a high-yielding currency pays well to hold, which is exactly why hedging it away costs money.",
+            "B": "This inverts the ratio, putting the foreign currency's rate in the numerator: 1.0605/1.0415 − 1 = 1.82%. That is the premium on sterling against the New Zealand dollar, not on the currency being sold, and it has the sign of the hedger's roll yield backwards. The investor sells New Zealand dollars, so what matters is what the New Zealand dollar fetches forward relative to spot, and a higher-yielding currency always fetches less. Earning positive roll yield would require hedging a lower-yielding currency.",
+            "C": "This takes the simple interest-rate differential, 6.05% − 4.15% = 1.90%, and reports it as a gain. The magnitude is the right approximation but the sign is inverted: the differential is paid away, not earned, when the hedged currency is the higher-yielding one. The exact figure is also slightly smaller than the raw differential, −1.79% against −1.90%, because the differential is scaled by the base currency's gross rate: −0.0190/1.0605 = −1.79%."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q6",
+          "number": 15,
+          "stem": "A US investor holds Swiss equities and hedges by selling Swiss francs one year forward, rolling the hedge annually. Quoted as CHF/USD, francs per dollar, a rise in the quote means the franc has weakened against the dollar. The one-year franc interest rate is 0.80% and the one-year dollar interest rate is 4.30%. The annual roll yield earned or paid on the hedge, as a percentage of the franc's spot value in dollars, is closest to:",
+          "options": {
+            "A": "−3.50%.",
+            "B": "−3.36%.",
+            "C": "3.47%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This assumes a hedge always pays away the interest-rate differential, 4.30% − 0.80% = 3.50%, and attaches a cost to it. Roll yield has no fixed sign. It is positive when the currency being sold forward trades at a forward premium and negative when it trades at a forward discount, and the franc is the lower-yielding currency here, so it is at a premium. Selling a premium currency forward sells it above spot, which earns rather than costs.",
+            "B": "This is the inverted answer: 1.0080/1.0430 − 1 = −3.36% uses the franc's rate in the numerator, which gives the forward change in francs per dollar, the quote as printed. The stem asks for the roll yield as a percentage of the franc's spot value in dollars, so the quote must be turned around before the percentage is taken. Reported as given, it also says the franc is at a forward discount while being the lower-yielding currency, which covered interest rate parity rules out.",
+            "C": "Measured in dollars per franc, the franc's forward premium is (1 + i_USD)/(1 + i_CHF) − 1 = 1.0430/1.0080 − 1 = 3.47%. The hedger sells francs forward, so that premium is the roll yield: the hedge sells francs above spot and, if spot is unchanged at maturity, buys them back cheaper, for about +3.47% a year. Hedging a lower-yielding currency earns positive roll yield, the mirror image of the cost incurred when the hedged currency is the higher-yielding one."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_forward_q7",
+          "number": 16,
+          "stem": "A eurozone investor holds UK gilts and hedges the exposure by selling pounds six months forward. The spot rate is 1.1680 and the six-month forward rate is 1.1595, both quoted as EUR/GBP, euros per pound, so a fall in the quote means the pound has weakened against the euro. The roll yield on the hedge over the six months, as a percentage of the spot rate and not annualized, is closest to:",
+          "options": {
+            "A": "−1.46%.",
+            "B": "−0.73%.",
+            "C": "0.73%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This doubles the six-month figure to put it on an annual basis: 2 × (−0.73%) = −1.46%. The stem asks for the roll yield over the six months of the contract, so no annualization is wanted. Annualizing is the right move only when comparing hedges of different maturities, and doing it unasked overstates the cost of this particular roll by a factor of two.",
+            "B": "The hedge sells pounds forward, so the roll yield is the forward premium or discount on the pound, the base currency of the EUR/GBP quote: (1.1595 − 1.1680)/1.1680 = −0.0085/1.1680 = −0.73% over the six months. The pound trades at a forward discount, so the hedge sells it below spot and gives up 0.73% if spot is unchanged when the contract matures. By covered interest rate parity, sterling six-month rates sit above euro rates by roughly 1.5 percentage points a year.",
+            "C": "This is the convention flipped: 1.1680/1.1595 − 1 = 0.73% is the premium on the euro measured in pounds per euro, not on the pound being sold. The direction follows from the quote the stem gives. In euros per pound the forward is below spot, so the pound is cheaper forward, and a hedger who is selling pounds is selling at that lower rate. A positive roll yield would require the pound to be the lower-yielding currency, which the forward discount rules out."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q3",
+          "number": 17,
+          "stem": "A US pension fund carries its euro-denominated equity holdings at a market value of 18,750,000 dollars, and its policy is to sell euros forward against 75% of that value. The euro has depreciated against the dollar over the past two quarters. Spot is quoted on the USD/EUR convention, dollars per euro, at 1.2500, so one euro costs 1.2500 dollars. The amount of euros the fund sells forward is closest to:",
+          "options": {
+            "A": "EUR 11,250,000.",
+            "B": "EUR 15,000,000.",
+            "C": "EUR 17,578,125."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The forward is struck in euros, so the dollar market value has to be converted at the dollars-per-euro quote first: 18,750,000 / 1.2500 = 15,000,000 euros of exposure. The hedge ratio then scales it: 15,000,000 × 0.75 = 11,250,000 euros sold forward. Dividing is what the convention dictates — the quote has dollars on top, so dollars divided by the quote leaves euros. The euro's recent depreciation changes what the hedge will be worth, not the notional the policy implies.",
+            "B": "15,000,000 euros is the full euro exposure with the 75% hedge ratio left out. The conversion is right, 18,750,000 / 1.2500 = 15,000,000 euros, but a partial hedge sells only the hedged fraction forward: 15,000,000 × 0.75 = 11,250,000 euros, leaving 3,750,000 euros of residual exposure deliberately unhedged.",
+            "C": "17,578,125 comes from multiplying by the 1.2500 quote instead of dividing: 18,750,000 × 1.2500 × 0.75. That is the convention read backwards — dollars per euro treated as euros per dollar — and it is the error this item is built around. One sanity check catches it: a euro costs more than a dollar, so a position worth 18,750,000 dollars cannot be more than 18,750,000 euros, let alone support a 75% hedge of 17,578,125 euros. The correct notional is 11,250,000 euros."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q4",
+          "number": 18,
+          "stem": "A Zurich endowment reports in francs and holds euro-denominated corporate bonds worth 14,000,000 francs. Euros per franc is the convention here, written EUR/CHF, so a fall in that rate means the euro has strengthened, and the rate has indeed fallen as the euro appreciated. Spot is 1.0400 euros per franc, and the endowment hedges 65% of its euro exposure with forwards. The amount of euros sold forward is closest to:",
+          "options": {
+            "A": "EUR 8,750,000.",
+            "B": "EUR 9,100,000.",
+            "C": "EUR 9,464,000."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "8,750,000 comes from dividing by the quote instead of multiplying: 14,000,000 × 0.65 / 1.0400. On this convention the franc is the base currency and the euro is the price currency, so francs multiplied by the euros-per-franc quote give euros. Dividing is the convention read backwards, and it understates the hedge by roughly 714,000 euros. The correct notional is 14,000,000 × 1.0400 × 0.65 = 9,464,000 euros.",
+            "B": "9,100,000 is 14,000,000 × 0.65, the hedge ratio applied to the franc market value with no currency conversion at all. The forward contract is struck in euros, so the franc value must become a euro amount first: 14,000,000 × 1.0400 = 14,560,000 euros of exposure, of which 65% is 9,464,000 euros.",
+            "C": "The quote is euros per franc and the position is measured in francs, so the euro exposure is 14,000,000 × 1.0400 = 14,560,000 euros. A 65% hedge ratio implies selling 14,560,000 × 0.65 = 9,464,000 euros forward, leaving 5,096,000 euros unhedged. The euro's appreciation over the period affects the value of the hedge and of the residual exposure, not the notional the hedge ratio implies."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q5",
+          "number": 19,
+          "stem": "US dollars per Australian dollar, written USD/AUD, is the convention in this account, so a rise in the rate means the Australian dollar has appreciated. A dollar-based fund holds Australian equities worth 25,000,000 Australian dollars and has sold 70% of that exposure forward. Over the quarter spot rose from 0.6400 to 0.6720 while the equities were flat in Australian dollar terms. The currency effect on the unhedged part of the position is closest to:",
+          "options": {
+            "A": "USD 240,000 gained.",
+            "B": "USD 240,000 lost.",
+            "C": "USD 800,000 gained."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "A 70% hedge leaves a 30% residual exposure: 25,000,000 × 0.30 = 7,500,000 Australian dollars still fully exposed. The quote is US dollars per Australian dollar and it rose from 0.6400 to 0.6720, so each Australian dollar gained 0.0320 US dollars, a 5.0% appreciation. The residual therefore gains 7,500,000 × 0.0320 = 240,000 US dollars. The hedged 70% is locked at its forward rate and contributes nothing to this figure.",
+            "B": "The magnitude is right and the sign is inverted, which is the whole point of the item. A loss of 240,000 is what you book if you read a rise in a US-dollars-per-Australian-dollar quote as the Australian dollar weakening. On this convention the Australian dollar is the base currency, so a higher number means more US dollars are needed to buy one Australian dollar: the Australian dollar strengthened, and a long unhedged position in it gained 240,000 US dollars rather than losing it.",
+            "C": "800,000 is 25,000,000 × 0.0320, the currency gain on the whole position as though nothing had been hedged. The 70% sold forward is fixed at the forward rate and does not participate in the spot move; only the 30% residual, 7,500,000 Australian dollars, is exposed, which gives 240,000 US dollars. The gap between the two figures is exactly what the partial hedge gave up."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q6",
+          "number": 20,
+          "stem": "A eurozone manager holds Mexican government bonds with a market value of 420,000,000 pesos, unchanged in peso terms over the period, and has hedged 60% of the peso exposure with forwards. The peso weakened over the period. Spot moved from 21.0000 to 22.4000 on the MXN/EUR convention, pesos per euro, where a higher number means more pesos are needed to buy one euro. The currency effect on the unhedged part of the position is closest to:",
+          "options": {
+            "A": "EUR 500,000 gained.",
+            "B": "EUR 500,000 lost.",
+            "C": "EUR 1,250,000 lost."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "The magnitude is right and the sign is inverted. A gain is what you get by reading the move from 21.0000 to 22.4000 as peso strength, but on the pesos-per-euro convention the peso is the price currency: a higher number means it takes more pesos to buy one euro, so the peso has weakened. An unhedged long peso position therefore loses in euro terms, 500,000 euros on the residual here.",
+            "B": "A 60% hedge leaves a 40% residual: 420,000,000 × 0.40 = 168,000,000 pesos exposed. At 21.0000 pesos per euro that was worth 168,000,000 / 21.0000 = 8,000,000 euros; at 22.4000 it is worth 168,000,000 / 22.4000 = 7,500,000 euros, a loss of 500,000 euros. Equivalently the peso fell 1 − (21.0000/22.4000) = 6.25% against the euro, and 8,000,000 × 0.0625 = 500,000. Because the quote is pesos per euro, the euro value of a peso amount is found by dividing, and a rising quote shrinks it.",
+            "C": "1,250,000 euros is the loss on the entire 420,000,000-peso position: 420,000,000 / 21.0000 = 20,000,000 euros falling to 420,000,000 / 22.4000 = 18,750,000 euros. The 60% sold forward is insulated from the spot move, so only the 40% residual bears it, and 40% of 1,250,000 is the 500,000 euro loss actually suffered."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1728,6 +2228,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_carry_q4",
+          "number": 12,
+          "stem": "A euro-based manager wants protection against weakness in the Swedish krona, which is quoted as SEK/EUR, krona per euro, so that a rise in the quote means a weaker krona. The manager buys a one-year put on the krona for a premium of 1.70% of the hedged notional and writes a one-year call on the krona for 0.80% of the same notional. The net premium paid for the collar, as a percentage of notional, is closest to:",
+          "options": {
+            "A": "0.90%.",
+            "B": "1.70%.",
+            "C": "−0.90%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "A collar is the long put that provides the protection less the short call written to pay for it, so the net premium is 1.70% less 0.80%, or 0.90% of notional. Against the 1.70% the put would cost on its own, the written call cuts the cash outlay by nearly half. That is the trade-off the structure exists to make: the premium saved is bought with the upside surrendered above the call strike, so the hedge is cheaper but no longer one-sided.",
+            "B": "1.70% is the put on its own, with the credit from the written call ignored. The put alone is the more expensive hedge and the one that keeps the full upside; the collar's whole purpose is to net the call premium against it. Quoting the put's cost as the collar's cost misstates the comparison the manager is actually making between the two structures.",
+            "C": "−0.90% is the net premium of the opposite structure — long call, short put — and so a net receipt rather than a payment. That is what a manager who read the quote backwards would buy: taking a rise in SEK/EUR for krona strength rather than krona weakness points the hedge the wrong way. The quote is krona per euro, so a rise is a weaker krona, and the protection that exposure needs is a long put on the krona, the more expensive of the two legs. Buying the cheaper leg and writing the dearer one collects 0.90% and leaves the krona-weakness exposure unhedged."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.g",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_carry_q5",
+          "number": 13,
+          "stem": "A dollar-based manager hedges a euro-denominated holding with a collar: a long put on the euro struck at 1.0500 and a short call on the euro struck at 1.1100, against an opening spot rate of 1.0800. Quotes are USD/EUR, dollars per euro, so the euro strengthens as the number rises, and at the options' expiry the rate stands at 1.1600. Measured against the opening spot rate, the euro appreciation the manager gives up by having written the call is closest to:",
+          "options": {
+            "A": "2.78%.",
+            "B": "0.00%.",
+            "C": "4.63%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "2.78% is the appreciation the collar keeps, not the appreciation it gives up. The euro's participation runs from the 1.0800 opening spot to the 1.1100 call strike, 0.0300 on 1.0800, or 2.78%. Above the strike the written call is exercised against the manager and the rest of the move is surrendered. The two pieces are complements, and they sum to the 7.41% total move from 1.0800 to 1.1600.",
+            "B": "Zero is the answer if the quote is read the wrong way round. Taking USD/EUR as euros per dollar makes the move from 1.0800 to 1.1600 a weakening euro, in which case the written call expires worthless and nothing is given up. The quote is dollars per euro, so the euro is the base currency and more dollars per euro is a stronger euro. The call therefore finishes 0.0500 in the money and the giving-up is real.",
+            "C": "The short call caps participation at its 1.1100 strike. The euro went on to 1.1600, so the manager forgoes the 0.0500 of appreciation above the strike, which against the 1.0800 opening spot is 4.63%. Equivalently, the unhedged position would have gained 7.41% as the euro rose from 1.0800 to 1.1600, while the collared position captures only the 2.78% up to the strike; the 4.63% difference is the price of the 0.80%-or-so premium the written call brought in. This is the asymmetry a collar deliberately accepts: a floor under the downside, a ceiling over the upside, and a cheaper hedge than the put alone."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.g",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1963,6 +2513,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q1",
+          "number": 10,
+          "stem": "A Boston manager runs a euro-denominated bond portfolio for a client who measures everything in dollars. The quoting convention is USD/EUR, dollars per euro, so the rise in that rate over the past three years means the euro appreciated against the dollar. The correlation between the portfolio's dollar-denominated return and the euro's return against the dollar is 0.45, the standard deviation of the dollar-denominated return is 14%, and the standard deviation of the euro's return against the dollar is 9%. The minimum-variance hedge ratio is closest to:",
+          "options": {
+            "A": "0.29.",
+            "B": "0.70.",
+            "C": "1.56."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.29 is 0.45 × (9/14), the two standard deviations taken upside down. It is the same inversion as reading a dollars-per-euro quote as euros per dollar, and it is the error this item exists to catch. The minimum-variance hedge ratio is the slope coefficient from regressing the domestic-currency return on the currency return, so the standard deviation of the variable being explained — the dollar-denominated return, 14% — belongs in the numerator and the standard deviation of the explanatory variable, the euro's 9%, in the denominator. That gives 0.45 × (14/9) = 0.70, more than twice the inverted figure.",
+            "B": "h* = ρ(R_DC, R_FX) × [σ(R_DC)/σ(R_FX)] = 0.45 × (14/9) = 0.45 × 1.5556 = 0.70. The manager sells euros forward against 70% of the euro exposure. Note what the hedge ratio does not depend on: the euro appreciated over the sample and the quote is dollars per euro, so the unhedged portion has been adding to the dollar return, but h* is set by the variance-minimising regression, not by the direction of the past move. The same inputs give 0.70 whichever way the euro had gone. The hedge ratio also sits below 1 here because the correlation is modest: only part of the dollar return's variability travels with the euro.",
+            "C": "1.56 is σ(R_DC)/σ(R_FX) = 14/9, the ratio of standard deviations with the correlation left out. Correlation scales that ratio, and at 0.45 it scales it hard: 0.45 × 1.5556 = 0.70. Selling 156% of the euro exposure forward would overshoot, adding currency variance back through the short forward position rather than removing it, because the dollar return and the euro's move are only loosely related."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.h",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q2",
+          "number": 11,
+          "stem": "The yen is quoted against the pound as JPY/GBP, yen per pound, so a rise in that quote means the yen has weakened; the quote has risen steadily this year and the yen has depreciated. A London manager holding Japanese equities reports in sterling and is deciding how much of the yen exposure to sell forward. The correlation between the portfolio's sterling-denominated return and the yen's return against the pound is 0.80, the standard deviation of the sterling-denominated return is 16%, and the standard deviation of the yen's return against the pound is 10%. The minimum-variance hedge ratio is closest to:",
+          "options": {
+            "A": "0.50.",
+            "B": "1.00.",
+            "C": "1.28."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.50 is 0.80 × (10/16), the ratio of standard deviations inverted — σ(R_FX) placed over σ(R_DC). That is the arithmetic equivalent of reading the yen-per-pound quote as pounds per yen, and it turns a hedge that should be larger than the position into one barely half its size. The regression that defines h* explains the sterling-denominated return using the currency return, so the 16% belongs on top: 0.80 × (16/10) = 1.28.",
+            "B": "A full hedge is the intuitive ceiling, and it is wrong. h* exceeds 1 whenever ρ × σ(R_DC) exceeds σ(R_FX), and here 0.80 × 16% is 12.8% against the currency's 10%. Stopping at 1.00 leaves variance on the table: the sterling return swings more than the yen does and swings with it, so a notional equal to the position only partly offsets those swings. The variance-minimising notional is 1.28 times the yen value of the holdings.",
+            "C": "h* = ρ(R_DC, R_FX) × [σ(R_DC)/σ(R_FX)] = 0.80 × (16/10) = 1.28. The hedge is 28% larger than the position, and that is the right answer rather than a slip to be talked out of. The minimum-variance hedge ratio is a regression slope, and a slope above 1 simply says the sterling-denominated return is more volatile than the yen's move against sterling while being strongly correlated with it, so each unit of yen sold forward offsets less than one unit of the portfolio's sterling-return variation. The manager sells yen forward in a notional of 1.28 times the yen value of the holdings. The yen's depreciation this year does not enter the calculation; it would change the realised gain on the hedge, not the ratio."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.h",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_hedge_q7",
+          "number": 12,
+          "stem": "A dollar-based manager holds Norwegian krone assets but finds krone forwards thin and expensive, so the exposure is hedged with euro forwards instead. Dollars per krone is the convention, written USD/NOK, and the fall in that rate over the past year means the krone has depreciated against the dollar. The correlation between the krone's return against the dollar and the euro's return against the dollar is 0.70. The share of the krone exposure's variance that the cross hedge leaves unexplained is closest to:",
+          "options": {
+            "A": "30.0%.",
+            "B": "49.0%.",
+            "C": "51.0%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "30.0% is 1 − 0.70, the correlation subtracted from one rather than its square. Variance shares are governed by ρ², not ρ, because it is the squared correlation that measures the proportion of one variable's variance explained by another. With ρ of 0.70 the explained share is 0.49 and the basis risk is 1 − 0.49 = 0.51.",
+            "B": "49.0% is ρ², 0.70², the share of the krone exposure's variance that the euro hedge does explain and therefore does remove. The question asks for what is left over, so the answer is the complement, 1 − ρ² = 51.0%. Taking the explained share for the unexplained one is the cross-hedge version of reading a quote upside down: it reports the hedge as slightly more than half effective when in fact slightly less than half the variance is removed.",
+            "C": "A cross hedge removes only the part of the target currency's variation that the proxy currency explains, which is ρ² = 0.70² = 0.49. The basis risk left behind is 1 − ρ² = 1 − 0.49 = 0.51, or 51.0% of the krone exposure's variance. Selling euros forward against a krone position therefore leaves slightly more than half the currency variance in place: the krone's depreciation against the dollar is tracked by the euro only to the extent the two currencies move together, and when they diverge the hedge and the exposure move apart. That residual is why a cross hedge is a second-best answer rather than a substitute for hedging the currency actually held."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.h",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2163,6 +2788,31 @@
             "A": "-9.5% subtracts the 20.0% depreciation from the 10.5% deposit yield and forgets the 2.0% cost of the borrowed funding currency. A carry position earns the differential between the two rates, not the full yield on the long leg, because the funding leg must be serviced.",
             "C": "The carry is the rate differential, 10.5% less 2.0%, or 8.5%, and the currency move is a 20.0% loss on the long emerging market leg, so the approximate return is 8.5% less 20.0%, or -11.5%. One devaluation of this size wipes out several years of accumulated carry, which is the negatively skewed payoff that defines emerging market carry positions.",
             "B": "-28.5% subtracts the 8.5% carry from the 20.0% currency loss instead of adding it. The carry is earned over the year and cushions the currency loss, so it enters with a positive sign; only the depreciation is a loss."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.i",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_curcalc_carry_q6",
+          "number": 9,
+          "stem": "A dollar-based manager holds one-year Brazilian real deposits paying 10.00%, funded by borrowing U.S. dollars at 4.00%. During the year a crisis takes the quote from 0.2000 down to 0.1600, the quote being USD/BRL, U.S. dollars per real, so that a fall in it marks a weaker real. The return on the carry trade over the year is closest to:",
+          "options": {
+            "A": "−20.00%.",
+            "B": "−14.00%.",
+            "C": "26.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "−20.00% is the currency leg on its own. The real fell from 0.2000 to 0.1600 dollars per real, a 20.00% depreciation, but the deposit still earned 10.00% against a 4.00% funding cost, so 6.00% of carry offsets part of the loss. The carry does not vanish in a crisis; it is simply far too small to cover the move.",
+            "B": "The carry is the 10.00% earned on reais less the 4.00% paid on dollars, or 6.00%, and the currency leg is the real's 20.00% fall, from 0.2000 to 0.1600 dollars per real, the real being the base currency in a USD/BRL quote. The two combine to roughly 6.00% less 20.00%, or −14.00%. Compounding exactly, one dollar buys 5.0000 reais, which grow to 5.5000 and convert back at 0.1600 for 0.8800 dollars against a 1.0400 repayment, or −16.00%, the nearest of the three. Either way the point stands: a year of carry is wiped out several times over by a few weeks of devaluation. That is the asymmetry of the strategy — a long run of small, steady gains punctuated by a loss many times their size, which is why carry returns are negatively skewed and fat-tailed, and why the positions are crowded exactly when they are most dangerous.",
+            "C": "26.00% is what the convention inverted produces: reading a falling USD/BRL quote as a strengthening real turns the currency leg into a 20.00% gain, which added to the 6.00% carry gives 26.00%. The quote is dollars per real, so the real is the base currency and fewer dollars per real is a cheaper real. The sign of the currency leg decides whether this position made a quarter or lost a seventh, which is why the quote convention has to be read before any arithmetic is done."
           },
           "type": "mc",
           "primary_los": "currency_management_an_introduction.i",
