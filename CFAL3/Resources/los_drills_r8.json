@@ -243,6 +243,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q11",
+          "number": 10,
+          "stem": "An investor blends 60% public equities, which have a volatility of 20%, with 40% of a diversifying alternative, which has a volatility of 10%. Using a correlation of 0.20 rather than 0.70 for the pair, the reduction in the blended portfolio's volatility is closest to:",
+          "options": {
+            "A": "6.93 percentage points.",
+            "B": "1.69 percentage points.",
+            "C": "2.61 percentage points."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "6.93 percentage points is the square root of the difference in the two variances, 227.2 less 179.2. Variances may be differenced but their square roots may not be taken afterwards; the volatility saving is the difference of the two square roots, not the root of the difference.",
+            "B": "At a correlation of 0.20 the variance is 144 + 16 + 19.2 for a volatility of 13.39%, and at 0.70 it is 144 + 16 + 67.2 for 15.07%, a difference of 1.69 percentage points. Only the covariance term changes, so the whole diversification gain comes from the lower correlation.",
+            "C": "2.61 percentage points compares the low-correlation portfolio with the weighted-average volatility of 16.0% rather than with the high-correlation portfolio. That benchmark measures the total diversification benefit against no diversification at all, not the incremental effect of raising the correlation."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.a",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -418,6 +443,31 @@
             "A": "13.56% comes from dropping the covariance term, sqrt(182.25 + 1.5625), which treats the correlation as zero. The bonds are negatively correlated with equities here, so the cross term subtracts from variance rather than contributing nothing, and ignoring it overstates portfolio risk.",
             "B": "Two-asset risk is sqrt(0.75^2 x 18^2 + 0.25^2 x 5^2 + 2 x 0.75 x 0.25 x -0.20 x 18 x 5) = sqrt(182.25 + 1.5625 - 6.75) = sqrt(177.0625) = 13.31%. The negative correlation makes the cross term a deduction of 6.75 from variance, which is the dependable cushion high-quality bonds provide against a long equity position. The cost is the low expected return on the bonds, and in a low-yield setting both that return and the size of the cushion shrink.",
             "C": "13.80% puts a positive sign on the correlation, adding 6.75 to variance instead of subtracting it. Flipping that sign throws away the whole point of the bond hedge: the cross term is negative because the two assets tend to move in opposite directions when equities sell off."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.b",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q12",
+          "number": 8,
+          "stem": "An all-equity portfolio has a volatility of 20%, and the investor will move 20% of it into one of two equity-risk mitigators: government bonds, with a volatility of 6% and a correlation with equities of negative 0.30, or a managed futures fund, with a volatility of 12% and a correlation with equities of zero. What is closest to the volatility of the portfolio that uses the government bonds?",
+          "options": {
+            "A": "15.68%.",
+            "B": "16.40%.",
+            "C": "16.18%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The variance is 0.8² × 20² + 0.2² × 6² + 2 × 0.8 × 0.2 × (-0.30) × 20 × 6, or 256 + 1.44 - 11.52, giving 245.92 and a volatility of 15.68%. The bond sleeve cuts risk both through its own low volatility and through a negative covariance that pays off when equities fall.",
+            "B": "16.40% drops the minus sign on the bond correlation, adding 11.52 to the variance instead of subtracting it. A negative correlation is precisely what makes high-quality bonds a dependable mitigator, because the covariance term then reduces portfolio variance rather than adding to it.",
+            "C": "16.18% applies the managed futures figures, a 12% volatility and a zero correlation, which is the alternative the question did not ask about. Managed futures mitigates with a higher expected return but a weaker and less reliable crisis cushion, so it yields the higher portfolio volatility here."
           },
           "type": "mc",
           "primary_los": "asset_allocation_to_alternative_investments.b",
@@ -628,6 +678,31 @@
             "B": "7.2% is the equity factor contribution on its own, 0.60 x 12%. The decomposition's point is that the fund is mostly equity risk, but the credit and liquidity factors and the manager's idiosyncratic return still contribute, and the question asks for the fund's total return rather than its equity-driven portion.",
             "C": "8.4% sums the three factor contributions, 7.2% plus 1.0% plus 0.2%, but omits the 1.5% idiosyncratic manager return. The residual term is what the factor exposures do not explain, and it is part of the fund's realized return.",
             "A": "The return is the sum of each exposure times its factor return, plus the residual: 0.60 x 12% + 0.25 x 4% + 0.10 x 2% + 1.5% = 7.2% + 1.0% + 0.2% + 1.5% = 9.9%. The equity factor alone accounts for 7.2 of those 9.9 percentage points, so under the risk-based lens this fund is largely more equity beta, even though the asset-class lens files it in a hedge fund bucket that looks like a diversifier."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.c",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q13",
+          "number": 9,
+          "stem": "Under a risk-based lens, an analyst decomposes a long/short equity fund's reported return of 9.5% into sensitivities of 0.45 to the equity factor, 0.30 to the credit factor and 0.15 to the liquidity factor, plus a residual manager return. Over the period the equity factor returned 10%, the credit factor 6% and the liquidity factor 4%. The fund's idiosyncratic manager return is closest to:",
+          "options": {
+            "A": "3.2%.",
+            "B": "2.6%.",
+            "C": "5.0%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.2% leaves out the liquidity factor, subtracting only 4.5% plus 1.8% from the reported return. Illiquidity exposure is one of the factors a private or hedge fund bundles in, and ignoring it credits the manager with a return the market actually paid for.",
+            "B": "Factor-driven return is 0.45 × 10 + 0.30 × 6 + 0.15 × 4, or 4.5 + 1.8 + 0.6, giving 6.9%, so the residual is 9.5% - 6.9%, which is 2.6%. That residual is the only part not explained by exposures the investor could obtain elsewhere, which is why the asset-class label overstates a fund's distinctiveness.",
+            "C": "5.0% subtracts the equity factor contribution of 4.5% alone and treats the rest as skill. The point of the risk-based view is that every priced factor exposure must be stripped out before any residual can be attributed to the manager."
           },
           "type": "mc",
           "primary_los": "asset_allocation_to_alternative_investments.c",
@@ -1063,6 +1138,31 @@
             "A": "3.3% is the incentive fee alone, 0.20 x (18% - 1.5%). The management fee is charged as well and is part of the drag, so the two have to be summed rather than treated as alternatives to each other.",
             "B": "Total fees are the management fee plus the incentive fee: 1.5% + 0.20 x (18% - 1.5%) = 1.5% + 3.3% = 4.8%. The net return is therefore 18% - 4.8%, or 13.2%, and the drag is about 27% of the gross return.",
             "C": "5.1% charges the 20% incentive on the full 18% gross return, 1.5% + 3.6%, instead of on the 16.5% that remains after the management fee. The management fee is deducted before the incentive base is struck, so the incentive fee is 3.3%."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.d",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q14",
+          "number": 11,
+          "stem": "A hedge fund delivers a gross return of 20% for the year. Its terms are a management fee of 2.5% of assets plus an incentive fee of 20% of the return in excess of the management fee. The total fee drag, expressed as a share of the gross return, is closest to:",
+          "options": {
+            "A": "42.86%.",
+            "B": "32.5%.",
+            "C": "30.0%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "42.86% divides the 6.0% of fees by the 14.0% net return instead of by the gross return. Fee drag is measured against the gross return the manager produced, and using the smaller net figure as the base inflates the ratio.",
+            "B": "32.5% charges the incentive fee on the full gross return, 0.20 × 20%, which is 4.0%, for total fees of 6.5%. The stated terms levy the incentive fee only on the return in excess of the management fee, so the management fee must be deducted before the performance split.",
+            "C": "The incentive fee is 0.20 × (20% - 2.5%), or 3.5%, so total fees are 2.5% + 3.5%, which is 6.0%, and 6.0% divided by the 20% gross return is 30.0%. Expressing the drag as a fraction of gross return shows how much of the manager's raw result never reaches the investor."
           },
           "type": "mc",
           "primary_los": "asset_allocation_to_alternative_investments.d",
@@ -1693,6 +1793,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q15",
+          "number": 10,
+          "stem": "A portfolio holds 45% public equities, 25% hedge funds, 15% private equity and 15% government bonds. The hedge funds carry an equity factor sensitivity of 0.60 and the private equity an equity beta of 1.10, while the bonds carry no equity exposure. Compared with the asset-class view, which counts only the public equities, the additional equity factor exposure revealed by a risk-factor-based allocation is closest to:",
+          "options": {
+            "A": "40.0 percentage points.",
+            "B": "31.5 percentage points.",
+            "C": "30.0 percentage points."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "40.0 percentage points counts the hedge fund and private equity weights in full, 25% plus 15%, ignoring their factor sensitivities. Only a sensitivity of 1.00 would justify counting a sleeve's whole weight as equity exposure, and the hedge funds are well below that.",
+            "B": "The alternatives contribute 25% × 0.60 plus 15% × 1.10, or 15.0% plus 16.5%, which is 31.5 percentage points of equity factor exposure on top of the 45% public equities. The risk-based lens therefore shows total equity exposure near 76.5%, far above the tidy 45% the asset-class buckets suggest.",
+            "C": "30.0 percentage points uses a beta of 1.00 for private equity rather than the stated 1.10. Buyout funds employ leverage, so their equity factor sensitivity typically exceeds one, and assuming a beta of one understates the hidden equity risk."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.f",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2143,6 +2268,31 @@
             "A": "75 million is cumulative capital called and ignores the 10 million already distributed back. Net cash flow is the measure that matters for liquidity planning, and distributions received reduce the cash the investor has had to supply.",
             "B": "Capital called by the end of year 2 is 2 x 0.25 x 150 million, or 75 million. Distributions of 10 million flow the other way, so the cumulative net outflow is 75 million less 10 million, or 65 million. Negative net cash flow in the early years is the J-curve: fees and calls run ahead of realizations, and only 75 million of the 150 million commitment has been drawn, so committed capital still exceeds invested capital by a wide margin.",
             "C": "85 million adds the distribution to the calls instead of subtracting it, reversing the direction of that cash flow. A distribution is cash coming back from the fund to the investor, so it offsets the calls rather than adding to them."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.g",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q16",
+          "number": 12,
+          "stem": "A portfolio of 2000 million dollars holds 1500 million in public assets and 500 million in private assets that are carried at stale appraisal values. Policy caps private assets at 30% of the portfolio. Given that the private holdings are not remarked, the fall in public-asset values that would lift the private share exactly to the 30% cap is closest to:",
+          "options": {
+            "A": "22.22%.",
+            "B": "16.67%.",
+            "C": "20.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The cap binds when total assets reach 500 divided by 0.30, or 1666.67 million, so public assets must fall to 1166.67 million from 1500 million, a decline of 22.22%. This is the denominator effect: the private share breaches the limit with no change in the private assets themselves, exactly when those stakes are hardest to sell.",
+            "B": "16.67% is the decline needed in the whole 2000 million portfolio to reach a total of 1666.67 million. The private assets do not fall, so the entire decline must come out of the 1500 million public sleeve, which makes the required public-market fall larger than the fall in the total.",
+            "C": "20.00% is the proportional rise from the current 25% private share to the 30% cap, 5 divided by 25. That is the growth in the share itself, not the public-market decline that produces it; the share rises more slowly than the denominator shrinks."
           },
           "type": "mc",
           "primary_los": "asset_allocation_to_alternative_investments.g",

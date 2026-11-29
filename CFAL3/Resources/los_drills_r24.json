@@ -217,14 +217,14 @@
           "number": 9,
           "stem": "A credit analyst estimates that a single-B rated issuer has a 3.0% probability of default over the next year and that, in the event of default, holders would recover 55% of par. Using the reading's expected-loss decomposition, the expected annual credit loss on the bond is closest to:",
           "options": {
-            "A": "1.35%.",
-            "B": "1.65%.",
+            "A": "1.65%.",
+            "B": "1.35%.",
             "C": "3.00%."
           },
-          "correct": "A",
+          "correct": "B",
           "rationales": {
-            "A": "Loss given default is one minus the recovery rate, so LGD is 45%, and the expected loss is 3.0% x 45% = 1.35%. Expected credit loss is the average annual loss the spread must cover before the position earns anything; it says nothing about the severity of the rare default year itself.",
-            "B": "1.65% applies the 55% recovery rate as if it were the loss given default. Recovery and loss given default are complements, so using recovery overstates the loss whenever recovery exceeds 50%.",
+            "A": "1.65% applies the 55% recovery rate as if it were the loss given default. Recovery and loss given default are complements, so using recovery overstates the loss whenever recovery exceeds 50%.",
+            "B": "Loss given default is one minus the recovery rate, so LGD is 45%, and the expected loss is 3.0% x 45% = 1.35%. Expected credit loss is the average annual loss the spread must cover before the position earns anything; it says nothing about the severity of the rare default year itself.",
             "C": "3.00% reports the probability of default alone and omits loss given default entirely. Default does not destroy the whole position; only the unrecovered fraction is lost, so the probability must be scaled by severity."
           },
           "type": "mc",
@@ -1527,14 +1527,14 @@
           "number": 10,
           "stem": "An investor buys 20 million notional of five-year CDS protection at a spread of 300 bp. One year later the reference entity defaults with a recovery rate of 35%. Given that one annual premium has been paid, the investor's net amount received is closest to:",
           "options": {
-            "A": "13.00 million.",
-            "B": "12.40 million.",
+            "A": "12.40 million.",
+            "B": "13.00 million.",
             "C": "6.40 million."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "13.00 million is the gross default payout with no deduction for the premium paid. The protection buyer funds the position with periodic premiums, so the net result of the trade is the payout less those payments.",
-            "B": "The payout is 20 million x (1 - 0.35) = 13.00 million and the annual premium is 20 million x 3.00% = 0.60 million, so the net is 12.40 million. Buying protection is a short credit position: the buyer pays carry and is paid when the credit deteriorates or defaults.",
+            "A": "The payout is 20 million x (1 - 0.35) = 13.00 million and the annual premium is 20 million x 3.00% = 0.60 million, so the net is 12.40 million. Buying protection is a short credit position: the buyer pays carry and is paid when the credit deteriorates or defaults.",
+            "B": "13.00 million is the gross default payout with no deduction for the premium paid. The protection buyer funds the position with periodic premiums, so the net result of the trade is the payout less those payments.",
             "C": "6.40 million applies the 35% recovery rate as the payout fraction. The protection seller makes the buyer whole on the unrecovered portion, so the payout is based on one minus recovery, not on recovery itself."
           },
           "type": "mc",
@@ -1813,14 +1813,14 @@
           "stem": "A high-yield bond trades at an option-adjusted spread of 240 bp. The bond's spread duration is 6.5 and its modified duration is 8.0. Using the reading's measure of spread risk, the bond's duration times spread is closest to:",
           "options": {
             "A": "19.20.",
-            "B": "15.60.",
-            "C": "8.90."
+            "B": "8.90.",
+            "C": "15.60."
           },
-          "correct": "B",
+          "correct": "C",
           "rationales": {
             "A": "19.20 multiplies the spread by the modified duration of 8.0. Duration times spread is built from spread duration, because the quantity being scaled is a proportional move in the spread, not in the total yield.",
-            "B": "Duration times spread is 6.5 x 2.40% = 15.60. It is preferred to spread duration alone because higher-spread bonds show proportionally larger spread moves, so the product captures true spread risk and is the unit in which spread risk is budgeted.",
-            "C": "8.90 adds the spread duration and the spread instead of multiplying them. The measure is a product precisely because a given percentage change in the spread hits a bond in proportion to both its spread level and its spread duration."
+            "B": "8.90 adds the spread duration and the spread instead of multiplying them. The measure is a product precisely because a given percentage change in the spread hits a bond in proportion to both its spread level and its spread duration.",
+            "C": "Duration times spread is 6.5 x 2.40% = 15.60. It is preferred to spread duration alone because higher-spread bonds show proportionally larger spread moves, so the product captures true spread risk and is the unit in which spread risk is budgeted."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.h",
@@ -2367,15 +2367,15 @@
           "number": 6,
           "stem": "A risk engine reports that a credit portfolio has a spread duration of 6.0 and an average option-adjusted spread of 1.80%, while its benchmark has a spread duration of 5.0 and an average spread of 1.50%. The portfolio's active duration times spread versus the benchmark is closest to:",
           "options": {
-            "A": "0.30.",
+            "A": "3.30.",
             "B": "1.00.",
-            "C": "3.30."
+            "C": "0.30."
           },
-          "correct": "C",
+          "correct": "A",
           "rationales": {
-            "A": "0.30 multiplies the difference in spread durations by the difference in spreads. Active exposure is the difference of the two duration times spread figures, not the product of the two differences.",
+            "A": "The portfolio's duration times spread is 6.0 x 1.80% = 10.80 and the benchmark's is 5.0 x 1.50% = 7.50, so the active figure is 3.30. A positive active reading means the portfolio is running more spread risk than its benchmark, the central output a manager monitors against the mandate.",
             "B": "1.00 compares spread durations alone and ignores that the portfolio also carries a wider average spread. Spread duration by itself understates the active risk when the portfolio has moved down in quality.",
-            "C": "The portfolio's duration times spread is 6.0 x 1.80% = 10.80 and the benchmark's is 5.0 x 1.50% = 7.50, so the active figure is 3.30. A positive active reading means the portfolio is running more spread risk than its benchmark, the central output a manager monitors against the mandate."
+            "C": "0.30 multiplies the difference in spread durations by the difference in spreads. Active exposure is the difference of the two duration times spread figures, not the product of the two differences."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.k",

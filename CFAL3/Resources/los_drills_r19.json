@@ -336,6 +336,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r15_index_calc_q5",
+          "number": 14,
+          "stem": "An index holds 5 stocks with market capitalizations of 480 million, 320 million, 200 million, 120 million and 80 million. An equal-weighted version of the index is built from the same 5 names. The increase in the weight of the smallest constituent under equal weighting is closest to:",
+          "options": {
+            "A": "6.67 percentage points.",
+            "B": "12.86 percentage points.",
+            "C": "13.33 percentage points."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "6.67 percentage points is the stock's cap weight itself, not the change in its weight. The effect of the weighting scheme is the difference between the two schemes' weights, so the 20.00% equal weight must be netted against it.",
+            "B": "12.86 percentage points divides the stock's capitalization by the 1120 million of the other four names, giving 7.14% rather than 6.67%. An index weight is a share of the whole index's capitalization, so the stock's own market value belongs in the denominator.",
+            "C": "The five capitalizations total 1200 million, so the smallest name's cap weight is 80/1200, or 6.67%, against an equal weight of 100/5, or 20.00%, an increase of 13.33 percentage points. Equal weighting breaks the link between weight and market price, which is why it tilts a portfolio toward the smallest names and must be rebalanced as prices move."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.a",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q6",
+          "number": 15,
+          "stem": "A fundamentally weighted index weights constituents by trailing annual sales. Stock Q has trailing sales of 150 million out of an index sales total of 1200 million, and a market capitalization of 90 million out of an index capitalization of 900 million. The amount by which sales weighting overweights Stock Q relative to cap weighting is closest to:",
+          "options": {
+            "A": "6.67 percentage points.",
+            "B": "2.50 percentage points.",
+            "C": "12.50 percentage points."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "6.67 percentage points divides the stock's sales by the index's market capitalization, 150/900, mixing the two bases. A weight must be the constituent's share of the same aggregate used for every other constituent, so sales go over total sales.",
+            "B": "The sales weight is 150/1200, or 12.50%, and the cap weight is 90/900, or 10.00%, an overweight of 2.50 percentage points. Fundamental weighting breaks the link to market price, so a name that is cheap relative to its sales is held more heavily than the market holds it, which is the source of the value tilt.",
+            "C": "12.50 percentage points reports the fundamental weight itself as though it were the tilt. The active weight of a weighting scheme is measured against the cap-weighted market portfolio, so the 10.00% cap weight must be subtracted."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.a",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -981,6 +1031,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r15_index_calc_q13",
+          "number": 14,
+          "stem": "Two ETFs track the same index. Fund X has an expense ratio of 0.07%, trading and other costs of 0.05%, and securities-lending income of 0.02%. Fund Y has an expense ratio of 0.04%, trading and other costs of 0.11%, and securities-lending income of 0.01%. Fund Y's net cost of ownership is closest to:",
+          "options": {
+            "A": "0.14%.",
+            "B": "0.10%.",
+            "C": "0.16%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Fund Y's drag is 0.04% plus 0.11% minus 0.01%, or 0.14%, against Fund X's 0.10%, so the fund with the lower headline expense ratio is the dearer one to own. Total cost of ownership, including trading costs and lending income, is what drives the tracking difference.",
+            "B": "0.10% is Fund X's net cost of ownership, 0.07% plus 0.05% minus 0.02%, and so answers for the wrong fund. It is the figure Fund Y should be compared against, not Fund Y's own cost.",
+            "C": "0.16% adds Fund Y's securities-lending income to its costs instead of netting it off. Lending income accrues to the fund and reduces the drag on its return, so it enters the total with a negative sign."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.c",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1316,6 +1391,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r15_index_calc_q7",
+          "number": 14,
+          "stem": "An index of 2400 constituents can be tracked two ways. Full replication would cost 0.30% a year in trading and market impact and carry no sampling tracking error, while a 600-name optimized portfolio would cost 0.08% a year in trading and carry tracking error of 0.20%. Either portfolio pays a management fee of 0.05%. The total annual cost of owning the optimized portfolio is closest to:",
+          "options": {
+            "A": "0.35%.",
+            "B": "0.13%.",
+            "C": "0.28%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.35% is the fully replicated portfolio's total cost, 0.30% of trading plus the 0.05% fee, so it prices the wrong alternative. Replication buys the lowest tracking error by trading all 2400 names, and that trading is exactly the cost the optimizer avoids.",
+            "B": "Cost is the trading and market impact plus the fee, 0.08% plus 0.05%, for 0.13% a year. Optimization accepts a small modeled tracking error in exchange for holding a fraction of the names, and the manager chooses the cheapest point that still meets the tracking-error tolerance.",
+            "C": "0.28% adds the 0.20% tracking error to the 0.08% of trading cost. Tracking error is the volatility of the portfolio's return relative to the index, not a sum paid out, so it never enters a cost total."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.d",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q8",
+          "number": 15,
+          "stem": "A manager is building a USD 400 million portfolio against an index of 1600 constituents and estimates establishment trading costs of USD 90 for each name held. Rather than replicate the index fully, the manager is considering a 400-name optimized portfolio. The reduction in establishment cost from holding the optimized portfolio is closest to:",
+          "options": {
+            "A": "0.9 bps.",
+            "B": "3.6 bps.",
+            "C": "2.7 bps."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.9 bps is the optimized portfolio's own cost, 400 names times USD 90, rather than the amount saved. It is the cost that remains after switching methods, so it understates the benefit of dropping 1200 names.",
+            "B": "3.6 bps is full replication's own establishment cost, 1600 names times USD 90 on USD 400 million, and ignores that the optimized portfolio still pays to trade the 400 names it does hold. A saving is the difference between the two methods' costs, not one method's cost.",
+            "C": "The optimized portfolio trades 1200 fewer names, so it saves 1200 times USD 90, or USD 108000, which is 2.7 bps of USD 400 million. More holdings cut tracking error but raise trading cost, and this is the cost side of that trade-off."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.d",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1676,6 +1801,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q9",
+          "number": 15,
+          "stem": "Over a year an index fund pays management fees of 0.12%, incurs transaction and sampling costs of 0.19%, and earns securities-lending income of 0.06%, while the index it tracks returns 7.50%. The fund's tracking difference for the year is closest to:",
+          "options": {
+            "A": "-0.37%.",
+            "B": "-0.06%.",
+            "C": "-0.25%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "-0.37% treats the securities-lending income as a third cost and adds it to the 0.12% and 0.19%. Lending income is received by the fund, so it offsets the drag and shrinks the shortfall rather than deepening it.",
+            "B": "-0.06% nets lending income against fees alone and omits the transaction and sampling costs. Trading and the imperfect match of a sampled portfolio are causes of tracking difference just as fees are, so they belong in the total.",
+            "C": "The shortfall is fees plus transaction and sampling costs less lending income, 0.06% minus 0.12% minus 0.19%, for a tracking difference of -0.25%, leaving the fund at roughly 7.25% against the index's 7.50%. Tracking difference is the level of the return gap over a period, not the volatility of that gap, which is tracking error."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.e",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q10",
+          "number": 16,
+          "stem": "An index fund's monthly active returns, measured as fund return minus index return, have a standard deviation of 0.22% and a mean of -0.03% over the past five years. The fund's annualized tracking error is closest to:",
+          "options": {
+            "A": "0.76%.",
+            "B": "0.06%.",
+            "C": "2.64%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Annualized tracking error is 0.22% times the square root of 12, or 0.22% times 3.464, which is 0.76%. The -0.03% monthly mean is the tracking difference, a level, whereas tracking error is its volatility, so the fund's annual return typically lands within about 0.76% of the index.",
+            "B": "0.06% divides the monthly standard deviation by the square root of 12, which de-annualizes a figure that is already monthly. The conversion from monthly to annual multiplies, so dividing moves the estimate in the wrong direction.",
+            "C": "2.64% multiplies the monthly standard deviation by 12 rather than by the square root of 12. Variance scales with the number of periods, so a standard deviation scales with the square root of that number, and using 12 overstates the figure roughly threefold."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.e",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2026,6 +2201,56 @@
             "A": "7.81% is 8.00% - 0.15% - 0.10% + 0.06%, which omits the cash drag and so credits the whole portfolio with the index return. Only 97% of assets are invested; the 3% cash sleeve earns nothing in a year the index rises 8.00%, which costs a further 0.24% of relative return.",
             "B": "An index fund's return is approximately the index return less fees, transaction costs and cash drag, plus securities-lending income. The cash drag is 3% x (8.00% - 0%) = 0.24%, so the return is 8.00% - 0.15% - 0.10% - 0.24% + 0.06% = 7.57%. Equivalently, 97% invested at 8.00% gives 7.76%, from which 0.25% of fees and costs is deducted and 0.06% of lending income added.",
             "C": "7.45% subtracts the securities-lending income rather than adding it, giving 7.51% - 0.06%. Lending the fund's holdings to short sellers generates fee income for the fund, so it raises the return and shrinks the tracking difference; it is an offset to costs, not another cost."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.f",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q11",
+          "number": 15,
+          "stem": "Over a year an index returns 9.00%, while the fund tracking it charges fees of 0.15%, incurs transaction costs of 0.08%, suffers cash drag of 0.10%, and earns securities-lending income of 0.04%. The fund's return for the year is closest to:",
+          "options": {
+            "A": "8.71%.",
+            "B": "8.63%.",
+            "C": "8.81%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The fund earns the index return less fees, costs and cash drag plus lending income, 9.00% minus 0.15% minus 0.08% minus 0.10% plus 0.04%, for 8.71%. The index return is the dominant source of return, and the small net cost of 0.29% is the tracking difference.",
+            "B": "8.63% subtracts the securities-lending income instead of adding it. Lending fees are revenue earned on holdings the fund must own anyway, so they offset the fund's costs and lift the return toward the index.",
+            "C": "8.81% drops the cash drag term. Cash held for liquidity and for dividends awaiting reinvestment earns less than the index in a rising market, so it reduces the fund's return and must be deducted."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.f",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q12",
+          "number": 16,
+          "stem": "An index fund holds 4% of assets in cash earning 1.50% for the year, while the equity index it tracks returns 11.50%. The drag on the fund's relative return from holding that cash is closest to:",
+          "options": {
+            "A": "0.46%.",
+            "B": "0.06%.",
+            "C": "0.40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.46% applies the full index return to the 4% cash weight and ignores the 1.50% the cash itself earned. Only the shortfall between the equity return and the cash return is given up, so the cash return must be netted off.",
+            "B": "0.06% multiplies the cash weight by the cash return, which measures what the cash earned rather than what holding it cost in relative terms. The drag comes from the return not earned on that slice of assets.",
+            "C": "Cash drag is the cash weight times the return the cash gave up, 4% times 11.50% minus 1.50%, which is 0.40%. Equitizing the cash by buying index futures on that 4% would capture the equity return and remove the drag while keeping the liquidity."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.f",

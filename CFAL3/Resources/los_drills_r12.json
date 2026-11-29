@@ -1156,6 +1156,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r12_swf_calc_q3",
+          "number": 16,
+          "stem": "A sovereign wealth fund's risk-appetite statement sets a tracking-error budget of 250 bps against its reference portfolio. Its three sources of active risk contribute standalone tracking errors of 90 bps from factor tilts, 60 bps from external active managers, and 160 bps from the illiquid direct book. Assuming the three sources are uncorrelated, the fund's total active risk is closest to:",
+          "options": {
+            "A": "193.13 bps.",
+            "B": "310.00 bps.",
+            "C": "160.00 bps."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Uncorrelated risks aggregate in quadrature rather than arithmetically, so the total is the square root of (90^2 + 60^2 + 160^2), the square root of 37300, or 193.13 bps. The fund is inside its 250 bps budget, but the direct book alone consumes most of it, which is the signal that active risk elsewhere must be cut before the direct exposure grows.",
+            "B": "310.00 bps simply adds the three standalone tracking errors, 90 + 60 + 160, which implicitly assumes they are perfectly correlated. That overstates total risk and would wrongly report a breach of the 250 bps budget, since independent sources of risk partly offset one another.",
+            "C": "160.00 bps takes the largest single contributor as the fund total and ignores the other two sources. Aggregation has to capture every source of active risk: the illiquid direct book dominates the budget, but it is not the whole of it."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_swf.c",
+          "reading_id": "case_study_in_portfolio_management_institutional_swf",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (SWF)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1541,6 +1566,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r12_swf_calc_q1",
+          "number": 16,
+          "stem": "A savings sovereign wealth fund holds total assets of 50.0 billion, split between 18.0 billion of illiquid direct and private holdings and 32.0 billion of liquid public assets. Its policy limit on illiquid assets is 40% of the fund. Public markets then fall 25%, while the illiquid holdings are still carried at their stale appraisal values. The illiquid share of the fund after the fall is closest to:",
+          "options": {
+            "A": "48.00%.",
+            "B": "36.00%.",
+            "C": "42.86%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "48.00% marks the whole fund down 25%, dividing 18.0 by 37.5, while still carrying the illiquid book at its full 18.0 billion. Only the liquid assets are repriced in the shock, so applying the fall to the denominator's illiquid portion as well double-counts the loss.",
+            "B": "36.00% is the pre-shock share, 18.0/50.0, and so assumes the allocation is untouched by the market fall. Because stale, appraisal-based illiquid values do not drop with public markets, the illiquid book's share of a shrunken fund rises automatically.",
+            "C": "The illiquid value is unchanged while the liquid book falls to 32.0 x 0.75, or 24.0 billion, so the illiquid share becomes 18.0/42.0 = 42.86%. This is the denominator effect: a market fall pushes the allocation through the 40% policy limit without a single transaction, which is why the limit is set with a buffer below the maximum tolerable level."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_swf.d",
+          "reading_id": "case_study_in_portfolio_management_institutional_swf",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (SWF)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r12_swf_calc_q2",
+          "number": 17,
+          "stem": "A savings sovereign wealth fund's policy sets its liquidity reserve equal to three years of expected outflows plus expected capital calls. Expected transfers to the government budget are 1.4 billion per year, and capital calls on private-market commitments over the next three years are expected to total 0.9 billion. The required liquidity reserve is closest to:",
+          "options": {
+            "A": "4.2 billion.",
+            "B": "5.1 billion.",
+            "C": "2.3 billion."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4.2 billion covers three years of outflows but omits the expected capital calls. Unfunded private-market commitments are a contractual cash demand that tends to arrive precisely when markets are stressed, so the reserve has to cover them alongside the budget transfers.",
+            "B": "Three years of outflows is 3 x 1.4 = 4.2 billion, and the expected capital calls add 0.9 billion, giving a reserve of 5.1 billion. Holding this reserve is what lets a long-horizon fund meet outflows and capital calls through a downturn without forced sales of its illiquid direct holdings.",
+            "C": "2.3 billion uses a single year of outflows rather than three, adding 1.4 and 0.9. One year of cover is far too short for a fund whose direct stakes cannot be sold quickly; the three-year horizon exists so that a downturn can be ridden out rather than traded through."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_swf.d",
+          "reading_id": "case_study_in_portfolio_management_institutional_swf",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (SWF)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

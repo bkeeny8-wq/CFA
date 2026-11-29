@@ -499,14 +499,14 @@
           "number": 20,
           "stem": "The cheapest-to-deliver bond for a bond futures contract has a basis point value of 96.00, and its conversion factor is 0.75. The basis point value of one futures contract is closest to:",
           "options": {
-            "A": "128.00.",
-            "B": "72.00.",
+            "A": "72.00.",
+            "B": "128.00.",
             "C": "96.00."
           },
-          "correct": "A",
+          "correct": "B",
           "rationales": {
-            "A": "The futures basis point value is the cheapest-to-deliver bond's basis point value divided by the conversion factor: 96.00/0.75 = 128.00. The conversion factor standardises the deliverable bond to the contract's notional coupon, so a factor below one makes the contract more rate-sensitive than the bond it tracks.",
-            "B": "This multiplies the cheapest-to-deliver basis point value by the conversion factor instead of dividing by it. The inversion is the common error here, and with a conversion factor below one it wrongly makes the contract less rate-sensitive than the underlying bond.",
+            "A": "This multiplies the cheapest-to-deliver basis point value by the conversion factor instead of dividing by it. The inversion is the common error here, and with a conversion factor below one it wrongly makes the contract less rate-sensitive than the underlying bond.",
+            "B": "The futures basis point value is the cheapest-to-deliver bond's basis point value divided by the conversion factor: 96.00/0.75 = 128.00. The conversion factor standardises the deliverable bond to the contract's notional coupon, so a factor below one makes the contract more rate-sensitive than the bond it tracks.",
             "C": "This uses the cheapest-to-deliver bond's own basis point value with no conversion-factor adjustment. The futures price is quoted on a standardised notional bond, so the deliverable bond's basis point value must be rescaled before it can be used in a hedge ratio."
           },
           "type": "mc",
@@ -524,15 +524,15 @@
           "number": 21,
           "stem": "A 200 million bond portfolio has a modified duration of 4 and the manager wants a modified duration of 7. An interest rate swap with a net duration of 6 is available. The swap notional principal required is closest to:",
           "options": {
-            "A": "150 million.",
+            "A": "100 million.",
             "B": "400 million.",
-            "C": "100 million."
+            "C": "150 million."
           },
-          "correct": "C",
+          "correct": "A",
           "rationales": {
-            "A": "This divides the duration gap by the portfolio's own duration of 4 instead of the swap's duration of 6. The denominator must be the duration of the instrument doing the work, since that is what determines how much exposure each unit of notional delivers.",
+            "A": "NP = [(7 - 4) x 200 million]/6 = 100 million of receive-fixed notional. Receiving fixed is economically long a fixed-rate bond, so it adds the three years of duration needed, and the notional is only half the portfolio's size because the swap carries more duration per unit than the gap requires.",
             "B": "This inverts the ratio, multiplying by the swap duration and dividing by the duration gap. A swap carrying more duration per unit of notional requires less notional, not more, so the swap duration belongs in the denominator.",
-            "C": "NP = [(7 - 4) x 200 million]/6 = 100 million of receive-fixed notional. Receiving fixed is economically long a fixed-rate bond, so it adds the three years of duration needed, and the notional is only half the portfolio's size because the swap carries more duration per unit than the gap requires."
+            "C": "This divides the duration gap by the portfolio's own duration of 4 instead of the swap's duration of 6. The denominator must be the duration of the instrument doing the work, since that is what determines how much exposure each unit of notional delivers."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.a",
@@ -549,14 +549,14 @@
           "number": 22,
           "stem": "A 150 million bond portfolio has a modified duration of 8, and the manager wants to shorten it to 5 using an interest rate swap whose net duration is 7.5. The swap notional required, where a negative number indicates a pay-fixed swap, is closest to:",
           "options": {
-            "A": "-60 million.",
-            "B": "60 million.",
+            "A": "60 million.",
+            "B": "-60 million.",
             "C": "-56.25 million."
           },
-          "correct": "A",
+          "correct": "B",
           "rationales": {
-            "A": "NP = [(5 - 8) x 150 million]/7.5 = -60 million, that is 60 million of pay-fixed notional. Paying fixed is economically short a fixed-rate bond, so it strips out the three years of duration and brings the portfolio to its target of 5 without selling any bonds.",
-            "B": "This reverses the numerator to portfolio duration minus target duration and so loses the sign. A positive notional in this formula means a receive-fixed swap, which would add duration and push the portfolio further above its target.",
+            "A": "This reverses the numerator to portfolio duration minus target duration and so loses the sign. A positive notional in this formula means a receive-fixed swap, which would add duration and push the portfolio further above its target.",
+            "B": "NP = [(5 - 8) x 150 million]/7.5 = -60 million, that is 60 million of pay-fixed notional. Paying fixed is economically short a fixed-rate bond, so it strips out the three years of duration and brings the portfolio to its target of 5 without selling any bonds.",
             "C": "This divides the duration gap by the portfolio's duration of 8 rather than the swap's duration of 7.5. The swap's duration is what translates notional into duration exposure, so using the portfolio's duration mis-sizes the overlay."
           },
           "type": "mc",
@@ -1419,14 +1419,14 @@
           "number": 16,
           "stem": "A 60,000,000 equity portfolio has a beta of 1.25 and the manager wants a beta of 0.75. The equity index futures contract has a beta of 1.00 and a value of 150,000 per contract. The number of contracts required, where a negative number is a sale, is closest to:",
           "options": {
-            "A": "200 contracts.",
-            "B": "-200 contracts.",
+            "A": "-200 contracts.",
+            "B": "200 contracts.",
             "C": "-500 contracts."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "This takes the beta difference as portfolio beta minus target beta, which drops the sign of the adjustment. Buying 200 contracts would lift the portfolio's effective beta to about 1.75 rather than lowering it to 0.75.",
-            "B": "N_f = [(0.75 - 1.25)/1.00] x [60,000,000/150,000] = -0.50 x 400 = -200, a sale of 200 contracts. Short index futures remove systematic exposure, cutting beta to the 0.75 target while the shares, and their stock-specific risk, stay in the portfolio.",
+            "A": "N_f = [(0.75 - 1.25)/1.00] x [60,000,000/150,000] = -0.50 x 400 = -200, a sale of 200 contracts. Short index futures remove systematic exposure, cutting beta to the 0.75 target while the shares, and their stock-specific risk, stay in the portfolio.",
+            "B": "This takes the beta difference as portfolio beta minus target beta, which drops the sign of the adjustment. Buying 200 contracts would lift the portfolio's effective beta to about 1.75 rather than lowering it to 0.75.",
             "C": "This is (-1.25/1.00) x 400, the trade that takes beta all the way to zero. That is the complete equity hedge, not the partial reduction to a target beta of 0.75 that the manager wants."
           },
           "type": "mc",
@@ -1854,15 +1854,15 @@
           "number": 16,
           "stem": "An investor is long a variance swap with a vega notional of 180,000 and a strike volatility of 18%, where variance notional is vega notional divided by twice the strike volatility. Realized volatility over the life of the swap is 24%. The payoff to the long position is closest to:",
           "options": {
-            "A": "1260000.",
+            "A": "2520000.",
             "B": "1080000.",
-            "C": "2520000."
+            "C": "1260000."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "The variance notional is 180,000/(2 x 18) = 5,000 and realized variance less strike variance is 576 - 324 = 252, so the payoff is 5,000 x 252 = 1,260,000 to the long. The long gains because realized volatility exceeded the volatility priced into the strike at inception.",
+            "A": "This omits the factor of two in the variance notional, using 180,000/18 = 10,000. The doubling comes from the sensitivity of variance to volatility at the strike, so dropping it doubles the implied vega exposure and the computed payoff.",
             "B": "This applies the linear vega approximation, 180,000 x (24 - 18). A variance swap settles on variance rather than volatility, and that convexity means the linear estimate understates the payoff whenever volatility ends away from the strike.",
-            "C": "This omits the factor of two in the variance notional, using 180,000/18 = 10,000. The doubling comes from the sensitivity of variance to volatility at the strike, so dropping it doubles the implied vega exposure and the computed payoff."
+            "C": "The variance notional is 180,000/(2 x 18) = 5,000 and realized variance less strike variance is 576 - 324 = 252, so the payoff is 5,000 x 252 = 1,260,000 to the long. The long gains because realized volatility exceeded the volatility priced into the strike at inception."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.d",
@@ -2239,14 +2239,14 @@
           "number": 14,
           "stem": "A portfolio has a basis point value of 63,000 and a target basis point value of 105,000. The cheapest-to-deliver bond for the chosen futures contract has a basis point value of 105.00 and a conversion factor of 1.25. The number of futures contracts needed to reach the target, where a positive number is a purchase, is closest to:",
           "options": {
-            "A": "320 contracts.",
-            "B": "500 contracts.",
+            "A": "500 contracts.",
+            "B": "320 contracts.",
             "C": "400 contracts."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "This multiplies the cheapest-to-deliver basis point value by the conversion factor, giving a futures basis point value of 131.25. Dividing by the conversion factor is what converts the deliverable bond's basis point value into the contract's, so inverting it overstates each contract's sensitivity and understates the count.",
-            "B": "The futures basis point value is 105.00/1.25 = 84.00 and the gap is 105,000 - 63,000 = 42,000, so N_f = 42,000/84.00 = 500 contracts bought. The long futures supply the missing 42,000 of basis point value, taking the portfolio to its target rate exposure without trading bonds.",
+            "A": "The futures basis point value is 105.00/1.25 = 84.00 and the gap is 105,000 - 63,000 = 42,000, so N_f = 42,000/84.00 = 500 contracts bought. The long futures supply the missing 42,000 of basis point value, taking the portfolio to its target rate exposure without trading bonds.",
+            "B": "This multiplies the cheapest-to-deliver basis point value by the conversion factor, giving a futures basis point value of 131.25. Dividing by the conversion factor is what converts the deliverable bond's basis point value into the contract's, so inverting it overstates each contract's sensitivity and understates the count.",
             "C": "This divides the gap by the cheapest-to-deliver bond's basis point value of 105.00 and skips the conversion-factor step. A hedge ratio must use the basis point value of the instrument actually traded, which here is larger than that of the deliverable bond."
           },
           "type": "mc",
@@ -2265,14 +2265,14 @@
           "stem": "A 250,000,000 portfolio has a beta of 0.50 against its equity benchmark and the manager wants a beta of 1.00. The index futures contract has a beta of 1.25 and is worth 125,000 per contract. The number of contracts required, where a positive number is a purchase, is closest to:",
           "options": {
             "A": "1000 contracts.",
-            "B": "1600 contracts.",
-            "C": "800 contracts."
+            "B": "800 contracts.",
+            "C": "1600 contracts."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "This omits the futures beta, dividing the beta gap by one instead of by 1.25. A contract with a beta above one delivers more market exposure per contract, so ignoring it overstates how many contracts are needed.",
-            "B": "This uses the target beta of 1.00 in the numerator instead of the gap between target and current beta. The portfolio already carries a beta of 0.50, so only the remaining half unit of market exposure has to be added synthetically.",
-            "C": "N_f = [(1.00 - 0.50)/1.25] x [250,000,000/125,000] = 0.40 x 2,000 = 800 contracts bought. The long futures add the missing half unit of market beta, lifting effective equity exposure to the benchmark without buying a single share."
+            "B": "N_f = [(1.00 - 0.50)/1.25] x [250,000,000/125,000] = 0.40 x 2,000 = 800 contracts bought. The long futures add the missing half unit of market beta, lifting effective equity exposure to the benchmark without buying a single share.",
+            "C": "This uses the target beta of 1.00 in the numerator instead of the gap between target and current beta. The portfolio already carries a beta of 0.50, so only the remaining half unit of market exposure has to be added synthetically."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.e",
@@ -2674,14 +2674,14 @@
           "number": 15,
           "stem": "A fund is holding 45,000,000 of cash and wants equity exposure on that balance. The chosen equity index futures contract is priced at 2,250 with a multiplier of 100, and its beta is approximately 1.00. The number of contracts needed to equitize the cash is closest to:",
           "options": {
-            "A": "200 contracts.",
-            "B": "20000 contracts.",
+            "A": "20000 contracts.",
+            "B": "200 contracts.",
             "C": "450000 contracts."
           },
-          "correct": "A",
+          "correct": "B",
           "rationales": {
-            "A": "Each contract controls 2,250 x 100 = 225,000 of index exposure, so contracts = 45,000,000/225,000 = 200 bought. Equitizing the cash removes the drag of holding cash in a rising market while the balance itself stays available for liquidity and margin.",
-            "B": "This divides the cash by the futures price alone and omits the multiplier. The quoted price is an index level rather than a currency amount, so it must be multiplied by the contract multiplier to give the exposure one contract carries.",
+            "A": "This divides the cash by the futures price alone and omits the multiplier. The quoted price is an index level rather than a currency amount, so it must be multiplied by the contract multiplier to give the exposure one contract carries.",
+            "B": "Each contract controls 2,250 x 100 = 225,000 of index exposure, so contracts = 45,000,000/225,000 = 200 bought. Equitizing the cash removes the drag of holding cash in a rising market while the balance itself stays available for liquidity and margin.",
             "C": "This divides the cash by the multiplier alone and ignores the index price. Both the price and the multiplier are needed to value a contract, so using either on its own misstates exposure per contract by orders of magnitude."
           },
           "type": "mc",
@@ -2699,14 +2699,14 @@
           "number": 16,
           "stem": "A manager holds 140,000,000 of equities and wants to convert 84,000,000 of that exposure into synthetic cash for three months. The index futures contract is priced at 1,400 with a multiplier of 250. The number of contracts to sell is closest to:",
           "options": {
-            "A": "400 contracts.",
-            "B": "240 contracts.",
+            "A": "240 contracts.",
+            "B": "400 contracts.",
             "C": "60000 contracts."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "This sizes the trade on the full 140,000,000 of equities rather than the 84,000,000 the manager wants de-equitized. Over-hedging leaves the portfolio net short the market on the extra 56,000,000 of coverage, which is a new position rather than a hedge.",
-            "B": "Each contract is worth 1,400 x 250 = 350,000, so contracts = 84,000,000/350,000 = 240 sold. Equities plus short index futures is synthetic cash: the short offsets market moves on that slice, leaving roughly the risk-free return, and the position reverses by buying the contracts back.",
+            "A": "Each contract is worth 1,400 x 250 = 350,000, so contracts = 84,000,000/350,000 = 240 sold. Equities plus short index futures is synthetic cash: the short offsets market moves on that slice, leaving roughly the risk-free return, and the position reverses by buying the contracts back.",
+            "B": "This sizes the trade on the full 140,000,000 of equities rather than the 84,000,000 the manager wants de-equitized. Over-hedging leaves the portfolio net short the market on the extra 56,000,000 of coverage, which is a new position rather than a hedge.",
             "C": "This divides the de-equitized amount by the futures price and leaves out the multiplier of 250. Contract exposure is price multiplied by multiplier, so omitting the multiplier inflates the contract count 250-fold."
           },
           "type": "mc",

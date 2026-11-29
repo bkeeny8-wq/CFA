@@ -443,6 +443,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_calc_q9",
+          "number": 18,
+          "stem": "A euro-based investor holds an unhedged equity position in a foreign market. Over the year the position returns 12.00% measured in the foreign currency, and the foreign currency depreciates 4.00% against the euro (the exchange rate is quoted as euros per unit of the foreign currency, so the foreign currency is the base currency). The correlation between the asset return and the currency return is 0.25. The investor's domestic-currency return is closest to:",
+          "options": {
+            "A": "7.52%.",
+            "B": "8.00%.",
+            "C": "16.48%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The domestic-currency return compounds the asset and currency returns: (1.12)(0.96) - 1 = 0.0752, or 7.52%. The 4% depreciation of the base currency costs about 4.48%, more than 4%, because the cross-product works against the investor. The 0.25 correlation drives the risk of the position, not its return, so it is not used here.",
+            "B": "8.00% is the simple sum, 12% - 4%, which drops the cross-product of 0.12 x -0.04, or -0.48%. The currency return applies to the whole ending value of the asset, not just to the amount originally invested, so the two returns combine multiplicatively rather than additively.",
+            "C": "16.48% treats the currency move as an appreciation, (1.12)(1.04) - 1, and so loses the sign. With the rate quoted as euros per unit of the foreign currency, the foreign currency is the base and its depreciation reduces the euro value of the position."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1943,6 +1968,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_calc_q10",
+          "number": 21,
+          "stem": "The spot exchange rate is 1.2600 domestic currency units per unit of the foreign currency, so the foreign currency is the base currency. The one-year domestic risk-free rate is 1.00% and the one-year foreign risk-free rate is 5.00%. Using covered interest rate parity, the one-year forward rate is closest to:",
+          "options": {
+            "A": "1.3099.",
+            "B": "0.8251.",
+            "C": "1.2120."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.3099 inverts the interest-rate ratio, computing 1.2600 x (1.05/1.01), which would place the higher-yielding currency at a forward premium. Parity discounts the currency carrying the higher interest rate, so with a domestic-per-foreign quote the domestic rate belongs in the numerator.",
+            "B": "0.8251 is the same forward rate expressed in the reciprocal convention, foreign currency units per domestic unit, which is 1 divided by 1.2120. The rate in the question is quoted domestic per foreign, so the answer must keep the foreign currency as the base; flipping the base inverts the number.",
+            "C": "Forward = spot x (1 + r_domestic)/(1 + r_foreign) = 1.2600 x (1.01/1.05) = 1.2120. Because the forward is below spot, the higher-yielding foreign currency trades at a forward discount, so a domestic investor who hedges by selling it forward pays roughly 3.8% a year of negative roll yield."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2578,6 +2628,31 @@
             "A": "30.0% is 1 − 0.70, the correlation subtracted from one rather than its square. Variance shares are governed by ρ², not ρ, because it is the squared correlation that measures the proportion of one variable's variance explained by another. With ρ of 0.70 the explained share is 0.49 and the basis risk is 1 − 0.49 = 0.51.",
             "B": "49.0% is ρ², 0.70², the share of the krone exposure's variance that the euro hedge does explain and therefore does remove. The question asks for what is left over, so the answer is the complement, 1 − ρ² = 51.0%. Taking the explained share for the unexplained one is the cross-hedge version of reading a quote upside down: it reports the hedge as slightly more than half effective when in fact slightly less than half the variance is removed.",
             "C": "A cross hedge removes only the part of the target currency's variation that the proxy currency explains, which is ρ² = 0.70² = 0.49. The basis risk left behind is 1 − ρ² = 1 − 0.49 = 0.51, or 51.0% of the krone exposure's variance. Selling euros forward against a krone position therefore leaves slightly more than half the currency variance in place: the krone's depreciation against the dollar is tracked by the euro only to the extent the two currencies move together, and when they diverge the hedge and the exposure move apart. That residual is why a cross hedge is a second-best answer rather than a substitute for hedging the currency actually held."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.h",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_calc_q11",
+          "number": 13,
+          "stem": "A domestic investor holds an unhedged foreign equity portfolio. The volatility of the asset's domestic-currency return is 16.00%, the volatility of the foreign-currency return against the domestic currency is 9.00%, and the volatility of the asset's return measured in the foreign currency is 14.00%. The correlation between the asset's domestic-currency return and the currency return is 0.45. The minimum-variance hedge ratio is closest to:",
+          "options": {
+            "A": "0.70.",
+            "B": "0.80.",
+            "C": "0.25."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.70 puts the asset's foreign-currency volatility of 14% in the numerator, giving 0.45 x (14/9). The minimum-variance ratio is the slope from regressing the DOMESTIC-currency return on the currency return, so the 16% domestic-currency volatility is the figure that belongs there.",
+            "B": "The ratio is the regression beta of the domestic-currency return on the currency return: 0.45 x (16/9) = 0.80, so 80% of the exposure is sold forward. It hedges the currency risk plus the part of asset risk correlated with the currency, which is why it can exceed 1 when the two move strongly together and turn negative when they move oppositely.",
+            "C": "0.25 inverts the volatility ratio, computing 0.45 x (9/16). In a regression slope the volatility of the dependent variable, the domestic-currency return, sits in the numerator and the volatility of the explanatory variable, the currency return, in the denominator."
           },
           "type": "mc",
           "primary_los": "currency_management_an_introduction.h",

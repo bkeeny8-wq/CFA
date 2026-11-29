@@ -318,6 +318,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q10",
+          "number": 13,
+          "stem": "To immunize a single liability due in 6.7 years, a manager blends a 3-year bond with a Macaulay duration of 2.8 and a 12-year bond with a Macaulay duration of 9.3. Using the condition that the portfolio's Macaulay duration must match the horizon, the weight placed in the 12-year bond is closest to:",
+          "options": {
+            "A": "60.0%.",
+            "B": "40.0%.",
+            "C": "41.1%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Setting 2.8(1 - w) + 9.3w to 6.7 gives 6.5w of 3.9, so w is 3.9 divided by 6.5, or 60.0%, with 40.0% in the 3-year bond. Matching Macaulay duration to the horizon makes price and reinvestment effects offset at the liability date for a parallel shift.",
+            "B": "40.0% solves for the short bond's weight, taking 9.3 minus 6.7 over the 6.5 duration spread instead of 6.7 minus 2.8. The weight on a bond rises with how close the target duration sits to that bond's own duration, so the 12-year bond must carry the larger share here.",
+            "C": "41.1% interpolates on maturity, taking 6.7 minus 3 over 12 minus 3. The immunization condition is stated in Macaulay duration, not years to maturity; coupon-paying bonds have durations well below their maturities, so maturity weights do not set the portfolio's rate sensitivity."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.a",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -653,6 +678,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q5",
+          "number": 14,
+          "stem": "A manager duration-matches an asset portfolio to a liability stream with a present value of 60,000,000 and a modified duration of 12.5. The bonds assembled so far have a market value of 56,000,000 and a modified duration of 9.0. Basis point value is modified duration times present value times 0.0001, and all amounts are in USD. The additional asset basis point value needed to satisfy the BPV condition is closest to:",
+          "options": {
+            "A": "19600.",
+            "B": "24600.",
+            "C": "21000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "19600 applies the liability's modified duration of 12.5 to the asset portfolio's own market value of 56,000,000, giving a liability BPV of 70,000. Each side's BPV must be computed on its own present value, because the plan is short both duration and assets; using one market value for both understates the true gap.",
+            "B": "Liability BPV is 12.5 x 60,000,000 x 0.0001, or 75,000, while asset BPV is 9.0 x 56,000,000 x 0.0001, or 50,400, leaving a shortfall of 24,600. The duration-matching condition requires BPV(assets) to equal BPV(liabilities) so that both sides change by the same amount for a one-basis-point parallel shift. The shortfall is what a longer-bond purchase or a receive-fixed overlay must supply.",
+            "C": "21000 computes the asset BPV on the liability present value of 60,000,000 rather than the 56,000,000 of bonds actually held, giving 54,000. Money duration depends on the size of the position, so substituting the liability's PV credits the portfolio with assets it does not own and understates the BPV that still has to be added."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.b",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q6",
+          "number": 15,
+          "stem": "A pension's liabilities have a basis point value of 260,000 and its physical bond portfolio has a basis point value of 150,000. Rather than buy longer bonds, the manager will close the gap with a futures overlay in which each contract has a basis point value of 100.00. The number of contracts that would equate the asset and liability basis point values is closest to:",
+          "options": {
+            "A": "1100 contracts.",
+            "B": "-1100 contracts.",
+            "C": "2600 contracts."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The overlay must supply the BPV gap of 260,000 minus 150,000, or 110,000, and at 100.00 of BPV per contract that is 1100 long contracts. Matching BPV makes the asset and liability values move alike for a parallel shift, and futures deliver that duration with very little capital.",
+            "B": "-1100 contracts reverses the subtraction, taking asset BPV minus liability BPV and implying a short futures position. A short position removes duration from an asset portfolio that is already short duration relative to the liabilities, widening the gap instead of closing it.",
+            "C": "2600 contracts hedges the entire liability BPV of 260,000 and ignores the 150,000 of BPV the physical bonds already provide. That would roughly double the plan's rate exposure rather than match it; only the residual gap between the two BPVs needs an overlay."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.b",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -928,6 +1003,56 @@
             "A": "769,200 discounts the liability with simple interest, 25,000,000/(1 + 6 x 0.05) = 19,230,800, which understates the discount factor and so overstates the present value of the liability. The safety-net rate compounds annually, so the liability must be discounted by 1.05 raised to the sixth power.",
             "B": "The cushion is the portfolio value less the present value of the liability discounted at the safety-net rate: 25,000,000/1.05^6 = 25,000,000/1.340096 = 18,655,400, so the dollar safety margin is 20,000,000 - 18,655,400 = 1,344,600. That amount is the budget for active risk; if active losses erode the portfolio toward 18,655,400 the manager must switch to a pure immunized portfolio to still deliver the 25,000,000.",
             "C": "1,801,900 compares the two sides at the horizon rather than today, growing the assets at the safety-net rate to 20,000,000 x 1.340096 = 26,801,900 and subtracting the 25,000,000 liability. The cushion is defined in today's money, as current assets less the present value of the liability, because that is the amount of loss the portfolio can absorb before the trigger is reached."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.c",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q7",
+          "number": 12,
+          "stem": "Expecting rates to rise, a manager deliberately hedges a liability only partially. The liabilities have a basis point value of 500,000 and the bond portfolio has a basis point value of 320,000. The manager buys 600 futures contracts, each with a basis point value of 150.00. The resulting hedge ratio, measured as total asset basis point value relative to liability basis point value, is closest to:",
+          "options": {
+            "A": "64.0%.",
+            "B": "50.0%.",
+            "C": "82.0%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "64.0% is 320,000 divided by 500,000, which ignores the futures overlay entirely. The overlay contributes real money duration to the hedge, so the hedged fraction must include it; omitting it understates how much of the liability's rate sensitivity is actually covered.",
+            "B": "50.0% measures the overlay's 90,000 of BPV against the 180,000 BPV gap, so it reports the fraction of the gap hedged, not the fraction of the liability hedged. The hedge ratio is defined against the liability's full BPV, which is why it already reflects the duration the physical bonds supply.",
+            "C": "The overlay adds 600 x 150.00, or 90,000, of BPV, so total asset BPV is 410,000 against a liability BPV of 500,000, a hedge ratio of 82.0%. A partial hedge leaves the plan intentionally short duration, which gains if rates rise but loses if they fall."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.c",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q9",
+          "number": 13,
+          "stem": "A single liability of 20,000,000 falls due in 5 years. The portfolio is currently worth 16,500,000, the safety-net immunization rate is 6.0%, and the current market yield on the bonds held is 5.0%. Under contingent immunization, the safety margin available to be risked in active management is closest to:",
+          "options": {
+            "A": "0.83 million.",
+            "B": "1.55 million.",
+            "C": "-3.50 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.83 million discounts the liability at the 5.0% current market yield instead of the 6.0% safety-net rate. The trigger value is defined by the minimum acceptable return that still meets the liability, so the safety-net rate sets the floor; the market yield is stated here but is not what the cushion is measured against.",
+            "B": "Discounting at the safety-net rate gives 20,000,000 divided by 1.06 raised to the fifth, or 14.95 million, so the cushion is 16.5 million minus 14.95 million, about 1.55 million. That cushion is the budget for active risk; if losses erode it the manager must immediately immunize to still deliver the 20,000,000.",
+            "C": "-3.50 million compares the portfolio with the undiscounted 20,000,000 due in five years. A liability payable in the future must be brought to present value before being compared with today's assets, otherwise every funded plan would appear to be in deficit."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.c",
@@ -1223,6 +1348,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_ldi_calc_q8",
+          "number": 12,
+          "stem": "A plan holds assets with a market value of 400,000,000 and a modified duration of 7.0 against liabilities with a present value of 380,000,000 and a modified duration of 11.0. Basis point value is modified duration times present value times 0.0001, and all amounts are in USD. If yields across the curve fall by 25 basis points, the change in the plan's surplus is closest to:",
+          "options": {
+            "A": "3450000.",
+            "B": "-3450000.",
+            "C": "-4000000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3450000 has the right magnitude but the wrong sign, treating a yield fall as if it helped the plan. Because liability BPV of 418,000 exceeds asset BPV of 280,000, falling yields raise liabilities by more than assets, so the surplus shrinks rather than grows.",
+            "B": "Asset BPV is 280,000 and liability BPV is 418,000, so a 25 bp fall raises liabilities by 10,450,000 and assets by only 7,000,000, cutting the surplus by 3,450,000. An unhedged BPV gap is the main source of surplus volatility, which is why liability-relative mandates target BPV equality.",
+            "C": "-4000000 applies the duration difference of 4.0 to the asset market value of 400,000,000, which assumes both sides have the same present value. The liabilities are only 380,000,000, so their BPV is 418,000 rather than 440,000, and the true surplus loss is smaller."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.d",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

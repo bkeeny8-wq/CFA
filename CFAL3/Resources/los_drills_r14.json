@@ -435,14 +435,14 @@
           "stem": "An investment committee reviewed eight managers and hired five of them. With full hindsight, three of the five managers it hired turned out to have no skill, two of the three it rejected turned out to be skilled, and the committee later fired one of the two skilled managers it had hired. Under the null hypothesis that a manager has no skill, the number of Type II errors the committee made is closest to:",
           "options": {
             "A": "2 errors.",
-            "B": "3 errors.",
-            "C": "6 errors."
+            "B": "6 errors.",
+            "C": "3 errors."
           },
-          "correct": "B",
+          "correct": "C",
           "rationales": {
             "A": "2 errors counts only the skilled managers turned away at the hiring stage. A continuation decision is the same hypothesis test applied to an incumbent, so firing a manager who does have skill is a third Type II error.",
-            "B": "A Type II error is failing to hire, or firing, a manager who does have skill: the two skilled managers rejected plus the one skilled manager fired give 3. The cost is hidden, because the owner never observes the return it passed up.",
-            "C": "6 errors adds the three unskilled managers that were hired, but those are Type I errors, paying active fees for no value. The two error types are tallied separately because their costs differ in kind, one visible and one invisible."
+            "B": "6 errors adds the three unskilled managers that were hired, but those are Type I errors, paying active fees for no value. The two error types are tallied separately because their costs differ in kind, one visible and one invisible.",
+            "C": "A Type II error is failing to hire, or firing, a manager who does have skill: the two skilled managers rejected plus the one skilled manager fired give 3. The cost is hidden, because the owner never observes the return it passed up."
           },
           "type": "mc",
           "primary_los": "investment_manager_selection.b",
@@ -855,14 +855,14 @@
           "stem": "In the months when its benchmark rose, a manager returned an average of 4.80% against the benchmark's 4.00%; in the months when the benchmark fell, the manager returned an average of -2.40% against the benchmark's -3.00%. The manager's capture ratio is closest to:",
           "options": {
             "A": "2.00.",
-            "B": "0.67.",
-            "C": "1.50."
+            "B": "1.50.",
+            "C": "0.67."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "2.00 divides the manager's average up-market return by its average down-market return and never touches the benchmark. Capture is defined relative to the benchmark's own moves, so each half must be scaled by what the benchmark did in those months.",
-            "B": "0.67 inverts the ratio, dividing down-capture of 80% by up-capture of 120%. The convention is up-capture over down-capture, so a desirable asymmetry shows up as a number above 1.00 rather than below it.",
-            "C": "Up-capture is 4.80 over 4.00, or 120%, and down-capture is 2.40 over 3.00, or 80%, so the capture ratio is 120 over 80, giving 1.50. A ratio above 1.00 means the manager keeps more of the benchmark's gains than of its losses, the convex profile owners pay active fees for."
+            "B": "Up-capture is 4.80 over 4.00, or 120%, and down-capture is 2.40 over 3.00, or 80%, so the capture ratio is 120 over 80, giving 1.50. A ratio above 1.00 means the manager keeps more of the benchmark's gains than of its losses, the convex profile owners pay active fees for.",
+            "C": "0.67 inverts the ratio, dividing down-capture of 80% by up-capture of 120%. The convention is up-capture over down-capture, so a desirable asymmetry shows up as a number above 1.00 rather than below it."
           },
           "type": "mc",
           "primary_los": "investment_manager_selection.d",
@@ -1979,15 +1979,15 @@
           "number": 9,
           "stem": "A fulcrum fee pays a base of 0.70% of assets plus or minus 25% of the manager's active return against its benchmark. For the year the portfolio returned 9.20% while the benchmark returned 11.20%. The fee payable under this schedule is closest to:",
           "options": {
-            "A": "0.20%.",
+            "A": "0.70%.",
             "B": "1.20%.",
-            "C": "0.70%."
+            "C": "0.20%."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "The active return is -2.00%, so the fee is the 0.70% base less 25% of 2.00%, or 0.70% minus 0.50%, giving 0.20%. A fulcrum fee is symmetric: the manager shares in shortfalls on the same terms as in outperformance, which blunts the incentive to gamble for the bonus.",
+            "A": "0.70% leaves the base fee unadjusted, as though the manager shared only in outperformance. That is a base-plus-bonus structure, not a fulcrum one, and it would pay the full base fee despite a 2.00% shortfall against the benchmark.",
             "B": "1.20% adds 25% of the 2.00% active return to the base, treating the adjustment as positive whatever its sign. The defining feature of a fulcrum schedule is that the adjustment carries the sign of the active return, so underperformance must reduce the fee.",
-            "C": "0.70% leaves the base fee unadjusted, as though the manager shared only in outperformance. That is a base-plus-bonus structure, not a fulcrum one, and it would pay the full base fee despite a 2.00% shortfall against the benchmark."
+            "C": "The active return is -2.00%, so the fee is the 0.70% base less 25% of 2.00%, or 0.70% minus 0.50%, giving 0.20%. A fulcrum fee is symmetric: the manager shares in shortfalls on the same terms as in outperformance, which blunts the incentive to gamble for the bonus."
           },
           "type": "mc",
           "primary_los": "investment_manager_selection.i",
@@ -2214,14 +2214,14 @@
           "number": 9,
           "stem": "A manager began the year with USD 200 million under management and the portfolio returned 15.00% gross, ending the year at USD 230 million. The fee schedule is 0.50% of beginning-of-period assets plus 15% of the return above a 5.00% hurdle, the performance fee also assessed on beginning-of-period assets. The total fee for the year is closest to:",
           "options": {
-            "A": "5.50 million.",
-            "B": "4.00 million.",
+            "A": "4.00 million.",
+            "B": "5.50 million.",
             "C": "4.15 million."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "5.50 million takes 15% of the whole 15.00% return rather than of the excess over the hurdle, giving a 4.50 million bonus on top of the 1.00 million base. The hurdle is the return the client is entitled to before the manager shares, so only the 10.00% above it is fee-bearing.",
-            "B": "The base fee is 0.50% of 200 million, or 1.00 million, and the bonus is 15% of the 10.00% excess over the hurdle on 200 million, or 3.00 million, for 4.00 million in total. The schedule pays the manager a flat minimum plus a defined share of the value added above an agreed threshold.",
+            "A": "The base fee is 0.50% of 200 million, or 1.00 million, and the bonus is 15% of the 10.00% excess over the hurdle on 200 million, or 3.00 million, for 4.00 million in total. The schedule pays the manager a flat minimum plus a defined share of the value added above an agreed threshold.",
+            "B": "5.50 million takes 15% of the whole 15.00% return rather than of the excess over the hurdle, giving a 4.50 million bonus on top of the 1.00 million base. The hurdle is the return the client is entitled to before the manager shares, so only the 10.00% above it is fee-bearing.",
             "C": "4.15 million applies the 0.50% base fee to the 230 million ending value rather than the stated beginning-of-period assets, adding 0.15 million. Charging the base on ending assets also lets strong performance inflate the base fee, double-counting the return the bonus already rewards."
           },
           "type": "mc",
@@ -2264,14 +2264,14 @@
           "number": 11,
           "stem": "A fee schedule pays a base of 0.45% of assets plus 25% of the return in excess of the 7.00% benchmark return, with the total fee floored at 0.45% and capped at 1.80%. The portfolio returned 15.00% for the year. The amount by which the cap reduces the fee the manager would otherwise have earned is closest to:",
           "options": {
-            "A": "2.40 percentage points.",
-            "B": "0.65 percentage points.",
+            "A": "0.65 percentage points.",
+            "B": "2.40 percentage points.",
             "C": "0.20 percentage points."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "2.40 percentage points takes the 25% share on the whole 15.00% return rather than on the 8.00% excess over the benchmark, producing a 4.20% uncapped fee. The share applies only to active return, so the benchmark return itself is never fee-bearing.",
-            "B": "The uncapped fee is 0.45% plus 25% of the 8.00% excess, or 2.45%, and the cap bites at 1.80%, so the manager forgoes 0.65 percentage points. Bounds are applied last, to the total fee, and the cap is what limits the option-like payoff a performance fee creates.",
+            "A": "The uncapped fee is 0.45% plus 25% of the 8.00% excess, or 2.45%, and the cap bites at 1.80%, so the manager forgoes 0.65 percentage points. Bounds are applied last, to the total fee, and the cap is what limits the option-like payoff a performance fee creates.",
+            "B": "2.40 percentage points takes the 25% share on the whole 15.00% return rather than on the 8.00% excess over the benchmark, producing a 4.20% uncapped fee. The share applies only to active return, so the benchmark return itself is never fee-bearing.",
             "C": "0.20 percentage points compares the 2.00% bonus alone with the 1.80% cap and forgets that the base fee counts toward the capped total. The floor and the cap bound the whole fee, base included, not just the performance component."
           },
           "type": "mc",

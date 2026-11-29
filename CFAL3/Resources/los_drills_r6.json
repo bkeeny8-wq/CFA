@@ -981,6 +981,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r6_epm_calc_q3",
+          "number": 14,
+          "stem": "An equity portfolio earns a gross total return of 9.40% for the year. Management fees cost 0.65%, administration and custody cost 0.10%, commissions and transaction taxes cost 0.22%, and the bid-ask spread and market impact of the year's trading cost 0.18%. Securities lending generates income of 0.07%. The portfolio's net return for the year is closest to:",
+          "options": {
+            "A": "8.32%.",
+            "B": "8.50%.",
+            "C": "8.18%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Each cost reduces the gross return while lending income adds to it: 9.40 - 0.65 - 0.10 - 0.22 - 0.18 + 0.07 = 8.32%. Explicit costs (fees, administration, commissions, taxes) and implicit costs (spread, market impact) are both genuine drags on performance, and securities lending is an income source that partly offsets them.",
+            "B": "8.50% leaves out the 0.18% of implicit trading costs. Spread and market impact are estimated rather than invoiced, but they reduce net return exactly as commissions do, and they scale with turnover, so a strategy's cost cannot be judged from its fee line alone.",
+            "C": "8.18% subtracts the 0.07% of securities-lending income instead of adding it. Lending shares to short sellers earns the portfolio a fee, so it belongs on the income side of the ledger as a partial offset to costs, not as another cost."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_equity_portfolio_management.c",
+          "reading_id": "overview_of_equity_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Equity Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1936,6 +1961,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r6_epm_calc_q1",
+          "number": 14,
+          "stem": "An index is built from three stocks. Company P trades at 80.00 per share with 50 million shares outstanding, Company Q trades at 20.00 per share with 300 million shares outstanding, and Company R trades at 50.00 per share with 200 million shares outstanding. Under price weighting, the weight of Company P in the index is closest to:",
+          "options": {
+            "A": "20.00%.",
+            "B": "33.33%.",
+            "C": "53.33%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "20.00% is Company P's market-cap weight, price times shares of 4000 million against a total of 20000 million. Market-cap weighting is a different scheme: it concentrates the index in the largest companies and carries a momentum tilt, because a rising stock mechanically gains weight.",
+            "B": "33.33% is the equal weight, one-third of a three-stock index. Equal weighting ignores both price and company size, which gives it a small-cap and value tilt and forces frequent rebalancing as prices drift apart.",
+            "C": "A price-weighted index weights each constituent by its share price alone, so Company P's weight is 80/(80 + 20 + 50) = 53.33%. Shares outstanding are irrelevant to the calculation, which is exactly why price weighting is called arbitrary: the highest-priced stock dominates the index regardless of how small the company is."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_equity_portfolio_management.f",
+          "reading_id": "overview_of_equity_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Equity Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r6_epm_calc_q2",
+          "number": 15,
+          "stem": "A fundamentally weighted index weights its four constituents by trailing earnings. Company W earned 120 million and has a market capitalisation of 5000 million, Company X earned 60 million with a market capitalisation of 3000 million, Company Y earned 180 million with a market capitalisation of 4000 million, and Company Z earned 240 million with a market capitalisation of 8000 million. The weight of Company Y in the index is closest to:",
+          "options": {
+            "A": "25.00%.",
+            "B": "30.00%.",
+            "C": "20.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "25.00% is the equal weight, one-fourth of a four-stock index. Equal weighting discards the fundamental measure entirely and tilts toward small-cap and value simply by holding the same amount of every name.",
+            "B": "A fundamentally weighted index weights by the chosen fundamental measure, here earnings: 180/(120 + 60 + 180 + 240) = 30.00%. Market capitalisation plays no part, and that is the source of the scheme's value and contrarian tilt, because it rebalances against price moves rather than with them.",
+            "C": "20.00% is Company Y's market-cap weight, 4000 million against 20000 million, built from the very figures a fundamentally weighted index sets aside. Weighting by price-driven market value is what the fundamental scheme is designed to avoid, since it re-weights toward whatever has already risen."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_equity_portfolio_management.f",
+          "reading_id": "overview_of_equity_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Equity Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

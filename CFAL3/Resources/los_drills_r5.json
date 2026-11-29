@@ -1021,6 +1021,206 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q6",
+          "number": 21,
+          "stem": "A taxable investor holds a bond sleeve with an expected pre-tax return of 6.4% and pre-tax volatility of 12%. All of the sleeve's return is interest income taxed at a blended rate of 30%. The expected after-tax return on the sleeve is closest to:",
+          "options": {
+            "A": "8.40%.",
+            "B": "4.48%.",
+            "C": "1.92%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "8.40% applies the after-tax scaling to the 12% volatility rather than to the return. Volatility also scales by one minus the tax rate, but it is a risk input, not the expected return, and the question asks for return.",
+            "B": "Taxes scale the mean return by one minus the tax rate, so 6.4% times 0.70 gives 4.48%. This is the return figure that belongs in a taxable investor's optimizer; feeding in the 6.4% pre-tax number makes the sleeve look more attractive than it is.",
+            "C": "1.92% is the tax paid, 6.4% times 0.30, not the return the investor keeps. The after-tax return is the pre-tax return net of that tax, so the complement one minus the tax rate must be used."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q7",
+          "number": 22,
+          "stem": "An adviser compares a tax-exempt and a taxable version of the same mandate. The mandate's expected pre-tax return is 7.5%, its pre-tax rebalancing corridor is plus or minus 10%, and the taxable investor's blended tax rate is 28%. For the taxable investor, the reduction in expected return caused by taxes is closest to:",
+          "options": {
+            "A": "2.10%.",
+            "B": "5.40%.",
+            "C": "3.89%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "After-tax return is 7.5% times 0.72, or 5.40%, so the tax drag is 7.5% minus 5.40%, which equals 7.5% times 0.28, or 2.10%. Tax drag measures how much of the gross return the government shares, and it is the hurdle any taxable strategy must clear.",
+            "B": "5.40% is the after-tax return itself, 7.5% times 0.72, not the amount of return lost. The drag is the gap between the pre-tax and after-tax figures, so it is the portion the tax authority takes.",
+            "C": "3.89% comes from widening the plus or minus 10% corridor by dividing by one minus the tax rate and taking the increase. The corridor figure is not needed here, and the one over one minus t scaling applies to rebalancing bands, never to expected return."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q8",
+          "number": 23,
+          "stem": "A private client's equity portfolio has an expected pre-tax return of 8%, of which 25% is dividend and interest income taxed at 40% and 75% is price appreciation taxed at 15%. Using the decomposed after-tax return relationship, the portfolio's expected after-tax return is closest to:",
+          "options": {
+            "A": "5.30%.",
+            "B": "4.80%.",
+            "C": "6.30%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "5.30% swaps the two tax rates, taxing the income share at 15% and the appreciation share at 40%. Income is taxed at the higher ordinary rate and long-term appreciation at the lower capital gains rate, so the pairing matters.",
+            "B": "4.80% applies the 40% income rate to the whole 8% return. That ignores the 75% of the return taxed at the lower 15% capital gains rate and overstates the tax burden on an equity portfolio.",
+            "C": "Weighting each component by its own rate gives 0.25 times 8% times 0.60, or 1.20%, plus 0.75 times 8% times 0.85, or 5.10%, for 6.30%. The decomposed form matters because the effective tax rate on a portfolio depends on the mix of income and appreciation, not on one headline rate."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q9",
+          "number": 24,
+          "stem": "A high-bracket investor's balanced mandate is expected to earn 10% pre-tax, with 40% of that return arriving as taxable income at a 45% rate and 60% as price appreciation taxed at 20%. The mandate's expected after-tax return is closest to:",
+          "options": {
+            "A": "7.00%.",
+            "B": "6.50%.",
+            "C": "6.75%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The income leg contributes 0.40 times 10% times 0.55, or 2.20%, and the appreciation leg 0.60 times 10% times 0.80, or 4.80%, summing to 7.00%. The implied blended rate of 30% is the weighted average of the two rates, which is why the mix of income and gains drives after-tax performance.",
+            "B": "6.50% reverses the rates, taxing income at 20% and appreciation at 45%. The lower rate belongs to long-term appreciation, so reversing them understates the after-tax return by taxing the larger component more heavily.",
+            "C": "6.75% applies a simple average of the two rates, 32.5%, to the whole return. The rates must be weighted by the share of return each applies to, and here the lower-taxed appreciation carries the larger 60% weight."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q10",
+          "number": 25,
+          "stem": "An optimizer is being prepared for a taxable investor. The equity asset class has pre-tax volatility of 18% and a pre-tax expected return of 6%, and the investor's blended tax rate is 35%. The after-tax volatility input for equities is closest to:",
+          "options": {
+            "A": "27.69%.",
+            "B": "11.70%.",
+            "C": "3.90%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "27.69% divides by one minus the tax rate instead of multiplying, which is the rebalancing range relationship. Ranges widen with taxes, but volatility falls, so dividing here points the adjustment the wrong way.",
+            "B": "After-tax volatility is 18% times 0.65, or 11.70%. Risk scales down by one minus the tax rate because the tax authority shares losses as well as gains, so loss offsets damp the downside just as taxes clip the upside.",
+            "C": "3.90% applies the scaling to the 6% expected return, which is not what the question asks for. That return figure is a separate optimizer input, and the same one minus t factor applied to it would give the after-tax return, not risk."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q11",
+          "number": 26,
+          "stem": "A bond sleeve carries a pre-tax expected return of 5.2% and pre-tax volatility of 9.0% and is held by an investor facing a 45% marginal rate on the sleeve's income. For the after-tax optimization, the sleeve's volatility contribution is closest to:",
+          "options": {
+            "A": "4.95%.",
+            "B": "2.86%.",
+            "C": "4.05%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "After-tax volatility is 9.0% times 0.55, or 4.95%. Using pre-tax risk for a taxable investor would make the bond sleeve look simultaneously too attractive on return and too risky on volatility, and those two errors misshape the frontier rather than cancelling.",
+            "B": "2.86% applies the one minus t factor to the 5.2% pre-tax return instead of to volatility. That is the sleeve's after-tax return, and the question asks for its risk contribution.",
+            "C": "4.05% multiplies 9.0% by the tax rate of 0.45 rather than by one minus the tax rate. That gives the share of volatility absorbed by the tax authority, not the risk the investor still bears."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q12",
+          "number": 27,
+          "stem": "A tax-exempt foundation rebalances an asset class using a corridor of plus or minus 8% around its target weight, and the class has pre-tax volatility of 14%. A taxable investor with a 32% blended tax rate wants the corridor that reflects the same economic risk tolerance. That corridor is closest to:",
+          "options": {
+            "A": "20.59%.",
+            "B": "5.44%.",
+            "C": "11.76%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "20.59% widens the 14% volatility figure rather than the 8% corridor. Volatility is not needed for this calculation, and the one over one minus t scaling applies to the rebalancing range itself.",
+            "B": "5.44% multiplies by one minus the tax rate, which is the after-tax volatility relationship and makes the band narrower. Narrowing would force more gain-realizing sales on a taxable investor, the opposite of the tax-aware prescription.",
+            "C": "Dividing the 8% pre-tax corridor by one minus the tax rate gives 8% over 0.68, or 11.76%. Because after-tax volatility is lower, the same economic risk tolerance corresponds to a wider band, and the extra drift tolerance is the investor buying tax deferral."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q13",
+          "number": 28,
+          "stem": "An investment policy sets a 55% strategic target weight for equities with a pre-tax rebalancing corridor of plus or minus 6%. The account is taxable at a blended rate of 20%, and the policy widens corridors for taxes. The equity weight at which rebalancing is triggered on the upside is closest to:",
+          "options": {
+            "A": "62.50%.",
+            "B": "59.80%.",
+            "C": "61.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The after-tax corridor is 6% divided by 0.80, or 7.50%, so the upper trigger sits at 55% plus 7.50%, or 62.50%. Widening the band defers capital gains realization, since the cost of acting rises with taxes while the risk-control benefit is unchanged.",
+            "B": "59.80% narrows the band by multiplying 6% by 0.80 before adding it to the target. That is the after-tax volatility relationship; applied to a corridor it would make a taxable investor trade more often, not less.",
+            "C": "61.00% adds the untaxed 6% corridor to the target and ignores the tax adjustment entirely. That is the tax-exempt investor's trigger and forces the taxable investor to realize gains sooner than is optimal."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1331,6 +1531,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r5_aarw_calc_q14",
+          "number": 13,
+          "stem": "A client's shortened horizon calls for a permanent reduction in equities. The equity position has a market value of USD 3,000,000 against a cost basis of USD 1,800,000, and the revision requires selling 40% of the position. Long-term gains are taxed at 22% and ordinary income at 37%. The tax cost of the transition is closest to:",
+          "options": {
+            "A": "USD 264000.",
+            "B": "USD 177600.",
+            "C": "USD 105600."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "USD 264000 taxes the whole USD 1,200,000 embedded gain at 22%, as though the entire position were liquidated. Only 40% of the position is sold, so only 40% of the embedded gain is realized now; the rest stays deferred.",
+            "B": "USD 177600 applies the 37% ordinary rate to the realized gain. The 37% rate is not needed here, since a long-held equity position sold at a gain is taxed at the 22% long-term capital gains rate.",
+            "C": "Selling 40% realizes 0.40 of the USD 1,200,000 gain, or USD 480,000, and taxing that at 22% costs USD 105600. This realization cost is the hurdle a strategic revision must clear, which is why tax-aware paths such as directing new cash flows to underweights and harvesting offsetting losses are preferred."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.c",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

@@ -577,15 +577,15 @@
           "number": 15,
           "stem": "A buy-side desk fills a 20,000-share buy order at an average execution price of 40.08, while the volume-weighted average price of the stock over the execution interval is 40.00. Using VWAP as the benchmark, the transaction cost of the order is closest to:",
           "options": {
-            "A": "20.00 bps.",
+            "A": "-20.00 bps.",
             "B": "40.00 bps.",
-            "C": "-20.00 bps."
+            "C": "20.00 bps."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "The cost is (40.08 - 40.00) / 40.00, or 0.0020, which is 20.00 bps. Paying above the volume-weighted average price means the desk traded worse than the market did over the interval, so the shortfall against VWAP is reported as a positive cost.",
+            "A": "-20.00 bps applies the sell-side convention, (VWAP - execution price) / VWAP, to a buy order. For a buy, execution above VWAP is unfavourable, so the sign must be positive; a negative figure would wrongly report the fill as a saving.",
             "B": "40.00 bps doubles the deviation from the benchmark, borrowing the convention of the effective spread. Doubling exists only to make a one-sided deviation from the midquote comparable to a round-trip quoted spread; a VWAP cost is a one-way comparison and is never doubled.",
-            "C": "-20.00 bps applies the sell-side convention, (VWAP - execution price) / VWAP, to a buy order. For a buy, execution above VWAP is unfavourable, so the sign must be positive; a negative figure would wrongly report the fill as a saving."
+            "C": "The cost is (40.08 - 40.00) / 40.00, or 0.0020, which is 20.00 bps. Paying above the volume-weighted average price means the desk traded worse than the market did over the interval, so the shortfall against VWAP is reported as a positive cost."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.b",
@@ -603,14 +603,14 @@
           "stem": "A buy order arrives when the market is quoted 32.46 bid and 32.54 ask, and the order executes at 32.56. The effective spread on this trade is closest to:",
           "options": {
             "A": "0.04 per share.",
-            "B": "0.06 per share.",
-            "C": "0.12 per share."
+            "B": "0.12 per share.",
+            "C": "0.06 per share."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "0.04 measures the execution price against the 32.54 ask rather than the 32.50 midquote, giving 2 x 0.02. The midquote is the benchmark because it is the best available estimate of fair value at order arrival; measuring from the ask already concedes half the spread and hides the cost.",
-            "B": "0.06 is the one-sided deviation of the 32.56 fill from the 32.50 midquote, with the doubling step omitted. The effective spread deliberately doubles that deviation so the result is directly comparable with the quoted bid-ask spread.",
-            "C": "The midquote at arrival is (32.46 + 32.54) / 2, or 32.50, so the effective spread is 2 x (32.56 - 32.50), or 0.12. Because 0.12 exceeds the 0.08 quoted spread, the order had market impact and walked up the book rather than simply paying the offer."
+            "B": "The midquote at arrival is (32.46 + 32.54) / 2, or 32.50, so the effective spread is 2 x (32.56 - 32.50), or 0.12. Because 0.12 exceeds the 0.08 quoted spread, the order had market impact and walked up the book rather than simply paying the offer.",
+            "C": "0.06 is the one-sided deviation of the 32.56 fill from the 32.50 midquote, with the doubling step omitted. The effective spread deliberately doubles that deviation so the result is directly comparable with the quoted bid-ask spread."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.b",
@@ -1012,14 +1012,14 @@
           "number": 13,
           "stem": "A portfolio manager decides to buy 8,000 shares when the price is 20.00; by the time the order reaches the market the price is 20.04, and 6,000 shares fill at an average price of 20.14 before the balance is cancelled at 20.25. The delay component of the implementation shortfall is closest to:",
           "options": {
-            "A": "240.00 dollars.",
-            "B": "320.00 dollars.",
+            "A": "320.00 dollars.",
+            "B": "240.00 dollars.",
             "C": "840.00 dollars."
           },
-          "correct": "A",
+          "correct": "B",
           "rationales": {
-            "A": "Delay cost is the filled quantity times the drift from the decision price to the arrival price, 6,000 x (20.04 - 20.00), or 240.00. It isolates the slippage suffered simply because the order took time to reach the market, before any trading of the order began.",
-            "B": "320.00 applies the full 8,000-share order to the 0.04 drift. The delay bucket is charged only on shares that were actually bought; the cancelled 2,000 shares are accounted for separately in the opportunity-cost bucket.",
+            "A": "320.00 applies the full 8,000-share order to the 0.04 drift. The delay bucket is charged only on shares that were actually bought; the cancelled 2,000 shares are accounted for separately in the opportunity-cost bucket.",
+            "B": "Delay cost is the filled quantity times the drift from the decision price to the arrival price, 6,000 x (20.04 - 20.00), or 240.00. It isolates the slippage suffered simply because the order took time to reach the market, before any trading of the order began.",
             "C": "840.00 is 6,000 x (20.14 - 20.00), the whole execution cost measured from the decision price. That figure bundles the delay with the market impact incurred while trading, so it answers a different question than the delay component alone."
           },
           "type": "mc",
@@ -1037,14 +1037,14 @@
           "number": 14,
           "stem": "A decision to buy 3,000 shares is taken at a price of 80.00, the order arrives at the market when the price is 80.10, and 2,500 shares fill at an average price of 80.30 while the remaining 500 shares are cancelled at 80.45. The trading (market impact) component of the implementation shortfall is closest to:",
           "options": {
-            "A": "600.00 dollars.",
-            "B": "500.00 dollars.",
+            "A": "500.00 dollars.",
+            "B": "600.00 dollars.",
             "C": "750.00 dollars."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "600.00 charges the 0.20 impact to all 3,000 shares of the parent order. Market impact can only be incurred on shares that traded, so the 500 cancelled shares must be excluded from this bucket.",
-            "B": "The trading component is the filled quantity times the move from the arrival price to the average execution price, 2,500 x (80.30 - 80.10), or 500.00. It measures the price concession caused by working the order itself, once the pre-market drift has been stripped out as delay.",
+            "A": "The trading component is the filled quantity times the move from the arrival price to the average execution price, 2,500 x (80.30 - 80.10), or 500.00. It measures the price concession caused by working the order itself, once the pre-market drift has been stripped out as delay.",
+            "B": "600.00 charges the 0.20 impact to all 3,000 shares of the parent order. Market impact can only be incurred on shares that traded, so the 500 cancelled shares must be excluded from this bucket.",
             "C": "750.00 is 2,500 x (80.30 - 80.00), which measures from the decision price and therefore double-counts the 0.10 of pre-arrival drift. That drift is delay cost, not impact, and keeping the two separate is the point of the decomposition."
           },
           "type": "mc",
@@ -1063,14 +1063,14 @@
           "stem": "A decision to buy 10,000 shares is taken at a price of 12.00, the order arrives when the price is 12.02, and 7,500 shares execute at an average price of 12.06 with the remainder never filled. The execution cost component of the implementation shortfall is closest to:",
           "options": {
             "A": "300.00 dollars.",
-            "B": "600.00 dollars.",
-            "C": "450.00 dollars."
+            "B": "450.00 dollars.",
+            "C": "600.00 dollars."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "300.00 is 7,500 x (12.06 - 12.02), the impact piece alone, so the 0.02 of pre-arrival drift is omitted. Execution cost is the sum of delay and impact, and dropping delay understates the cost of the shares actually bought.",
-            "B": "600.00 multiplies the 0.06 total move by the full 10,000-share order. Only the 7,500 filled shares bear an execution cost; the 2,500 unfilled shares belong in the opportunity-cost bucket instead.",
-            "C": "Execution cost is the filled quantity times the move from the decision price to the average execution price, 7,500 x (12.06 - 12.00), or 450.00. It captures the delay drift of 0.02 and the trading impact of 0.04 together, which is the all-in cost of the shares the manager did obtain."
+            "B": "Execution cost is the filled quantity times the move from the decision price to the average execution price, 7,500 x (12.06 - 12.00), or 450.00. It captures the delay drift of 0.02 and the trading impact of 0.04 together, which is the all-in cost of the shares the manager did obtain.",
+            "C": "600.00 multiplies the 0.06 total move by the full 10,000-share order. Only the 7,500 filled shares bear an execution cost; the 2,500 unfilled shares belong in the opportunity-cost bucket instead."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.c",
@@ -1087,15 +1087,15 @@
           "number": 16,
           "stem": "A decision to buy 8,000 shares is taken at 45.00, the order arrives when the price is 45.05, 6,000 shares fill at an average price of 45.12, and the unfilled 2,000 shares are cancelled when the price reaches 45.30. The opportunity cost component of the implementation shortfall is closest to:",
           "options": {
-            "A": "600.00 dollars.",
+            "A": "500.00 dollars.",
             "B": "360.00 dollars.",
-            "C": "500.00 dollars."
+            "C": "600.00 dollars."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "Opportunity cost is the unfilled quantity times the move from the decision price to the cancellation price, 2,000 x (45.30 - 45.00), or 600.00. It prices the return the manager forfeited on shares never bought, and it is the bucket that VWAP and effective-spread measures ignore entirely.",
+            "A": "500.00 is 2,000 x (45.30 - 45.05), measuring from the arrival price. Substituting arrival for decision discards the 0.05 of delay drift on the unfilled shares, and implementation shortfall anchors every bucket to the moment of the investment decision.",
             "B": "360.00 is 2,000 x (45.30 - 45.12), which uses the average execution price as the baseline. The forgone profit must be measured from the decision price, because that is the price the hypothetical paper portfolio would have paid.",
-            "C": "500.00 is 2,000 x (45.30 - 45.05), measuring from the arrival price. Substituting arrival for decision discards the 0.05 of delay drift on the unfilled shares, and implementation shortfall anchors every bucket to the moment of the investment decision."
+            "C": "Opportunity cost is the unfilled quantity times the move from the decision price to the cancellation price, 2,000 x (45.30 - 45.00), or 600.00. It prices the return the manager forfeited on shares never bought, and it is the bucket that VWAP and effective-spread measures ignore entirely."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.c",
@@ -1137,15 +1137,15 @@
           "number": 18,
           "stem": "The raw arrival-price cost of a completed buy order was 42.0 bps, the market index rose 0.25% over the execution window, and the stock's beta is 1.20. The market-adjusted implementation shortfall is closest to:",
           "options": {
-            "A": "17.00 bps.",
+            "A": "12.00 bps.",
             "B": "72.00 bps.",
-            "C": "12.00 bps."
+            "C": "17.00 bps."
           },
-          "correct": "C",
+          "correct": "A",
           "rationales": {
-            "A": "17.00 bps subtracts the 25 bps index return without scaling it by beta. A stock with a beta of 1.20 was expected to move 30 bps on that index move, so using the raw index return leaves 5 bps of market drift misattributed to the trader.",
+            "A": "The market-driven portion is 1.20 x 25, or 30 bps, so the market-adjusted cost is 42.0 - 30, or 12.00 bps. Stripping out beta-scaled market drift isolates the cost attributable to the execution itself, which is the fair basis for judging the trading desk.",
             "B": "72.00 bps adds the market-driven move to the raw cost instead of subtracting it. A rising market during a buy makes execution look expensive for reasons outside the trader's control, so that portion must be removed, not added.",
-            "C": "The market-driven portion is 1.20 x 25, or 30 bps, so the market-adjusted cost is 42.0 - 30, or 12.00 bps. Stripping out beta-scaled market drift isolates the cost attributable to the execution itself, which is the fair basis for judging the trading desk."
+            "C": "17.00 bps subtracts the 25 bps index return without scaling it by beta. A stock with a beta of 1.20 was expected to move 30 bps on that index move, so using the raw index return leaves 5 bps of market drift misattributed to the trader."
           },
           "type": "mc",
           "primary_los": "trading_costs_and_electronic_markets.c",

@@ -739,15 +739,15 @@
           "number": 8,
           "stem": "A manager's portfolio holds 45% in equities against a benchmark weight of 35%. The benchmark return on equities over the period is 8.0%. Under the Brinson model, the allocation effect from the equity decision is closest to:",
           "options": {
-            "A": "0.80%.",
+            "A": "3.60%.",
             "B": "2.80%.",
-            "C": "3.60%."
+            "C": "0.80%."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "The allocation effect isolates the weighting decision, so it is the weight difference times the benchmark return: 0.10 of 8.0% gives 0.80%. The manager's own equity return plays no part, because selection is measured separately.",
+            "A": "3.60% applies the portfolio weight of 45% to the benchmark return. The allocation effect rests on the gap between the two weights, not on the portfolio weight itself.",
             "B": "2.80% applies the benchmark weight of 35% to the benchmark return. That measures the benchmark's own contribution from equities, not the effect of the manager choosing to deviate from it.",
-            "C": "3.60% applies the portfolio weight of 45% to the benchmark return. The allocation effect rests on the gap between the two weights, not on the portfolio weight itself."
+            "C": "The allocation effect isolates the weighting decision, so it is the weight difference times the benchmark return: 0.10 of 8.0% gives 0.80%. The manager's own equity return plays no part, because selection is measured separately."
           },
           "type": "mc",
           "primary_los": "portfolio_performance_evaluation.e",
@@ -764,14 +764,14 @@
           "number": 9,
           "stem": "A portfolio holds 25% in bonds against a benchmark weight of 30%. The portfolio returns 5.2% on its bonds while the benchmark bond sector returns 4.4%. Under the Brinson model, the selection effect from the bond sector is closest to:",
           "options": {
-            "A": "0.20%.",
-            "B": "0.24%.",
+            "A": "0.24%.",
+            "B": "0.20%.",
             "C": "0.80%."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "0.20% weights the return difference by the portfolio weight of 25%. Selection is weighted at the benchmark weight, which holds the allocation decision constant so that only security choice is measured.",
-            "B": "Selection weights the manager's return advantage by the benchmark weight: 0.30 of the 0.8 percentage point gap gives 0.24%. Using the benchmark weight strips the allocation decision out of the figure.",
+            "A": "Selection weights the manager's return advantage by the benchmark weight: 0.30 of the 0.8 percentage point gap gives 0.24%. Using the benchmark weight strips the allocation decision out of the figure.",
+            "B": "0.20% weights the return difference by the portfolio weight of 25%. Selection is weighted at the benchmark weight, which holds the allocation decision constant so that only security choice is measured.",
             "C": "0.80% is the raw return difference with no weight applied. A sector worth less than a third of the benchmark cannot contribute its full return gap to the total."
           },
           "type": "mc",
@@ -2130,14 +2130,14 @@
           "stem": "A fund returns 11.0% against a minimum acceptable return of 4.0%. Its downside deviation is 7.0%, its total standard deviation is 14.0%, and the risk-free rate is 2.0%. The Sortino ratio is closest to:",
           "options": {
             "A": "0.50.",
-            "B": "1.00.",
-            "C": "1.29."
+            "B": "1.29.",
+            "C": "1.00."
           },
-          "correct": "B",
+          "correct": "C",
           "rationales": {
             "A": "0.50 divides the excess over the minimum acceptable return by total standard deviation. Sortino's denominator is downside deviation, which counts only returns below the threshold and ignores upside volatility.",
-            "B": "Sortino divides the return above the minimum acceptable return by downside deviation: 7.0 percentage points over 7.0% gives 1.00. Both parts of the ratio are measured against the same threshold.",
-            "C": "1.29 measures excess return over the risk-free rate instead of the minimum acceptable return. Sortino is built around the threshold the investor actually cares about, which here is 4.0%."
+            "B": "1.29 measures excess return over the risk-free rate instead of the minimum acceptable return. Sortino is built around the threshold the investor actually cares about, which here is 4.0%.",
+            "C": "Sortino divides the return above the minimum acceptable return by downside deviation: 7.0 percentage points over 7.0% gives 1.00. Both parts of the ratio are measured against the same threshold."
           },
           "type": "mc",
           "primary_los": "portfolio_performance_evaluation.n",
@@ -2155,14 +2155,14 @@
           "stem": "A manager delivers alpha of 2.4% with nonsystematic risk of 6.0%. The portfolio's total standard deviation is 12.0%. The appraisal ratio is closest to:",
           "options": {
             "A": "0.20.",
-            "B": "2.50.",
-            "C": "0.40."
+            "B": "0.40.",
+            "C": "2.50."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "0.20 divides alpha by total standard deviation. The appraisal ratio uses only the residual risk the manager took on in pursuit of that alpha, not the whole of the portfolio's volatility.",
-            "B": "2.50 inverts the ratio, dividing residual risk by alpha. The measure asks how much alpha was earned per unit of risk, so alpha belongs on top.",
-            "C": "The appraisal ratio is alpha over nonsystematic risk: 2.4% over 6.0% gives 0.40. Using residual rather than total risk isolates the part of volatility attributable to the manager's active bets."
+            "B": "The appraisal ratio is alpha over nonsystematic risk: 2.4% over 6.0% gives 0.40. Using residual rather than total risk isolates the part of volatility attributable to the manager's active bets.",
+            "C": "2.50 inverts the ratio, dividing residual risk by alpha. The measure asks how much alpha was earned per unit of risk, so alpha belongs on top."
           },
           "type": "mc",
           "primary_los": "portfolio_performance_evaluation.n",
@@ -2499,15 +2499,15 @@
           "number": 6,
           "stem": "A manager records an information ratio of 0.50 over a 16-year record. Using the approximation that the t-statistic is the information ratio times the square root of the number of years, the t-statistic is closest to:",
           "options": {
-            "A": "2.00.",
+            "A": "0.13.",
             "B": "8.00.",
-            "C": "0.13."
+            "C": "2.00."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "The t-statistic is the information ratio times the square root of the record length: 0.50 times 4 gives 2.00. Sixteen years is just enough for a 0.50 information ratio to reach conventional significance.",
+            "A": "0.13 divides by the square root instead of multiplying. A longer record makes an information ratio more convincing, so the t-statistic has to rise with time.",
             "B": "8.00 multiplies by the number of years rather than its square root. Statistical confidence grows with the square root of the sample, not in proportion to it.",
-            "C": "0.13 divides by the square root instead of multiplying. A longer record makes an information ratio more convincing, so the t-statistic has to rise with time."
+            "C": "The t-statistic is the information ratio times the square root of the record length: 0.50 times 4 gives 2.00. Sixteen years is just enough for a 0.50 information ratio to reach conventional significance."
           },
           "type": "mc",
           "primary_los": "portfolio_performance_evaluation.p",
@@ -2524,14 +2524,14 @@
           "number": 7,
           "stem": "A manager produces annual alpha of 1.8% against a tracking error of 3.0% over a 25-year record. Using the approximation that the t-statistic is the information ratio times the square root of the number of years, the t-statistic is closest to:",
           "options": {
-            "A": "0.60.",
-            "B": "3.00.",
+            "A": "3.00.",
+            "B": "0.60.",
             "C": "15.00."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "0.60 is the information ratio itself, alpha over tracking error. It has to be scaled by the square root of the record length before it can be read as a significance test.",
-            "B": "The information ratio is 1.8% over 3.0%, or 0.60, and the t-statistic is that times the square root of 25: 0.60 times 5 gives 3.00. A quarter-century of this alpha is convincing evidence of skill.",
+            "A": "The information ratio is 1.8% over 3.0%, or 0.60, and the t-statistic is that times the square root of 25: 0.60 times 5 gives 3.00. A quarter-century of this alpha is convincing evidence of skill.",
+            "B": "0.60 is the information ratio itself, alpha over tracking error. It has to be scaled by the square root of the record length before it can be read as a significance test.",
             "C": "15.00 multiplies the information ratio by the 25 years rather than by their square root, which overstates the confidence a record of that length can support."
           },
           "type": "mc",

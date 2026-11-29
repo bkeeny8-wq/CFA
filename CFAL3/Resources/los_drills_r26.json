@@ -261,6 +261,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r11_endow_calc_q9",
+          "number": 11,
+          "stem": "An endowment with assets of USD2.5 billion holds 18.0% in highly liquid assets and 38.0% in illiquid assets. Its cash flow forecast for the coming year shows distributions to the university of 5.2% of current assets, capital calls of USD240 million on committed but undrawn private commitments, and private-market distributions received of USD70 million. Given that all of these flows pass through the highly liquid bucket and nothing else changes, the year-end highly liquid holding as a percentage of current assets is closest to:",
+          "options": {
+            "A": "3.20%.",
+            "B": "6.00%.",
+            "C": "0.40%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.20% ignores the USD70 million of private-market distributions received, so it drains the full USD240 million of calls from the liquid bucket. Commitment-pacing analysis works with calls net of expected distributions, because inflows from mature funds partly fund the calls of newer ones.",
+            "B": "Net capital calls are USD240 million less USD70 million, or USD170 million, which is 6.8% of assets, so the highly liquid share falls from 18.0% by 5.2% and 6.8% to 6.00%. This liquidity-budget arithmetic is the test of whether forecast outflows still leave the minimum acceptable liquid balance intact.",
+            "C": "0.40% subtracts the USD70 million of distributions as though they were another outflow. Distributions received from private funds are cash coming in to the endowment, so they add to the liquid bucket; reversing that sign roughly doubles the apparent drain and badly overstates the liquidity squeeze."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.a",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -496,6 +521,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r11_endow_calc_q8",
+          "number": 10,
+          "stem": "An endowment is evaluating a proposed strategic allocation that raises its private-markets weight. The proposal carries an expected nominal return of 7.1% and expected volatility of 13.6%, and the endowment's long-run expected inflation rate is 2.6%. Its smoothed spending rate averages 4.9% of assets. The proposal's expected real return in excess of the spending rate is closest to:",
+          "options": {
+            "A": "2.20%.",
+            "B": "4.80%.",
+            "C": "-0.40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "2.20% nets spending straight out of the nominal return and never deducts inflation. Purchasing power is preserved only if the return covers spending and inflation together, so a nominal surplus over spending can still leave real assets shrinking.",
+            "B": "4.80% adds the 2.6% inflation rate instead of subtracting it. Inflation erodes the real value of the endowment's assets, so it is a deduction from the nominal return when converting to a real return, never an addition.",
+            "C": "The expected real return is 7.1% less 2.6%, or 4.5%, and 4.5% less the 4.9% spending rate is -0.40%. A small negative figure means the proposal is expected to fall just short of preserving real purchasing power in perpetuity, the core test for a perpetual endowment; the 13.6% volatility figure is not needed for this calculation."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.b",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -771,6 +821,31 @@
             "A": "A corridor of plus or minus 3 points around a 15% target runs from 12% to 18%, so the upper bound is 18%. At 19.5% the allocation breaches that bound by 1.5 percentage points, and rebalancing to the nearer edge removes exactly that excess: 0.015 x 2,400 = 36 million. Because the proceeds are reinvested in public equity, total assets remain 2,400 million and the denominator does not move, so no iteration is needed. Trimming to the edge rather than the target is the cheaper of the two responses the policy permits and is the usual choice when transaction costs are material, which is why corridor widths are set wider for the less liquid classes.",
             "B": "108 million is the trade that carries the allocation all the way back to the 15% target, a reduction of 19.5% - 15% = 4.5 percentage points of 2,400 million. The team has discretion to rebalance either to the target or to the edge of the corridor, and here it has chosen the edge, so only the 1.5 point excess over the 18% bound is traded.",
             "C": "72 million reads the 3 points as the full width of the band rather than the deviation permitted on each side of the target. A half-width of 1.5 points would put the upper bound at 16.5% and the excess at 3 percentage points, giving 72 million. The corridor is stated as plus or minus 3 points, so it spans 12% to 18% and is 6 points wide."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.c",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r11_endow_calc_q6",
+          "number": 12,
+          "stem": "An endowment of USD2.4 billion has a strategic target of 10.0% to emerging market equities with a rebalancing corridor of plus or minus 2.5 percentage points, and the current emerging market weight is 13.4%. Fixed income sits at 7.0% against a 9.0% target with a plus or minus 3.0 percentage point corridor. Using the team's discretion to rebalance only to the nearer corridor edge, the amount of emerging market equity to be sold is closest to:",
+          "options": {
+            "A": "USD75.6 million.",
+            "B": "USD81.6 million.",
+            "C": "USD21.6 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "USD75.6 million treats the corridor as a relative band, taking 2.5% of the 10.0% target to get a 10.25% bound and a 3.15% breach. The policy corridor is stated in percentage points of the total portfolio, so the band runs from 7.5% to 12.5%, not from 9.75% to 10.25%.",
+            "B": "USD81.6 million rebalances the full 3.4% back to the 10.0% target rather than to the nearer edge. Rebalancing to target is permitted at the team's discretion, but it is not what was instructed here and it incurs materially higher transaction costs than an edge cure.",
+            "C": "The upper bound is 10.0% plus 2.5%, or 12.5%, so the breach is 13.4% less 12.5%, which is 0.9% of USD2.4 billion, or USD21.6 million. Curing a breach only to the corridor edge is the cheaper of the two permitted discretionary cures, since it moves the smallest amount of assets needed to restore compliance."
           },
           "type": "mc",
           "primary_los": "case_study_in_portfolio_management_institutional_endowment.c",
@@ -1501,6 +1576,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r11_endow_calc_q4",
+          "number": 13,
+          "stem": "An investment office will implement a fully funded, unlevered 1% overweight to US large-cap equities using an exchange-traded fund held for one year. The ETF cost estimates are commission 3.0 bps, management fee 8.0 bps, bid-ask spread 3.5 bps, price impact 12.0 bps, and tracking error 5.0 bps; a futures alternative would instead carry an 18.0 bps annual roll cost. The total one-year cost of the ETF route is closest to:",
+          "options": {
+            "A": "31.50 bps.",
+            "B": "49.50 bps.",
+            "C": "23.50 bps."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The one-year cost is the sum of every component the holder bears: 3.0 + 8.0 + 3.5 + 12.0 + 5.0 is 31.50 bps. The cost stack converts explicit trading costs, ongoing fees, market-impact costs and replication error into one comparable all-in basis-point figure for a stated holding period.",
+            "B": "49.50 bps adds the futures roll cost of 18.0 bps to the ETF stack. Rolling is a futures-specific cost arising from the quarterly contract cycle and the shape of the curve; an ETF holder never rolls a contract, so that component belongs only to the futures alternative.",
+            "C": "23.50 bps omits the 8.0 bps management fee, a common error that counts only trading-related items. Over a one-year holding period the fund's ongoing management fee is a genuine recurring drag on the exposure and must sit in the stack alongside the transaction costs."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.e",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r11_endow_calc_q5",
+          "number": 14,
+          "stem": "An investment office will hold a USD90 million equity overweight at 3x leverage for one year. The unlevered cost of the ETF route is 38.0 bps. Because regulatory margin caps an ETF account's borrowing, the ETF position must finance 70% of its notional at a rate of 3.0%, whereas the futures route would need to finance only 60% of notional. The total levered cost of the ETF route is closest to:",
+          "options": {
+            "A": "338.00 bps.",
+            "B": "218.00 bps.",
+            "C": "248.00 bps."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "338.00 bps charges the 3.0% rate against 100% of notional, giving 300 bps of financing. Only the portion of the notional not covered by the investor's own capital is borrowed, so applying the rate to the full exposure overstates the financing drag.",
+            "B": "218.00 bps applies the futures route's 60% financed fraction to the ETF, giving 180 bps. Cash efficiency is exactly what separates the vehicles: the ETF must fund a larger share of its notional, which is why its levered cost is the one that rises most.",
+            "C": "Financing adds 3.0% on 70% of notional, or 210 bps, so the total is 38.0 plus 210, which is 248.00 bps. Layering the financing charge on the unlevered stack is what flips the vehicle ranking under leverage, because the least cash-efficient vehicle pays the most to carry the same exposure."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.e",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1761,6 +1886,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r11_endow_calc_q7",
+          "number": 11,
+          "stem": "An investment office is moving 2.0% of assets from international developed equity to fixed income as a permanent reallocation. Executing in the cash market would cost 9.0 bps in manager transition and trading costs plus 46.0 bps of cash drag. Executing with a futures overlay would cost 3.0 bps in commissions, 5.0 bps in bid-ask spread, and 64.0 bps of annual tracking error. Which route is cheaper, and by how much?",
+          "options": {
+            "A": "Derivatives, by 18.00 bps.",
+            "B": "Cash markets, by 17.00 bps.",
+            "C": "Cash markets, by 63.00 bps."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "18.00 bps compares the single largest item in each stack, tracking error of 64.0 bps against cash drag of 46.0 bps, and also names the wrong winner. The comparison must be made on all-in totals, because commissions and spreads differ across the two routes as well.",
+            "B": "The futures route totals 3.0 + 5.0 + 64.0, or 72.0 bps, against 9.0 + 46.0, or 55.0 bps, for the cash market, a 17.00 bps advantage to cash. For a large, permanent reallocation the derivative overlay's tracking error accumulates over the holding horizon, which is why size and permanence push the decision toward the cash market.",
+            "C": "63.00 bps drops the 46.0 bps of cash drag on the view that an opportunity cost is not an out-of-pocket cost. Cash drag is a real performance cost of holding uninvested proceeds during a transition and is the dominant expense of the cash-market route."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.f",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

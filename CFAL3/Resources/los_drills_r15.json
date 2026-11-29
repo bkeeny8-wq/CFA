@@ -663,6 +663,156 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q6",
+          "number": 11,
+          "stem": "A GIPS-compliant firm values a portfolio around every large external cash flow. The portfolio begins the period at 4000000 and grows to 4200000 just before a client contribution of 800000 is received; it ends the period at 5300000. Using the required return methodology, the portfolio's return for the full period is closest to:",
+          "options": {
+            "A": "11.30%.",
+            "B": "11.00%.",
+            "C": "12.50%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The pre-flow sub-period returns (4200000 - 4000000) / 4000000, or 5.0%, the post-flow base is 4200000 + 800000, so the second sub-period returns (5300000 - 5000000) / 5000000, or 6.0%, and linking gives (1.05)(1.06) - 1, or 11.30%. A time-weighted return strips out the size and timing of the client's contribution, leaving only the manager's decisions.",
+            "B": "11.00% adds the two sub-period returns of 5.0% and 6.0% arithmetically instead of linking them geometrically. Sub-period returns compound on the capital carried forward, so GIPS requires them to be multiplied as (1 + r1)(1 + r2) - 1.",
+            "C": "12.50% divides the whole-period gain net of the flow, 5300000 - 4000000 - 800000, by the beginning value alone. That ignores the fact that the 800000 was in the portfolio only for the second sub-period, which is exactly the cash-flow distortion the time-weighted method removes."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.c",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q7",
+          "number": 12,
+          "stem": "A portfolio experiences two large external cash flows during the year, so the firm revalues on each flow date and splits the year into three sub-periods. The sub-period returns are 15.0%, -8.0% and 11.0%. The portfolio's time-weighted return for the year is closest to:",
+          "options": {
+            "A": "18.00%.",
+            "B": "17.44%.",
+            "C": "16.80%."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "Geometric linking gives (1.15)(0.92)(1.11) - 1, which is 17.44%. Linking sub-period returns around each external cash flow is what makes the result a time-weighted return, unaffected by when the client added or withdrew money.",
+            "A": "18.00% simply sums 15.0% - 8.0% + 11.0%. Arithmetic addition ignores compounding, and it overstates the true result whenever the sub-period returns include a loss followed by a gain.",
+            "C": "16.80% links the first two sub-periods to 5.80% and then adds the third sub-period's 11.0% arithmetically. Every sub-period must enter as a (1 + r) factor; mixing linking with addition breaks the chain of compounding."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.c",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q8",
+          "number": 13,
+          "stem": "A firm approximates the time-weighted return with the modified Dietz method rather than revaluing at each flow. A portfolio begins the period at 2000000, receives a contribution of 400000 that occurs 40% of the way through the period, and ends at 2560000. The modified Dietz return for the period is closest to:",
+          "options": {
+            "A": "7.14%.",
+            "B": "8.00%.",
+            "C": "7.41%."
+          },
+          "correct": "A",
+          "rationales": {
+            "C": "7.41% weights the contribution by 0.40, the fraction of the period that had already elapsed, giving a base of 2160000. The weight must be the fraction of the period the money was in the portfolio, which here is 1 - 0.40, or 0.60.",
+            "A": "The gain is 2560000 - 2000000 - 400000, or 160000, and the weighted base is 2000000 + 400000 x 0.60, or 2240000, giving 160000 / 2240000, or 7.14%. Modified Dietz approximates a time-weighted return by crediting each external flow only for the fraction of the period it was actually invested.",
+            "B": "8.00% divides the 160000 gain by the beginning value alone, omitting the weighted cash flow from the denominator. Ignoring the contribution in the base overstates the return, because part of the gain was earned on capital the client supplied mid-period."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.c",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q9",
+          "number": 14,
+          "stem": "A portfolio begins the period at 5000000 and a client withdrawal of 1000000 is paid out three-quarters of the way through the period; the portfolio ends at 4300000. Under the modified Dietz method, the portfolio's return for the period is closest to:",
+          "options": {
+            "A": "7.06%.",
+            "B": "6.32%.",
+            "C": "6.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "7.06% weights the withdrawal by 0.75, the elapsed fraction, giving a base of 4250000. The weight is the share of the period the flow was in the portfolio, so a withdrawal made three-quarters of the way through carries a weight of 0.25, not 0.75.",
+            "B": "With the withdrawal entered as a negative flow, the gain is 4300000 - 5000000 + 1000000, or 300000, and the weighted base is 5000000 - 1000000 x 0.25, or 4750000, so the return is 300000 / 4750000, or 6.32%. Weighting the outflow by the 0.25 of the period it was absent leaves a base that reflects the average capital at work.",
+            "C": "6.00% divides the 300000 gain by the unadjusted beginning value of 5000000. That treats the full 5000000 as invested all period even though 1000000 left before period end, understating the return earned on the capital actually managed."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.c",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q10",
+          "number": 15,
+          "stem": "A composite's gross-of-fees return for the year is 12.50%, already struck after the 0.20% of actual trading costs incurred over the year. The management fee is 0.75% and a performance fee of 0.30% applies for the period. The composite's net-of-fees return is closest to:",
+          "options": {
+            "A": "11.45%.",
+            "B": "11.75%.",
+            "C": "11.25%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "11.75% deducts the 0.75% management fee but omits the 0.30% performance fee. A performance fee is part of the investment management fee the client pays, so a net-of-fees return must be struck after it as well.",
+            "A": "Net of fees deducts both investment management fees from the gross figure: 12.50% - 0.75% - 0.30%, or 11.45%. The gross return shows investment skill before management fees, while the net return approximates what the client actually keeps.",
+            "C": "11.25% deducts the 0.20% of trading costs a second time. Trading costs are already reflected in the gross-of-fees return, since GIPS requires returns to be calculated after actual trading costs before any fee basis is chosen."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.c",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q11",
+          "number": 16,
+          "stem": "A portfolio earns a 9.80% return for the year before any costs or fees are taken out. Actual trading costs for the year are 0.35%, the management fee is 0.60%, and a performance fee of 0.15% applies. The gross-of-fees return the firm may present under the GIPS standards is closest to:",
+          "options": {
+            "A": "9.80%.",
+            "B": "9.45%.",
+            "C": "8.70%."
+          },
+          "correct": "B",
+          "rationales": {
+            "C": "8.70% deducts the management and performance fees as well, which produces the net-of-fees return of 9.80% - 0.35% - 0.60% - 0.15%. Gross of fees means before investment management fees, so deducting them here confuses the two fee bases.",
+            "A": "9.80% presents the raw return without deducting the 0.35% of trading costs. No GIPS return may be shown before trading costs, so this figure is not a permitted presentation on either a gross or a net basis.",
+            "B": "A gross-of-fees return is struck after actual trading costs but before management fees, so it is 9.80% - 0.35%, or 9.45%. Trading costs are a cost of implementing the strategy, which is why GIPS requires them to be deducted from every reported return."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.c",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1030,6 +1180,56 @@
           "area_id": "performance_measurement",
           "difficulty": "medium",
           "curriculum_ref": "Overview of the Global Investment Performance Standards (GIPS)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q12",
+          "number": 9,
+          "stem": "A composite holds three discretionary portfolios. Their beginning-of-period values are 200 million, 300 million and 100 million, and their returns for the period are 12.0%, 7.0% and 2.0% respectively. The composite return the GIPS standards require the firm to report is closest to:",
+          "options": {
+            "A": "9.00%.",
+            "B": "7.00%.",
+            "C": "7.83%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "9.00% drops the 100 million portfolio from both the numerator and the denominator, leaving (200 x 12.0 + 300 x 7.0) / 500. Every fee-paying discretionary portfolio in the composite must be included; excluding a weak small account is exactly the cherry-picking the standards forbid.",
+            "B": "7.00% is the equal-weighted average of 12.0%, 7.0% and 2.0%. GIPS prohibits equal-weighting, because it lets a tiny account influence the composite as much as one many times its size.",
+            "C": "Weighting each return by its share of beginning composite assets gives (200 x 12.0 + 300 x 7.0 + 100 x 2.0) / 600, or 7.83%. Asset-weighting makes the composite reflect how the strategy performed across the dollars actually managed."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.e",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_gips_calc_q13",
+          "number": 10,
+          "stem": "A firm's policy is to weight portfolios by beginning value plus weighted external cash flows. Portfolio X begins at 100 million, receives a 20 million contribution halfway through the period, and returns 8.0%; portfolio Y begins at 90 million with no external flow and returns 3.0%. The composite return is closest to:",
+          "options": {
+            "A": "5.63%.",
+            "B": "5.75%.",
+            "C": "5.86%."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "Portfolio X's weighting base is 100 + 20 x 0.5, or 110 million, against portfolio Y's 90 million, so the composite return is (110 x 8.0 + 90 x 3.0) / 200, or 5.75%. Adding the time-weighted flow to the base lets the weight reflect the average capital each portfolio had at work.",
+            "A": "5.63% weights by beginning values of 100 million and 90 million alone, ignoring the contribution. That is a different permitted basis, but it is not the one this firm's stated policy applies, and GIPS requires the chosen weighting policy to be applied consistently.",
+            "C": "5.86% puts the full 20 million contribution into portfolio X's base, giving 120 million. The flow was invested for only half the period, so only half of it belongs in the weighting base."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.e",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
@@ -1588,6 +1788,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r15_gips_calc_q14",
+          "number": 8,
+          "stem": "A firm documents a significant-cash-flow policy that temporarily moves a portfolio out of its composite when a single external cash flow is 10% or more of the portfolio's beginning market value. One portfolio begins the month at 24000000, receives a contribution of 2160000 during the month, and ends the month at 25500000. The contribution measured against the policy's test base is closest to:",
+          "options": {
+            "A": "8.26%.",
+            "B": "8.47%.",
+            "C": "9.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "The policy measures the flow against beginning market value, so the test figure is 2160000 / 24000000, or 9.00%, which falls below the 10% threshold and leaves the portfolio in the composite. A significant-cash-flow policy must be documented in advance and applied uniformly, never invoked because of how an account performed.",
+            "A": "8.26% divides the contribution by the post-flow value of 26160000. Using a base that already contains the flow shrinks every measured flow and would let genuinely disruptive contributions slip under the threshold.",
+            "B": "8.47% divides the contribution by the ending market value of 25500000, a figure the test does not use. The ending value reflects the period's investment performance as well as the flow, so it is not a stable base for a pre-set policy threshold."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_the_global_investment_performance_standards.h",
+          "reading_id": "overview_of_the_global_investment_performance_standards",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of the Global Investment Performance Standards",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

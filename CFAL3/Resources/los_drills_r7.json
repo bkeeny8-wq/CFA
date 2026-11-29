@@ -521,6 +521,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q7",
+          "number": 12,
+          "stem": "A fixed-income portfolio holds three positions. The first has a market value of 40 million and an effective duration of 2.5, the second a market value of 35 million and an effective duration of 6.0, and the third a market value of 25 million and an effective duration of 9.0. Their par values are 42 million, 34 million and 24 million respectively. The portfolio's effective duration is closest to:",
+          "options": {
+            "A": "5.83.",
+            "B": "5.25.",
+            "C": "5.35."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "5.83 is the simple arithmetic mean of 2.5, 6.0 and 9.0. An unweighted average implicitly assumes equal position sizes, which overstates duration here because the largest holding is the shortest-duration bond.",
+            "B": "5.25 weights the durations by par value rather than market value: (42 x 2.5 + 34 x 6.0 + 24 x 9.0) / 100. Par value is a redemption promise, not current exposure; a bond trading at a premium or discount carries price risk proportional to its market value, so par weights misstate the portfolio's sensitivity.",
+            "C": "Portfolio duration is the market-value-weighted average of the constituent durations: (40 x 2.5 + 35 x 6.0 + 25 x 9.0) / 100 gives 5.35. Weighting by market value states the portfolio's approximate percentage price change for a 1% parallel yield shift, because price sensitivity scales with the money actually at risk in each position."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.b",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q8",
+          "number": 13,
+          "stem": "A manager runs a 100 million bond portfolio and has already committed 60 million to a short-maturity sleeve with a modified duration of 3.0. The remaining 40 million will be invested in a single long-maturity bond. If the manager wants the total portfolio to have a modified duration of 6.5, the required modified duration of the long-maturity bond is closest to:",
+          "options": {
+            "A": "10.00.",
+            "B": "11.75.",
+            "C": "8.83."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "10.00 solves (3.0 + D) / 2 for 6.5, treating the two sleeves as equally sized. Portfolio duration is a market-value-weighted average, and because the short sleeve is the larger 60% of the fund, the long bond must work harder than an equal-weight solution implies.",
+            "B": "Setting 0.60 x 3.0 + 0.40 x D to 6.5 gives D as (6.5 - 1.8) / 0.40, or 11.75. Because portfolio duration is a weighted average, a manager can hit any target duration by pairing sleeves, and the smaller the high-duration sleeve, the longer its duration must be.",
+            "C": "8.83 applies the 40% weight to the known 3.0 duration and the 60% weight to the unknown, reversing the two sleeves. Swapping the weights understates the required duration because it assigns the larger share of the portfolio to the long bond."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.b",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q9",
+          "number": 14,
+          "stem": "A corporate bond has a modified duration of 8.0 and a convexity of 120. Its yield to maturity is 4.30% and its price is 96.5. Using the duration-plus-convexity approximation, the expected percentage price change for an instantaneous 50 bp rise in yield is closest to:",
+          "options": {
+            "A": "-3.85%.",
+            "B": "-3.70%.",
+            "C": "-4.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The approximation gives -8.0 x 0.0050 plus 0.5 x 120 x 0.0050 squared, which is -4.00% + 0.15%, or -3.85%. The convexity term is always positive for a straight bond, so it partially offsets the duration loss; neither the yield level nor the price is needed for the percentage change.",
+            "B": "-3.70% omits the one-half factor and applies the full 120 x 0.0050 squared as the convexity adjustment. The convexity term is a second-order Taylor expansion term and carries the coefficient one-half, so leaving it out doubles the curvature benefit.",
+            "C": "-4.00% is the first-order duration term alone, -8.0 x 0.0050. Dropping the convexity term ignores the curvature of the price-yield relationship, which always cushions the loss when yields rise and augments the gain when they fall, so the duration-only estimate is too pessimistic here."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.b",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1016,6 +1091,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q10",
+          "number": 12,
+          "stem": "A bond pays an annual coupon of 5.25 per 100 of par and currently trades at 105. Over the coming year, assuming the yield curve is unchanged, the bond will age and its price would then be 105.84. The issuer's probability of default is estimated at 1.2% with a loss severity of 50%. The bond's rolling yield over the year is closest to:",
+          "options": {
+            "A": "5.80%.",
+            "B": "6.09%.",
+            "C": "5.20%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Rolling yield is yield income plus rolldown return: 5.25 / 105 gives 5.00% and (105.84 - 105) / 105 gives 0.80%, for 5.80%. Rolling yield is the return earned if the curve stays put and the manager's view adds nothing, so the default and severity figures are not part of it.",
+            "B": "6.09% divides both the coupon and the price roll by par value of 100 instead of the current price of 105. Both yield income and rolldown are returns on capital actually invested, so the current market price is the correct denominator; using par overstates the return on a premium bond.",
+            "C": "5.20% subtracts expected credit losses of 1.2% x 50%, or 0.60%, from the rolling yield. Expected credit losses are a separate, later term in the expected-return decomposition; rolling yield is defined as only the yield income and rolldown components."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.d",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q11",
+          "number": 13,
+          "stem": "An analyst builds the expected one-year return on an unhedged foreign corporate bond. Yield income is 4.60% and rolldown return is 0.40%. The analyst's spread view implies a price gain of 0.85%. The issuer's probability of default is 1.2% with a loss severity of 50%, and the expected currency movement is a loss of 0.30%. Using the return decomposition, the expected return is closest to:",
+          "options": {
+            "A": "6.15%.",
+            "B": "4.95%.",
+            "C": "5.25%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "6.15% adds expected credit losses of 0.60% rather than subtracting them. Quoted yield is a promised return, not an expected one, so the probability-weighted loss from default must always reduce the build-up.",
+            "B": "Expected credit losses are 1.2% x 50%, or 0.60%, so the decomposition gives 4.60 + 0.40 + 0.85 - 0.60 - 0.30, or 4.95%. The model layers the certain carry components, then the manager's view, then the two probabilistic adjustments for credit and currency.",
+            "C": "5.25% omits the 0.30% expected currency loss. The currency term belongs in the decomposition for any unhedged foreign-currency holding, and ignoring it overstates the return a domestic investor would actually realise."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.d",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1276,6 +1401,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q12",
+          "number": 11,
+          "stem": "A fixed-income fund has equity capital of 60 million and borrows a further 150 million through repurchase agreements at a borrowing cost of 2.8%, giving total assets of 210 million. Over the year the bond assets return 4.4%. The return on the fund's equity is closest to:",
+          "options": {
+            "A": "10.00%.",
+            "B": "5.04%.",
+            "C": "8.40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "10.00% uses total assets of 210 million over equity as the leverage ratio, giving 3.5 rather than 2.5. The leverage ratio in the levered-return identity is borrowed funds over equity, because only the borrowed portion earns a spread over the financing cost.",
+            "B": "5.04% inverts the leverage ratio to equity over borrowings, or 0.4. Inverting the ratio shrinks the amplification to less than one times the spread, which contradicts the whole point of borrowing 2.5 times the equity base.",
+            "C": "With a leverage ratio of 150 / 60, or 2.5, the equity return is 4.4 + 2.5 x (4.4 - 2.8), which is 4.4% + 4.0%, or 8.40%. Leverage adds the ratio times the spread of the asset return over the borrowing cost, so a 1.6 point positive spread is amplified into 4.0 points of extra equity return."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.e",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q13",
+          "number": 12,
+          "stem": "A levered bond fund holds equity of 50 million and borrows 200 million at a repo rate of 3.2%, for total assets of 250 million. Credit markets stall and the bond assets return only 1.2% for the year. The return on the fund's equity is closest to:",
+          "options": {
+            "A": "9.20%.",
+            "B": "-6.80%.",
+            "C": "-8.80%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "9.20% reverses the sign of the spread, computing 4.0 x (3.2 - 1.2). The spread in the identity is the asset return minus the borrowing cost, and dropping that sign turns a funding shortfall into a phantom gain.",
+            "B": "The leverage ratio is 200 / 50, or 4.0, so the equity return is 1.2 + 4.0 x (1.2 - 3.2), which is 1.2% - 8.0%, or -6.80%. A positive asset return below the borrowing cost produces a negative spread, and leverage magnifies that shortfall into a substantial equity loss.",
+            "C": "-8.80% uses total assets of 250 million over equity, a ratio of 5.0, in place of borrowings over equity. Only the 200 million of borrowed money carries a financing cost, so using total assets overstates the leverage and the loss."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.e",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1511,6 +1686,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q14",
+          "number": 10,
+          "stem": "A private client faces a marginal tax rate of 40% on interest income. She is comparing a tax-exempt municipal bond yielding 2.8% with a comparable taxable corporate bond yielding 4.40%. The taxable-equivalent yield of the municipal bond is closest to:",
+          "options": {
+            "A": "1.68%.",
+            "B": "4.67%.",
+            "C": "3.92%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.68% multiplies the municipal yield by one minus the tax rate. That transform converts a taxable yield into an after-tax yield; the municipal coupon is already tax-free, so taxing it again double-counts the client's liability.",
+            "B": "The taxable-equivalent yield is 2.8% / (1 - 0.40), or 4.67%. It is the pre-tax yield a taxable bond would need in order to leave the client with the same after-tax income, so the 4.40% corporate bond is the inferior choice.",
+            "C": "3.92% grosses the municipal yield up by multiplying by one plus the tax rate. Dividing by one minus the rate and multiplying by one plus the rate are not equivalent, and the shortcut understates the required taxable yield whenever the bracket is material."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.f",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1721,6 +1921,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r7_fipm_calc_q15",
+          "number": 9,
+          "stem": "A pension plan reports liabilities with a present value of 500000000 and a modified duration of 11.0. Its asset portfolio has a market value of 460000000 and a modified duration of 9.5. The liabilities are discounted at 4.2%. The plan's net basis point value gap, in dollars per basis point, is closest to:",
+          "options": {
+            "A": "$75000.",
+            "B": "$69000.",
+            "C": "$113000."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "$75000 applies the 1.5 duration gap to the liability present value only. That shortcut is valid only when assets and liabilities have the same value; here the plan is underfunded, so the duration gap alone misses the exposure created by the 40000000 value mismatch.",
+            "B": "$69000 applies the 1.5 duration gap to the asset market value. As with the liability-value version, it assumes matched values and therefore understates a gap driven jointly by a duration difference and a funding shortfall.",
+            "C": "Basis point value is market value times modified duration times 0.0001, so liabilities give $550000 and assets give $437000, a gap of $113000. The liabilities are the more rate-sensitive side, so the plan is underhedged and a fall in rates would widen the deficit; the 4.2% discount rate is not needed."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.g",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

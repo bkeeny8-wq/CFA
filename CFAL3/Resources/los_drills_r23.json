@@ -336,6 +336,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q9",
+          "number": 14,
+          "stem": "A bond portfolio has a modified duration of 7.5, a convexity of 60, and yield income of 4.20%. Benchmark yields rise 40 bps. Using the duration-and-convexity approximation, the percentage price change of the portfolio is closest to:",
+          "options": {
+            "A": "-2.95%.",
+            "B": "-3.00%.",
+            "C": "1.25%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The duration term is -7.5 x 0.004, a loss of 3.00%, and the convexity term adds 0.5 x 60 x 0.004^2, or 0.05%, giving -2.95%. A yield rise lowers price through duration, while the convexity term is positive for a move in either direction and so cushions the loss.",
+            "B": "-3.00% is the duration-only estimate, omitting the convexity term entirely. Duration alone assumes a straight-line price/yield relationship; the curvature of that relationship always works in the holder's favour, so ignoring it overstates the loss from a yield rise.",
+            "C": "1.25% adds the 4.20% yield income to the price change. Yield income is a separate component of total return and is not part of the price change caused by the rate move, which is the quantity asked for here."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.a",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q10",
+          "number": 15,
+          "stem": "A manager expects benchmark yields to fall 25 bps over the horizon. The portfolio's modified duration is 4.8 and its convexity is 120. The price change from the rate view is closest to:",
+          "options": {
+            "A": "1.20%.",
+            "B": "1.16%.",
+            "C": "1.24%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.20% is the duration term alone, -4.8 x (-0.0025), with the convexity term dropped. Convexity contributes a positive 0.04% here, so the duration-only figure understates the gain from a yield decline.",
+            "B": "1.16% subtracts the 0.04% convexity term instead of adding it. The term is one-half times convexity times the squared yield change, and squaring makes it positive whatever the direction of the move, so convexity always adds to the price change.",
+            "C": "The duration term is -4.8 x (-0.0025), a gain of 1.20%, and convexity adds 0.5 x 120 x 0.0025^2, or 0.04%, for a total of 1.24%. A yield fall raises price, and the convexity term adds to that gain rather than offsetting it."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.a",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q11",
+          "number": 16,
+          "stem": "A domestic government bond portfolio has yield income of 3.60% and rolldown return of 1.10%. Modified duration is 6.5 and convexity is 40, and the manager expects yields to fall 50 bps. With no credit or currency effects, the expected total return is closest to:",
+          "options": {
+            "A": "8.00%.",
+            "B": "7.95%.",
+            "C": "6.90%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The price change from the view is -6.5 x (-0.005) plus 0.5 x 40 x 0.005^2, or 3.25% + 0.05% = 3.30%, so the total is 3.60% + 1.10% + 3.30% = 8.00%. Total return is the rolling yield of 4.70% plus the duration-and-convexity gain from the expected rate fall.",
+            "B": "7.95% omits the 0.05% convexity term and uses the duration estimate of 3.25% alone. The convexity term is positive for any yield move and belongs in the price-change component, so leaving it out understates the expected return.",
+            "C": "6.90% omits the 1.10% rolldown return. Rolldown is the price gain earned as the bond ages down an upward-sloping curve with the curve unchanged, and together with yield income it forms the rolling yield, which is part of total return."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.a",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -636,6 +711,56 @@
             "A": "Rolling down an unchanged curve takes the bond's yield from 3.60% to 3.15%, a decline of 0.45%. Rolldown return is approximately duration x yield decline = 5.5 x 0.45% = 2.475%. Rolling yield = yield income + rolldown return = 3.60% + 2.475% = 6.075%, or about 6.08%. Rolling yield is the return if the curve stays put, so no price change from a rate view is added.",
             "B": "4.05% adds the 0.45% yield decline straight to yield income without scaling it by duration. A yield change translates into a price change only through duration, so the 0.45% roll must be multiplied by 5.5 to give the 2.475% price gain.",
             "C": "5.63% uses the 3.15% six-year yield as the yield income: 3.15% + 2.475% = 5.625%. Yield income over the horizon is earned at the bond's own 3.60% yield; the 3.15% figure is the destination yield used only to size the roll."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.b",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q12",
+          "number": 13,
+          "stem": "An 8-year bond yields 4.10% and the 7-year point on the upward-sloping curve yields 3.70%. The bond's modified duration is 6.0. If the curve is unchanged over the next year, the rolldown return is closest to:",
+          "options": {
+            "A": "3.20%.",
+            "B": "0.40%.",
+            "C": "2.40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.20% multiplies the 0.40% yield decline by the bond's 8-year maturity rather than its modified duration of 6.0. Maturity is not a price-sensitivity measure; only modified duration converts a yield change into an approximate percentage price change.",
+            "B": "0.40% is the yield decline itself, with no multiplication by duration. The yield change must be scaled by modified duration to become a price return; quoting the yield move alone badly understates the rolldown on a long-duration bond.",
+            "C": "Rolling down an unchanged curve, the bond becomes a 7-year bond yielding 3.70%, a decline of 0.40%, so the price rises by about 6.0 x 0.40% = 2.40%. Rolldown is larger the steeper the curve and the higher the duration, and it disappears if the forwards are realized."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.b",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q13",
+          "number": 14,
+          "stem": "A 6-year bond yields 4.60% and the 5-year point on the curve yields 4.15%; its modified duration is 5.0. Yield income over the coming year is 4.60% and the manager expects the curve to be unchanged. The bond's rolling yield is closest to:",
+          "options": {
+            "A": "5.05%.",
+            "B": "6.85%.",
+            "C": "2.25%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.05% adds the raw 0.45% yield decline to yield income without scaling it by modified duration. The decline must be multiplied by duration of 5.0 to express it as a price return, which makes the rolldown 2.25%, not 0.45%.",
+            "B": "Rolldown is 5.0 x (4.60% - 4.15%) = 2.25%, so rolling yield is 4.60% + 2.25% = 6.85%. The rolling yield is the unchanged-curve return and is the benchmark against which any rate view adds or subtracts.",
+            "C": "2.25% is the rolldown component on its own, with yield income left out. Rolling yield is defined as yield income plus rolldown return, the return earned if the curve stays exactly where it is."
           },
           "type": "mc",
           "primary_los": "yield_curve_strategies.b",
@@ -956,6 +1081,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_ycs_calc_q14",
+          "number": 13,
+          "stem": "A benchmark has key-rate durations of 2.5 at the 2-year point and 5.0 at the 10-year point, for an effective duration of 7.5. Expecting a steepener, a manager raises the portfolio's 2-year key-rate duration by 1.7 while keeping effective duration at the benchmark's level. The portfolio's 10-year key-rate duration is closest to:",
+          "options": {
+            "A": "4.20.",
+            "B": "3.30.",
+            "C": "6.70."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4.20 is the portfolio's new 2-year key-rate duration, 2.5 + 1.7, not the 10-year figure asked for. The tilt raises the short-end exposure and must lower the long-end exposure by the same amount if total duration is to be preserved.",
+            "B": "Key-rate durations sum to effective duration, so holding the sum at 7.5 after adding 1.7 to the 2-year bucket requires the 10-year bucket to fall to 5.0 - 1.7 = 3.30. Matching total duration isolates the steepener view from any bet on the level of rates.",
+            "C": "6.70 adds the 1.7 tilt to the 10-year bucket as well, lifting effective duration to 10.9 and turning a pure slope bet into a large level bet. A duration-neutral trade moves exposure between buckets; it does not add exposure to both ends."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.c",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q15",
+          "number": 14,
+          "stem": "A flattener position is long at the long end, with a 30-year key-rate duration of 4.5, and short at the short end, with a 2-year key-rate duration of -2.0. Over the horizon the 30-year yield falls 20 bps while the 2-year yield rises 5 bps. The position's return is closest to:",
+          "options": {
+            "A": "1.00%.",
+            "B": "0.90%.",
+            "C": "0.80%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The long leg earns -4.5 x (-0.002) = 0.90% and the short leg earns -(-2.0) x 0.0005 = 0.10%, for 1.00% in total. Both legs profit because the curve flattened as expected, which is the point of pairing a long-end long with a short-end short.",
+            "B": "0.90% counts only the 30-year leg and ignores the short 2-year position. The short leg is an intended part of the trade and gains when short yields rise, so dropping it understates the flattener's return.",
+            "C": "0.80% treats the 2-year exposure as a positive 2.0 rather than the stated -2.0, so the 5 bps rise is recorded as a 0.10% loss instead of a 0.10% gain. A short bond position gains when its yield rises, and the negative key-rate duration carries that sign."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.c",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q16",
+          "number": 15,
+          "stem": "A long-butterfly position has key-rate durations of 1.5 at the 2-year point, -4.0 at the 10-year point and 2.5 at the 30-year point. Curvature increases: the 2-year yield falls 10 bps, the 10-year yield rises 15 bps and the 30-year yield falls 10 bps. The position's return is closest to:",
+          "options": {
+            "A": "0.40%.",
+            "B": "1.00%.",
+            "C": "-0.20%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.40% counts only the two wings, 0.15% plus 0.25%, and omits the short body. The short 10-year leg is where most of the curvature profit comes from when the body cheapens, so leaving it out drops the largest contribution.",
+            "B": "Each leg contributes minus its key-rate duration times its yield change: 0.15% from the 2-year wing, 0.60% from the short body and 0.25% from the 30-year wing, totalling 1.00%. A long butterfly is long the wings and short the body, so it profits when curvature increases.",
+            "C": "-0.20% treats the body as a long 4.0 exposure instead of the stated -4.0, turning a 0.60% gain into a 0.60% loss. A long butterfly is short the body, so a rise in the 10-year yield is a gain, not a loss."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.c",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1231,6 +1431,56 @@
             "A": "1.18% is the barbell's own convexity gain, 0.5 x 105 x (0.0150)^2 = 52.5 x 0.000225 = 0.011813. The question asks for the advantage over the bullet, so the bullet's own 0.51% convexity gain must be netted off.",
             "B": "1.35% comes from applying the convexity difference without the one-half factor: 60 x 0.000225 = 0.0135. The convexity term in the price approximation carries a coefficient of one-half, so the advantage is half of this figure.",
             "C": "Convexity gain = 1/2 x Convexity x (delta-y)^2. Bullet: 0.5 x 45 x (0.0150)^2 = 22.5 x 0.000225 = 0.00506, or 0.51%. Barbell: 0.5 x 105 x 0.000225 = 0.01181, or 1.18%. The barbell's advantage is 1.18% - 0.51% = 0.675%, or about 0.68%, which is also 0.5 x 60 x 0.000225 directly. Because durations match, the duration terms cancel and the whole difference comes from convexity, and it is positive whichever way yields move, which is why a higher-convexity structure suits a view of rising volatility."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.d",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q17",
+          "number": 12,
+          "stem": "A bullet with convexity of 45 and a barbell with convexity of 110 both have a modified duration of 7.0. The manager expects yields to move 1.20% in either direction. The barbell's convexity advantage over the bullet is closest to:",
+          "options": {
+            "A": "0.47%.",
+            "B": "0.79%.",
+            "C": "0.94%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The advantage is one-half times the convexity difference times the squared move: 0.5 x (110 - 45) x 0.012^2 = 0.47%. Because the duration terms are identical and the convexity term is positive either way, the extra convexity pays in both directions when volatility is high.",
+            "B": "0.79% is the barbell's own convexity gain, 0.5 x 110 x 0.012^2, not its advantage over the bullet. The bullet also earns a convexity gain of 0.32%, so only the difference measures what the barbell adds.",
+            "C": "0.94% applies the convexity difference without the one-half factor. The convexity term in the price approximation is one-half times convexity times the squared yield change, so dropping the one-half doubles the estimated edge."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.d",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q18",
+          "number": 13,
+          "stem": "A manager expecting higher volatility holds a barbell with a modified duration of 5.0, convexity of 120 and a rolling yield of 4.00%. Rates then rise 60 bps. The barbell's total return over the horizon is closest to:",
+          "options": {
+            "A": "1.00%.",
+            "B": "0.78%.",
+            "C": "1.22%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.00% uses the duration loss of 3.00% with no convexity term. The barbell was bought precisely for its high convexity, which adds 0.22% here, so ignoring that term misses the cushion the position provides.",
+            "B": "0.78% subtracts the 0.22% convexity term because rates rose. Squaring the yield change makes the convexity term positive in both directions, so it is added for a rate rise just as it is for a rate fall.",
+            "C": "The price change is -5.0 x 0.006 plus 0.5 x 120 x 0.006^2, or -3.00% + 0.22% = -2.78%, so the total return is 4.00% - 2.78% = 1.22%. The yield rise costs the portfolio through duration, while convexity reduces the loss whichever way rates move."
           },
           "type": "mc",
           "primary_los": "yield_curve_strategies.d",
@@ -1551,6 +1801,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q19",
+          "number": 13,
+          "stem": "A portfolio's key-rate durations are 0.70 at 2 years, 1.30 at 5 years, 2.40 at 10 years and 1.90 at 30 years. Its effective duration is closest to:",
+          "options": {
+            "A": "6.30.",
+            "B": "4.40.",
+            "C": "1.58."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Key-rate durations sum to effective duration: 0.70 + 1.30 + 2.40 + 1.90 = 6.30. Each bucket measures sensitivity to a yield change at that maturity alone, so adding them recovers the sensitivity to a parallel shift of the whole curve.",
+            "B": "4.40 drops the 1.90 at the 30-year point. Every key-rate bucket contributes to the parallel-shift sensitivity, and omitting the long end both understates duration and hides the portfolio's largest curve exposure.",
+            "C": "1.58 averages the four buckets instead of summing them. An average would answer a different question; because the buckets cover separate, non-overlapping segments of the curve, their sum is the total duration."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.e",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q20",
+          "number": 14,
+          "stem": "A portfolio has key-rate durations of 1.2 at 2 years, 1.5 at 5 years, 2.0 at 10 years and 2.8 at 30 years; the benchmark's are 2.4, 1.5, 2.0 and 1.6. If the 30-year yield rises 25 bps and all other key rates are unchanged, the portfolio's return relative to the benchmark is closest to:",
+          "options": {
+            "A": "0.00%.",
+            "B": "-0.30%.",
+            "C": "0.30%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.00% compares the two effective durations, which both sum to 7.5, and concludes there is no exposure. Equal total durations only remove the level bet; a different distribution across maturities still produces relative performance when the move is not parallel.",
+            "B": "Only the 30-year bucket moves, so the relative return is -(2.8 - 1.6) x 0.0025 = -0.30%. The portfolio is overexposed to the long end by 1.2 years of key-rate duration, so a 30-year yield rise hurts it more than the benchmark despite matching total durations.",
+            "C": "0.30% applies the 25 bps move to the 2-year mismatch of -1.2 instead of the 30-year mismatch of +1.2. A key-rate duration measures sensitivity to its own maturity only, so the 30-year shock must be paired with the 30-year exposures."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.e",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1811,6 +2111,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_ycs_calc_q21",
+          "number": 11,
+          "stem": "An unhedged foreign bond position offers yield income of 5.20% and rolldown of 0.90%, with modified duration 4.5 and convexity 60. Foreign yields are expected to fall 30 bps, credit losses are 0.40% and the foreign currency is expected to depreciate 2.10%. The expected return is closest to:",
+          "options": {
+            "A": "4.98%.",
+            "B": "7.08%.",
+            "C": "9.18%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The price change is -4.5 x (-0.003) plus 0.5 x 60 x 0.003^2, or 1.38%, giving 5.20% + 0.90% + 1.38% - 0.40% - 2.10% = 4.98%. In a cross-market curve trade the currency decision sits on top of the rate view, and leaving the exposure unhedged turns it into a currency bet.",
+            "B": "7.08% stops at 5.20% + 0.90% + 1.38% - 0.40% and leaves the currency effect out. The position is unhedged, so the expected 2.10% depreciation of the foreign currency is a real drag on the return measured in the investor's currency.",
+            "C": "9.18% adds the 2.10% currency effect instead of subtracting it. A depreciating foreign currency reduces the domestic-currency return, so it enters the decomposition as a deduction alongside credit losses."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.f",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2136,6 +2461,56 @@
             "A": "0.22% is the barbell's convexity advantage computed on its own, 0.5 x (110 - 40) x (0.0080)^2 = 35 x 0.000064 = 0.00224. That figure favours the barbell rather than the bullet, and it ignores the 0.40% of rolling yield the barbell gives up to obtain the extra convexity.",
             "B": "Bullet: 3.80% + [-6.0 x (-0.0080) + 0.5 x 40 x (0.0080)^2] = 3.80% + [4.80% + 0.128%] = 8.728%. Barbell: 3.40% + [4.80% + 0.5 x 110 x 0.000064] = 3.40% + [4.80% + 0.352%] = 8.552%. The bullet exceeds the barbell by 8.728% - 8.552% = 0.176%, or about 0.18%. The duration terms are identical, so the comparison reduces to the barbell's 0.224% convexity gain against its 0.40% yield give-up: at a move this size convexity does not pay for itself.",
             "C": "0.40% is the difference in rolling yields alone, 3.80% less 3.40%. It treats the convexity the barbell bought as worthless, whereas its higher convexity returns 0.224% on an 80 basis point move and claws back more than half the yield give-up."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.g",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q22",
+          "number": 14,
+          "stem": "A credit portfolio has yield income of 4.00% and rolldown of 0.80%, modified duration 5.0 and convexity 70. The manager expects yields to rise 30 bps, credit losses of 0.30% and a currency drag of 0.50%. The expected total return is closest to:",
+          "options": {
+            "A": "2.53%.",
+            "B": "5.47%.",
+            "C": "4.13%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The price change is -5.0 x 0.003 plus 0.5 x 70 x 0.003^2, or -1.47%, so the total is 4.00% + 0.80% - 1.47% - 0.30% - 0.50% = 2.53%. Expected return is the rolling yield plus the duration-and-convexity effect of the view, less credit and currency costs.",
+            "B": "5.47% treats the 30 bps yield rise as a price gain of 1.47% instead of a loss. The duration term carries a minus sign, so a rise in yields lowers price; only a yield decline produces a positive duration contribution.",
+            "C": "4.13% adds credit losses and the currency drag rather than deducting them. Both are costs in the decomposition, so reversing their signs overstates the expected return by twice their combined 0.80%."
+          },
+          "type": "mc",
+          "primary_los": "yield_curve_strategies.g",
+          "reading_id": "yield_curve_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Yield Curve Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_ycs_calc_q23",
+          "number": 15,
+          "stem": "A barbell has a rolling yield of 3.20%, modified duration 4.0 and convexity 150. The manager assigns a 30% probability to yields falling 80 bps, 40% to an unchanged curve and 30% to yields rising 80 bps. The probability-weighted expected return is closest to:",
+          "options": {
+            "A": "3.20%.",
+            "B": "3.49%.",
+            "C": "3.78%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.20% is the rolling yield, obtained by assuming the equal and opposite duration effects cancel and stopping there. They do cancel, but the convexity term does not: it is positive in both the up and the down scenario, so it survives the weighting.",
+            "B": "The scenarios give 6.88%, 3.20% and 0.48%, and 0.30(6.88) + 0.40(3.20) + 0.30(0.48) = 3.49%. The duration effects offset across the symmetric scenarios, so the 0.29% lift over the rolling yield is purely the convexity the barbell carries.",
+            "C": "3.78% omits the one-half in the convexity term, doubling it to 0.96% in each rate scenario. The term in the price approximation is one-half times convexity times the squared yield change, so the gain in each tail is 0.48%, not 0.96%."
           },
           "type": "mc",
           "primary_los": "yield_curve_strategies.g",

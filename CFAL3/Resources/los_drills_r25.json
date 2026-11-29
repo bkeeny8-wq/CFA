@@ -712,14 +712,14 @@
           "number": 11,
           "stem": "A patient buy order for 120,000 shares reaches the trading desk when the stock is quoted at 59.70. The order is worked through the session and fills at an average price of 60.15, while the stock's volume-weighted average price for the day is 60.00. Measured against the VWAP benchmark, the cost of this execution in basis points is closest to:",
           "options": {
-            "A": "25.0 bps.",
-            "B": "75.4 bps.",
+            "A": "75.4 bps.",
+            "B": "25.0 bps.",
             "C": "-25.0 bps."
           },
-          "correct": "A",
+          "correct": "B",
           "rationales": {
-            "A": "Against VWAP the cost is (60.15 - 60.00) / 60.00, or 25.0 bps. The VWAP benchmark asks only whether the desk traded better or worse than the day's average traded price, which suits an order spread across the session.",
-            "B": "75.4 bps uses the 59.70 arrival price as the benchmark, (60.15 - 59.70) / 59.70, which is the implementation shortfall rather than the VWAP comparison. The two benchmarks answer different questions, and in a trending market they give very different verdicts on the same fills.",
+            "A": "75.4 bps uses the 59.70 arrival price as the benchmark, (60.15 - 59.70) / 59.70, which is the implementation shortfall rather than the VWAP comparison. The two benchmarks answer different questions, and in a trending market they give very different verdicts on the same fills.",
+            "B": "Against VWAP the cost is (60.15 - 60.00) / 60.00, or 25.0 bps. The VWAP benchmark asks only whether the desk traded better or worse than the day's average traded price, which suits an order spread across the session.",
             "C": "-25.0 bps reverses the subtraction and reports the trade as having beaten VWAP. Paying more than the day's average price is a cost for a buyer, so the execution price must be measured net of the benchmark, not the other way round."
           },
           "type": "mc",
@@ -763,14 +763,14 @@
           "stem": "A manager's buy order for 60,000 shares is struck when the stock trades at an arrival price of 78.40. The whole order is filled at an average price of 78.68, the day's volume-weighted average price is 78.75, and the stock closes at 78.90. The implementation shortfall per share against the arrival-price benchmark is closest to:",
           "options": {
             "A": "0.50 per share.",
-            "B": "-0.07 per share.",
-            "C": "0.28 per share."
+            "B": "0.28 per share.",
+            "C": "-0.07 per share."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "0.50 compares the 78.90 close with the 78.40 arrival price, which measures the day's price move rather than what the desk paid. Implementation shortfall must use the average execution price the fund actually achieved, not a price it never traded at.",
-            "B": "-0.07 compares the fills with the 78.75 VWAP, an intraday benchmark, and so reports the trade as beating the day's average. That is a valid but different verdict; it does not measure the cost of implementing the decision taken at 78.40.",
-            "C": "Against the arrival price the shortfall is 78.68 - 78.40 = 0.28 per share. This is the benchmark that captures the total cost of implementing the decision, which is why a trade can beat VWAP and still show a sizeable arrival-price shortfall in a trending market."
+            "B": "Against the arrival price the shortfall is 78.68 - 78.40 = 0.28 per share. This is the benchmark that captures the total cost of implementing the decision, which is why a trade can beat VWAP and still show a sizeable arrival-price shortfall in a trending market.",
+            "C": "-0.07 compares the fills with the 78.75 VWAP, an intraday benchmark, and so reports the trade as beating the day's average. That is a valid but different verdict; it does not measure the cost of implementing the decision taken at 78.40."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.c",
@@ -1257,15 +1257,15 @@
           "number": 10,
           "stem": "A desk must buy 1,500,000 shares of a stock whose average daily volume is 5,000,000 shares and chooses a 20% percent-of-volume algorithm. On the first day the stock actually trades 4,500,000 shares. The share of the order completed on that first day is closest to:",
           "options": {
-            "A": "60.0%.",
+            "A": "20.0%.",
             "B": "66.7%.",
-            "C": "20.0%."
+            "C": "60.0%."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "The algorithm participates in 20% of the 4,500,000 shares actually traded, or 900,000 shares, which is 900,000 / 1,500,000 = 60.0% of the order. A percent-of-volume algorithm ties the fill rate to realized liquidity, so a quiet day slows the schedule automatically.",
+            "A": "20.0% applies the participation rate directly to the order size, as though the algorithm traded 20% of the order each day. The rate is a share of market volume, not a share of the order, so the fill depends on how much the market trades.",
             "B": "66.7% applies the 20% rate to the 5,000,000 average daily volume rather than to the 4,500,000 shares that traded. A participation algorithm reacts to actual volume, so using the average overstates what the day's liquidity could absorb.",
-            "C": "20.0% applies the participation rate directly to the order size, as though the algorithm traded 20% of the order each day. The rate is a share of market volume, not a share of the order, so the fill depends on how much the market trades."
+            "C": "The algorithm participates in 20% of the 4,500,000 shares actually traded, or 900,000 shares, which is 900,000 / 1,500,000 = 60.0% of the order. A percent-of-volume algorithm ties the fill rate to realized liquidity, so a quiet day slows the schedule automatically."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.e",
@@ -1802,15 +1802,15 @@
           "number": 11,
           "stem": "A portfolio manager decides to buy 15,000 shares of a stock when the market price is 40.00. By the close the desk has executed 12,000 shares at an average price of 40.15, the remaining 3,000 shares are never filled, and the stock closes at 40.40. The execution cost of this trade is closest to:",
           "options": {
-            "A": "USD 1800.00.",
+            "A": "USD 3000.00.",
             "B": "USD 2250.00.",
-            "C": "USD 3000.00."
+            "C": "USD 1800.00."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "Execution cost is the slippage on the shares actually traded: (40.15 - 40.00) x 12,000 = USD 1,800. It measures what the manager paid above the decision price for the portion of the order that was implemented.",
+            "A": "USD 3,000 adds the opportunity cost of the 3,000 unfilled shares, (40.40 - 40.00) x 3,000 = USD 1,200, to the USD 1,800 of execution cost. That sum is part of implementation shortfall, but execution cost itself is only the slippage on filled shares.",
             "B": "USD 2,250 applies the 0.15 per share slippage to the 15,000 shares ordered rather than the 12,000 executed. Shares that never traded incurred no execution slippage; their cost is captured separately as opportunity cost.",
-            "C": "USD 3,000 adds the opportunity cost of the 3,000 unfilled shares, (40.40 - 40.00) x 3,000 = USD 1,200, to the USD 1,800 of execution cost. That sum is part of implementation shortfall, but execution cost itself is only the slippage on filled shares."
+            "C": "Execution cost is the slippage on the shares actually traded: (40.15 - 40.00) x 12,000 = USD 1,800. It measures what the manager paid above the decision price for the portion of the order that was implemented."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.g",
@@ -1827,14 +1827,14 @@
           "number": 12,
           "stem": "A manager decides to sell 40,000 shares of a stock when the market price is 25.00. The desk sells 30,000 shares at an average price of 24.88 before the order is cancelled, and the stock later trades at 24.60. Treating a shortfall against the decision price as a positive cost, the execution cost on the shares sold is closest to:",
           "options": {
-            "A": "USD 8400.00.",
-            "B": "USD 3600.00.",
+            "A": "USD 3600.00.",
+            "B": "USD 8400.00.",
             "C": "USD 4800.00."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "USD 8,400 benchmarks the fills against the later price of 24.60, giving (24.88 - 24.60) x 30,000. Execution cost is always measured against the decision price that the paper portfolio assumes, not against a price observed after the trading was done.",
-            "B": "For a sell, a fill below the decision price is a cost, so the execution cost is (25.00 - 24.88) x 30,000 = USD 3,600. This is the realized slippage on the 30,000 shares that were actually sold.",
+            "A": "For a sell, a fill below the decision price is a cost, so the execution cost is (25.00 - 24.88) x 30,000 = USD 3,600. This is the realized slippage on the 30,000 shares that were actually sold.",
+            "B": "USD 8,400 benchmarks the fills against the later price of 24.60, giving (24.88 - 24.60) x 30,000. Execution cost is always measured against the decision price that the paper portfolio assumes, not against a price observed after the trading was done.",
             "C": "USD 4,800 applies the 0.12 per share slippage to the full 40,000 shares ordered. Only the 30,000 shares that traded bore execution slippage; the 10,000 cancelled shares belong in the opportunity-cost component."
           },
           "type": "mc",
@@ -1853,14 +1853,14 @@
           "stem": "An order to buy 50,000 shares is released at a decision price of 80.00. The desk fills 35,000 shares at an average price of 80.30, the order expires with 15,000 shares unfilled, and the stock is priced at 81.00 at the end of the trading horizon. The opportunity cost of this trade is closest to:",
           "options": {
             "A": "USD 10500.00.",
-            "B": "USD 50000.00.",
-            "C": "USD 15000.00."
+            "B": "USD 15000.00.",
+            "C": "USD 50000.00."
           },
-          "correct": "C",
+          "correct": "B",
           "rationales": {
             "A": "USD 10,500 measures the unfilled shares from the average execution price of 80.30 rather than from the 80.00 decision price. The paper portfolio is struck at the decision price, so that is the only valid reference for the shares that were missed.",
-            "B": "USD 50,000 applies the full 1.00 price run-up to all 50,000 shares ordered. The 35,000 shares that filled are already accounted for in execution cost; opportunity cost covers only the shares the desk failed to buy.",
-            "C": "Opportunity cost is (81.00 - 80.00) x 15,000 = USD 15,000, the return given up on the portion of the decision that was never implemented. It is the price of not completing the order after the market moved away."
+            "B": "Opportunity cost is (81.00 - 80.00) x 15,000 = USD 15,000, the return given up on the portion of the decision that was never implemented. It is the price of not completing the order after the market moved away.",
+            "C": "USD 50,000 applies the full 1.00 price run-up to all 50,000 shares ordered. The 35,000 shares that filled are already accounted for in execution cost; opportunity cost covers only the shares the desk failed to buy."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.g",
@@ -1877,14 +1877,14 @@
           "number": 14,
           "stem": "A manager decides to sell 200,000 shares when the stock trades at 15.00. The desk sells 150,000 shares at an average price of 14.95, the remaining 50,000 shares are never sold, and the stock is marked at 14.72 at the end of the trading horizon. Treating a shortfall against the decision price as a positive cost, the opportunity cost of the unfilled portion is closest to:",
           "options": {
-            "A": "USD 11500.00.",
-            "B": "USD 14000.00.",
+            "A": "USD 14000.00.",
+            "B": "USD 11500.00.",
             "C": "USD 56000.00."
           },
-          "correct": "B",
+          "correct": "A",
           "rationales": {
-            "A": "USD 11,500 benchmarks the 50,000 unsold shares against the 14.95 average execution price instead of the 15.00 decision price. Opportunity cost compares the final price with the decision price, because the paper portfolio would have sold everything at 15.00.",
-            "B": "The unsold shares could only now be sold at 14.72, so the opportunity cost is (15.00 - 14.72) x 50,000 = USD 14,000. It quantifies the value lost because the market fell before the remainder of the decision could be implemented.",
+            "A": "The unsold shares could only now be sold at 14.72, so the opportunity cost is (15.00 - 14.72) x 50,000 = USD 14,000. It quantifies the value lost because the market fell before the remainder of the decision could be implemented.",
+            "B": "USD 11,500 benchmarks the 50,000 unsold shares against the 14.95 average execution price instead of the 15.00 decision price. Opportunity cost compares the final price with the decision price, because the paper portfolio would have sold everything at 15.00.",
             "C": "USD 56,000 applies the 0.28 adverse move to the whole 200,000-share order. The 150,000 shares that were sold are measured by execution cost; only the 50,000 that failed to trade generate opportunity cost."
           },
           "type": "mc",
@@ -1902,15 +1902,15 @@
           "number": 15,
           "stem": "A fund decides to buy 50,000 shares at a decision price of 24.00. The desk executes 40,000 shares at an average price of 24.18, the remaining 10,000 shares go unfilled while the stock rises to 24.55, and commissions of 0.015 per share are charged on the shares executed. The total implementation shortfall is closest to:",
           "options": {
-            "A": "USD 13300.00.",
+            "A": "USD 11500.00.",
             "B": "USD 7800.00.",
-            "C": "USD 11500.00."
+            "C": "USD 13300.00."
           },
-          "correct": "A",
+          "correct": "C",
           "rationales": {
-            "A": "Execution cost is (24.18 - 24.00) x 40,000 = USD 7,200, opportunity cost is (24.55 - 24.00) x 10,000 = USD 5,500, and fees are 0.015 x 40,000 = USD 600, for a total of USD 13,300. Implementation shortfall is the whole gap between the paper portfolio struck at 24.00 and the portfolio actually obtained.",
+            "A": "USD 11,500 measures the unfilled shares from the 24.18 execution price rather than the 24.00 decision price, giving USD 3,700 of opportunity cost instead of USD 5,500. Every component of implementation shortfall is referenced to the decision price.",
             "B": "USD 7,800 is execution cost plus fees and omits the opportunity cost of the 10,000 unfilled shares. Leaving that component out rewards a desk for simply not completing the order, which is exactly the behaviour implementation shortfall is designed to penalise.",
-            "C": "USD 11,500 measures the unfilled shares from the 24.18 execution price rather than the 24.00 decision price, giving USD 3,700 of opportunity cost instead of USD 5,500. Every component of implementation shortfall is referenced to the decision price."
+            "C": "Execution cost is (24.18 - 24.00) x 40,000 = USD 7,200, opportunity cost is (24.55 - 24.00) x 10,000 = USD 5,500, and fees are 0.015 x 40,000 = USD 600, for a total of USD 13,300. Implementation shortfall is the whole gap between the paper portfolio struck at 24.00 and the portfolio actually obtained."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.g",
@@ -1927,15 +1927,15 @@
           "number": 16,
           "stem": "An order to buy 20,000 shares is placed when the stock trades at 50.00. The desk fills 16,000 shares at an average price of 50.20, the remaining 4,000 shares are unfilled when the stock reaches 50.75, and commissions are 0.015 per share on the shares filled. The implementation shortfall expressed in basis points is closest to:",
           "options": {
-            "A": "80.5 bps.",
+            "A": "64.4 bps.",
             "B": "34.4 bps.",
-            "C": "64.4 bps."
+            "C": "80.5 bps."
           },
-          "correct": "C",
+          "correct": "A",
           "rationales": {
-            "A": "80.5 bps divides the total cost by the value actually executed, 50.00 x 16,000, instead of the value of the order decided upon. The denominator must be the full paper-portfolio value, otherwise failing to fill shares flatters the reported cost.",
+            "A": "Total cost is USD 3,200 of execution cost plus USD 3,000 of opportunity cost plus USD 240 of fees, or USD 6,440, against a paper value of 50.00 x 20,000 = USD 1,000,000, giving 64.4 bps. Stating shortfall in basis points of the decision value makes costs comparable across orders of different size.",
             "B": "34.4 bps counts only execution cost and fees, USD 3,440, and omits the USD 3,000 opportunity cost of the unfilled shares. The missed portion is a genuine cost of implementing the decision and belongs in the numerator.",
-            "C": "Total cost is USD 3,200 of execution cost plus USD 3,000 of opportunity cost plus USD 240 of fees, or USD 6,440, against a paper value of 50.00 x 20,000 = USD 1,000,000, giving 64.4 bps. Stating shortfall in basis points of the decision value makes costs comparable across orders of different size."
+            "C": "80.5 bps divides the total cost by the value actually executed, 50.00 x 16,000, instead of the value of the order decided upon. The denominator must be the full paper-portfolio value, otherwise failing to fill shares flatters the reported cost."
           },
           "type": "mc",
           "primary_los": "trade_strategy_and_execution.g",
