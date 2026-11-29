@@ -5,47 +5,44 @@ drills across 247 LOS groups. This file records what has been rewritten, what
 has been checked, and what is still outstanding, because the work ran across
 several sessions in ephemeral containers and the scratchpad does not survive.
 
-## State as of commit `ddf6616`
+## State: the rewrite and its audit are both complete
 
-| | drills | rewritten | substance-audited |
-|---|---|---|---|
-| applied | 2,290 | yes | 2,095 (100% of the rewrites) |
-| group 5 (held) | 377 | produced, not applied | no |
-| total | 2,667 | 2,290 | 2,095 |
+All 2,667 drills are rewritten, applied and audited. Nothing is held back.
 
-The audit of the applied rewrites is **complete, with no applied rewrite left
-unaudited**. It ran in two passes whose union is exactly the 2,290 applied
-rewrites, overlapping by 5 drills:
+| pass | drills | sound | fatal | rate |
+|---|---|---|---|---|
+| sample of the first 2,290 | 200 | 194 | 6 | 3.0% |
+| full run over the first 2,290 | 2,095 | 1,878 | 25 | 1.19% |
+| group 5, the last 377 | 377 | 342 | 9 | 2.39% |
 
-- the 200-drill sample: 6 fatal, a 3.0% rate, 5 repaired (one was a duplicate
-  of a finding in the other pass)
-- the full run: 210 of 210 batches, 2,095 drills, 1,878 sound, 25 fatal for a
-  rate of 1.19%, and 205 style findings left alone
+The first two passes overlap by 5 drills and their union is exactly the 2,290
+applied then; group 5 is disjoint from both. **40 fatal findings, all repaired**
+— 5 in `1eaf4ea`, 16 in `ddf6616`, 9 in `fad33df`, 1 in `5fb6c8f`, 9 in the
+commit that added this table. 45 field changes over 33 questions, each recorded
+with its grounds in `docs/drill_repairs_audit.json`. 239 style findings were
+read and left alone.
 
-All 31 fatal findings are repaired: 5 in `1eaf4ea`, 16 in `ddf6616`, 9 in the
-commit that added this paragraph. 36 field changes over 24 questions.
+One result worth not glossing: **group 5 was the only group verified AND
+repaired before being applied, and its fatal rate came out higher than the
+unverified 2,290's** (2.39% against 1.19%). The counts are small enough that
+the intervals overlap, so this is not evidence the verify pass hurt — but it is
+no evidence it helped either, and it should not be assumed to substitute for an
+audit. The verifiers are the same kind of agent reading the same batch; only
+the audit, which pairs before against after and is told the key, has ever found
+these defects.
 
 Corpus measurements, all from `scripts/drill_style_lint.py` and
 `scripts/drill_ratchets.py`:
 
-- clean questions 2,239 / 2,667 (84.0%), from 341 (12.8%) before the pass
-- option median length 51 chars, from 97
-- best knowledge-free strategy 0.5081, from 0.735
+- clean questions 2,598 / 2,667 (97.4%), from 341 (12.8%) before the pass
+- boilerplate, dangling references, over-long options and equations all at 0
+- best knowledge-free strategy 0.4372, from 0.735
 - keys 889 / 889 / 889; answer-position transitions 0.3463 / 0.3463 / 0.3074,
   longest run 3
 
 ## What is outstanding
 
-**1. Group 5 — 377 drills rewritten but NOT applied.**
-Every one of the 38 rewrite batches produced output, and the patch sits in the
-workflow's own patch directory. It must not be applied as it stands: the
-verifiers raised 157 fatal objections and all 24 repair agents died on a usage
-limit, so nothing in it has been through repair. Batches 24–37 report zero
-objections only because their verifiers failed too — that is the same reading
-error that let 2,270 unverified rewrites through the first time, and a zero
-from a dead agent means nothing.
-
-**2. The Swift test suite has never been run.**
+**The Swift test suite has never been run.**
 `CFAL3Tests/QuestionBankIntegrityTests.swift` holds every ratchet, and no
 container in this work had Xcode. `scripts/drill_ratchets.py` mirrors its logic
 exactly — same regexes, same sentence counting, same ASCII-only digit test —
@@ -133,8 +130,11 @@ idiomatically. Losing "must" from a key is not by itself evidence of anything.
 
 ## Resuming
 
-Both workflows are resumable, and resume replays finished agents from cache, so
-only the agents the limit killed are re-run.
+All three audit runs and all six rewrite groups are finished, so there is
+nothing left to resume. The commands are kept only in case a run has to be
+repeated against a changed corpus; both read paired before/after files from a
+session scratchpad that a new container will not have, and those have to be
+rebuilt from git history first.
 
 Audit of the remaining 815 (82 batches of the original 210):
 
@@ -167,6 +167,7 @@ exactly, so a repair cannot land on a question that moved under it. The two
 repair sets applied so far are kept as the record of what was changed and on
 what grounds:
 
-- `docs/drill_repairs_audit.json` — 36 field changes over 24 questions
-- `docs/drill_audit_complete_2095.json` — the full audit findings they answer
-- `docs/drill_audit_sample_200.json` — the earlier sample run
+- `docs/drill_repairs_audit.json` — 45 field changes over 33 questions
+- `docs/drill_audit_sample_200.json` — the first sample run
+- `docs/drill_audit_complete_2095.json` — the full run over the first 2,290
+- `docs/drill_audit_group5_377.json` — the run over the last 377
