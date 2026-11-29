@@ -127,7 +127,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
             content.totalBankAndDrillQuestions,
             content.totalQuestions + content.totalDrillQuestions
         )
-        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_164)
+        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_356)
     }
 
     /// Every attemptable question is seeded a ReviewCard, so the due-count

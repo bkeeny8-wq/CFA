@@ -227,3 +227,43 @@ print("answer position (band 0.20-0.47)")
 for name in sorted(trans):
     print(f"  {trans[name] / pairs:.4f}  {name}")
 print(f"  pairs {pairs}, longestRun {longest_run}")
+
+# --- every hardcoded count in the Swift suite -----------------------------
+# Added after a stale pin went unnoticed: updating totalDrillQuestions from
+# 2,667 to 2,859 left XCTAssertEqual(totalBankAndDrillQuestions, 3_164) behind,
+# because the union is a different number and a search-and-replace on the drill
+# count never touched it. The suite would have caught it; this mirror did not,
+# so now it does. Any count asserted in Swift is recomputed here.
+import re as _re
+
+_swift = open(os.path.join(ROOT, "CFAL3Tests/QuestionBankIntegrityTests.swift")).read()
+
+
+def _pin(pattern):
+    m = _re.search(pattern, _swift)
+    return int(m.group(1).replace("_", "")) if m else None
+
+
+bank = json.load(open(os.path.join(ROOT, "CFAL3/Resources/question_bank.json")))
+bank_qs = [q for t in bank["topics"] for c in t["cases"]
+           for q in c.get("questions", []) if "stem" in q]
+mc = sum(1 for q in bank_qs if q.get("type") == "mc")
+essay = sum(1 for q in bank_qs if q.get("type") == "essay")
+
+print("\nhardcoded counts, measured against the Swift pins")
+for label, actual, pattern in [
+    ("drills",            n,                 r"totalDrillQuestions, ([\d_]+)"),
+    ("drills (total)",    n,                 r"XCTAssertEqual\(total, ([\d_]+)\)"),
+    ("drills (items)",    n,                 r"items\.count, ([\d_]+)\)"),
+    ("bank questions",    len(bank_qs),      r"totalQuestions, ([\d_]+)"),
+    ("bank (pinned)",     len(bank_qs),      r"qs\.count, ([\d_]+)\)"),
+    ("bank mc",           mc,                r"\.mc \}\.count, ([\d_]+)\)"),
+    ("bank essay",        essay,             r"\.essay \}\.count, ([\d_]+)\)"),
+    ("bank + drills",     len(bank_qs) + n,  r"totalBankAndDrillQuestions, ([\d_]+)\)"),
+    ("keys A",            keycount["A"],     r"keys\[\"A\"\], ([\d_]+)\)"),
+    ("keys B",            keycount["B"],     r"keys\[\"B\"\], ([\d_]+)\)"),
+    ("keys C",            keycount["C"],     r"keys\[\"C\"\], ([\d_]+)\)"),
+]:
+    pinned = _pin(pattern)
+    flag = "" if pinned == actual else f"   <-- MISMATCH, Swift pins {pinned}"
+    print(f"  {label:18} {actual:6}{flag}")
