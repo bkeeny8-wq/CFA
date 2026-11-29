@@ -1,8 +1,9 @@
 # Drill rewrite pass — where it stands
 
-The corpus is `CFAL3/Resources/los_drills_r*.json`: 2,859 multiple-choice
-drills across 247 LOS groups — the 2,667 this pass rewrote, plus the 192 added
-since it ran, chiefly computational drills. This file records what has been
+The corpus is `CFAL3/Resources/los_drills_r*.json`: 3,096 multiple-choice
+drills across 247 LOS groups — the 2,667 this pass rewrote, plus the 429 added
+since it ran, nearly all computational drills. With the 534 bank questions the
+app holds 3,630 questions, 949 of which need a calculator. This file records what has been
 rewritten, what has been checked, and what is still outstanding, because the
 work ran across several sessions in ephemeral containers and the scratchpad
 does not survive.
@@ -38,18 +39,26 @@ these defects.
 Corpus measurements, all from `scripts/drill_style_lint.py` and
 `scripts/drill_ratchets.py`:
 
-- clean questions 2,794 / 2,859 (97.7%), from 341 of 2,667 (12.8%) before the
+- clean questions 3,031 / 3,096 (97.9%), from 341 of 2,667 (12.8%) before the
   pass — 65 drills carry a defect, 62 one and 3 two
 - boilerplate, dangling references, over-long options and equations all at 0
-- best knowledge-free strategy 0.4299, from 0.735
-- keys 953 / 953 / 953; answer-position transitions 0.3503 backward / 0.3461
-  forward / 0.3036 same over 2,612 pairs, longest run 3
+- best knowledge-free strategy 0.4212, from 0.735
+- keys 1,032 / 1,032 / 1,032; answer-position transitions 0.3626 backward /
+  0.3591 forward / 0.2783 same over 2,849 pairs, longest run 3
+- computational drills 501 of 3,096 (16.2%); with the bank's 448 of 534, the
+  app holds 949 calculator questions of 3,630 (26.1%)
 
-Recomputed at `f777ef7` over 2,859 drills. The earlier readings in this list
-were taken over the 2,667 the pass covered: clean 2,598 / 2,667 (97.4%), best
-strategy 0.4372, keys 889 / 889 / 889. Every house-style ceiling is unchanged
-between the two, and `scripts/drill_ratchets.py` now agrees with the Swift
-suite on all six surface-cue scores to four decimals.
+Recomputed at `30857d5` over 3,096 drills. Two earlier readings for comparison:
+over the 2,667 the pass covered, clean was 2,598 (97.4%), best strategy 0.4372,
+keys 889 each; over 2,859, clean 2,794 (97.7%), best strategy 0.4299, keys 953
+each. **Every house-style ceiling is identical across all three** — the same 65
+drills carry the same 68 defects, so the 429 drills added since the pass
+introduced none. The best knowledge-free strategy fell at each step, 0.4372 to
+0.4299 to 0.4212, because a computational stem carries its figures in the stem
+and its options are short numerals, which dilutes the length cues the prose
+drills still carry. `scripts/drill_ratchets.py` reads its expected values out
+of the Swift file, so the two cannot disagree about a pinned count, and they
+agree on all six surface-cue scores to four decimals.
 
 ## What is outstanding
 
@@ -89,6 +98,40 @@ One thing to know before the next run: the suite prints nothing on a pass, and
 through a failure message. All three pre-fix Linux scores sat *under* the 0.44
 ceiling, so comparing pass/fail across runs cannot by itself detect a return of
 the Dictionary-order bug — the scores have to be read.
+
+### The computational pass that followed
+
+237 computational drills were then added in two waves, taking the corpus from
+2,859 to 3,096 and computational drills from 264 to 501. They are parameterised
+from the notes' own formula and worked lines, which is the only honest source:
+a worked line carries its own ground truth, so a verifier can recompute the
+stem independently. `scripts/calc_drill_gate.py` is the gate — it re-derives
+every keyed answer from a `check` expression shipped with each drill, enforces
+the eight house-style rules, and refuses the whole wave if any one drill fails.
+It also refuses a drill whose stem is already in the corpus, after a wave was
+nearly inserted twice from stale scratchpad files.
+
+Two lessons worth keeping:
+
+- **Authors cycle keys.** Each wrote keys A,B,C,A,B,C. A→B→C→A is a *forward*
+  transition every time, so the forward share drifted 0.3463 → 0.3629 and one
+  group hit a run of four against a ceiling of four.
+  `scripts/rebalance_drill_keys.py` permutes the key letter among a pass's own
+  drills, reassigning the same multiset so the global counts cannot move.
+- **The seven group totals in `testPreviouslyEmptyOfficialLOSHaveOriginalDrills`
+  are fragile.** They count whole groups, so they moved twice in one day as
+  computational drills landed in them: 6 → 8/7, then 8/7 → 13/8. The invariant
+  worth holding is the original six surviving plus the `>= 6` floor; pinning the
+  count of `_los_`-id drills would be stable. Left as a decision, not taken.
+
+The capacity left is thin. The inventory reports 104 unused worked lines and 29
+bare multiplicative formulas in readings not yet drilled — roughly 130 further
+drills at this pass's observed yield of about 1.1 drills per source line. Going
+much past that means 4th-to-6th permutations of formulas already drilled twice,
+which is lower-variety drilling, or sourcing new worked examples into
+`reading_notes.json` first. Note also that only 22 of the 247 LOS use a
+computational verb, so the curriculum itself is mostly discuss/evaluate/
+recommend; 26% calculator coverage is already well ahead of that mix.
 
 ## What the audit found, and why it could not be automated away
 
