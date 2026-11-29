@@ -1626,6 +1626,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r15_index_calc_q2",
+          "number": 13,
+          "stem": "An index fund reports a management expense ratio of 0.14% of average assets, trading and other portfolio costs of 0.08%, and securities-lending income of 0.05%. The fund is fully invested and tracks its index with no sampling mismatch. Its tracking difference for the year, measured as the amount by which the fund's return falls short of the index return, is closest to:",
+          "options": {
+            "A": "0.27%.",
+            "B": "0.09%.",
+            "C": "0.17%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.27% treats the securities-lending income as one more cost and sums all three figures, 0.14% + 0.08% + 0.05%. Lending income is revenue earned on the fund's holdings, so it offsets the cost stack and must be subtracted from it, not added to it.",
+            "B": "0.09% nets the lending income against the expense ratio alone, 0.14% - 0.05%, and omits the 0.08% of trading and other portfolio costs. Total cost of ownership, not the headline expense ratio, drives the tracking difference, so the trading costs belong in the sum.",
+            "C": "The tracking difference is the net of the cost stack against lending income: fees 0.14% + trading and other costs 0.08% - securities-lending income 0.05% = 0.17%, so the fund is expected to return 0.17% less than the index. Fees and costs create a persistent negative tracking difference, and securities-lending income partly offsets it. Note that this is the tracking difference, a level; tracking error is the volatility of that gap over time."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.e",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q3",
+          "number": 14,
+          "stem": "An index fund's monthly active returns, measured as the fund's return minus its index return, have a standard deviation of 0.20% over the past five years. The fund's annualized tracking error is closest to:",
+          "options": {
+            "A": "0.69%.",
+            "B": "2.40%.",
+            "C": "0.06%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Tracking error is the standard deviation of active returns, and a standard deviation is annualized by multiplying by the square root of the number of periods in a year: 0.20% x sqrt(12) = 0.20% x 3.464 = 0.69%. The fund's annual return typically lands within about plus or minus 0.69% of the index, one standard deviation.",
+            "B": "2.40% multiplies the monthly figure by 12 rather than by the square root of 12. Variance scales with the number of periods, so the standard deviation scales with the square root of that number; scaling the standard deviation linearly overstates annual tracking error by a factor of about 3.5.",
+            "C": "0.06% divides 0.20% by the square root of 12 instead of multiplying, which is the step that converts an annual figure into a monthly one. The 0.20% given is already monthly, so the adjustment runs the other way and the annualized figure must be larger, not smaller."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.e",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1936,6 +1986,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r15_index_calc_q1",
+          "number": 13,
+          "stem": "A fund tracking a broad equity index holds 4% of its assets in cash, which earns 1.5% over the year, and invests the remainder in index constituents. The index returns 11.5% for the year. The cash drag on the fund's return relative to the index is closest to:",
+          "options": {
+            "A": "0.06%.",
+            "B": "0.40%.",
+            "C": "0.46%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.06% is the cash weight multiplied by the return the cash actually earned, 4% x 1.5%. Cash drag is not what the cash earned; it is what the cash gave up, so the cash weight must be multiplied by the gap between the equity return and the cash return, not by the cash return itself.",
+            "B": "Cash drag is approximately the cash weight multiplied by the difference between the equity return and the cash return: 4% x (11.5% - 1.5%) = 4% x 10.0% = 0.40%. The 4% sleeve earned 1.5% rather than the 11.5% it would have earned inside the index, so the fund gives up 10.0% of return on 4% of assets. Equitizing the cash with index futures would capture the equity return on that sleeve and remove the drag.",
+            "C": "0.46% is 4% x 11.5%, which assumes the cash earned nothing at all. The cash here earns 1.5%, so only the 10.0% shortfall against the index is forgone; crediting the cash with zero return overstates the drag by 4% x 1.5%, or 0.06%."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.f",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r15_index_calc_q4",
+          "number": 14,
+          "stem": "A fund tracks an equity index that returns 8.00% for the year. The fund charges a management fee of 0.15% and incurs transaction costs of 0.10%, both measured against average assets. It holds 3% of its assets in cash that earns no return, and it earns securities-lending income of 0.06%. The fund's return for the year is closest to:",
+          "options": {
+            "A": "7.81%.",
+            "B": "7.57%.",
+            "C": "7.45%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "7.81% is 8.00% - 0.15% - 0.10% + 0.06%, which omits the cash drag and so credits the whole portfolio with the index return. Only 97% of assets are invested; the 3% cash sleeve earns nothing in a year the index rises 8.00%, which costs a further 0.24% of relative return.",
+            "B": "An index fund's return is approximately the index return less fees, transaction costs and cash drag, plus securities-lending income. The cash drag is 3% x (8.00% - 0%) = 0.24%, so the return is 8.00% - 0.15% - 0.10% - 0.24% + 0.06% = 7.57%. Equivalently, 97% invested at 8.00% gives 7.76%, from which 0.25% of fees and costs is deducted and 0.06% of lending income added.",
+            "C": "7.45% subtracts the securities-lending income rather than adding it, giving 7.51% - 0.06%. Lending the fund's holdings to short sellers generates fee income for the fund, so it raises the return and shrinks the tracking difference; it is an offset to costs, not another cost."
+          },
+          "type": "mc",
+          "primary_los": "index_based_equity_strategies.f",
+          "reading_id": "index_based_equity_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Index-Based Equity Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

@@ -603,6 +603,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_pwm_calc_q1",
+          "number": 18,
+          "stem": "An adviser values the human capital of a 40-year-old client who expects to work 25 more years. Earnings over the coming year will be 80,000, earnings are expected to grow 2.0% a year thereafter, and the adviser discounts the earnings stream at a risk-adjusted rate of 7.0%. The client's human capital is closest to:",
+          "options": {
+            "A": "932,000.",
+            "B": "1,116,000.",
+            "C": "1,600,000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "932,000 comes from discounting a level 80,000 earnings stream for 25 years at 7.0%, which drops the growth in earnings altogether. Earnings rise 2.0% a year, so every payment after the first is larger than 80,000 and the value of the stream is correspondingly higher.",
+            "B": "Human capital is the present value of a growing annuity: [earnings in year 1 / (r - g)] x [1 - ((1+g)/(1+r))^n], with r of 7.0%, g of 2.0% and n of 25. The first bracket is 80,000/0.05, or 1,600,000. The ratio (1.02/1.07) is 0.95327, and raised to the 25th power it is 0.3023, so the second bracket is 0.6977. Multiplying gives about 1,116,000.",
+            "C": "1,600,000 is the first bracket on its own, 80,000 divided by the 5.0% spread between the discount rate and the growth rate. That figure values the earnings stream as a perpetuity. The client works only 25 more years, so the truncation factor in the second bracket must be applied, and it cuts the value by roughly 30%."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.b",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q12",
+          "number": 19,
+          "stem": "A tenured civil servant 15 years from retirement expects stable salary of 60,000 a year with no growth, paid at each year end. Because the employment is secure, the adviser discounts the salary stream at a low 5.0% rate. The civil servant's human capital is closest to:",
+          "options": {
+            "A": "623,000.",
+            "B": "900,000.",
+            "C": "1,200,000."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "With no growth the human capital formula collapses to an ordinary annuity: 60,000 x [1 - 1.05^-15] / 0.05. The discount factor 1.05^-15 is 0.4810, so the annuity factor is 0.5190/0.05, or 10.380, and human capital is about 623,000. The low discount rate reflects secure, bond-like earnings and is what makes this human capital large relative to its 15-year horizon.",
+            "B": "900,000 sums the 15 salary payments undiscounted, 60,000 x 15. Human capital is a present value, so each future salary must be discounted back; at 5.0% over 15 years that reduces the total by roughly 30%.",
+            "C": "1,200,000 divides the salary by the 5.0% discount rate, valuing the stream as a perpetuity. The civil servant earns for only 15 more years, so the annuity factor of 10.380 applies rather than the perpetuity factor of 20."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.b",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q2",
+          "number": 20,
+          "stem": "A client owns a residence worth 500,000, an investment portfolio of 300,000 and a vested pension entitlement of 200,000. Her human capital is estimated at 1,800,000. She owes 350,000 on her mortgage and 25,000 on credit cards. Her economic net worth is closest to:",
+          "options": {
+            "A": "625,000.",
+            "B": "3,175,000.",
+            "C": "2,425,000."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "625,000 is conventional balance-sheet net worth: the 1,000,000 of financial capital less the 375,000 of liabilities, with human capital left out. Economic net worth differs from accounting net worth precisely because it carries the present value of future earnings as an asset.",
+            "B": "3,175,000 adds the 375,000 of debt to the 2,800,000 of total assets instead of deducting it. Liabilities are claims against the asset side and carry a negative sign in the net worth identity.",
+            "C": "Economic net worth is human capital plus financial capital less liabilities. Financial capital is 500,000 plus 300,000 plus 200,000, or 1,000,000; adding human capital of 1,800,000 gives total assets of 2,800,000. Liabilities are 350,000 plus 25,000, or 375,000. Subtracting leaves 2,425,000."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.b",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -763,6 +838,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_pwm_calc_q3",
+          "number": 7,
+          "stem": "An adviser treats a client's human capital of 1,200,000 as entirely bond-like and targets an equity exposure of 30% of total wealth. The client's financial portfolio is worth 800,000, so total wealth is 2,000,000. The equity weight the adviser should set within the financial portfolio is closest to:",
+          "options": {
+            "B": "75%.",
+            "A": "30%.",
+            "C": "0%."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "The target equity exposure is measured on total wealth: 30% of 2,000,000 is 600,000 of equity. Bond-like human capital supplies none of it, so the whole 600,000 must sit in the 800,000 financial portfolio, giving a weight of 600,000/800,000, or 75%. Because safe human capital already crowds the total-wealth balance sheet toward bonds, the financial portfolio tilts further toward equity than the total-wealth target.",
+            "A": "30% applies the total-wealth target directly to the financial portfolio, which would put only 240,000 in equity and leave total-wealth equity at 12%. The target is defined on human capital plus financial capital, not on financial capital alone.",
+            "C": "0% follows from treating human capital as equity-like rather than bond-like. On that reading the 1,200,000 of human capital already exceeds the 600,000 equity target, so the financial portfolio would hold no equity at all. The stem specifies safe, bond-like earnings."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.c",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q4",
+          "number": 8,
+          "stem": "A sole earner supporting a young family has human capital valued at 1,650,000. The family holds 220,000 in liquid assets earmarked to support survivors and the earner is covered by an employer group life policy with a face amount of 300,000. The additional life insurance the family needs is closest to:",
+          "options": {
+            "A": "1,350,000.",
+            "B": "1,430,000.",
+            "C": "1,130,000."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1,350,000 deducts the 300,000 group policy from human capital but ignores the 220,000 of earmarked liquid assets. Assets already available to survivors reduce the gap just as existing coverage does, so both offsets belong in the calculation.",
+            "B": "1,430,000 deducts the 220,000 of liquid assets but ignores the 300,000 group policy. Employer-provided coverage is in force and pays on the same event, so it offsets part of the need.",
+            "C": "The insurance need is the human capital at risk less the resources already standing behind it: 1,650,000 less 220,000 of earmarked liquid assets less 300,000 of existing group coverage, which leaves about 1,130,000. The logic is that life insurance replaces the lost present value of future earnings, net of whatever the survivors already hold."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.c",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1273,6 +1398,106 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_pwm_calc_q5",
+          "number": 21,
+          "stem": "A client in a 38% marginal income tax bracket is offered a municipal bond yielding 2.8%, the interest on which is exempt from income tax. The taxable-equivalent yield of the municipal bond is closest to:",
+          "options": {
+            "A": "1.74%.",
+            "B": "4.52%.",
+            "C": "3.86%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.74% multiplies the exempt yield by one minus the tax rate, 2.8% x 0.62. That operation converts a taxable yield into an after-tax yield, the opposite of what is wanted here: the municipal yield is already after tax, so it must be grossed up rather than taxed again.",
+            "B": "The taxable-equivalent yield is the exempt yield divided by one minus the marginal tax rate: 2.8% divided by 0.62, or about 4.52%. A taxable bond must yield 4.52% before tax to leave the same 2.8% in the client's hands.",
+            "C": "3.86% multiplies the exempt yield by one plus the tax rate, 2.8% x 1.38. Grossing up requires division by the after-tax fraction, not multiplication by one plus the rate, and the two differ by more than 60 basis points at a 38% rate."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.d",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q6",
+          "number": 22,
+          "stem": "A corporate bond held in a client's taxable account yields 5.5%, and all of its interest is taxed annually as ordinary income at the client's marginal rate of 40%. The after-tax yield on the corporate bond is closest to:",
+          "options": {
+            "A": "3.30%.",
+            "B": "2.20%.",
+            "C": "9.17%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Interest taxed each year as ordinary income leaves the investor with the pre-tax yield times one minus the tax rate: 5.5% x 0.60, or 3.30%. The 2.20% difference is the annual tax drag the client surrenders to the tax authority.",
+            "B": "2.20% is the tax itself, 5.5% x 0.40, rather than what survives it. The after-tax yield is the complement of the tax, so the surviving fraction is 0.60 and not 0.40.",
+            "C": "9.17% divides the yield by one minus the tax rate, 5.5% divided by 0.60. That is the gross-up used to put a tax-exempt yield on a taxable footing. This bond is already taxable, so the tax must be deducted rather than added back."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.d",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q7",
+          "number": 23,
+          "stem": "A client invests 20,000 in a fully taxable account that earns 8.0% a year for 15 years, with all investment income taxed each year at a flat 25%. No withdrawals are made. The accumulated value of the taxable account after 15 years is closest to:",
+          "options": {
+            "A": "63,443.",
+            "B": "52,583.",
+            "C": "47,931."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "63,443 compounds the full 8.0% for 15 years, 20,000 x 1.08^15, as if no tax were paid along the way. That is the tax-deferred outcome and the benchmark against which the taxable account is measured; the roughly 15,500 gap between the two is the value of sheltering.",
+            "B": "52,583 compounds at the full 8.0% and then taxes the whole 43,443 gain once at the end, leaving 20,000 plus 0.75 of the gain. That describes a deferred-tax vehicle, not annual taxation. When tax is paid every year the investor also loses the compounding on each year's tax payment, which is why the true figure is lower.",
+            "C": "With income taxed annually, the account compounds at the after-tax return of 8.0% x 0.75, or 6.0%. The accumulation is 20,000 x 1.06^15, which is about 47,931. Annual taxation lowers the compounding rate itself, so the shortfall against a tax-deferred account grows with the horizon."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.d",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q8",
+          "number": 24,
+          "stem": "A portfolio is expected to earn 6.5% a year before tax, investment returns are taxed at 28% as they are earned, and inflation is expected to run 3.5% a year. The expected real after-tax return on the portfolio is closest to:",
+          "options": {
+            "A": "4.68%.",
+            "B": "1.14%.",
+            "C": "2.09%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4.68% is the nominal after-tax return, 6.5% x 0.72, with no adjustment for inflation. Purchasing power is eroded 3.5% a year, so the figure a client can actually spend in constant terms is far lower.",
+            "B": "The nominal after-tax return is 6.5% x 0.72, or 4.68%. Deflating it gives (1.0468/1.035) - 1, or about 1.14% real after tax. Taking tax out first and inflation second matters because tax authorities levy tax on the nominal return, including the part that merely compensates for inflation.",
+            "C": "2.09% deflates first and taxes second: (1.065/1.035) - 1 is 2.90% real before tax, and 2.90% x 0.72 is 2.09%. That reverses the order of operations and understates the tax burden, because tax is assessed on the whole nominal return rather than only on the real part."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.d",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2233,6 +2458,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_pwm_calc_q10",
+          "number": 16,
+          "stem": "A client will spend 126,000 in the coming year, of which 21,000 is met by rental income. The remainder is drawn from a 2,500,000 portfolio. Inflation is expected to run 2.4% a year and the client wants spending power preserved. The nominal after-tax return the portfolio must earn is closest to:",
+          "options": {
+            "A": "7.56%.",
+            "B": "4.20%.",
+            "C": "6.70%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "7.56% uses gross spending of 126,000 rather than the net withdrawal: 126,000/2,500,000 is 5.04% real, and compounding that with 2.4% inflation gives 7.56%. The rental income covers part of the spending, so only the 105,000 shortfall is a claim on the portfolio.",
+            "B": "4.20% is the real required return, 105,000 divided by 2,500,000, left without an inflation adjustment. Preserving spending power requires the portfolio to grow with prices as well as fund the withdrawal, so inflation must be layered on top.",
+            "C": "The net withdrawal is 126,000 less 21,000, or 105,000, which is 4.20% of the 2,500,000 portfolio and so the required real return. Grossing up for inflation multiplicatively gives (1.042)(1.024) - 1, or about 6.70%. The terms are compounded rather than added because the following year's withdrawal grows with prices from a base that has itself grown."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.e",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q11",
+          "number": 17,
+          "stem": "An investment policy statement establishes that a client's portfolio must earn 5.46% a year after tax in nominal terms to meet her spending goals. Her investment income is taxed at a blended rate of 25%. The approximate pre-tax nominal return the portfolio must earn is closest to:",
+          "options": {
+            "B": "4.09%.",
+            "A": "7.28%.",
+            "C": "6.83%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "4.09% multiplies the after-tax requirement by one minus the tax rate, 5.46% x 0.75. That takes tax out of a figure from which it has already been removed. The required return is stated after tax, so the adjustment runs the other way.",
+            "A": "Grossing an after-tax requirement up to a pre-tax basis divides by one minus the blended tax rate: 5.46% divided by 0.75, or about 7.28%. The portfolio must earn 7.28% before tax so that 5.46% survives for the client to spend.",
+            "C": "6.83% multiplies the after-tax requirement by one plus the tax rate, 5.46% x 1.25. Dividing by 0.75 is not the same as multiplying by 1.25, and the shortcut understates the pre-tax requirement by about 45 basis points here."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.e",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_pwm_calc_q9",
+          "number": 18,
+          "stem": "A retiring couple will spend 96,000 in the coming year. They receive 26,000 a year from a pension and the shortfall is drawn from an investment portfolio worth 1,750,000. Ignoring taxes and inflation, the real return the portfolio must earn in the coming year is closest to:",
+          "options": {
+            "A": "4.00%.",
+            "B": "5.49%.",
+            "C": "6.97%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The portfolio must fund only the spending the pension does not cover: 96,000 less 26,000 leaves a net withdrawal of 70,000. Dividing by the 1,750,000 of investable assets gives 4.00%. This net-withdrawal ratio is the first step in a private-client required-return calculation, before adjusting for inflation and tax.",
+            "B": "5.49% divides gross spending of 96,000 by the portfolio, ignoring the 26,000 of pension income. Outside income reduces the burden placed on investable assets and must be netted out of spending first.",
+            "C": "6.97% adds the pension income to spending, 122,000 divided by 1,750,000, instead of subtracting it. The pension is an inflow that offsets the spending need, so it carries the opposite sign."
+          },
+          "type": "mc",
+          "primary_los": "an_overview_of_private_wealth_management.e",
+          "reading_id": "an_overview_of_private_wealth_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "An Overview of Private Wealth Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

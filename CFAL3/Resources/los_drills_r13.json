@@ -388,6 +388,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r19_ppe_calc_q5",
+          "number": 6,
+          "stem": "A fund sponsor builds its total fund return up through the levels of macro attribution. The risk-free asset contributes 1.5%, the policy allocation to asset categories adds a further 3.8%, the asset-category benchmarks add 0.6%, the investment managers add 1.1% against their benchmarks, and deviating from the policy allocation costs 0.4%. The total fund return is closest to:",
+          "options": {
+            "B": "7.4%.",
+            "C": "5.1%.",
+            "A": "6.6%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "7.4% adds the allocation level as a positive 0.4%. Deviating from the policy allocation cost the fund 0.4%, so that decision level subtracts from the build-up; the sign of each level is the verdict on the decision it isolates.",
+            "C": "5.1% starts the ladder at the policy allocation and omits the risk-free level: 3.8% + 0.6% + 1.1% - 0.4% = 5.1%. The risk-free return is the base of the macro attribution build-up, representing what the fund would have earned holding everything in cash, and it belongs in the total.",
+            "A": "Each level adds the incremental return from one decision, so the fund return is 1.5% + 3.8% + 0.6% + 1.1% - 0.4% = 6.6%. The build-up runs from the risk-free asset through the policy mix, the passive category benchmarks, manager value added, and finally the effect of deviating from policy."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.c",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -658,6 +683,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r19_ppe_calc_q1",
+          "number": 6,
+          "stem": "A manager's portfolio holds two sectors. In the first sector the benchmark weight is 50% and the portfolio weight is 65%, with a benchmark return of 8% and a portfolio return of 11%. In the second sector the benchmark weight is 50% and the portfolio weight is 35%, with a benchmark return of 4% and a portfolio return of 2%. Under the Brinson-Hood-Beebower decomposition, the total selection effect is closest to:",
+          "options": {
+            "A": "1.25%.",
+            "B": "0.50%.",
+            "C": "1.85%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.25% applies the portfolio weights where the model calls for benchmark weights: 0.65 x 3% + 0.35 x (-2%) = 1.25%. That figure is selection plus interaction, 0.50% + 0.75%, so the interaction effect has been folded into selection; interaction belongs to the joint decision to misweight a sector in which the manager also picked differently.",
+            "B": "Selection is the benchmark weight times the within-sector return difference: 0.50 x (11% - 8%) = 1.50% in the first sector and 0.50 x (2% - 4%) = -1.00% in the second, so the total selection effect is 0.50%. Holding the weight at the benchmark's isolates the return earned from choosing securities inside each sector from the return earned by weighting the sectors differently.",
+            "C": "1.85% is the total active return: the portfolio returned 0.65 x 11% + 0.35 x 2% = 7.85% against the benchmark's 0.50 x 8% + 0.50 x 4% = 6.00%. That total reconciles to allocation 0.60% plus selection 0.50% plus interaction 0.75%, and selection is only one of its three components."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.e",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q2",
+          "number": 7,
+          "stem": "A portfolio is managed against a two-sector benchmark. In the energy sector the benchmark weight is 40% and the portfolio weight is 55%, with a benchmark return of 12%. In the utilities sector the benchmark weight is 60% and the portfolio weight is 45%, with a benchmark return of 7%. Under the Brinson-Fachler decomposition, the allocation effect for the energy sector is closest to:",
+          "options": {
+            "A": "0.45%.",
+            "B": "1.80%.",
+            "C": "0.34%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The total benchmark return is 0.40 x 12% + 0.60 x 7% = 9.0%. Brinson-Fachler allocation = (w_p - w_b) x (R_b,i - R_b,total) = (0.55 - 0.40) x (12% - 9.0%) = 0.15 x 3.0% = 0.45%. Measuring the sector return against the total benchmark means an overweight is rewarded only to the extent that the sector beat the overall benchmark.",
+            "B": "1.80% is the Brinson-Hood-Beebower allocation effect, (0.55 - 0.40) x 12% = 1.80%, which uses the sector's own benchmark return instead of its excess over the total benchmark return. Brinson-Fachler subtracts the 9.0% total, so an overweight in a sector that merely matched the benchmark earns nothing.",
+            "C": "0.34% builds the reference return from the portfolio weights rather than the benchmark weights: 0.55 x 12% + 0.45 x 7% = 9.75%, giving 0.15 x (12% - 9.75%) = 0.34%. The total benchmark return must be computed with benchmark weights, or the reference point is contaminated by the manager's own weighting bets."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.e",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -793,6 +868,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r19_ppe_calc_q3",
+          "number": 6,
+          "stem": "A fixed-income manager's active return for the year is 0.72%. The attribution assigns 0.41% to income and carry, 0.18% to yield-curve positioning, 0.14% to security selection, and a loss of 0.09% to currency exposure. The spread effect is closest to:",
+          "options": {
+            "A": "-0.10%.",
+            "B": "0.22%.",
+            "C": "0.08%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "-0.10% treats the currency result as a positive 0.09% rather than a loss, giving identified effects of 0.41% + 0.18% + 0.14% + 0.09% = 0.82% and a residual of 0.72% - 0.82% = -0.10%. An adverse currency result lowers the sum of the other effects, which leaves more for spread, not less.",
+            "B": "0.22% leaves the 0.14% selection effect out of the sum: 0.72% - (0.41% + 0.18% - 0.09%) = 0.72% - 0.50% = 0.22%. Every identified effect has to enter the reconciliation, otherwise return that came from issue selection is misread as a spread contribution.",
+            "C": "The effects sum to the total active return with no residual, so spread = 0.72% - (0.41% + 0.18% + 0.14% - 0.09%) = 0.72% - 0.64% = 0.08%. Fixed-income attribution decomposes active return into income and carry, yield curve, spread, currency and selection, and the reconciliation property is what lets a missing effect be backed out."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.f",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -903,6 +1003,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r19_ppe_calc_q4",
+          "number": 5,
+          "stem": "A portfolio's active variance, measured in percent squared, decomposes into 4.00 from factor and allocation bets, 2.00 from security selection, and 0.25 from interaction. The portfolio's tracking error is closest to:",
+          "options": {
+            "A": "3.9%.",
+            "B": "2.5%.",
+            "C": "6.3%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.9% adds the component standard deviations instead of the variances: 2.00% + 1.41% + 0.50% = 3.91%. Standard deviations do not add; summing them overstates total active risk because it ignores that risk contributions combine in variance space.",
+            "B": "Risk contributions combine as variances, so total active variance is 4.00 + 2.00 + 0.25 = 6.25 percent squared and tracking error is its square root, 2.5%. Risk attribution is therefore done on variances, and only the final total is converted back into return units.",
+            "C": "6.3% reports the total active variance of 6.25 as though it were already expressed in return units. Variance is in percent squared; the square root has to be taken before the figure can be quoted as a tracking error."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.g",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1823,6 +1948,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r19_ppe_calc_q6",
+          "number": 7,
+          "stem": "A portfolio returned 14.0% over the period. Its minimum acceptable return is 4.0%, its downside deviation is 8.0%, its total standard deviation of returns is 12.5%, and the risk-free rate was 2.0%. The portfolio's Sortino ratio is closest to:",
+          "options": {
+            "A": "1.25.",
+            "B": "1.50.",
+            "C": "0.80."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Sortino ratio = (portfolio return - minimum acceptable return) / downside deviation = (14.0% - 4.0%) / 8.0% = 1.25. Only variability below the minimum acceptable return enters the denominator, which is what makes the measure suitable for loss-averse or asymmetric mandates.",
+            "B": "1.50 substitutes the risk-free rate for the minimum acceptable return: (14.0% - 2.0%) / 8.0% = 1.50. The Sortino ratio measures excess return over the threshold the investor sets, not over cash.",
+            "C": "0.80 divides by the total standard deviation of 12.5% rather than the downside deviation: (14.0% - 4.0%) / 12.5% = 0.80. Using total risk reproduces a Sharpe-style measure, which penalizes upside volatility just as heavily as downside volatility."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q7",
+          "number": 8,
+          "stem": "In up-market periods a manager returned 9.0% while the benchmark returned 7.5%. In down-market periods the manager lost 5.6% while the benchmark lost 7.0%. The manager's capture ratio is closest to:",
+          "options": {
+            "A": "0.40.",
+            "B": "0.67.",
+            "C": "1.50."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.40 nets the two capture rates instead of dividing them: 120% - 80% = 40%. The capture ratio is the quotient of up-capture and down-capture, not their difference, so it is a unitless ratio centred on 1.0 rather than a spread centred on zero.",
+            "B": "0.67 inverts the ratio, dividing down-capture by up-capture: 80% / 120% = 0.67. Built that way, an attractive manager would score below 1.0; the convention places up-capture in the numerator so that higher is better.",
+            "C": "Up-capture = 9.0% / 7.5% = 120% and down-capture = -5.6% / -7.0% = 80%, so the capture ratio = up-capture / down-capture = 120% / 80% = 1.50. Keeping more of the market's gains than of its losses gives a ratio above 1.0, the convex payoff profile the measure is designed to reveal."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r19_ppe_calc_q8",
+          "number": 9,
+          "stem": "A manager produced an alpha of 2.7% with residual, nonsystematic risk of 4.5%. The portfolio's total standard deviation of returns is 13.5% and its beta is 0.90. The manager's appraisal ratio is closest to:",
+          "options": {
+            "A": "3.00.",
+            "B": "0.60.",
+            "C": "0.20."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.00 divides alpha by beta, 2.7% / 0.90, which is the Treynor construction and prices reward per unit of systematic risk. The appraisal ratio uses the residual standard deviation, because the risk a stock picker chooses to run is the diversifiable part.",
+            "B": "Appraisal ratio = alpha / nonsystematic risk = 2.7% / 4.5% = 0.60. The denominator is the standard deviation of the regression residuals, so the ratio measures the reward earned per unit of active, firm-specific risk taken.",
+            "C": "0.20 divides alpha by the total standard deviation of 13.5%. Total risk is the Sharpe ratio's denominator and includes the systematic component that the appraisal ratio deliberately strips out, so it understates the reward for active risk."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.n",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2043,6 +2243,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r19_ppe_calc_q9",
+          "number": 5,
+          "stem": "A manager has delivered an annualized alpha of 1.8% with an annualized tracking error of 6.0% over a record of 25 years. The t-statistic for the manager's alpha is closest to:",
+          "options": {
+            "A": "1.50.",
+            "B": "7.50.",
+            "C": "0.06."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The information ratio is 1.8% / 6.0% = 0.30, and the t-statistic of annualized alpha is approximately the information ratio scaled by the square root of the number of years: 0.30 x 5 = 1.50. Since a t-statistic near 2.0 is the rough 5% significance bar, even a 25-year record at this information ratio falls short of establishing skill statistically.",
+            "B": "7.50 multiplies the information ratio by the number of years rather than by its square root: 0.30 x 25 = 7.50. Statistical precision improves with the square root of the sample length, so quadrupling the record only doubles the t-statistic.",
+            "C": "0.06 divides the information ratio by the square root of the number of years, 0.30 / 5. A longer track record makes a given alpha more significant, not less, so the square root of the number of periods multiplies the information ratio."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_performance_evaluation.p",
+          "reading_id": "portfolio_performance_evaluation",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Performance Evaluation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

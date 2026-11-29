@@ -218,6 +218,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_calc_q1",
+          "number": 9,
+          "stem": "A domestic investor holds a foreign equity fund that returns 7.0% measured in its local currency over the year, and the foreign currency appreciates 4.0% against the investor's domestic currency over the same period. The return on the holding measured in the investor's domestic currency is closest to:",
+          "options": {
+            "B": "2.72%.",
+            "A": "11.28%.",
+            "C": "11.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "2.72% comes from applying the wrong sign to the currency move, treating the foreign currency's 4.0% appreciation as a 4.0% depreciation: (1.07)(0.96) - 1 = 2.72%. Appreciation of the foreign currency raises the domestic-currency value of the foreign asset, so the currency factor is 1.04, not 0.96.",
+            "A": "The domestic-currency return combines the two returns multiplicatively: R_DC = (1 + R_FC)(1 + R_FX) - 1 = (1.07)(1.04) - 1 = 1.1128 - 1 = 11.28%. The result exceeds the simple sum of 11.00% by the cross-product of the two returns, 0.07 x 0.04 = 0.28%, because the 4.0% currency gain is earned on the asset value after its 7.0% local gain.",
+            "C": "11.00% is the simple sum of the local-currency return and the currency return, which omits the cross-product term 0.07 x 0.04 = 0.28%. The relationship is multiplicative rather than additive, so the currency return applies to the already-appreciated asset value."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_calc_q2",
+          "number": 10,
+          "stem": "A foreign bond portfolio earns 9.0% measured in its local currency over the year, while the foreign currency depreciates 6.0% against the investor's domestic currency. The unhedged return on the portfolio measured in the investor's domestic currency is closest to:",
+          "options": {
+            "C": "2.46%.",
+            "A": "3.00%.",
+            "B": "15.54%."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "R_DC = (1 + R_FC)(1 + R_FX) - 1 = (1.09)(0.94) - 1 = 1.0246 - 1 = 2.46%. The 6.0% currency loss is applied to the asset value after its 9.0% local gain, so the currency drag is about 6.54% rather than 6.00%, and a 9.0% local gain is cut to a 2.46% domestic gain. This is why unhedged currency exposure can dominate the outcome of a foreign bond holding, whose local-currency return is comparatively stable.",
+            "A": "3.00% is the simple difference between the local-currency return and the currency return, which omits the cross-product term 0.09 x (-0.06) = -0.54%. Netting the two percentages instead of compounding them overstates the return, because the depreciation applies to the larger, post-gain asset value.",
+            "B": "15.54% applies the wrong sign to the currency move, compounding a 6.0% appreciation instead of a 6.0% depreciation: (1.09)(1.06) - 1 = 15.54%. A depreciating foreign currency reduces the domestic-currency return, so the currency factor is 0.94."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_currfx_calc_q3",
+          "number": 11,
+          "stem": "An unhedged foreign equity holding has a local-currency return volatility of 16.0%, and the relevant currency return has a volatility of 10.0%. The correlation between the local-currency asset return and the currency return is 0.25. The volatility of the holding's domestic-currency return is closest to:",
+          "options": {
+            "A": "18.87%.",
+            "B": "26.00%.",
+            "C": "20.88%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "18.87% is the square root of 0.16 squared plus 0.10 squared, which omits the cross term 2 x rho x sigma_FC x sigma_FX. With a positive correlation of 0.25 that term adds 2(0.25)(0.16)(0.10) = 0.0080 to the variance, so dropping it understates total risk. The term would vanish only if the asset and currency returns were uncorrelated.",
+            "B": "26.00% adds the two standard deviations, 16.0% plus 10.0%. Standard deviations are not additive; variances combine, and they do so only after the correlation term is included. Summing volatilities is the upper bound that applies only if the two returns were perfectly correlated.",
+            "C": "Variance of the domestic-currency return is sigma squared of the asset plus sigma squared of the currency plus twice the correlation times the two standard deviations: 0.16 squared plus 0.10 squared plus 2(0.25)(0.16)(0.10) = 0.0256 + 0.0100 + 0.0080 = 0.0436. The square root of 0.0436 is 20.88%. Currency exposure adds to total risk, and the positive asset-currency correlation makes that addition larger than the currency volatility alone would suggest."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.a",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -428,6 +503,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_calc_q4",
+          "number": 9,
+          "stem": "An unhedged foreign holding has a local-currency return volatility of 12.0%, its currency return volatility is 9.0%, and the correlation between the two returns is 0.50. If the manager hedges the currency exposure in full, so that only the local-currency asset volatility remains, the reduction in the volatility of the domestic-currency return is closest to:",
+          "options": {
+            "A": "3.00 percentage points.",
+            "B": "6.25 percentage points.",
+            "C": "9.00 percentage points."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.00 percentage points results from omitting the correlation term when computing the unhedged volatility: the square root of 0.12 squared plus 0.09 squared is 15.00%, which implies a reduction of only 3.00 points. The positive correlation of 0.50 adds 2(0.50)(0.12)(0.09) = 0.0108 to the unhedged variance, and ignoring it understates both the unhedged risk and the benefit of hedging.",
+            "B": "Unhedged variance is 0.12 squared plus 0.09 squared plus 2(0.50)(0.12)(0.09) = 0.0144 + 0.0081 + 0.0108 = 0.0333, so unhedged volatility is the square root of 0.0333, or 18.25%. A full hedge removes the currency variance and the correlation term, leaving the local-currency asset volatility of 12.00%. The reduction is 18.25% less 12.00%, or about 6.25 percentage points.",
+            "C": "9.00 percentage points treats the risk removed by the hedge as equal to the currency return volatility itself. Volatilities do not subtract that way: the hedge removes the currency variance and the cross term from the variance, and the effect on the standard deviation is found by recomputing the square root, not by deducting 9.0%."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.b",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1318,6 +1418,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_calc_q6",
+          "number": 9,
+          "stem": "The spot exchange rate is 1.5000 units of domestic currency per unit of foreign currency. The one-year domestic risk-free rate is 5.0% and the one-year foreign risk-free rate is 2.0%. The one-year forward rate consistent with covered interest rate parity, quoted in domestic currency per unit of foreign currency, is closest to:",
+          "options": {
+            "A": "1.5441.",
+            "B": "1.5300.",
+            "C": "1.4571."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "With the quote in domestic currency per unit of foreign currency, the forward rate is the spot rate scaled by the ratio of one plus the domestic rate to one plus the foreign rate: 1.5000 x (1.05/1.02) = 1.5441. The lower-yielding foreign currency therefore trades at a forward premium, and a domestic investor who hedges by selling it forward sells above spot and earns a positive roll yield of roughly the 3.0% rate differential.",
+            "B": "1.5300 applies the 3.0% rate differential to the spot rate in absolute currency units, adding 0.03 to 1.5000. The differential is a proportional adjustment, so it must be applied as a multiplicative factor of about 1.0294 on a spot rate of 1.5000, which moves the rate by roughly 0.0441 rather than 0.0300.",
+            "C": "1.4571 inverts the interest rate ratio, computing 1.5000 x (1.02/1.05). With the price quoted as domestic currency per unit of foreign currency, the domestic rate belongs in the numerator. Inverting it puts the lower-yielding foreign currency at a forward discount, which contradicts covered interest rate parity."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.f",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1578,6 +1703,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_calc_q7",
+          "number": 11,
+          "stem": "To protect a long exposure of 20 million units of a foreign currency, a manager buys an out-of-the-money put on that currency for a premium of 1.15% of notional and simultaneously sells an out-of-the-money call on it for a premium of 0.85% of notional, both on the full exposure. The net premium paid for the structure, in units of the foreign currency, is closest to:",
+          "options": {
+            "A": "230,000.",
+            "B": "60,000.",
+            "C": "400,000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "230,000 is the cost of the purchased put alone, 1.15% of 20 million, and ignores the 170,000 received for the call that was sold. The whole purpose of the risk reversal is that the premium received on the short option offsets most of the premium paid on the long option.",
+            "B": "The structure is a risk reversal: the premium paid on the put is 1.15% x 20,000,000 = 230,000 and the premium received on the sold call is 0.85% x 20,000,000 = 170,000, so the net premium paid is 230,000 less 170,000, or 60,000. The short call cuts the net cost from 230,000 to 60,000, but in exchange it caps the gain if the foreign currency appreciates beyond the call strike.",
+            "C": "400,000 sums the two premiums, 2.00% of 20 million, as if both options were purchased. The call is sold, not bought, so its premium is an inflow and must be subtracted from the put premium rather than added to it."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.g",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1788,6 +1938,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_calc_q5",
+          "number": 9,
+          "stem": "A manager estimates a correlation of 0.70 between a foreign holding's domestic-currency return and the return on the foreign currency. The volatility of the holding's domestic-currency return is 18.0% and the volatility of the currency return is 12.0%. The minimum-variance hedge ratio for the holding is closest to:",
+          "options": {
+            "B": "0.47.",
+            "C": "0.70.",
+            "A": "1.05."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "0.47 inverts the ratio of standard deviations, computing 0.70 x (12/18). The minimum-variance hedge ratio is a regression slope, so the standard deviation of the dependent variable, the domestic-currency return, belongs in the numerator and the standard deviation of the independent variable, the currency return, in the denominator.",
+            "C": "0.70 uses the correlation alone as the hedge ratio. Correlation is dimensionless and does not scale the hedge for the relative magnitude of the two return series; the regression slope multiplies the correlation by the ratio of the two volatilities, which here is greater than one and so raises the ratio above 0.70.",
+            "A": "The minimum-variance hedge ratio is the regression beta of the domestic-currency return on the currency return: h* = rho x sigma(R_DC) / sigma(R_FX) = 0.70 x (18/12) = 0.70 x 1.50 = 1.05. The manager sells 105% of the currency exposure forward, hedging more than the exposure itself, because the hedge removes the currency risk and also the part of the asset's risk that moves with the currency. A ratio above one is possible whenever the asset and currency are strongly positively correlated."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.h",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1973,6 +2148,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_currfx_calc_q8",
+          "number": 8,
+          "stem": "An investor funds a carry position by borrowing at 2.0% in a low-yielding currency and investing the proceeds in a one-year emerging market deposit yielding 10.5%. Over the year the emerging market currency depreciates 20.0% against the funding currency. Taking the carry and the currency move as additive, the approximate return on the position is closest to:",
+          "options": {
+            "C": "-11.5%.",
+            "A": "-9.5%.",
+            "B": "-28.5%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "-9.5% subtracts the 20.0% depreciation from the 10.5% deposit yield and forgets the 2.0% cost of the borrowed funding currency. A carry position earns the differential between the two rates, not the full yield on the long leg, because the funding leg must be serviced.",
+            "C": "The carry is the rate differential, 10.5% less 2.0%, or 8.5%, and the currency move is a 20.0% loss on the long emerging market leg, so the approximate return is 8.5% less 20.0%, or -11.5%. One devaluation of this size wipes out several years of accumulated carry, which is the negatively skewed payoff that defines emerging market carry positions.",
+            "B": "-28.5% subtracts the 8.5% carry from the 20.0% currency loss instead of adding it. The carry is earned over the year and cushions the currency loss, so it enters with a positive sign; only the depreciation is a loss."
+          },
+          "type": "mc",
+          "primary_los": "currency_management_an_introduction.i",
+          "reading_id": "currency_management_an_introduction",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Currency Management: An Introduction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

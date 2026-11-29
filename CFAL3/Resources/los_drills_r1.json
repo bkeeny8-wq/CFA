@@ -605,6 +605,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r1_cme1_calc_q1",
+          "number": 8,
+          "stem": "An analyst building a long-horizon forecast for a developed economy estimates that the labor force will grow 1.1% a year, while a falling participation rate subtracts 0.4% from labor input. Capital deepening is expected to contribute 0.9% a year and total factor productivity 1.2% a year. The economy's trend rate of growth is closest to:",
+          "options": {
+            "A": "3.6%.",
+            "B": "1.9%.",
+            "C": "2.8%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.6% adds the participation effect instead of subtracting it: 1.1% + 0.4% = 1.5% of labor input, plus 2.1% of productivity. A falling participation rate means fewer hours worked per head of population, so it reduces labor input; the correct labor-input figure is 1.1% - 0.4% = 0.7%.",
+            "B": "1.9% counts only total factor productivity as the productivity contribution and drops capital deepening: 0.7% + 1.2% = 1.9%. Capital deepening does face diminishing returns over long horizons, which is why total factor productivity is the more durable driver, but it is still a component of labor productivity growth and belongs in the sum.",
+            "C": "Trend growth = labor-input growth + labor-productivity growth. Labor input = labor-force growth + change in participation = 1.1% - 0.4% = 0.7%. Labor productivity = capital deepening + total factor productivity = 0.9% + 1.2% = 2.1%. Trend growth = 0.7% + 2.1% = 2.8%. This potential growth rate is the anchor for long-horizon return forecasts; an exogenous shock shifts it, whereas the business cycle merely fluctuates around it."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_1_framework_and_macro_considerations.c",
+          "reading_id": "capital_market_expectations_part_1_framework_and_macro_considerations",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 1 - Framework and Macro Considerations",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -790,6 +815,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r1_cme1_calc_q2",
+          "number": 8,
+          "stem": "A forecaster estimates labor-force growth of 0.3% a year, a rising participation rate that adds a further 0.3% to labor input, capital deepening of 0.6% a year, and total factor productivity growth of 1.5% a year. Long-run inflation is expected to run at 2.3% a year. Taking the trend rate of growth as the anchor for the equilibrium real yield, the equilibrium nominal yield on default-free government bonds is closest to:",
+          "options": {
+            "B": "5.0%.",
+            "A": "2.7%.",
+            "C": "0.4%."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "The equilibrium real default-free yield sits near the trend rate of growth. Labor input = 0.3% + 0.3% = 0.6%; labor productivity = 0.6% + 1.5% = 2.1%; trend growth = 0.6% + 2.1% = 2.7%, which is the equilibrium real yield. Adding expected inflation converts that real anchor into a nominal yield: 2.7% + 2.3% = 5.0%. Faster trend growth therefore implies higher average real, and nominal, government yields.",
+            "A": "2.7% is trend growth itself, and so the equilibrium real yield, with expected inflation left out. The question asks for the nominal yield, so the 2.3% inflation expectation has to be added to the real anchor.",
+            "C": "0.4% subtracts expected inflation from trend growth, 2.7% - 2.3%, as though the 2.7% were already a nominal figure that needed deflating. Trend growth is a real quantity, so inflation is added to reach a nominal yield rather than removed from it."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_1_framework_and_macro_considerations.d",
+          "reading_id": "capital_market_expectations_part_1_framework_and_macro_considerations",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 1 - Framework and Macro Considerations",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1605,6 +1655,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r1_cme1_calc_q3",
+          "number": 8,
+          "stem": "A central bank operates with a neutral real policy rate of 1.2% and an inflation target of 2.0%. Expected inflation is 3.2%, expected real GDP growth is 1.6%, and the trend rate of growth is 2.6%. The nominal policy rate prescribed by the Taylor rule is closest to:",
+          "options": {
+            "A": "5.5%.",
+            "B": "4.5%.",
+            "C": "1.3%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.5% treats the growth gap as positive: 1.2% + 3.2% + 0.6% + 0.5%. Expected growth of 1.6% is below trend growth of 2.6%, so the gap is negative one percentage point and its half-weight, 0.5%, is subtracted rather than added. Only the inflation gap is positive here.",
+            "B": "Taylor rule rate = neutral real rate + expected inflation + 0.5 x (expected inflation - target inflation) + 0.5 x (expected real GDP growth - trend growth) = 1.2% + 3.2% + 0.5 x (3.2% - 2.0%) + 0.5 x (1.6% - 2.6%) = 1.2% + 3.2% + 0.6% - 0.5% = 4.5%. Inflation running above target pushes the prescribed rate up, while growth running below trend pulls it back down, and the two half-gaps nearly offset.",
+            "C": "1.3% is the prescribed real rate, that is the rule's nominal rate less expected inflation, 4.5% - 3.2%. The rule as specified already adds expected inflation, so its output is a nominal policy rate target and inflation must be left in."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_1_framework_and_macro_considerations.h",
+          "reading_id": "capital_market_expectations_part_1_framework_and_macro_considerations",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 1 - Framework and Macro Considerations",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

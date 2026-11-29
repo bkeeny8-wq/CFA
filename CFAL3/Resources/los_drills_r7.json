@@ -471,6 +471,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r7_fipm_calc_q3",
+          "number": 10,
+          "stem": "A bond portfolio has a modified duration of 6.4 and convexity of 52. Yields across the curve rise by 80 basis points in a parallel shift. Using the second-order approximation, the percentage decline in the portfolio's value is closest to:",
+          "options": {
+            "A": "5.12%.",
+            "B": "4.79%.",
+            "C": "4.95%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "5.12% is the first-order duration estimate alone, 6.4 x 0.0080, with the convexity adjustment omitted. Because the price-yield relationship is convex, the duration-only estimate overstates the loss when yields rise, so the positive convexity term of 0.17% must be added back.",
+            "B": "4.79% results from omitting the one-half factor in the convexity term, computing 52 x 0.0080 squared, or 0.33%, and netting that against the 5.12% duration loss. The convexity adjustment is one-half times convexity times the squared yield change, so leaving out the one-half doubles the cushion.",
+            "C": "The approximation is the duration term plus the convexity term. The duration term is 6.4 x 0.0080, a loss of 5.12%. The convexity term is 0.5 x 52 x 0.0080 squared, which is 0.5 x 52 x 0.000064, or a gain of 0.17%. Combining them gives a decline of about 4.95%. Positive convexity cushions the loss when yields rise and augments the gain when they fall, which is why it is always an addition."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.b",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q4",
+          "number": 11,
+          "stem": "A portfolio holds three bonds. The first has a market value of 24 million, par value of 30 million, and modified duration of 2.5. The second has a market value of 60 million, par value of 55 million, and modified duration of 6.0. The third has a market value of 16 million, par value of 15 million, and modified duration of 9.5. The portfolio's modified duration is closest to:",
+          "options": {
+            "A": "5.48.",
+            "B": "5.72.",
+            "C": "6.00."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.48 comes from weighting the durations by par value rather than market value, 0.30 x 2.5 plus 0.55 x 6.0 plus 0.15 x 9.5. Par weights misstate the portfolio's exposure because a bond's contribution to a price move depends on the capital actually at risk in it, which is its market value, not its redemption amount.",
+            "B": "Portfolio duration is the market-value-weighted average of the constituents' durations. Total market value is 24 plus 60 plus 16, or 100 million, so the weights are 0.24, 0.60 and 0.16. The weighted average is 0.24 x 2.5 plus 0.60 x 6.0 plus 0.16 x 9.5, which is 0.60 plus 3.60 plus 1.52, or 5.72. Each holding contributes in proportion to the share of portfolio value it represents.",
+            "C": "6.00 is the simple unweighted average of the three durations, 2.5 plus 6.0 plus 9.5 divided by three. Treating the holdings as equally sized overweights the small 2.5-duration position and the small 9.5-duration position; here the second bond alone is 60% of value, so it should dominate the average."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.b",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -916,6 +966,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r7_fipm_calc_q1",
+          "number": 10,
+          "stem": "A bond pays a 5% annual coupon on a par value of 100 and currently trades at a price of 96. Over the coming year the bond ages by one year and, on a yield curve assumed to be unchanged, its price would stand at 97.2. The bond's rolling yield over the year is closest to:",
+          "options": {
+            "A": "5.21%.",
+            "B": "6.46%.",
+            "C": "6.25%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.21% is the yield income component on its own, 5 / 96, with the rolldown return left out. Rolling yield is defined as the sum of yield income and rolldown, so the price gain earned as the bond ages along the unchanged curve has to be added.",
+            "B": "Rolling yield is yield income plus rolldown return. Yield income is the annual coupon divided by the current price, 5 / 96, or 5.21%. Rolldown return is the price change from aging along an unchanged curve, expressed on the current price, (97.2 - 96) / 96, or 1.25%. Adding the two gives 5.21% + 1.25%, or about 6.46%. Rolling yield is the return the position earns if the curve stays put and the manager's view adds nothing.",
+            "C": "6.25% comes from computing yield income on par value rather than on the current price, 5 / 100, or 5.00%, and then adding the 1.25% rolldown. Yield income in the return model is a current-yield measure, so the coupon is divided by the price actually paid, not by par, and a bond bought at a discount therefore earns more than its coupon rate."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.d",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r7_fipm_calc_q2",
+          "number": 11,
+          "stem": "A manager holds an unhedged foreign-currency corporate bond and estimates yield income of 3.80%, rolldown return of 0.45%, and a price gain of 0.60% from her view that spreads will tighten. She puts the probability of default at 0.80% with loss severity of 40%, and expects a currency loss of 0.30%. Her expected one-year return on the position is closest to:",
+          "options": {
+            "C": "4.23%.",
+            "A": "3.75%.",
+            "B": "4.87%."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "Expected return is yield income plus rolldown plus the expected price change from the manager's view, less expected credit losses, plus or minus the expected currency result. Expected credit losses are the probability of default times loss severity, 0.80% x 40%, or 0.32%. So the build-up is 3.80% + 0.45% + 0.60% - 0.32% - 0.30%, or 4.23%. Yield income and rolldown together form the rolling yield of 4.25%; the view adds to it, and the credit and currency terms are both drags here.",
+            "A": "3.75% results from treating the 0.80% probability of default as the expected credit loss itself and subtracting it whole, 3.80% + 0.45% + 0.60% - 0.80% - 0.30%. Default probability has to be multiplied by loss severity, because a defaulted bond recovers part of its value; at 40% severity the expected loss is 0.32%, not 0.80%.",
+            "B": "4.87% results from adding expected credit losses instead of subtracting them, 3.80% + 0.45% + 0.60% + 0.32% - 0.30%. The credit term is always a deduction in this model: the quoted yield is a promised yield, and the expected loss from default is the amount by which the expected return falls short of what is promised."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.d",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1151,6 +1251,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r7_fipm_calc_q5",
+          "number": 10,
+          "stem": "A fixed-income manager has 200 million of investor equity and borrows a further 300 million through repurchase agreements at a borrowing rate of 2.8%, investing the full 500 million in bonds. Over the year the bond assets return 4.5%. The return on the investors' equity is closest to:",
+          "options": {
+            "B": "4.25%.",
+            "C": "8.75%.",
+            "A": "7.05%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "4.25% results from charging the 2.8% borrowing rate against the entire 500 million of assets rather than only against the 300 million actually borrowed, giving 22.5 million of asset income less 14 million of interest on 200 million of equity. Interest accrues only on the borrowed funds; the equity portion is not financed and bears no interest cost.",
+            "C": "8.75% results from using total assets over equity, 500 / 200, or 2.5, as the leverage ratio instead of borrowed funds over equity. The multiplier applied to the spread is the debt-to-equity ratio, 1.5 here, because only the borrowed money earns the spread between the asset return and the borrowing cost.",
+            "A": "The levered return is the asset return plus the leverage ratio times the spread of the asset return over the borrowing cost. The leverage ratio is borrowed funds over equity, 300 / 200, or 1.5, and the spread is 4.5% less 2.8%, or 1.7%. So the equity return is 4.5% plus 1.5 x 1.7%, which is 4.5% plus 2.55%, or 7.05%. Checked directly, the assets earn 22.5 million, interest costs 8.4 million, and the 14.1 million left on 200 million of equity is 7.05%."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.e",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1361,6 +1486,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r7_fipm_calc_q6",
+          "number": 9,
+          "stem": "A private client in a 40% marginal tax bracket is offered a municipal bond whose interest is exempt from tax and which yields 2.70%. The taxable-equivalent yield that a comparable fully taxable bond would have to offer to leave the client equally well off is closest to:",
+          "options": {
+            "A": "4.50%.",
+            "B": "3.78%.",
+            "C": "1.62%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The taxable-equivalent yield is the tax-exempt yield divided by one minus the marginal tax rate, 2.70% / (1 - 0.40), which is 2.70% / 0.60, or 4.50%. A taxable bond yielding 4.50% leaves 4.50% x 0.60, or 2.70%, after tax, exactly matching the muni. The client should prefer the municipal bond over any comparable taxable bond yielding less than 4.50%.",
+            "B": "3.78% results from grossing the exempt yield up by one plus the tax rate, 2.70% x 1.40, instead of dividing by one minus the tax rate. Adding the rate understates the gross-up because the tax is levied on the larger taxable coupon, not on the smaller exempt one, so the correct divisor is 0.60 and the multiplier it implies is about 1.67.",
+            "C": "1.62% results from multiplying by one minus the tax rate, 2.70% x 0.60, which is the operation used to convert a taxable yield into an after-tax yield. The municipal yield is already an after-tax figure because the interest is exempt, so the conversion runs the other way and the yield must be divided, producing a number above 2.70% rather than below it."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_fixed_income_portfolio_management.f",
+          "reading_id": "overview_of_fixed_income_portfolio_management",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Fixed-Income Portfolio Management",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

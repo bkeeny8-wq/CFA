@@ -193,6 +193,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_opt_calc_q1",
+          "number": 8,
+          "stem": "A stock trades at 80.00. A call struck at 80 with six months to expiry trades at 6.40, and the present value of the 80 strike over those same six months is 78.50. Using put-call parity, the value of a put with the same strike and expiry is closest to:",
+          "options": {
+            "A": "4.90.",
+            "B": "6.40.",
+            "C": "7.90."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Put-call parity is S + p = c + PV(X), so the synthetic put is p = c - S + PV(X) = 6.40 - 80.00 + 78.50 = 4.90. Equivalently, the put equals the call less the difference between the stock price and the discounted strike, 6.40 - (80.00 - 78.50) = 4.90. Because the option is struck at the money in spot terms, the put is cheaper than the call by exactly the financing carry embedded in the discount on the strike.",
+            "B": "6.40 results from using the strike itself rather than its present value in the parity relation: 6.40 - 80.00 + 80.00 = 6.40, which makes the put identical to the call. The bond leg of parity is a zero-coupon bond paying X at expiry, so it must be discounted; using the undiscounted strike removes the financing carry that separates the call from the put.",
+            "C": "7.90 comes from swapping the stock price and the present value of the strike in the formula: 6.40 - 78.50 + 80.00 = 7.90. The stock price is subtracted and the discounted strike added, not the reverse, so the error reverses the sign of the 1.50 carry and overstates the put by twice that amount."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.a",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q2",
+          "number": 9,
+          "stem": "A non-dividend-paying stock trades at 60.00. A call struck at 60 trades at 4.20, a put struck at 60 with the same expiry trades at 1.50, and the present value of the 60 strike over the options' life is 58.80. The per-share arbitrage profit available from selling the dearer side and buying its synthetic equivalent is closest to:",
+          "options": {
+            "B": "1.20.",
+            "A": "1.50.",
+            "C": "2.70."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "1.20 is the difference between the stock price and the present value of the strike, 60.00 - 58.80, which is the financing carry on the stock leg alone. That term is one input to the parity comparison, not the mispricing: the two option premiums also enter, and here they tilt the comparison the other way.",
+            "A": "Parity requires the fiduciary call and the protective put to cost the same. Fiduciary call = c + PV(X) = 4.20 + 58.80 = 63.00. Protective put = S + p = 60.00 + 1.50 = 61.50. The fiduciary call is dearer by 63.00 - 61.50 = 1.50, so the arbitrage is to write the call and borrow 58.80 for proceeds of 63.00 while buying the stock at 60.00 and the put at 1.50 for an outlay of 61.50, locking in 1.50 per share today against offsetting payoffs at expiry.",
+            "C": "2.70 is the difference between the two option premiums alone, 4.20 - 1.50. Comparing only the call and the put omits the stock and bond legs, which is exactly what parity adds: the call is dearer than the put, but it is dearer by more than the 1.20 carry, and only the excess over that carry is arbitrage profit."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.a",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -453,6 +503,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_opt_calc_q3",
+          "number": 11,
+          "stem": "An investor owns a share purchased at 72.00 and writes a call on that share with a strike of 78 for a premium of 2.50. The maximum profit on the covered call at expiry is closest to:",
+          "options": {
+            "B": "3.50.",
+            "C": "6.00.",
+            "A": "8.50."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "3.50 subtracts the premium instead of adding it, (78.00 - 72.00) - 2.50. The investor writes the call and therefore receives the 2.50 rather than paying it, so the premium adds to the capped gain. Subtracting it would be correct only for a long option leg.",
+            "C": "6.00 is the appreciation to the strike on its own, 78.00 - 72.00, with the premium left out. The premium received is kept whatever the stock does, so it belongs in the maximum profit alongside the capped capital gain.",
+            "A": "Maximum profit on a covered call = (X - S0) + premium = (78.00 - 72.00) + 2.50 = 8.50, reached for any expiry price at or above the 78 strike. Above 78 the short call gives back every further gain on the share one for one, so the upside is capped; the 2.50 premium is retained in every outcome and is added to the 6.00 of appreciation the investor keeps."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.b",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q4",
+          "number": 12,
+          "stem": "An investor owns a share bought at 45.00 and writes a call on it struck at 50 for a premium of 3.20. The breakeven share price at expiry for the covered call is closest to:",
+          "options": {
+            "A": "46.80.",
+            "B": "41.80.",
+            "C": "48.20."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "46.80 subtracts the premium from the strike, 50.00 - 3.20, rather than from the purchase price. Breakeven is measured against what the investor paid for the share, because the premium cushions that cost basis; the strike only determines where the upside is capped.",
+            "B": "Breakeven on a covered call = S0 - premium = 45.00 - 3.20 = 41.80. The 3.20 received for writing the call lowers the effective cost of the share from 45.00 to 41.80, so the position shows neither gain nor loss at that expiry price. The short call is worthless at 41.80, well below its 50 strike, so only the cushioned share position matters.",
+            "C": "48.20 adds the premium to the purchase price, 45.00 + 3.20, which is the protective-put breakeven rule applied to a covered call. A premium paid raises breakeven; a premium received lowers it, and the covered-call writer collects the premium."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.b",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -663,6 +763,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_opt_calc_q5",
+          "number": 9,
+          "stem": "An investor owns a share bought at 64.00 and buys a put on it struck at 58 for a premium of 2.40. The maximum loss on the protective put at expiry is closest to:",
+          "options": {
+            "A": "3.60.",
+            "B": "6.00.",
+            "C": "8.40."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.60 subtracts the premium from the unprotected fall, (64.00 - 58.00) - 2.40, as though the premium cushioned the loss. That treatment belongs to a covered call, where the premium is received. Here the investor pays 2.40 for the put, so the cost adds to the loss rather than offsetting it.",
+            "B": "6.00 is the fall from the purchase price to the strike on its own, 64.00 - 58.00, with the premium omitted. The put floors the share price at 58 but the 2.40 paid for that floor is sunk, so it must be added to the 6.00 to get the worst case.",
+            "C": "Maximum loss on a protective put = (S0 - X) + premium = (64.00 - 58.00) + 2.40 = 8.40, incurred at any expiry price at or below the 58 strike. Below 58 each further decline in the share is matched one for one by a gain on the put, so the loss stops there; the 2.40 premium is paid in every outcome and is added to the 6.00 of unprotected decline between 64 and 58."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.c",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q6",
+          "number": 10,
+          "stem": "An investor owns a share bought at 96.00 and buys a put on it struck at 90 for a premium of 4.50. The breakeven share price at expiry for the protective put is closest to:",
+          "options": {
+            "A": "100.50.",
+            "B": "94.50.",
+            "C": "91.50."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Breakeven on a protective put = S0 + premium = 96.00 + 4.50 = 100.50. The 4.50 paid for the put raises the effective cost of the position from 96.00 to 100.50, so the share has to rise past 100.50 before the hedged position turns a profit. At that price the put expires worthless, which is the cost of carrying insurance.",
+            "B": "94.50 adds the premium to the strike, 90.00 + 4.50, rather than to the purchase price. The strike sets where the downside is floored; breakeven is measured from what the investor paid for the share, because that is the cost the position has to recover.",
+            "C": "91.50 subtracts the premium from the purchase price, 96.00 - 4.50, which is the covered-call breakeven rule applied here. A premium received lowers breakeven, but the protective-put buyer pays the premium, so breakeven moves up rather than down."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.c",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -773,6 +923,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_opt_calc_q7",
+          "number": 5,
+          "stem": "A manager holds 4,000 shares of a stock, each share carrying a delta of 1.0, and writes calls covering all 4,000 shares. Each call has a delta of 0.35. The net delta of the resulting covered call position is closest to:",
+          "options": {
+            "A": "1,400.",
+            "B": "2,600.",
+            "C": "5,400."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1,400 is the delta of the option leg alone, 4,000 x 0.35, reported as though it were the position delta. It is only one of the two legs; the 4,000 of delta from the shares is still in the book and dominates the total.",
+            "B": "Net delta is the sum of contracts times delta across legs: shares contribute 4,000 x 1.0 = 4,000 and the written calls contribute -4,000 x 0.35 = -1,400, for 4,000 - 1,400 = 2,600. Writing the calls cuts directional exposure from 4,000 to 2,600 share equivalents, which is why a covered call sits below the long underlying but stays net long.",
+            "C": "5,400 adds the call delta to the share delta, 4,000 + 1,400, which treats the calls as bought rather than written. A short call carries negative delta, so it subtracts from the position; a covered call can never have a delta above that of the shares alone."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.d",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1343,6 +1518,106 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_opt_calc_q10",
+          "number": 18,
+          "stem": "A stock trades at 120.00. An investor buys a call struck at 120 for a premium of 7.25 and a put struck at 120 for a premium of 4.75, both expiring in three months. The lower breakeven price at expiry for the long straddle is closest to:",
+          "options": {
+            "B": "108.00.",
+            "A": "115.25.",
+            "C": "117.50."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "Total premium paid = 7.25 + 4.75 = 12.00, and the straddle's breakevens are X plus or minus the total premium, so the lower breakeven = 120.00 - 12.00 = 108.00 and the upper is 132.00. At 108.00 the put is worth 12.00 and the call is worthless, exactly repaying both premiums; the stock has to finish outside 108.00 to 132.00 for the long volatility position to pay.",
+            "A": "115.25 subtracts only the put premium, 120.00 - 4.75. Both options are bought, so both premiums are at risk whichever way the stock moves; the breakeven has to recover the cost of the whole structure, not just the leg that finishes in the money.",
+            "C": "117.50 nets the two premiums instead of summing them, 120.00 - (7.25 - 4.75). Netting is appropriate for a spread, where one leg is written and brings cash in. In a straddle both legs are long, so the premiums add and push the breakevens much further from the strike."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.f",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q11",
+          "number": 19,
+          "stem": "An investor owns a share bought at 55.00, buys a put on it struck at 50 for a premium of 2.80, and writes a call on it struck at 60 for a premium of 1.30. The maximum profit on the collar at expiry is closest to:",
+          "options": {
+            "A": "6.50.",
+            "B": "3.50.",
+            "C": "5.00."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "6.50 adds the net premium to the capped appreciation, 5.00 + 1.50, as though the collar brought cash in. The put cost 2.80 while the written call brought in only 1.30, so the structure is a net cost of 1.50 and that cost reduces the capped gain.",
+            "B": "Net premium paid = 2.80 - 1.30 = 1.50, and maximum profit on a collar = (X_call - S0) - net premium = (60.00 - 55.00) - 1.50 = 3.50, reached at any expiry price at or above the 60 strike. The written call gives back every gain above 60, so appreciation is capped at 5.00, and the 1.50 net cost of the protection is deducted from it.",
+            "C": "5.00 is the appreciation to the call strike, 60.00 - 55.00, treated as a zero-cost collar. The two premiums do not offset here: the put is 1.50 dearer than the call, so the collar carries a net cost that lowers the maximum profit to 3.50 and raises the maximum loss to 6.50."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.f",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q8",
+          "number": 20,
+          "stem": "A trader buys a call struck at 40 for a premium of 3.60 and writes a call struck at 45 for a premium of 1.40, both on the same underlying and with the same expiry. The maximum profit on the bull call spread at expiry is closest to:",
+          "options": {
+            "C": "2.80.",
+            "A": "5.00.",
+            "B": "7.20."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "Net debit = 3.60 - 1.40 = 2.20, and maximum profit on a bull call spread = (X_high - X_low) - net debit = (45.00 - 40.00) - 2.20 = 2.80, reached at any expiry price at or above 45. Above 45 the two legs offset so the spread is worth its full 5.00 width, and the 2.20 paid to establish it is the only deduction.",
+            "A": "5.00 is the width of the spread, 45.00 - 40.00, with the net debit left out. The width is the most the structure can be worth at expiry, not the most it can earn; the 2.20 paid up front has to be recovered first.",
+            "B": "7.20 adds the net debit to the width, 5.00 + 2.20, instead of subtracting it. The debit is cash paid out to open the spread, so it reduces the maximum profit and simultaneously sets the maximum loss at 2.20."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.f",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_opt_calc_q9",
+          "number": 21,
+          "stem": "A trader buys a put struck at 70 for a premium of 5.10 and writes a put struck at 62 for a premium of 1.90, both on the same underlying and with the same expiry. The breakeven underlying price at expiry for the bear put spread is closest to:",
+          "options": {
+            "A": "65.20.",
+            "B": "73.20.",
+            "C": "66.80."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "65.20 adds the net debit to the lower strike, 62.00 + 3.20. The lower strike is where the written put caps the profit, not where the position breaks even. Breakeven is reached as the long higher-strike put first moves far enough into the money to repay the debit.",
+            "B": "73.20 adds the net debit to the higher strike, 70.00 + 3.20, which is the bull-call-spread breakeven rule applied to a bearish structure. A bear put spread profits as the underlying falls, so breakeven must sit below the long put's strike, not above it.",
+            "C": "Net debit = 5.10 - 1.90 = 3.20, and breakeven on a bear put spread = X_high - net debit = 70.00 - 3.20 = 66.80. At 66.80 the long 70 put is worth 3.20 and the written 62 put is worthless, so the spread's value exactly repays the debit paid to open it. Below 62 the profit caps at the 8.00 width less the 3.20 debit, or 4.80."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.f",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1983,6 +2258,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_opt_calc_q12",
+          "number": 7,
+          "stem": "A manager holds a 50 million equity portfolio with a beta of 1.25 measured against an index trading at 5,000. Each index put contract has a multiplier of 100. The number of at-the-money index put contracts needed to hedge the full portfolio is closest to:",
+          "options": {
+            "A": "80 contracts.",
+            "B": "100 contracts.",
+            "C": "125 contracts."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "80 contracts divides by beta instead of multiplying by it: 50,000,000 / 1.25 gives 40,000,000, and dividing by the 500,000 of notional per contract gives 80. Dividing shrinks the hedge for a portfolio that is more volatile than the index, which is backwards; a beta above 1.0 calls for more contracts, not fewer.",
+            "B": "100 contracts omits beta altogether, 50,000,000 / 500,000. That hedges 50 million of index exposure, but the portfolio moves 1.25 times as much as the index, so an unscaled hedge leaves a quarter of the systematic exposure uncovered.",
+            "C": "Contracts = (portfolio value x beta) / (index level x multiplier). Each contract covers 5,000 x 100 = 500,000 of index notional, so the requirement is (50,000,000 x 1.25) / 500,000 = 62,500,000 / 500,000 = 125 contracts. Beta scales the hedge because the portfolio is 25% more sensitive to the index than the index is to itself, so its hedge notional must exceed its market value."
+          },
+          "type": "mc",
+          "primary_los": "options_strategies.j",
+          "reading_id": "options_strategies",
+          "area_id": "derivatives_and_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Options Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

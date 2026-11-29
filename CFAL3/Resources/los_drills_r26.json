@@ -756,6 +756,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r11_endow_calc_q3",
+          "number": 11,
+          "stem": "An endowment's strategic asset allocation to real estate is 15%, with a rebalancing corridor of plus or minus 3 percentage points. The total portfolio is worth 2,400 million and real estate now stands at 19.5% of it. The team elects to rebalance only to the nearer edge of the corridor, reinvesting the proceeds in public equity. The amount of real estate to be sold is closest to:",
+          "options": {
+            "A": "36 million.",
+            "B": "108 million.",
+            "C": "72 million."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "A corridor of plus or minus 3 points around a 15% target runs from 12% to 18%, so the upper bound is 18%. At 19.5% the allocation breaches that bound by 1.5 percentage points, and rebalancing to the nearer edge removes exactly that excess: 0.015 x 2,400 = 36 million. Because the proceeds are reinvested in public equity, total assets remain 2,400 million and the denominator does not move, so no iteration is needed. Trimming to the edge rather than the target is the cheaper of the two responses the policy permits and is the usual choice when transaction costs are material, which is why corridor widths are set wider for the less liquid classes.",
+            "B": "108 million is the trade that carries the allocation all the way back to the 15% target, a reduction of 19.5% - 15% = 4.5 percentage points of 2,400 million. The team has discretion to rebalance either to the target or to the edge of the corridor, and here it has chosen the edge, so only the 1.5 point excess over the 18% bound is traded.",
+            "C": "72 million reads the 3 points as the full width of the band rather than the deviation permitted on each side of the target. A half-width of 1.5 points would put the upper bound at 16.5% and the excess at 3 percentage points, giving 72 million. The corridor is stated as plus or minus 3 points, so it spans 12% to 18% and is 6 points wide."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.c",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1426,6 +1451,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r11_endow_calc_q1",
+          "number": 11,
+          "stem": "An investment office is establishing a one-year, fully funded overweight to a large-cap equity index through index futures rolled quarterly. Over the year the position bears commission of 2 bps, a bid-ask spread of 3 bps, price impact of 11 bps, and roll costs of 19 bps. The total cost of the futures implementation is closest to:",
+          "options": {
+            "B": "16 bps.",
+            "A": "35 bps.",
+            "C": "24 bps."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "16 bps counts only the costs of getting into the position and omits the 19 bps of roll cost. A quarterly roll closes the expiring contract and opens the next one at a price that embeds the cost of carry, so when the futures curve slopes upward the roll is a recurring cash cost over the year rather than a one-off entry expense.",
+            "A": "The cost of a futures implementation is the sum of the costs the position actually bears: commission 2 plus bid-ask spread 3 plus price impact 11 plus roll cost 19, giving 35 bps. The roll cost is the largest single item, which is why a futures overlay held for a year is usually compared against a total return swap on cost grounds.",
+            "C": "24 bps omits the 11 bps of price impact, treating the quoted bid-ask spread as the whole of the market-related trading cost. The spread is what a small order pays to transact at the quote, while price impact is the additional adverse movement a large order causes in the price it is filled at."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.e",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r11_endow_calc_q2",
+          "number": 12,
+          "stem": "An investment office is establishing a one-year equity index exposure through an ETF at five times leverage: it commits capital equal to one-fifth of the notional exposure and borrows the remaining four-fifths at a financing rate of 3.0% per year. On an unlevered basis the ETF position costs 32 bps of notional. The total one-year cost of the levered position, in basis points of notional, is closest to:",
+          "options": {
+            "A": "240 bps.",
+            "B": "332 bps.",
+            "C": "272 bps."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "240 bps is the financing charge on its own. Borrowing does not remove the costs of the fund position itself: commission, the management fee, the bid-ask spread, price impact and tracking error are still incurred on the full notional exposure and must be added to the financing cost.",
+            "B": "332 bps applies the 3.0% financing rate to the whole notional rather than to the borrowed four-fifths of it, which overstates the charge by 60 bps. The capital the office commits itself is not borrowed and carries no financing cost, so only four-fifths of the notional bears the 300 bps rate.",
+            "C": "Financing applies only to the borrowed portion of the notional. At five times leverage the office finances four-fifths of the position at 3.0%, a cost of 0.80 x 300 bps = 240 bps of notional, and the ETF's own 32 bps is still borne on the full notional: 240 + 32 = 272 bps. This financing charge is what makes a levered ETF the most expensive of the three vehicles, because an ETF must fund the entire notional exposure while futures and a total return swap deliver the same exposure against a small margin or collateral posting. Regulatory margin limits compound the problem by capping an ETF account at roughly twice leverage, so a five-times exposure of this kind is not even reachable through the fund route in practice."
+          },
+          "type": "mc",
+          "primary_los": "case_study_in_portfolio_management_institutional_endowment.e",
+          "reading_id": "case_study_in_portfolio_management_institutional_endowment",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Case Study in Portfolio Management: Institutional (Endowment)",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

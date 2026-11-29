@@ -923,6 +923,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q1",
+          "number": 10,
+          "stem": "A quantitative manager builds a value signal from earnings yield. One stock has an earnings yield of 7.2%, the investment universe has a mean earnings yield of 5.4%, and the cross-sectional standard deviation of earnings yield across that universe is 1.2%. The stock's standardized value score is closest to:",
+          "options": {
+            "A": "1.50.",
+            "B": "-1.50.",
+            "C": "0.33."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "A raw factor metric is standardized as z = (x - mean)/standard deviation = (7.2% - 5.4%)/1.2% = 1.8/1.2 = +1.50. The stock's earnings yield sits one and a half cross-sectional standard deviations above the universe mean, which is a strong value signal because a high earnings yield means a cheap stock. Standardizing this way is what lets factors measured on different scales be combined into a single comparable ranking.",
+            "B": "-1.50 reverses the numerator and subtracts the stock's metric from the universe mean, (5.4% - 7.2%)/1.2%. The deviation in a z-score is always the stock's own metric less the universe mean, and since a higher earnings yield is the cheaper stock, the value score here has to come out positive.",
+            "C": "0.33 divides the 1.8 percentage point deviation by the universe mean of 5.4% instead of by the 1.2% standard deviation. The denominator of a z-score is the cross-sectional standard deviation, which is the term that converts a raw deviation into standardized, comparable units."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.d",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q2",
+          "number": 11,
+          "stem": "A manager ranks stocks on an equally weighted composite of two factors, value measured by book-to-price and quality measured by return on equity. One stock has a book-to-price of 0.90 against a universe mean of 0.60 with a cross-sectional standard deviation of 0.20, and a return on equity of 11% against a universe mean of 17% with a cross-sectional standard deviation of 8%. The stock's composite factor score is closest to:",
+          "options": {
+            "A": "0.75.",
+            "C": "0.375.",
+            "B": "1.13."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.75 sums the two standardized scores, 1.50 + (-0.75), without dividing by the number of factors. An equally weighted composite is the average of the factor z-scores, so the sum must be divided by the two factors being combined.",
+            "C": "Each raw metric is standardized first: value z = (0.90 - 0.60)/0.20 = +1.50, and quality z = (11% - 17%)/8% = -0.75. The equally weighted composite then averages the standardized scores: (1.50 + (-0.75))/2 = 0.75/2 = +0.375. The stock is cheap on value but below average on quality, so the composite stays positive but modest, and the stock would still rank in the upper part of the universe.",
+            "B": "1.13 averages the two scores after dropping the minus sign on the quality score, (1.50 + 0.75)/2. The negative sign carries the information in the quality signal, namely that the stock's return on equity is below the universe mean, so it has to be kept when the scores are averaged."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.d",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1973,6 +2023,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q3",
+          "number": 9,
+          "stem": "An analyst regresses a fund's monthly returns on the returns of three style indexes: a large-cap value index, a small-cap value index, and a large-cap growth index. The estimated coefficients are 0.45 on the large-cap value index, 0.30 on the small-cap value index, and 0.25 on the large-cap growth index, and the three coefficients sum to 1.00. Based on this returns-based style analysis, the fund's exposure to the value style is closest to:",
+          "options": {
+            "A": "45%.",
+            "B": "50%.",
+            "C": "75%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "45% uses only the large-cap value loading and discards the 0.30 loading on the small-cap value index. Size and value sit on separate axes of the style box, so a small-cap value index still represents the value style and its loading counts toward value exposure.",
+            "B": "50% nets the growth loading against the value loadings, 0.75 - 0.25. The coefficients are already shares of the style mix that sum to 1.00, so value exposure is the sum of the loadings on the value indexes, not the difference between the value and growth loadings.",
+            "C": "In returns-based style analysis the regression coefficients are read directly as the style mix, so exposure to a style is the sum of the loadings on every index representing it: 0.45 + 0.30 = 0.75, or 75% value, against 25% growth. The coefficients already sum to 1.00, so no rescaling is needed. On the size axis the same coefficients imply 0.45 + 0.25 = 0.70 large cap and 0.30 small cap. A later shift in this mix away from a value mandate would be the signature of style drift."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.i",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

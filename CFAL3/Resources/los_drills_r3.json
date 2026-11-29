@@ -421,6 +421,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r3_oaa_calc_q1",
+          "number": 9,
+          "stem": "An adviser builds an economic balance sheet for a 48-year-old client. The client holds an investment portfolio of 450 and a home valued at 300, and the present value of her expected future salary is 1,250. The present value of the vested pension benefits she expects to receive is 150. Her outstanding mortgage is 220, and the present value of her expected future consumption needs is 1,320. All figures are in thousands. The client's economic net worth is closest to:",
+          "options": {
+            "A": "610.",
+            "B": "1,930.",
+            "C": "310."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Economic assets = financial assets + human capital + PV of expected pension benefits = 450 + 300 + 1,250 + 150 = 2,150. Economic liabilities = financial debts + PV of future consumption = 220 + 1,320 = 1,540. Economic net worth = 2,150 - 1,540 = 610. The point of the economic balance sheet is that both sides are extended beyond the conventional statement: human capital and the pension entitlement join the asset side, and the present value of future consumption joins the liability side.",
+            "B": "1,930 extends the asset side but not the liability side: it adds human capital and the pension entitlement to the financial assets and then subtracts only the mortgage, 2,150 - 220. Future consumption is an economic liability and must be subtracted as well, since the portfolio ultimately exists to fund it.",
+            "C": "310 treats the 150 pension entitlement as an obligation rather than an entitlement, subtracting it with the debts instead of adding it with the assets, 2,000 - 1,690. Shifting an item of 150 from one side of the balance sheet to the other moves net worth by twice that amount. The present value of benefits the client expects to receive is an extended asset."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_asset_allocation.b",
+          "reading_id": "overview_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -791,6 +816,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r3_oaa_calc_q2",
+          "number": 8,
+          "stem": "A defined-benefit plan's trustees monitor funded-ratio risk each quarter. At the latest valuation the market value of plan assets is 2,760 million and the present value of the plan's liabilities is 2,400 million. The plan's funded ratio is closest to:",
+          "options": {
+            "A": "87.0%.",
+            "B": "15.0%.",
+            "C": "115.0%."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "Funded ratio = plan assets / PV(liabilities) = 2,760/2,400 = 1.150, or 115.0%. The plan is overfunded, with a surplus of 2,760 - 2,400 = 360 million. In a liability-relative framework the funded ratio is the risk measure the trustees watch, because it states the cushion available to absorb adverse asset or liability moves, and the hedging portfolio is sized to keep that ratio stable.",
+            "A": "87.0% inverts the ratio, dividing liabilities by assets, 2,400/2,760. Computed that way an overfunded plan reads as though it were underfunded, which would point the trustees toward the opposite de-risking decision. Assets belong in the numerator.",
+            "B": "15.0% is the surplus expressed relative to liabilities, 360/2,400, which is the funded ratio less 100%. It is a correct statement of the cushion but not the funded ratio itself, which is the full ratio of assets to the present value of liabilities rather than the excess."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_asset_allocation.d",
+          "reading_id": "overview_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1976,6 +2026,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r3_oaa_calc_q3",
+          "number": 8,
+          "stem": "A foundation's strategic asset allocation is 60% equities and 40% fixed income, with a percentage-range rebalancing policy that permits each class to drift three percentage points either side of its target. After a strong equity rally the portfolio holds equities worth 1,300 million and fixed income worth 700 million. The policy has been breached, and the manager now trades back to the strategic weights. The amount of equities she sells is closest to:",
+          "options": {
+            "A": "40 million.",
+            "B": "100 million.",
+            "C": "65 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "Total portfolio value is 1,300 + 700 = 2,000 million, so equities sit at 1,300/2,000 = 65.0%, above the 63% upper edge of the corridor. The target holding is 0.60 x 2,000 = 1,200 million, so the manager sells 1,300 - 1,200 = 100 million of equities and buys the same amount of fixed income. Rebalancing is contrarian in exactly this way: it sells the class that has risen and buys the one that has lagged, restoring the intended risk profile.",
+            "A": "40 million trades back only to the edge of the corridor rather than to the strategic weight, applying the 2 percentage point excess over the 63% band limit to the portfolio, 0.02 x 2,000. The corridor determines when a trade is triggered; the question is where the trade lands, and here the manager restores the 60% target.",
+            "C": "65 million applies the 5 percentage point overweight to the equity holding itself, 0.05 x 1,300, rather than to the total portfolio. A weight is a share of the whole portfolio, so a deviation in percentage points must be multiplied by total portfolio value of 2,000 million, not by the value of the class that drifted."
+          },
+          "type": "mc",
+          "primary_los": "overview_of_asset_allocation.j",
+          "reading_id": "overview_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Overview of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

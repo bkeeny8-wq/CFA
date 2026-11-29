@@ -136,6 +136,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r4_paa_calc_q1",
+          "number": 6,
+          "stem": "An adviser evaluates a candidate portfolio with an expected return of 9.5% and a standard deviation of 14% for a client whose risk-aversion coefficient is 5. Using the standard mean-variance utility function, with the expected return and standard deviation stated in percentage points, the portfolio's utility score is closest to:",
+          "options": {
+            "A": "4.6.",
+            "B": "9.15.",
+            "C": "9.50."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "U = E(R) - 0.005 x lambda x sigma^2 = 9.5 - 0.005 x 5 x 14^2 = 9.5 - 0.005 x 5 x 196 = 9.5 - 4.9 = 4.6. The variance penalty is 4.9 percentage points of certainty-equivalent return, so a client with this degree of risk aversion values the portfolio as though it returned 4.6%. Comparing utility scores across candidate portfolios is how the mean-variance optimum is selected: the highest score wins.",
+            "B": "9.15 comes from penalizing the standard deviation rather than the variance, 9.5 - 0.005 x 5 x 14. The utility function penalizes sigma squared, so 14 must be squared to 196 before the risk-aversion term is applied; using sigma itself shrinks the penalty from 4.9 to 0.35 and makes almost any volatile portfolio look acceptable.",
+            "C": "9.50 comes from entering the standard deviation as a decimal, 0.14, while leaving the expected return in percentage points. The 0.005 scaling factor in the utility function presumes that both the return and the standard deviation are expressed in percentage points; mixing the two conventions reduces the variance penalty to essentially zero and leaves the score equal to the expected return."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.a",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -269,6 +294,31 @@
           "difficulty": "l3_exam",
           "curriculum_ref": "Reverse Optimization — Exhibit 12",
           "data_quality": "complete",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q2",
+          "number": 6,
+          "stem": "A long-only efficient frontier is piecewise-linear between adjacent corner portfolios. The higher-risk corner portfolio has an expected return of 10.5% and holds 70% equities; the adjacent lower-risk corner portfolio has an expected return of 6.5% and holds 30% equities. An investor requires an expected return of 7.5%. The equity allocation of the efficient portfolio that just meets the required return is closest to:",
+          "options": {
+            "A": "60%.",
+            "B": "50%.",
+            "C": "40%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "60% reverses the two weights, applying 75% to the higher-risk corner portfolio and 25% to the lower-risk one. Solving w1 x 10.5 + (1 - w1) x 6.5 = 7.5 gives w1 = 0.25 for the higher-return corner portfolio, not 0.75; the required return of 7.5% sits only a quarter of the way up the 6.5% to 10.5% span, so the blend leans heavily toward the lower-risk corner portfolio.",
+            "B": "50% is the simple average of the two corner portfolios' equity weights, which assumes an even blend. An even blend would deliver an expected return of 8.5%, the midpoint of 6.5% and 10.5%, well above what the investor requires. The blend has to be solved from the return requirement before the asset-class weights are interpolated.",
+            "C": "First interpolate the blend from the expected returns: w1 x 10.5 + (1 - w1) x 6.5 = 7.5, so 4.0 x w1 = 1.0 and w1 = 0.25. Hold 25% of the higher-risk corner portfolio and 75% of the lower-risk one. Each asset-class weight is then the same blend of the two corner portfolios' weights: equities = 0.25 x 70% + 0.75 x 30% = 17.5% + 22.5% = 40%. Any efficient portfolio between adjacent corner portfolios is a linear combination of them, which is what makes this interpolation valid."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.b",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
         }
@@ -896,6 +946,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r4_paa_calc_q3",
+          "number": 6,
+          "stem": "A portfolio with a volatility of 15% holds 50% equities, 30% bonds and 20% alternatives. The betas of the three asset classes with respect to the portfolio are 1.60 for equities, 0.30 for bonds and 0.55 for alternatives. The percentage contribution of alternatives to total portfolio risk is closest to:",
+          "options": {
+            "A": "1.65%.",
+            "B": "11%.",
+            "C": "20%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.65% is the absolute contribution to total risk, ACTR, expressed in volatility points rather than as a share of portfolio risk. Converting it to a percentage contribution requires dividing by the portfolio volatility: 1.65%/15%. The two numbers answer different questions, and the ACTRs of the three classes sum to 15%, not to 100%.",
+            "B": "MCTR = beta(i,P) x sigma_P = 0.55 x 15% = 8.25%. ACTR = w_i x MCTR = 0.20 x 8.25% = 1.65%. Percentage contribution = ACTR/sigma_P = 1.65%/15% = 0.11, or 11%. Note the beta used is the beta to the portfolio, not to the market, and the three ACTRs sum to the portfolio volatility of 15%, which is the check on the decomposition.",
+            "C": "20% is the capital weight of alternatives, taken as its risk weight. The whole point of the decomposition is that capital weight and risk weight differ: alternatives carry a below-average beta to the portfolio of 0.55, so they contribute a smaller share of risk than of capital, while equities at a beta of 1.60 contribute 80% of the risk on only half the capital."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q4",
+          "number": 7,
+          "stem": "An analyst tests whether a risk budget is optimal. A private equity position makes up 25% of a portfolio whose volatility is 12%. The position's beta with respect to the portfolio is 1.80 and its expected excess return over the risk-free rate is 5.4%. For this position, the ratio of expected excess return to marginal contribution to total risk is closest to:",
+          "options": {
+            "A": "1.00.",
+            "B": "0.45.",
+            "C": "0.25."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.00 comes from dividing the excess return by the absolute contribution to total risk rather than the marginal contribution. ACTR = 0.25 x 21.6% = 5.4%, which happens to equal the excess return here and produces a ratio of one. The optimality condition is stated in terms of MCTR, the risk added at the margin by a small increase in the position, so the capital weight must not be applied.",
+            "B": "0.45 comes from dividing the excess return by the portfolio volatility of 12% and so omitting the beta. That is a Sharpe-style ratio of the position's excess return to total portfolio risk, not to the risk the position contributes. The beta of 1.80 scales portfolio volatility up to the position's marginal risk contribution and cannot be dropped.",
+            "C": "MCTR = beta(i,P) x sigma_P = 1.80 x 12% = 21.6%. The ratio is then 5.4%/21.6% = 0.25. A risk budget is optimal when this ratio of expected excess return to MCTR is equal across every position, and that common ratio equals the portfolio's Sharpe ratio. If another position showed a ratio above 0.25, shifting risk toward it would improve the portfolio."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1571,6 +1671,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r4_paa_calc_q5",
+          "number": 6,
+          "stem": "A pension plan holds assets of 1,250 million against a present value of liabilities of 1,000 million. The plan follows a hedging and return-seeking approach, allocating an amount equal to the present value of the liabilities to a liability-hedging portfolio and investing the remainder in return-seeking assets. The share of plan assets allocated to return-seeking assets is closest to:",
+          "options": {
+            "A": "80%.",
+            "B": "20%.",
+            "C": "25%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "80% is the share allocated to the liability-hedging portfolio, 1,000/1,250, reported in place of the return-seeking share. The two shares are complements and sum to 100%, so the question's answer is the residual after the hedge is funded, not the hedge itself.",
+            "B": "Surplus = assets - PV(liabilities) = 1,250 - 1,000 = 250 million. Funding the liability-hedging portfolio at 1,000 million leaves 250 million for return-seeking assets, which is 250/1,250 = 0.20, or 20% of plan assets. The funded ratio is 1,250/1,000 = 1.25, and it is the surplus that sets how much risk the plan can run: a better-funded plan can hedge more of the liability and lock in the surplus.",
+            "C": "25% divides the surplus by the present value of the liabilities, 250/1,000, rather than by plan assets. That figure is the surplus expressed relative to the liability, which is the same information as the 125% funded ratio. An asset allocation has to be stated as a share of the assets being allocated, so the denominator is 1,250 million."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.l",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

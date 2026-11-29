@@ -681,6 +681,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r10_tse_calc_q3",
+          "number": 10,
+          "stem": "A portfolio manager decides to buy a stock when it is quoted at 80.00, and the trader works the order through the session. The order fills at an average execution price of 80.60, while the volume-weighted average price for the stock over the whole day is 80.40. Measured against the arrival-price benchmark and expressed in basis points of the decision price, the cost of the trade is closest to:",
+          "options": {
+            "A": "25 bps.",
+            "B": "50 bps.",
+            "C": "75 bps."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "25 bps measures the trade against the day's volume-weighted average price, 80.60 less 80.40, or 0.20 per share over 80.00. That is the intraday benchmark, which asks only whether the trader beat the day's average. The arrival-price benchmark asks a different question and uses the price at which the decision was made.",
+            "B": "50 bps is the drift of the market itself, the 0.40 by which the day's volume-weighted average price exceeded the 80.00 decision price, scaled by 80.00. It captures the price move the trader faced but omits the further 0.20 by which the executions came in above the day's average, so it understates the total cost of implementing the decision.",
+            "C": "The arrival-price benchmark compares executions to the price when the order arrived, so the cost per share is 80.60 less 80.00, or 0.60, and 0.60 divided by 80.00 is 0.75%, or 75 bps. This is the implementation shortfall on the filled order. The same trade underperformed the day's volume-weighted average price by only 0.20, which shows how a rising market can make an execution look acceptable on an intraday benchmark while the decision was still implemented expensively."
+          },
+          "type": "mc",
+          "primary_los": "trade_strategy_and_execution.c",
+          "reading_id": "trade_strategy_and_execution",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Trade Strategy and Execution",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1126,6 +1151,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r10_tse_calc_q4",
+          "number": 9,
+          "stem": "A trader must buy 900,000 shares of a stock whose average daily volume is 3,000,000 shares, and selects an algorithm set to participate in 15% of market volume until the order is complete. Assuming the market trades its average daily volume each day while the order is live, the number of trading days needed to fill the order is closest to:",
+          "options": {
+            "A": "0.3 days.",
+            "B": "2.0 days.",
+            "C": "6.7 days."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.3 days is the order expressed as a fraction of average daily volume, 900,000 divided by 3,000,000. That ratio measures relative order size, which is an input to strategy selection, but it assumes the trader takes the entire day's volume. A participation algorithm deliberately takes only part of it, so the fill stretches out well beyond this figure.",
+            "B": "A percent-of-volume algorithm trades a set share of the volume the market prints, so daily capacity is 0.15 x 3,000,000, or 450,000 shares. Dividing the 900,000-share order by that capacity gives 2.0 days. Raising the participation rate would fill the order faster at the price of greater market impact; lowering it would be stealthier but would leave the order exposed to the price moving for longer.",
+            "C": "6.7 days applies the 15% rate to the order rather than to market volume, giving 135,000 shares a day and 900,000 divided by 135,000. The participation rate is a fraction of the volume the market trades, not a fraction of the order, so the market's volume is what belongs in the capacity calculation."
+          },
+          "type": "mc",
+          "primary_los": "trade_strategy_and_execution.e",
+          "reading_id": "trade_strategy_and_execution",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Trade Strategy and Execution",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1571,6 +1621,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r10_tse_calc_q1",
+          "number": 9,
+          "stem": "A manager decides to buy 20,000 shares of a stock when the price is 40.00. By the end of the trading window 15,000 shares have filled at an average price of 40.30, the price has risen to 40.80, and the remaining 5,000 shares are cancelled unfilled. Commissions are 0.02 per share on shares actually filled. The implementation shortfall on the order is closest to:",
+          "options": {
+            "A": "4,800.",
+            "B": "8,800.",
+            "C": "7,300."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4,800 counts only the execution cost of 4,500 plus the 300 of commissions and drops the unfilled shares entirely. The cancelled 5,000 shares are part of the decision, so the price run-up on them is a real cost of implementing that decision and belongs in the shortfall.",
+            "B": "Implementation shortfall is execution cost plus opportunity cost plus fees. Execution cost is (execution price minus decision price) times shares filled, 0.30 x 15,000, or 4,500. Opportunity cost is (final price minus decision price) times shares not filled, 0.80 x 5,000, or 4,000. Fees are 0.02 x 15,000, or 300. The three sum to 8,800, which is the gap between the paper portfolio bought at 40.00 and what the manager actually achieved.",
+            "C": "7,300 comes from measuring the opportunity cost on the unfilled shares from the average execution price rather than from the decision price, 0.50 x 5,000, or 2,500. Every component of the shortfall is measured against the decision price, because that is the price at which the hypothetical paper portfolio was struck."
+          },
+          "type": "mc",
+          "primary_los": "trade_strategy_and_execution.g",
+          "reading_id": "trade_strategy_and_execution",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Trade Strategy and Execution",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r10_tse_calc_q2",
+          "number": 10,
+          "stem": "An order to buy 50,000 shares is released when the price is 25.00. A total of 40,000 shares fill at an average price of 25.08, the price then moves to 25.30, and 10,000 shares are left unfilled. Commissions run 0.01 per share on the filled shares. Expressed in basis points of the order's decision-price value, the implementation shortfall is closest to:",
+          "options": {
+            "A": "52.8 bps.",
+            "B": "28.8 bps.",
+            "C": "66.0 bps."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Execution cost is 0.08 x 40,000, or 3,200; opportunity cost is 0.30 x 10,000, or 3,000; fees are 0.01 x 40,000, or 400. Total cost is 6,600. The denominator is the full order measured at the decision price, 25.00 x 50,000, or 1,250,000, giving 0.528%, or 52.8 bps. Scaling by the whole order keeps the cost of failing to complete it inside the measure.",
+            "B": "28.8 bps is the 3,200 of execution cost plus the 400 of fees over the same 1,250,000 order value, with the opportunity cost of the 10,000 unfilled shares left out. Those shares were part of the investment decision and the price ran away from the manager, so their cost of 3,000 must be included.",
+            "C": "66.0 bps divides the correct total cost of 6,600 by the value of the shares that actually traded, 25.00 x 40,000, or 1,000,000. Using the filled quantity in the denominator overstates the shortfall, because the numerator already includes the cost attributed to the shares that never traded."
+          },
+          "type": "mc",
+          "primary_los": "trade_strategy_and_execution.g",
+          "reading_id": "trade_strategy_and_execution",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Trade Strategy and Execution",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

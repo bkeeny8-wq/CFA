@@ -293,6 +293,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_ldi_calc_q1",
+          "number": 12,
+          "stem": "A manager must immunize a single liability due in 8.5 years using two bonds. The first is a 5-year bond with a Macaulay duration of 4.0 and the second is a 12-year bond with a Macaulay duration of 10.0. The weight placed in the 12-year bond to satisfy the duration condition is closest to:",
+          "options": {
+            "A": "50%.",
+            "B": "25%.",
+            "C": "75%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "50% comes from blending the two bonds' maturities rather than their durations: 5 years and 12 years average to 8.5 years at equal weights. The immunization condition is set on Macaulay duration, not maturity, because duration is what makes the price and reinvestment effects offset at the horizon.",
+            "B": "25% is the weight the same equation assigns to the 5-year bond, so this is the correct solution read off the wrong bond. Solving for w gives the weight on the bond whose duration multiplies w, which here is the 12-year bond.",
+            "C": "Set the portfolio's Macaulay duration equal to the 8.5-year horizon: 4.0 x (1 - w) + 10.0 x w = 8.5, so 4.0 + 6.0w = 8.5 and w = 4.5/6.0 = 0.75. That puts 75% in the 12-year bond and 25% in the 5-year bond. Note that this barbell carries more dispersion and convexity than a single 8.5-year bullet, so it meets the duration condition but accepts more structural risk."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.a",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -578,6 +603,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r18_ldi_calc_q2",
+          "number": 12,
+          "stem": "A plan's liability stream has a present value of 400,000,000 and a modified duration of 12.5. The bonds assembled to duration-match it have a market value of 400,000,000 and a modified duration of 9.0. The additional basis point value the manager must add through a derivatives overlay is closest to:",
+          "options": {
+            "A": "140,000.",
+            "B": "500,000.",
+            "C": "1,400,000."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Basis point value is modified duration x present value x 0.0001. For the liabilities, 12.5 x 400,000,000 x 0.0001 = 500,000; for the bonds held, 9.0 x 400,000,000 x 0.0001 = 360,000. Matching requires the assets' basis point value to equal the liabilities', so the overlay must supply 500,000 - 360,000 = 140,000, obtained by receiving fixed on a swap or going long bond futures.",
+            "B": "500,000 is the liabilities' own basis point value, treated as though the overlay had to carry the entire hedge. The bonds already in the portfolio contribute 360,000 of basis point value, so only the gap between the two sides has to be added.",
+            "C": "1,400,000 applies a scaling factor of 0.001 to the 3.5 duration gap instead of 0.0001, which measures the value change for a 10 basis point move rather than for one basis point. The money duration must be multiplied by 0.0001 because a basis point is one hundredth of one percent."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.b",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q4",
+          "number": 13,
+          "stem": "A pension plan's liabilities have a present value of 500 million and a modified duration of 14.0. The hedging sleeve holds 400 million of bonds, and the manager wants the sleeve's basis point value to equal the liabilities'. The modified duration the bond sleeve must carry is closest to:",
+          "options": {
+            "A": "11.2.",
+            "B": "14.0.",
+            "C": "17.5."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "11.2 inverts the ratio of the two present values, applying 400/500 to the liabilities' duration instead of 500/400. Scaling the duration down would leave the assets' basis point value at 448,000 against the liabilities' 700,000, widening the mismatch rather than closing it.",
+            "B": "14.0 matches the liabilities' duration directly, which is the right answer only when the two sides have equal market value. With 400 million of assets against a 500 million liability, equal durations give the assets a basis point value of 560,000 against 700,000, so a rate fall would raise liabilities more than assets and the funded ratio would deteriorate.",
+            "C": "Basis point value matching requires modified duration x present value x 0.0001 to be equal on both sides, so duration x 400 million must equal 14.0 x 500 million. The required duration is 14.0 x 500/400 = 17.5, which gives 17.5 x 400,000,000 x 0.0001 = 700,000, the same as the liabilities' basis point value. An underfunded plan must therefore hold assets of longer duration than the liabilities, or add the missing basis point value through a receive-fixed swap or long futures overlay."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.b",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -836,6 +911,31 @@
           "difficulty": "l3_exam",
           "curriculum_ref": "Interest Rate Scenarios — ABO vs PBO",
           "data_quality": "complete",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r18_ldi_calc_q3",
+          "number": 11,
+          "stem": "A contingent immunization mandate is written against a single liability of 25,000,000 due in 6 years. The safety-net immunization rate is 5.0%, compounded annually, and the portfolio is currently worth 20,000,000. The dollar safety margin available to be risked in active management is closest to:",
+          "options": {
+            "A": "769,200.",
+            "B": "1,344,600.",
+            "C": "1,801,900."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "769,200 discounts the liability with simple interest, 25,000,000/(1 + 6 x 0.05) = 19,230,800, which understates the discount factor and so overstates the present value of the liability. The safety-net rate compounds annually, so the liability must be discounted by 1.05 raised to the sixth power.",
+            "B": "The cushion is the portfolio value less the present value of the liability discounted at the safety-net rate: 25,000,000/1.05^6 = 25,000,000/1.340096 = 18,655,400, so the dollar safety margin is 20,000,000 - 18,655,400 = 1,344,600. That amount is the budget for active risk; if active losses erode the portfolio toward 18,655,400 the manager must switch to a pure immunized portfolio to still deliver the 25,000,000.",
+            "C": "1,801,900 compares the two sides at the horizon rather than today, growing the assets at the safety-net rate to 20,000,000 x 1.340096 = 26,801,900 and subtracting the 25,000,000 liability. The cushion is defined in today's money, as current assets less the present value of the liability, because that is the amount of loss the portfolio can absorb before the trigger is reached."
+          },
+          "type": "mc",
+          "primary_los": "liability_driven_and_index_based_strategies.c",
+          "reading_id": "liability_driven_and_index_based_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Liability-Driven and Index-Based Strategies",
+          "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
         }

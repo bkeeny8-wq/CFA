@@ -896,6 +896,131 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r5_aarw_calc_q1",
+          "number": 16,
+          "stem": "A taxable investor's portfolio is expected to earn a pre-tax return of 8%, of which 40% arrives as interest income taxed at 30% and 60% arrives as price appreciation taxed at 15%. The portfolio's expected after-tax return is closest to:",
+          "options": {
+            "B": "6.08%.",
+            "A": "6.32%.",
+            "C": "6.20%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "6.08% attaches the 15% rate to the income slice and the 30% rate to the appreciation slice: 0.40 x 8% x 0.85 + 0.60 x 8% x 0.70 = 2.72% + 3.36% = 6.08%. The two rates are reversed. Interest income is the component taxed at the higher ordinary rate, and it is also the smaller of the two components here, so reversing the rates overstates the tax drag.",
+            "A": "The after-tax return is assembled component by component, each at its own rate: r_at = p_i x r x (1 - t_i) + p_cg x r x (1 - t_cg) = 0.40 x 8% x 0.70 + 0.60 x 8% x 0.85 = 2.24% + 4.08% = 6.32%. The income slice keeps 70% of its 3.2% and the appreciation slice keeps 85% of its 4.8%.",
+            "C": "6.20% applies a simple unweighted average of the two tax rates to the whole return, a blended rate of 22.5% giving 8% x 0.775 = 6.20%. The component rates have to be weighted by the share of return each one applies to, 40% and 60%, so the correct blended rate is 0.40 x 30% + 0.60 x 15% = 21%, not 22.5%."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q2",
+          "number": 17,
+          "stem": "A bond sleeve held in a taxable account has an expected pre-tax standard deviation of 18%. The investor's blended tax rate on the sleeve's return is 30%. The standard deviation that should be fed into the investor's after-tax optimization is closest to:",
+          "options": {
+            "A": "25.7%.",
+            "B": "5.4%.",
+            "C": "12.6%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "25.7% divides by the complement of the tax rate rather than multiplying by it, 18%/0.70. Dividing by (1 - t) is the rebalancing range adjustment, which widens a corridor. Volatility moves the other way: the tax authority absorbs part of each outcome, so the investor's own risk is scaled down by the factor, not up.",
+            "B": "5.4% multiplies by the tax rate itself, 18% x 0.30, which leaves only the government's share of the variation. The investor retains the complement of the tax rate on both gains and losses, so the surviving volatility is governed by (1 - t).",
+            "C": "sigma_at = sigma_pt x (1 - t) = 18% x (1 - 0.30) = 12.6%. Taxes damp risk as well as return, because loss offsets mean the tax authority shares in losses just as it shares in gains. Feeding the pre-tax 18% into a taxable investor's optimizer makes the bond sleeve look both too attractive on return and too risky on volatility, and those two errors do not cancel."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q3",
+          "number": 18,
+          "stem": "A tax-exempt investor rebalances a holding whenever its weight drifts 8 percentage points either side of target. An otherwise identical investor with the same risk tolerance holds the position in a taxable account at a blended tax rate of 36%. The corridor appropriate for the taxable investor is closest to:",
+          "options": {
+            "A": "12.5 percentage points.",
+            "B": "5.1 percentage points.",
+            "C": "10.9 percentage points."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "R_at = R_pt / (1 - t) = 8 / (1 - 0.36) = 12.5 percentage points. After-tax volatility is lower by the factor (1 - t), so the same economic risk tolerance maps onto a wider band measured in observed weights, and selling winners to rebalance also realizes capital gains, which raises the cost of acting while leaving the risk-control benefit unchanged.",
+            "B": "5.1 points multiplies the corridor by (1 - t), 8 x 0.64, which is the after-tax volatility adjustment misapplied to a band. That narrows the corridor, the opposite of the correct direction. Taxes make rebalancing more expensive, so a taxable investor tolerates more drift, not less.",
+            "C": "10.9 points widens the band by scaling it up by one plus the tax rate, 8 x 1.36, rather than dividing by the complement of the tax rate. The correct multiplier is 1/(1 - t), which at a 36% rate is about 1.56, so the band grows by more than this answer allows."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q4",
+          "number": 19,
+          "stem": "A taxable portfolio is expected to return 10% before tax. One quarter of that return is interest income taxed at 40% and three quarters is long-term capital gain taxed at 20%. The blended tax rate on the portfolio's return is closest to:",
+          "options": {
+            "A": "35%.",
+            "B": "25%.",
+            "C": "30%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "35% attaches the weights to the wrong components, 0.75 x 40% + 0.25 x 20%, taxing three quarters of the return at the ordinary income rate. Only one quarter of the return is interest income here; the larger share is the lightly taxed capital gain.",
+            "B": "The blended rate is the return-weighted average of the component rates: t = 0.25 x 40% + 0.75 x 20% = 10% + 15% = 25%. The check is that applying it in the single-rate form reproduces the decomposed calculation: 10% x (1 - 0.25) = 7.5%, and 0.25 x 10% x 0.60 + 0.75 x 10% x 0.80 = 1.5% + 6.0% = 7.5%.",
+            "C": "30% is the unweighted average of the two component rates. The rates must be weighted by the share of return each one applies to, and because the capital gain component is three times the size of the income component, the blended rate sits much closer to 20% than an equal-weighted average implies."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r5_aarw_calc_q5",
+          "number": 20,
+          "stem": "A taxable investor holds a strategic target weight of 45% in domestic equity and faces a blended tax rate of 20% on that holding. A tax-exempt investor with the same risk tolerance would let the holding drift 5 percentage points either side of target before rebalancing. The portfolio weight at which the taxable investor should trim the holding is closest to:",
+          "options": {
+            "A": "51.25%.",
+            "B": "50.00%.",
+            "C": "49.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The corridor is scaled up by the reciprocal of the complement of the tax rate: R_at = 5 / (1 - 0.20) = 6.25 percentage points. Laid above a 45% target, the upper trigger is 45% + 6.25% = 51.25%. Lower after-tax volatility per point of drift, plus the gains realized by selling, both argue for more drift tolerance before a taxable investor trades.",
+            "B": "50.00% lays the tax-exempt corridor around the target unchanged. The band has to be widened by 1/(1 - t) first, because the taxable investor bears only (1 - t) of the risk that a given drift represents and pays tax on any gain realized in correcting it.",
+            "C": "49.00% multiplies the corridor by (1 - t), giving 4 percentage points and a trigger of 45% + 4%. That is the after-tax risk adjustment, which scales volatility down. A corridor is divided by (1 - t), which scales it up, so this answer moves the trigger in the wrong direction."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_with_real_world_constraints.b",
+          "reading_id": "asset_allocation_with_real_world_constraints",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation with Real-World Constraints",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
