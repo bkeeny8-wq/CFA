@@ -93,6 +93,44 @@ candidate list does not substitute for the audit either, and specifically: an
 option has to be tested against the modality the stem gives it, not only
 against whether its words are literally false.
 
+Working through the same shape again on the final 377 produced the test that
+was missing above. A distractor narrower than the key is only a defect when the
+two sit on **different axes**, so that both can be true at once:
+
+    FATAL   stem "Performance-based fees are most likely:"
+            key  "common among hedge funds and less so among long-only"
+            B    "based on total return rather than relative to a benchmark"
+            Two different dimensions -- who charges them, and what they are
+            charged on. B's truth does not disturb the key's, so the item has
+            two answers.
+
+    SOUND   stem "a member's recommended handling ... is most likely:"
+            key  "a copy to legal, compliance, public relations, and marketing"
+            B    "a copy to the marketing department"
+            One dimension, and the key strictly contains the distractor, so
+            "most likely" selects the fuller answer exactly as intended.
+
+Four candidates of the sound shape were cleared on that basis, and the rule is
+what to apply before reaching for a limiter.
+
+### The key-limiter false alarm
+
+Worth recording so it is not re-investigated: 113 of the 396 limiter losses in
+the final group landed on the KEY option, 101 of them on a hard obligation word
+("must" 81, "all" 17, "any" 23). That looks alarming and is benign. The reframe
+moved the obligation from the option into the stem's modal construction:
+
+    before  key  "Members and candidates must disclose ... ANY compensation"
+    after   stem "Under Standard VI(C), disclosure of referral compensation
+                  is most likely:"
+            key  "required to the employer, clients, and prospective clients."
+
+28 of the 101 were read across two slices with no substantive defect, and a
+deterministic check found 45 where no obligation word remains in either stem or
+key -- all of which read correctly, because "a member's own trading is most
+likely: subordinated to client and employer transactions" carries the duty
+idiomatically. Losing "must" from a key is not by itself evidence of anything.
+
 ## Resuming
 
 Both workflows are resumable, and resume replays finished agents from cache, so
