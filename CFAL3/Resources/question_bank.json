@@ -969,6 +969,55 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "ptolemy_foundation_the_ptolemy_foundation_essay_q9",
+              "number": 9,
+              "stem": "Fiske has room in the Ptolemy Foundation portfolio for exactly ONE additional emerging-market equity sleeve and must choose among three candidates. Using a risk-free rate of 2.5% and a global investable market (GIM) Sharpe ratio of 0.31, the candidates are:\n\n- Sleeve P (emerging Asia small-cap equity): standard deviation 23%, correlation with the GIM 0.85, degree of integration with the GIM 65%, illiquidity premium 60 bps.\n- Sleeve Q (Latin American infrastructure equity): standard deviation 20%, correlation with the GIM 0.72, degree of integration with the GIM 35%, illiquidity premium 120 bps.\n- Sleeve R (Eastern European large-cap equity): standard deviation 17%, correlation with the GIM 0.88, degree of integration with the GIM 80%, illiquidity premium 20 bps.\n\nUsing the Singer-Terhaar approach, DETERMINE which sleeve offers Fiske the highest expected return and JUSTIFY your choice. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: SLEEVE P (emerging Asia small-cap equity), E(R) = 9.53%.\n\nSinger-Terhaar: RP_integrated = rho x sigma_i x (RP_GM/sigma_GM); RP_segmented = sigma_i x (RP_GM/sigma_GM) [rho set to 1]; RP_blended = phi x RP_int + (1 - phi) x RP_seg; E(R) = Rf + RP_blended + illiquidity premium. Global Sharpe ratio RP_GM/sigma_GM = 0.31; Rf = 2.5%.\n\nSleeve P (sigma 23%, rho 0.85, phi 0.65, illiq 0.60%):\n  RP_int = 0.85 x 23 x 0.31 = 6.0605%\n  RP_seg = 1.00 x 23 x 0.31 = 7.1300%\n  RP_bl  = 0.65(6.0605) + 0.35(7.1300) = 3.9393 + 2.4955 = 6.4348%\n  E(R)   = 2.5 + 6.4348 + 0.60 = 9.53%   <- highest\n\nSleeve Q (sigma 20%, rho 0.72, phi 0.35, illiq 1.20%):\n  RP_int = 0.72 x 20 x 0.31 = 4.4640%\n  RP_seg = 1.00 x 20 x 0.31 = 6.2000%\n  RP_bl  = 0.35(4.4640) + 0.65(6.2000) = 1.5624 + 4.0300 = 5.5924%\n  E(R)   = 2.5 + 5.5924 + 1.20 = 9.29%\n\nSleeve R (sigma 17%, rho 0.88, phi 0.80, illiq 0.20%):\n  RP_int = 0.88 x 17 x 0.31 = 4.6376%\n  RP_seg = 1.00 x 17 x 0.31 = 5.2700%\n  RP_bl  = 0.80(4.6376) + 0.20(5.2700) = 3.7101 + 1.0540 = 4.7641%\n  E(R)   = 2.5 + 4.7641 + 0.20 = 7.46%\n\nMargin: P 9.53% vs Q 9.29% = 24 bps; R trails by over 200 bps.\n\nAccepted reasoning (any ONE):\n* P's much larger standard deviation (23% vs 20%) dominates: in Singer-Terhaar the risk premium scales with sigma_i, and that effect outweighs Q's greater segmentation and larger illiquidity premium.\n* Q's advantages (65% segmentation, 120 bps illiquidity) add only about 1.13% over its integrated premium plus illiquidity, which is not enough to close the gap created by P's higher sigma and higher correlation-weighted premium.\n* Highest total expected return at the Foundation's long horizon, where the illiquidity premium is collectable, so P maximises expected compensation per sleeve slot.\n\nPARTIAL: 4 = Sleeve P with blended-premium arithmetic for all three; 3 = Sleeve P with arithmetic for P and one other only, or minor rounding slips; 2 = Sleeve P with the formula stated but no complete arithmetic, or Sleeve Q computed correctly but with phi applied to the wrong leg (0.65/0.35 reversed); 1 = Sleeve Q or R chosen with a defensible but non-Singer-Terhaar argument (e.g. lowest sigma, or highest segmentation premium alone); 0 = no computation and no valid reasoning."
+              },
+              "candidate_los": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.d"
+              ],
+              "primary_reading_ids": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "ptolemy_foundation_the_ptolemy_foundation_mc_q10",
+              "number": 10,
+              "stem": "Fiske's team applies the Grinold-Kroner model to the three European markets it has been studying. For Ireland: dividend yield 2.4%, expected net change in shares outstanding +0.7%, expected inflation 2.1%, expected real earnings growth 1.9%, expected repricing -1.2%. For Spain: dividend yield 3.1%, expected net change in shares outstanding -0.4%, expected inflation 1.8%, expected real earnings growth 1.0%, expected repricing -1.6%. For Hungary: dividend yield 1.9%, expected net change in shares outstanding +1.3%, expected inflation 3.4%, expected real earnings growth 2.6%, expected repricing -3.5%. The expected equity return of the market the team should overweight is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "4.7%",
+                "B": "5.9%",
+                "C": "6.6%"
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. E(Re) = (D/P - %deltaS) + (i + g) + %delta(P/E). Spain: (3.1 - (-0.4)) + (1.8 + 1.0) - 1.6 = 3.5 + 2.8 - 1.6 = 4.7%. Ireland: (2.4 - 0.7) + (2.1 + 1.9) - 1.2 = 1.7 + 4.0 - 1.2 = 4.5%. Hungary: (1.9 - 1.3) + (3.4 + 2.6) - 3.5 = 0.6 + 6.0 - 3.5 = 3.1%. Spain leads Ireland by 20 bps because its net buybacks lift the income return while Ireland and Hungary dilute.",
+                "B": "5.9% comes from ADDING %deltaS to the dividend yield instead of subtracting it. That gives Ireland (2.4 + 0.7) + 4.0 - 1.2 = 5.9%, Spain (3.1 - 0.4) + 2.8 - 1.6 = 3.9% and Hungary 5.7%, reversing the sign of the dilution effect and wrongly selecting Ireland.",
+                "C": "6.6% OMITS the repricing term %delta(P/E). Without it Hungary shows 0.6 + 6.0 = 6.6%, Spain 6.3% and Ireland 5.7%, so dropping the expected multiple contraction flatters the highest-growth, most heavily derating market and wrongly selects Hungary."
+              },
+              "candidate_los": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.h"
+              ],
+              "primary_reading_ids": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -1164,6 +1213,54 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "cme_foundation_the_united_states_essay_q9",
+              "number": 9,
+              "stem": "Cortez must recommend ONE equity market to receive the CME Foundation's next incremental allocation. She assembles the following Grinold-Kroner inputs:\n\n- Market A (US large-cap): dividend yield 1.9%, expected net change in shares outstanding -1.1% (net buybacks), expected inflation 2.3%, expected real earnings growth 1.5%, expected repricing -0.7%.\n- Market B (developed Europe ex-UK): dividend yield 3.3%, expected net change in shares outstanding +0.8% (net issuance), expected inflation 1.6%, expected real earnings growth 1.2%, expected repricing +0.6%.\n- Market C (emerging Asia): dividend yield 2.5%, expected net change in shares outstanding +1.6% (net issuance), expected inflation 3.0%, expected real earnings growth 3.0%, expected repricing -2.8%.\n\nUsing the Grinold-Kroner model, RECOMMEND the market Cortez should allocate to and JUSTIFY your recommendation. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: MARKET A (US large-cap), E(Re) = 6.1%.\n\nGrinold-Kroner: E(Re) = (D/P - %deltaS) + (i + g) + %delta(P/E). Note the MINUS sign on %deltaS: net buybacks (a negative %deltaS) ADD to the income return; net issuance SUBTRACTS from it.\n\nMarket A:\n  Income     = 1.9 - (-1.1) = 3.0%\n  Growth     = 2.3 + 1.5    = 3.8%\n  Repricing  =               -0.7%\n  E(Re)      = 3.0 + 3.8 - 0.7 = 6.1%   <- highest\n\nMarket B:\n  Income     = 3.3 - (+0.8) = 2.5%\n  Growth     = 1.6 + 1.2    = 2.8%\n  Repricing  =               +0.6%\n  E(Re)      = 2.5 + 2.8 + 0.6 = 5.9%\n\nMarket C:\n  Income     = 2.5 - (+1.6) = 0.9%\n  Growth     = 3.0 + 3.0    = 6.0%\n  Repricing  =               -2.8%\n  E(Re)      = 0.9 + 6.0 - 2.8 = 4.1%\n\nMargin: A 6.1% vs B 5.9% = 20 bps; C trails by 200 bps.\n\nAccepted reasoning (any ONE):\n* A's buyback-augmented income return of 3.0% exceeds B's 2.5% despite B's far higher dividend yield, because B dilutes shareholders through net issuance while A shrinks the share count.\n* B's positive repricing (+0.6%) and A's negative repricing (-0.7%) are not enough to reverse the ranking: A's 100 bps advantage in nominal earnings growth plus 50 bps in income return outweighs the 130 bps repricing swing.\n* C's headline 6.0% nominal earnings growth is more than fully offset by heavy dilution (+1.6% share issuance) and a 2.8% multiple contraction, so the highest-growth market is the worst expected return.\n\nPARTIAL: 4 = Market A with the full three-term decomposition for all three markets; 3 = Market A with arithmetic for A and one other, or a single rounding slip; 2 = Market A with the formula stated but incomplete arithmetic; 1 = Market B selected having ADDED %deltaS instead of subtracting it (A = 3.9%, B = 7.5%) with the rest of the model applied correctly, or Market C selected on a growth argument that ignores dilution and repricing; 0 = no computation and no valid reasoning."
+              },
+              "candidate_los": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.c"
+              ],
+              "primary_reading_ids": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "cme_foundation_the_united_states_mc_q10",
+              "number": 10,
+              "stem": "Cortez must choose ONE illiquid real-asset sleeve for the CME Foundation. Using the Singer-Terhaar approach with a risk-free rate of 3.1% and a global market Sharpe ratio of 0.36: US real estate equities have a standard deviation of 16.0%, a correlation with the GIM of 0.34, 60% integration with the GIM, and an illiquidity premium of 40 bps; US timberland has a standard deviation of 13.0%, a correlation with the GIM of 0.28, 45% integration with the GIM, and an illiquidity premium of 90 bps. The expected return of the sleeve Cortez should choose is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "6.58%",
+                "B": "7.16%",
+                "C": "7.74%"
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "6.58% is US real estate's expected return with the illiquidity premium OMITTED (3.1 + 3.479 = 6.58%); the same omission gives timberland 6.26%, so dropping the illiquidity premium both understates the return and flips the choice to real estate.",
+                "B": "Correct. Timberland: RP_int = 0.28 x 13 x 0.36 = 1.3104%; RP_seg = 13 x 0.36 = 4.68%; RP_blended = 0.45(1.3104) + 0.55(4.68) = 0.5897 + 2.574 = 3.1637%; E(R) = 3.1 + 3.1637 + 0.90 = 7.16%. Real estate: RP_int = 0.34 x 16 x 0.36 = 1.9584%; RP_seg = 16 x 0.36 = 5.76%; RP_blended = 0.60(1.9584) + 0.40(5.76) = 1.1750 + 2.304 = 3.4790%; E(R) = 3.1 + 3.4790 + 0.40 = 6.98%. Timberland wins by 18 bps despite its lower standard deviation, because only 45% integration leaves more weight on the larger segmented premium and its illiquidity premium is 50 bps higher.",
+                "C": "7.74% comes from REVERSING the integration weights - applying phi to the segmented premium and (1 - phi) to the integrated premium. For real estate that gives 0.60(5.76) + 0.40(1.9584) = 4.2394% and E(R) = 3.1 + 4.2394 + 0.40 = 7.74%, versus 6.83% for timberland, so the error also reverses the recommendation."
+              },
+              "candidate_los": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.e",
+                "capital_market_expectations_part_2_forecasting_asset_class_returns.c"
+              ],
+              "primary_reading_ids": [
+                "capital_market_expectations_part_2_forecasting_asset_class_returns"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -1923,6 +2020,27 @@
               "data_quality_flags": [],
               "points": 6,
               "needs_calculator": true
+            },
+            {
+              "id": "windsong_eunice_fox_scenario_essay_q11",
+              "number": 11,
+              "stem": "Fox asks the candidates to allocate Jane Lennon's USD 8 million taxable investment portfolio. Lennon's interest and dividend income is taxed at 40% and her realised capital gains are taxed at 20%. Three allocations are on the table:\n\n- Allocation 1: pre-tax expected return 7.4%, of which 70% is interest and dividend income and 30% is realised capital gains.\n- Allocation 2: pre-tax expected return 6.8%, of which 25% is interest and dividend income and 75% is realised capital gains.\n- Allocation 3: pre-tax expected return 7.0%, of which 50% is interest and dividend income and 50% is realised capital gains.\n\nRECOMMEND the allocation Fox should put to Lennon and JUSTIFY your recommendation. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: ALLOCATION 2, after-tax expected return 5.10%.\n\nDecomposed after-tax return: r_at = p_i x r x (1 - t_i) + p_cg x r x (1 - t_cg), with t_i = 40% and t_cg = 20%.\n\nAllocation 1 (r = 7.4%; 70% income / 30% gains):\n  income leg = 0.70 x 7.4 x 0.60 = 3.108%\n  gains leg  = 0.30 x 7.4 x 0.80 = 1.776%\n  r_at = 3.108 + 1.776 = 4.88%\nAllocation 2 (r = 6.8%; 25% income / 75% gains):\n  income leg = 0.25 x 6.8 x 0.60 = 1.020%\n  gains leg  = 0.75 x 6.8 x 0.80 = 4.080%\n  r_at = 1.020 + 4.080 = 5.10%   <- highest\nAllocation 3 (r = 7.0%; 50% income / 50% gains):\n  income leg = 0.50 x 7.0 x 0.60 = 2.100%\n  gains leg  = 0.50 x 7.0 x 0.80 = 2.800%\n  r_at = 2.100 + 2.800 = 4.90%\n\nMargin: Allocation 2 at 5.10% vs Allocation 3 at 4.90% = 20 bps, with Allocation 1 last at 4.88%. The after-tax ranking exactly REVERSES the pre-tax ranking (1: 7.4% > 3: 7.0% > 2: 6.8%), so the answer cannot be eyeballed.\n\nAccepted reasoning (any ONE):\n* Allocation 2's heavy weight to the lightly taxed return component (75% capital gains at 20% rather than income at 40%) more than compensates for its 60 bps lower pre-tax return; Lennon keeps more of a smaller gross return.\n* Only after-tax return is spendable, so the allocation must be chosen on r_at; the 60 bps pre-tax give-up costs less than the 20-percentage-point difference in effective tax rate saves.\n* The blended effective tax rate is lowest for Allocation 2 (1 - 5.10/6.80 = 25.0%) versus Allocation 3 (30.0%) and Allocation 1 (34.0%), so it is the most tax-efficient of the three for a highly taxed investor.\n\nPARTIAL: 4 = Allocation 2 with the decomposed after-tax arithmetic for all three; 3 = Allocation 2 with arithmetic for two, or a rounding slip; 2 = Allocation 2 with the decomposed formula stated but incomplete arithmetic, or Allocation 2 reached by comparing blended effective tax rates without computing r_at; 1 = Allocation 1 selected on the pre-tax return (right data, wrong basis), or any allocation chosen after applying a single blended rate of 30% to every alternative (which gives 5.18%, 4.76%, 4.90% and picks Allocation 1); 0 = no computation and no valid reasoning."
+              },
+              "candidate_los": [
+                "asset_allocation_with_real_world_constraints.b"
+              ],
+              "primary_reading_ids": [
+                "asset_allocation_with_real_world_constraints"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
             }
           ]
         },
@@ -2175,6 +2293,33 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "remington_preston_remington_mc_q11",
+              "number": 11,
+              "stem": "Shipman revises his plan: he now intends to withdraw $63,000 from the $900,000 lottery winnings portfolio in one year, and it remains essential that the withdrawal not reduce the initial $900,000 principal. Montgomery brings three replacement portfolios with one-year projections: Portfolio 4, expected return 11.2% and standard deviation 21.5%; Portfolio 5, expected return 9.6% and standard deviation 12.8%; Portfolio 6, expected return 8.3% and standard deviation 10.1%. Applying Roy's safety-first criterion, the ratio for the portfolio Montgomery should recommend is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "0.203",
+                "B": "0.281",
+                "C": "0.822"
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. The minimum acceptable return is the withdrawal as a share of principal: MAR = 63,000/900,000 = 7.0%. Roy's ratio = (E(R) - MAR)/sigma: Portfolio 4 = (11.2 - 7.0)/21.5 = 0.195; Portfolio 5 = (9.6 - 7.0)/12.8 = 0.203; Portfolio 6 = (8.3 - 7.0)/10.1 = 0.129. Portfolio 5 maximises the ratio, and so minimises the probability of falling short of the 7.0% withdrawal, by 0.008 over Portfolio 4.",
+                "B": "0.281 uses the STALE minimum acceptable return of 6.0% from the original $54,000 withdrawal (54,000/900,000) instead of the revised 7.0%: (9.6 - 6.0)/12.8 = 0.281. The ranking happens to survive but the ratio is overstated and the shortfall probability understated.",
+                "C": "0.822 OMITS the minimum acceptable return entirely, dividing expected return by standard deviation: 8.3/10.1 = 0.822 for Portfolio 6, versus 0.750 and 0.521. Dropping the MAR turns the criterion into a reward-to-volatility measure and wrongly selects Portfolio 6."
+              },
+              "candidate_los": [
+                "principles_of_asset_allocation.h",
+                "overview_of_asset_allocation.d"
+              ],
+              "primary_reading_ids": [
+                "principles_of_asset_allocation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -2687,6 +2832,33 @@
               "data_quality_flags": [],
               "points": 6,
               "needs_calculator": true
+            },
+            {
+              "id": "olivinia_oliviniacase_mc_q11",
+              "number": 11,
+              "stem": "Lafferty is choosing how to implement OHF's high-yield bond sleeve. A passive high-yield index fund is expected to return 5.40% gross of fees and charges a management fee of 12 bps with no performance fee. An external active high-yield manager is expected to return 6.15% gross of fees and charges a base fee of 55 bps plus a performance fee of 15% of the return earned in excess of the index fund's 5.40% gross return. The expected net-of-all-fees return of the option Lafferty should select is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "5.60%",
+                "B": "5.28%",
+                "C": "5.49%"
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "5.60% OMITS the performance fee, netting only the 55 bps base fee from the active manager's 6.15% gross return. It overstates the active option by the 11.25 bps performance fee actually payable.",
+                "B": "5.28% is the index fund's correct net return (5.40 - 0.12), and it is selected only if the performance fee is charged on the manager's TOTAL gross return rather than on the excess over the index: 6.15 - 0.55 - 0.15(6.15) = 4.68%, which wrongly makes the passive option look better.",
+                "C": "Correct. Active manager: excess over the index = 6.15 - 5.40 = 0.75%; performance fee = 0.15 x 0.75 = 0.1125%; net = 6.15 - 0.55 - 0.1125 = 5.49%. Index fund: net = 5.40 - 0.12 = 5.28%. The active option wins by 21 bps, so 55 bps of base fee plus the performance participation still leaves the 75 bps of gross outperformance worth capturing."
+              },
+              "candidate_los": [
+                "overview_of_asset_allocation.i",
+                "asset_allocation_with_real_world_constraints.a"
+              ],
+              "primary_reading_ids": [
+                "overview_of_asset_allocation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         }
@@ -2943,6 +3115,55 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "overview_of_fi_danny_moynahan_danny_essay_q11",
+              "number": 11,
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "stem": "A client asks Moynahan which of the three total return approaches in Exhibit 1 would have delivered the highest return net of all costs. Moynahan supplies the following annual figures, to be applied to the turnover and securities lending terms already shown in Exhibit 1 (Portfolio 1: 8% turnover, lending not allowed; Portfolio 2: 5% turnover, lending allowed; Portfolio 3: 6% turnover, lending not allowed):\n\n  Gross active return before fees and costs: Portfolio 1 +42 bps, Portfolio 2 +3 bps, Portfolio 3 +28 bps.\n  Management fee: Portfolio 1 32 bps, Portfolio 2 7 bps, Portfolio 3 18 bps.\n  Round-trip transaction cost: 55 bps on the value traded, for all three portfolios.\n  Securities lending income, where lending is allowed: 6 bps.\n\nDETERMINE which of Portfolio 1, 2, or 3 Moynahan should identify as delivering the highest net active return and JUSTIFY. Show any calculations.",
+              "rationales": {
+                "model_answer": "VERDICT: PORTFOLIO 3 (enhanced indexing).\n\nNet active return = gross active return - management fee - (turnover x round-trip transaction cost) + securities lending income.\n\nPORTFOLIO 1 (active): transaction cost = 8% x 55 = 4.4 bps; no lending.\n  Net = 42 - 32 - 4.4 + 0 = +5.6 bps\nPORTFOLIO 2 (pure indexing): transaction cost = 5% x 55 = 2.75 bps; lending +6.\n  Net = 3 - 7 - 2.75 + 6 = -0.75 bps\nPORTFOLIO 3 (enhanced indexing): transaction cost = 6% x 55 = 3.3 bps; no lending.\n  Net = 28 - 18 - 3.3 + 0 = +6.7 bps  <- HIGHEST\n\nRanking: Portfolio 3 (+6.7) > Portfolio 1 (+5.6) > Portfolio 2 (-0.75). Portfolio 3 beats Portfolio 1 by only 1.1 bps even though its gross active return is 14 bps lower, so the ranking cannot be read off the gross returns.\n\nAccepted reasoning (any ONE):\n* Enhanced indexing captures two-thirds of the active manager's gross active return (28 of 42 bps) for little more than half the fee (18 vs 32 bps) and lower turnover cost (3.3 vs 4.4 bps); the fee and turnover saving of 14.1 bps exceeds the 14 bps of gross return given up.\n* Portfolio 1's 42 bps of gross active return is almost entirely consumed by the 32 bps fee and 4.4 bps of turnover cost, which is the standard risk-controlled argument for enhanced indexing over full active management in fixed income.\n* Portfolio 2's 6 bps of securities lending income and its 7 bps fee are the lowest of the three, but its gross active return of 3 bps cannot cover the 7 bps fee plus 2.75 bps of turnover cost, leaving it the only negative net figure: cheapest is not best when the mandate generates no gross active return.\n\nPARTIAL: 4 = Portfolio 3 + net return computed for all three with turnover cost and the lending credit handled correctly; 3 = Portfolio 3 + all three net figures but the lending income on Portfolio 2 omitted or applied to all three; 2 = Portfolio 3 with only its own arithmetic shown, or on a correct qualitative fee/turnover argument with no figures; 1 = Portfolio 1 selected with all three net figures computed but the turnover transaction cost omitted (42 - 32 = 10 bps vs 28 - 18 = 10 bps, then broken by lending logic) -- right framework, incomplete cost build; 0 = Portfolio 1 on highest gross return, or Portfolio 2 on lowest fee."
+              },
+              "candidate_los": [
+                "overview_of_fixed_income_portfolio_management.a",
+                "liability_driven_and_index_based_strategies.e"
+              ],
+              "primary_reading_ids": [
+                "overview_of_fixed_income_portfolio_management",
+                "liability_driven_and_index_based_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "overview_of_fi_danny_moynahan_danny_mc_q12",
+              "number": 12,
+              "type": "mc",
+              "stem": "For the page 5 leverage example, Moynahan assumes Reagan's portfolio holds $150 million of client equity, borrows an additional $60 million for one year through repurchase agreements at 3.1%, and invests the full $210 million in bonds returning 5.4% for the year. The return on the portfolio's equity is closest to:",
+              "options": {
+                "A": "6.06%",
+                "B": "6.32%",
+                "C": "7.56%"
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 6.06% divides the borrowing by TOTAL ASSETS rather than equity: 5.4% + (60/210) x (5.4% - 3.1%) = 5.4% + 0.66% = 6.06%. The leverage ratio in the levered-return formula is borrowed funds divided by EQUITY (60/150 = 0.40), not borrowed funds divided by the levered asset base.",
+                "B": "Correct. r(equity) = r(assets) + (borrowed/equity) x [r(assets) - r(borrowing)] = 5.4% + (60/150) x (5.4% - 3.1%) = 5.4% + 0.40 x 2.3% = 5.4% + 0.92% = 6.32%. Check in dollars: $210m x 5.4% = $11.34m of investment income less $60m x 3.1% = $1.86m of interest = $9.48m on $150m of equity = 6.32%.",
+                "C": "Incorrect. 7.56% is the levered asset return with the cost of borrowing omitted entirely: ($210m x 5.4%)/$150m = $11.34m/$150m = 7.56%. The repo interest of $1.86 million must be deducted; leverage only adds value to the extent the asset return exceeds the borrowing rate."
+              },
+              "candidate_los": [
+                "overview_of_fixed_income_portfolio_management.e"
+              ],
+              "primary_reading_ids": [
+                "overview_of_fixed_income_portfolio_management"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -4146,6 +4367,34 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "pure_case_lorelie_chan_mc_q11",
+              "number": 11,
+              "type": "mc",
+              "stem": "Li models Pure Mobilebank's balance sheet as a $1,260 million variable-rate loan book with a modified duration of 0.25, an $840 million securities portfolio of agency mortgage-backed securities with an effective duration of 4.90, and $1,950 million of non-maturity deposits with a behavioral effective duration of 3.20. The change in Pure's economic value of equity for an instantaneous 75bp parallel rise in rates is closest to:",
+              "options": {
+                "A": "+$15.93 million",
+                "B": "-$13.57 million",
+                "C": "+$13.57 million"
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "Incorrect. +$15.93 million omits the loan book from the asset side: 75 x (624,000 - 411,600) = 75 x 212,400 = $15,930,000. Even at a duration of 0.25 the $1,260 million loan book contributes $31,500 per bp, which must be included in asset BPV.",
+                "B": "Incorrect. -$13.57 million has the sign inverted. The magnitude is right, but Pure's asset BPV ($443,100) is SMALLER than its deposit BPV ($624,000), so when rates rise the deposit base loses more value than the assets and the economic value of equity RISES. A loss would arise from a rate FALL.",
+                "C": "Correct. Asset BPV = (1,260m x 0.25 x 0.0001) + (840m x 4.90 x 0.0001) = 31,500 + 411,600 = $443,100. Deposit BPV = 1,950m x 3.20 x 0.0001 = $624,000. Net BPV = 443,100 - 624,000 = -$180,900. For +75bp: change in assets = -75 x 443,100 = -$33.23m; change in deposits = -75 x 624,000 = -$46.80m; change in equity = -33.23m + 46.80m = +$13,567,500, i.e. 75 x 180,900."
+              },
+              "candidate_los": [
+                "portfolio_management_for_institutional_investors.h",
+                "liability_driven_and_index_based_strategies.b"
+              ],
+              "primary_reading_ids": [
+                "portfolio_management_for_institutional_investors",
+                "liability_driven_and_index_based_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -4332,6 +4581,34 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "meridian_life_insurance_pathway_mc_q5",
+              "number": 5,
+              "type": "mc",
+              "stem": "Patel decides to keep Meridian's current $8.4 billion portfolio, whose basis point value is $6,888,000, and to close the gap to the liability block's basis point value using 10-year Treasury note futures with a BPV of $78.50 per contract. Using the liability data in the vignette, the number of futures contracts Meridian must buy is closest to:",
+              "options": {
+                "A": "994",
+                "B": "1,427",
+                "C": "4,730"
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 994 contracts comes from using the SIMPLE average of the four liability durations, (9.2 + 4.5 + 8.7 + 12.0)/4 = 8.60 years, applied to the $8.1 billion liability PV: BPV(L) = 8.1bn x 8.60 x 0.0001 = $6,966,000, gap = $78,000, 78,000/78.50 = 994. Liability durations must be PV-weighted, not equally weighted.",
+                "B": "Correct. Liability money duration = (2.9 x 9.2) + (1.4 x 4.5) + (2.6 x 8.7) + (1.2 x 12.0) = 26.68 + 6.30 + 22.62 + 14.40 = 70.00 $bn-years, so BPV(L) = 70.00bn x 0.0001 = $7,000,000. Gap = 7,000,000 - 6,888,000 = $112,000 per bp. Contracts = 112,000 / 78.50 = 1,426.8, i.e. 1,427 bought (long) to add asset duration.",
+                "C": "Incorrect. 4,730 contracts applies the liability EFFECTIVE DURATION to the ASSET base: 70.00/8.1 = 8.642 years x $8.4bn x 0.0001 = $7,259,280, gap = $371,280, 371,280/78.50 = 4,730. The liability BPV must be computed on the $8.1 billion of liabilities, not on the $8.4 billion of assets; the $0.3 billion surplus is not a liability to be hedged."
+              },
+              "candidate_los": [
+                "liability_driven_and_index_based_strategies.b",
+                "swaps_forwards_and_futures_strategies.e"
+              ],
+              "primary_reading_ids": [
+                "liability_driven_and_index_based_strategies",
+                "swaps_forwards_and_futures_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -4427,6 +4704,57 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "silverline_trading_pathway_essay_q5",
+              "number": 5,
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "stem": "Lifford's 250,000-share buy order in MRSK has a decision price of $47.20, and all three routes below would have started from the same arrival price of $47.22. Kalpert has back-tested three execution routes for the order:\n\nRoute 1 (arrival-price algorithm, one day): all 250,000 shares filled at an average execution price of $47.3450; commission $0.009 per share.\nRoute 2 (POV algorithm at 15% of volume, three days): 220,000 shares filled at an average execution price of $47.3100; the 30,000 unfilled shares cancelled with MRSK trading at $47.44; commission $0.006 per share filled.\nRoute 3 (dark-pool aggregator, three days): 235,000 shares filled at midpoint prices averaging $47.2900; the 15,000 unfilled shares cancelled with MRSK trading at $47.95; commission $0.004 per share filled.\n\nMRSK's volume-weighted average price over the trading horizon was $47.3250.\n\nA. DETERMINE which route Kalpert should recommend to Lifford on an implementation shortfall basis and JUSTIFY. Show any calculations.\nB. EVALUATE whether an assessment against VWAP would have selected the same route.",
+              "rationales": {
+                "model_answer": "VERDICT (Part A): ROUTE 2 (the POV algorithm).\n\nPaper (decision-price) investment = 250,000 x $47.20 = $11,800,000. IS = delay + impact + opportunity cost + fees, all measured against the $47.20 decision price.\n\nROUTE 1 (250,000 filled, 0 unfilled):\n  Delay       = 250,000 x (47.22 - 47.20) = $5,000\n  Impact      = 250,000 x (47.3450 - 47.22) = 250,000 x 0.1250 = $31,250\n  Execution   = $36,250  [= 250,000 x 0.1450]\n  Opportunity = $0\n  Fees        = 250,000 x $0.009 = $2,250\n  Total IS    = $38,500 / $11,800,000 = 0.3263% = 32.6 bps\n\nROUTE 2 (220,000 filled, 30,000 unfilled):\n  Delay       = 220,000 x (47.22 - 47.20) = $4,400\n  Impact      = 220,000 x (47.3100 - 47.22) = 220,000 x 0.0900 = $19,800\n  Execution   = $24,200  [= 220,000 x 0.1100]\n  Opportunity = 30,000 x (47.44 - 47.20) = 30,000 x 0.24 = $7,200\n  Fees        = 220,000 x $0.006 = $1,320\n  Total IS    = $32,720 / $11,800,000 = 0.2773% = 27.7 bps  <- LOWEST\n\nROUTE 3 (235,000 filled, 15,000 unfilled):\n  Delay       = 235,000 x (47.22 - 47.20) = $4,700\n  Impact      = 235,000 x (47.2900 - 47.22) = 235,000 x 0.0700 = $16,450\n  Execution   = $21,150  [= 235,000 x 0.0900]\n  Opportunity = 15,000 x (47.95 - 47.20) = 15,000 x 0.75 = $11,250\n  Fees        = 235,000 x $0.004 = $940\n  Total IS    = $33,340 / $11,800,000 = 0.2825% = 28.3 bps\n\nRanking: Route 2 (27.7 bps) < Route 3 (28.3 bps) < Route 1 (32.6 bps). Route 2 wins by only 0.5 bps (about $620 on an $11.8 million order), so the ranking cannot be eyeballed from the execution prices alone.\n\nAccepted reasoning for Part A (any ONE):\n* Route 2 has the lowest TOTAL implementation shortfall: Route 3's cheaper fills (midpoint, $47.2900) are more than offset by the $11,250 opportunity cost of the 15,000 shares left unfilled while MRSK ran to $47.95.\n* Route 1 completes the order but pays for immediacy: at 250,000 shares against 380,000 ADV (66% of ADV) a one-day arrival-price algorithm concentrates market impact ($31,250, by far the largest impact figure) and carries the highest commission.\n* Route 2 balances impact against opportunity cost: lower impact per share than Route 1 and a smaller unfilled-share price run than Route 3.\n\nPART B: NO -- a VWAP assessment would have selected ROUTE 3, not Route 2.\n  VWAP cost (buy) = (average execution price - VWAP) / VWAP, VWAP = $47.3250:\n  Route 1: (47.3450 - 47.3250)/47.3250 = +0.0423% = +4.2 bps\n  Route 2: (47.3100 - 47.3250)/47.3250 = -0.0317% = -3.2 bps\n  Route 3: (47.2900 - 47.3250)/47.3250 = -0.0740% = -7.4 bps  <- best vs VWAP\nThe two benchmarks disagree because VWAP is computed only on the shares actually filled and only against prices realized during the trading horizon: it ignores both the 15,000 unfilled shares (the $11,250 opportunity cost) and the delay from the $47.20 decision price. VWAP therefore flatters a route that cherry-picks the easy liquidity and abandons the residual, which is exactly Route 3. For a 250,000-share order that is 66% of ADV and originates from a portfolio manager's investment decision, implementation shortfall against the decision price is the decision-relevant benchmark.\n\nPARTIAL: 6 = Route 2 + IS computed for all three routes + VWAP contrast showing Route 3 wins on VWAP; 5 = Route 2 + all three IS figures, Part B weak or missing; 4 = Route 2 with IS computed for only one or two routes; 3 = Route 2 on correct logic (opportunity cost of unfilled shares) with no arithmetic; 2 = Route 3 selected but supported by a complete VWAP computation and an explicit statement that unfilled shares were excluded (right mechanics, wrong benchmark); 1 = Route 3 on 'midpoint fills are cheapest' alone; 0 = Route 1, or any answer that ignores the unfilled shares entirely."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.c",
+                "trade_strategy_and_execution.h"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets",
+                "trade_strategy_and_execution"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "silverline_trading_pathway_mc_q6",
+              "number": 6,
+              "type": "mc",
+              "stem": "In Trade Situation 1, Silverline bought 500,000 shares of GENC at a volume-weighted average execution price of $89.62 against an arrival price of $89.40. Over the trading horizon the S&P 500 declined 0.4% and GENC's beta is 1.15. The market-adjusted arrival-price cost of the GENC trade is closest to:",
+              "options": {
+                "A": "-21.4 bps",
+                "B": "70.6 bps",
+                "C": "64.6 bps"
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. -21.4 bps subtracts the magnitude of the beta-adjusted market move instead of removing a negative market effect: 24.6 - 46 = -21.4 bps. This sign inversion is what produces Kalpert's claim that the trade 'outperformed' after adjusting for market movement. Because the market FELL, a buyer should have paid LESS than arrival; paying more is worse, not better, once the market move is removed.",
+                "B": "Correct. Raw arrival cost (buy) = (89.62 - 89.40)/89.40 = 0.2461% = 24.6 bps. Beta-adjusted market move = 1.15 x (-0.40%) = -0.46% = -46 bps. Market-adjusted cost = raw cost - beta x market return = 24.6 - (-46) = 70.6 bps. The trade cost 70.6 bps relative to what a passive position in GENC would have returned over the same window, so Kalpert's reading of Situation 1 is wrong.",
+                "C": "Incorrect. 64.6 bps omits beta and applies the raw index return: 24.6 - (-40) = 64.6 bps. The adjustment must use the stock's expected move, beta x market return = 1.15 x (-0.40%) = -46 bps, not the index return itself."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.c",
+                "trade_strategy_and_execution.h"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets",
+                "trade_strategy_and_execution"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -4547,6 +4875,34 @@
               ],
               "primary_reading_ids": [
                 "case_study_in_portfolio_management_institutional_swf"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
+            },
+            {
+              "id": "karelia_heritage_fund_swf_mc_q6",
+              "number": 6,
+              "type": "mc",
+              "stem": "Karelia's chief risk officer proposes hedging the fund's emerging-market local-currency debt sleeve, which is 15% of the US$62 billion portfolio, with a forward on a basket of exporter currencies. The sleeve's US dollar returns have a volatility of 12.5%, the basket forward has a volatility of 9.8%, and the correlation between them is 0.74. Using the minimum-variance hedge ratio, the notional amount of the basket forward the fund should sell is closest to:",
+              "options": {
+                "A": "US$5.40 billion",
+                "B": "US$6.50 billion",
+                "C": "US$8.78 billion"
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "Incorrect. US$5.40 billion inverts the volatility ratio: 0.74 x (9.8/12.5) = 0.580, x $9.3bn = $5.40 billion. The minimum-variance hedge ratio puts the volatility of the EXPOSURE being hedged in the numerator and the volatility of the HEDGING instrument in the denominator; inverting it under-hedges whenever the hedge instrument is the less volatile of the two.",
+                "B": "Incorrect. US$6.50 billion uses R-squared instead of the correlation: 0.74^2 = 0.5476, x (12.5/9.8) = 0.699, x $9.3bn = $6.50 billion. The minimum-variance hedge ratio is the slope coefficient of the regression, which is rho x (sigma of exposure / sigma of hedge), not rho-squared.",
+                "C": "Correct. Sleeve value = 15% x $62bn = $9.3 billion. Minimum-variance hedge ratio h = rho x (sigma exposure / sigma hedge) = 0.74 x (12.5/9.8) = 0.74 x 1.2755 = 0.9439. Notional = 0.9439 x $9.3bn = $8.78 billion sold. The ratio exceeds 1.00 on the volatility ratio alone (1.2755) and is pulled back below 1.00 only by the 0.74 correlation, leaving a cross-hedge that is close to, but not quite, a full hedge of the sleeve."
+              },
+              "candidate_los": [
+                "case_study_in_portfolio_management_institutional_swf.d",
+                "swaps_forwards_and_futures_strategies.b"
+              ],
+              "primary_reading_ids": [
+                "case_study_in_portfolio_management_institutional_swf",
+                "swaps_forwards_and_futures_strategies"
               ],
               "data_quality": "complete",
               "data_quality_flags": [],
@@ -4809,6 +5165,53 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "autland_quantitative_autland_quantitative_essay_q15",
+              "number": 15,
+              "stem": "Timmon ends the interview by handing Richard a test case drawn from AQI's own work. Two funds are measured against the same two-sector benchmark: the benchmark holds 25% in Technology, which returned 14.0%, and 75% in Financials, which returned 6.0%. Fund R held 45% in Technology, where it returned 18.4%, and 55% in Financials, where it returned 6.3%. Fund S held 10% in Technology, where it returned 16.0%, and 90% in Financials, where it returned 7.2%.\n\nA. Using the Brinson model with an interaction term, DETERMINE which fund's manager demonstrated the stronger within-sector security selection and JUSTIFY. Show your calculations.\n\nB. Timmon observes that one fund's total active return is more than forty times the other's. EXPLAIN why that observation does not change your answer to Part A.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT (Part A): FUND S.\n\nBenchmark return = 0.25(14.0) + 0.75(6.0) = 3.50 + 4.50 = 8.00%\n\nSELECTION_i = w_b,i x (R_p,i - R_b,i) -- benchmark weights, not portfolio weights:\n  Fund R: 0.25(18.4 - 14.0) = 0.25(4.4) = 1.100\n          0.75(6.3 - 6.0)  = 0.75(0.3) = 0.225\n          Total selection = 1.325%\n  Fund S: 0.25(16.0 - 14.0) = 0.25(2.0) = 0.500\n          0.75(7.2 - 6.0)  = 0.75(1.2) = 0.900\n          Total selection = 1.400%  <- highest\n\nMargin: 1.400% vs 1.325% = 0.075 pp in Fund S's favor.\n\nFull decomposition (to show the other two effects are not selection):\n  Fund R: portfolio return = 0.45(18.4) + 0.55(6.3) = 8.28 + 3.465 = 11.745%; active = +3.745%\n    Allocation  = (0.45-0.25)(14.0) + (0.55-0.75)(6.0) = 2.80 - 1.20 = 1.600%\n    Selection   = 1.325%\n    Interaction = (0.20)(4.4) + (-0.20)(0.3) = 0.88 - 0.06 = 0.820%\n    Check: 1.600 + 1.325 + 0.820 = 3.745% OK\n  Fund S: portfolio return = 0.10(16.0) + 0.90(7.2) = 1.60 + 6.48 = 8.08%; active = +0.08%\n    Allocation  = (0.10-0.25)(14.0) + (0.90-0.75)(6.0) = -2.10 + 0.90 = -1.200%\n    Selection   = 1.400%\n    Interaction = (-0.15)(2.0) + (0.15)(1.2) = -0.30 + 0.18 = -0.120%\n    Check: -1.200 + 1.400 - 0.120 = 0.08% OK\n\nAccepted reasoning for Part A (any ONE):\n* Selection must be measured at BENCHMARK sector weights, which strips out the weighting decision; on that basis Fund S's stock picking added 1.400% against Fund R's 1.325%.\n* Fund R's larger active return is produced by allocation (+1.600%) and interaction (+0.820%) -- the overweight to the strong Technology sector -- not by picking better stocks within sectors.\n\nAccepted reasoning for Part B (any ONE):\n* Total active return (+3.745% vs +0.08%) aggregates all three effects; the question asks for one of them, and Fund R's total is dominated by its sector bet.\n* Fund S's selection skill is masked by a -1.200% allocation effect from underweighting the sector that outperformed; a negative allocation decision does not reduce demonstrated selection skill.\n* Weighting the sector returns by PORTFOLIO weights (0.45/0.55 and 0.10/0.90) gives 2.145% for R and 1.280% for S and reverses the verdict -- but that figure is selection PLUS interaction, not selection.\n\nPARTIAL: 6=Fund S + selection computed for both funds at benchmark weights + Part B explains that R's edge is allocation/interaction; 5=Fund S + both selection figures, Part B thin; 4=Fund S with only its own arithmetic shown; 3=Fund S asserted with correct verbal reasoning, no arithmetic; 2=Fund R reached by computing selection at PORTFOLIO weights and showing that work (right formula family, wrong weights); 1=Fund R because its total active return is larger, with the decomposition attempted; 0=Fund R on total active return alone, or no decomposition."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.e"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "autland_quantitative_autland_quantitative_mc_q16",
+              "number": 16,
+              "stem": "Timmon tells Richard that AQI reports allocation effects on the Brinson-Fachler specification. For one fund's health care sector the portfolio weight is 30.0% against a benchmark weight of 20.0%; the sector returned 10.4% in the portfolio and 9.0% in the benchmark, and the total benchmark return for the period was 6.5%. The health care allocation effect AQI would report is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "0.25%.",
+                "B": "0.39%.",
+                "C": "0.90%."
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. Brinson-Fachler allocation = (w_p,i - w_b,i) x (R_b,i - R_b,total) = (0.300 - 0.200) x (9.0% - 6.5%) = 0.100 x 2.5% = 0.25%. The sector benchmark return is measured against the TOTAL benchmark return, so an overweight is rewarded only to the extent the sector beat the overall benchmark.",
+                "B": "Incorrect. 0.39% substitutes the PORTFOLIO sector return for the benchmark sector return: 0.100 x (10.4% - 6.5%) = 0.39%. The allocation effect must hold security selection constant by using the benchmark's own sector return; using R_p,i double-counts selection inside the allocation term.",
+                "C": "Incorrect. 0.90% is the Brinson-Hood-Beebower allocation effect, (w_p,i - w_b,i) x R_b,i = 0.100 x 9.0% = 0.90%. It omits the subtraction of the total benchmark return and so credits the overweight for the whole sector return rather than only its outperformance of the benchmark."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.e"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -5117,6 +5520,53 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "teamwork_advisory_teamwork_advisory_essay_q13",
+              "number": 13,
+              "stem": "Zhang extends her style analysis to three more large-cap funds, using the same 11.50% market index return shown in Exhibit 1. Fund D returned 13.65% against a style benchmark return of 10.65%. Fund E returned 15.10% against a style benchmark return of 12.20%. Fund F returned 14.10% against a style benchmark return of 11.45%. Godwin wants to recommend the manager whose own decisions, rather than the tailwind of a style, did the most for clients. DETERMINE which of the three funds Godwin should recommend on that basis and JUSTIFY. Show your calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: FUND D.\n\nDecomposition, with M = 11.50% (market index), B = style benchmark, P = fund:\n  Return due to STYLE  = B - M\n  Return due to ACTIVE MANAGEMENT = P - B\n  Total excess over market = P - M = (B - M) + (P - B)\n\n  Fund D: style = 10.65 - 11.50 = -0.85%; active = 13.65 - 10.65 = +3.00%  <- highest active\n          total = 13.65 - 11.50 = +2.15%   (check: -0.85 + 3.00 = 2.15 OK)\n  Fund E: style = 12.20 - 11.50 = +0.70%; active = 15.10 - 12.20 = +2.90%\n          total = 15.10 - 11.50 = +3.60%   (check: 0.70 + 2.90 = 3.60 OK)\n  Fund F: style = 11.45 - 11.50 = -0.05%; active = 14.10 - 11.45 = +2.65%\n          total = 14.10 - 11.50 = +2.60%   (check: -0.05 + 2.65 = 2.60 OK)\n\nMargin: Fund D's +3.00% active return beats Fund E's +2.90% by 0.10 pp. Fund F is 0.35 pp behind D.\n\nAccepted reasoning (any ONE):\n* Return due to active management (P - B) isolates the manager's decisions against a benchmark that already carries the style; Fund D's +3.00% is the largest.\n* Fund E posts the largest total excess over the market (+3.60%), but +0.70 pp of that is the style itself outperforming -- an exposure the asset owner chose, not value the manager added.\n* Fund D delivered the most active return despite a style that cost it 0.85 pp relative to the market, so its manager overcame a style headwind.\n\nPARTIAL: 4=Fund D + style and active return computed for all three funds; 3=Fund D + active returns for all three, style component omitted; 2=Fund D asserted with the correct decomposition named but arithmetic incomplete, OR Fund E reached by ranking P - M with the work shown (right data, wrong component -- credits the style to the manager); 1=Fund E or F with the decomposition attempted but misassigned; 0=a verdict on raw fund return (Fund E at 15.10%) with no decomposition."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.h"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "teamwork_advisory_teamwork_advisory_mc_q14",
+              "number": 14,
+              "stem": "Rao adds an appraisal ratio to his analysis of a fourth fund. His regression of the fund's returns on the market gives an annualized alpha of 1.86% with a residual (nonsystematic) standard deviation of 4.65%; the fund's tracking error against its style benchmark is 6.20% and its total standard deviation is 22.30%. The fund's appraisal ratio is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "0.30.",
+                "B": "0.40.",
+                "C": "2.50."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 0.30 = 1.86% / 6.20% divides alpha by TRACKING ERROR, which produces the information ratio, not the appraisal ratio. Tracking error is the volatility of total active return against the benchmark; the appraisal ratio needs the volatility of the regression residuals.",
+                "B": "Correct. Appraisal ratio = alpha / nonsystematic (residual) risk = 1.86% / 4.65% = 0.40. It scales the return earned from security selection by the unsystematic risk accepted to earn it.",
+                "C": "Incorrect. 2.50 = 4.65% / 1.86% is the INVERTED ratio, residual risk divided by alpha. It reads as units of risk per unit of alpha, so a higher value would signal worse performance, the reverse of how the appraisal ratio is interpreted."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.n"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -5210,6 +5660,32 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "cascade_capital_gips_pathway_mc_q5",
+              "number": 5,
+              "stem": "Composite Gamma (Global Fixed Income) held two portfolios for 2026. Portfolio G-1 began the year at $420 million, had no external cash flows, and returned 2.5%. Portfolio G-2 began the year at $180 million, received a $120 million external contribution at the end of the first quarter, and returned 5.0%. Asset-weighting the members using beginning-of-period values plus weighted external cash flows, the composite return for Gamma is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "3.25%.",
+                "B": "3.48%.",
+                "C": "3.75%."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 3.25% = (420 x 2.5 + 180 x 5.0) / 600 asset-weights on BEGINNING-OF-PERIOD values only and omits the weighted external cash flow. That method is itself permitted under GIPS, but it is not the one specified here: it understates G-2's weight by the $90 million of weighted contribution and so pulls the composite toward G-1's lower return.",
+                "B": "Correct. G-2's contribution arrived with nine of twelve months remaining, so its weighted cash flow = 120 x 0.75 = $90 million and its base = 180 + 90 = $270 million. Total base = 420 + 270 = $690 million. Composite return = (420 x 2.5% + 270 x 5.0%) / 690 = (1,050 + 1,350) / 690 = 3.48%.",
+                "C": "Incorrect. 3.75% = (2.5% + 5.0%) / 2 is the EQUAL-WEIGHTED average of the two portfolio returns. GIPS requires composite returns to be asset-weighted, so this figure may not be presented; it gives a $180 million portfolio the same influence as one more than twice its size."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.e"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -5412,6 +5888,53 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "paulsen_case_ole_paulsen_essay_q9",
+              "number": 9,
+              "stem": "Separately from the hedge fund search, Paulsen funds two new global large-cap equity separate accounts, X and Y, on the sovereign wealth fund's own contribution schedule rather than the managers' request. Each account opened the year at EUR 100.00 million and each received a single EUR 80.00 million contribution from the sovereign fund at mid-year; both accounts were valued immediately before that contribution. Account X returned +22.5% in the first half and -6.0% in the second half, ending the year at EUR 190.35 million. Account Y returned -8.0% in the first half and +25.0% in the second half, ending the year at EUR 215.00 million.\n\nA. DETERMINE which of the two managers demonstrated the stronger investment skill over the year and JUSTIFY. Show your calculations.\n\nB. Paulsen's accountant instead ranks the two managers by the money-weighted (Modified Dietz) return on each account. EXPLAIN whose decision that ranking measures, and state the consequence of using it to evaluate the managers.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT (Part A): ACCOUNT X's MANAGER.\n\nTime-weighted return -- chain the sub-period returns, which breaks the series at the external cash flow and so removes it:\n  Account X: TWR = (1.225)(0.940) - 1 = 1.15150 - 1 = 15.15%  <- higher\n  Account Y: TWR = (0.920)(1.250) - 1 = 1.15000 - 1 = 15.00%\n\nMargin: 15.15% vs 15.00% = 0.15 pp in X's favor.\n\nValuation check on the end values given:\n  X: 100.00(1.225) = 122.50; + 80.00 = 202.50; (202.50)(0.940) = 190.35 OK\n  Y: 100.00(0.920) = 92.00;  + 80.00 = 172.00; (172.00)(1.250) = 215.00 OK\n\nMoney-weighted (Modified Dietz), with the flow at mid-year so w = 0.5:\n  MD = (EMV - BMV - CF) / (BMV + CF x w), denominator = 100 + 80(0.5) = 140.00 for both\n  Account X: (190.35 - 100.00 - 80.00) / 140.00 = 10.35 / 140.00 = 7.39%\n  Account Y: (215.00 - 100.00 - 80.00) / 140.00 = 35.00 / 140.00 = 25.00%\n\nThe two measures rank the managers in OPPOSITE order: X wins on TWR by 0.15 pp, Y wins on money-weighted return by 17.61 pp.\n\nAccepted reasoning for Part A (any ONE):\n* TWR is the appropriate measure of manager skill because it is unaffected by the size and timing of external cash flows, which the manager does not control; on that basis X earned 15.15% against Y's 15.00%.\n* Both managers earned nearly the same compounded return on the money actually at work; X's sequence compounds to marginally more.\n\nAccepted reasoning for Part B (any ONE):\n* The money-weighted return measures the ASSET OWNER's decision -- Paulsen's own contribution timing. The EUR 80 million went into Y just before its +25% half and into X just before its -6.0% half, so Y's 25.00% and X's 7.39% reflect the sovereign fund's funding schedule, not manager skill.\n* Using it to evaluate managers would reward Y and penalize X for a cash-flow decision neither made; the correct split is TWR to judge the manager, money-weighted return to judge the fund sponsor's own contribution timing.\n* Because the contributions were set by the sovereign fund rather than requested by the managers, the cash-flow effect belongs in the asset owner's column of the attribution, not the manager's.\n\nPARTIAL: 6=Account X + TWR chained for both accounts + Part B identifies the money-weighted return as measuring the asset owner's cash-flow timing; 5=Account X + both TWRs, Part B thin or one-sided; 4=Account X + only its own TWR shown; 3=Account X asserted with the TWR-vs-MWR principle stated correctly but no arithmetic; 2=Account Y reached by computing both money-weighted returns correctly and showing that work (right arithmetic, wrong measure for the question asked); 1=Account Y on the raw ending values (215.00 vs 190.35) with some return calculation attempted; 0=Account Y on ending values alone, or sub-period returns simply summed rather than chained."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.h"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "paulsen_case_ole_paulsen_mc_q10",
+              "number": 10,
+              "stem": "Paulsen also reviews the sovereign fund's own return on its GHK separate account. The account began the calendar year at EUR 400 million, received a single EUR 100 million external contribution at the end of March, and ended the year at EUR 560 million. Using the Modified Dietz method, the money-weighted return on the account for the year is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "12.00%.",
+                "B": "12.63%.",
+                "C": "15.00%."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 12.00% = 60 / 500 weights the contribution at a FULL period: 400 + 100 = 500. Modified Dietz must weight each external flow by the fraction of the period it was invested; treating nine months of capital as twelve overstates the denominator and understates the return.",
+                "B": "Correct. Gain = 560 - 400 - 100 = EUR 60 million. The contribution arrived with nine of twelve months remaining, so w = 0.75 and the weighted average capital base = 400 + 100(0.75) = EUR 475 million. Modified Dietz = 60 / 475 = 12.63%.",
+                "C": "Incorrect. 15.00% = 60 / 400 divides by the BEGINNING value alone and ignores the contribution in the denominator entirely. That credits the account's gain to the opening capital only, even though EUR 100 million of additional capital was at work for three quarters of the year."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.h"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -5609,6 +6132,32 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "wood_valley_mat_dalton_mc_q9",
+              "number": 9,
+              "stem": "Dalton's screen returns one more emerging markets candidate, Manager 4. Over the measurement period Manager 4 returned 13.5% in up markets against the benchmark's 15.0%, and -7.2% in down markets against the benchmark's -9.0%. Manager 4's capture ratio is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "0.89.",
+                "B": "1.13.",
+                "C": "1.88."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 0.89 = 0.80 / 0.90 INVERTS the ratio, dividing downside capture by upside capture. That reading would make a manager with good downside protection look worse than the benchmark; the capture ratio places upside capture over downside capture.",
+                "B": "Correct. Upside capture = 13.5% / 15.0% = 0.90 (90%); downside capture = -7.2% / -9.0% = 0.80 (80%); capture ratio = 0.90 / 0.80 = 1.13. Above 1.0, so Manager 4 shows convexity: it keeps 90% of the market's gains while absorbing only 80% of its losses.",
+                "C": "Incorrect. 1.88 = 13.5% / 7.2% divides the manager's own up-market return by its own down-market return and never uses the BENCHMARK returns. Capture is relative by construction; each leg must be divided by the benchmark's return in that market before the two are compared."
+              },
+              "candidate_los": [
+                "investment_manager_selection.d"
+              ],
+              "primary_reading_ids": [
+                "investment_manager_selection"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -6480,6 +7029,53 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "swaps_tribeca_case_chelsea_stuyvesant_essay_q9",
+              "number": 9,
+              "stem": "Stuyvesant's priority is funded-status volatility. Tribeca's plan holds $800 million of assets with a PV01 of $480,000 against $900 million of liabilities with a PV01 of $1,080,000. The committee asks her to consider a six-month overlay on $350 million of notional while it decides on a permanent LDI programme; a 10-year swap has a PV01 of $85,000 per $100 million of notional and the 10-year swap rate is 3.60%. Overlay A: buy a six-month receiver swaption struck at 3.60% for a premium of 80 bp of notional. Overlay B: a zero-premium swaption collar - buy the 3.60% receiver for 80 bp and write a 3.90% payer for 80 bp. Overlay C: enter a receive-fixed 10-year swap at 3.60%, no premium. The committee's scenarios are a 50 bp fall in the swap rate with probability 0.55 and a 50 bp rise with probability 0.45. DETERMINE the expected change in funded status under each overlay and RECOMMEND one to the committee. JUSTIFY your choice. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: OVERLAY B, THE ZERO-PREMIUM SWAPTION COLLAR.\n\nMetric: probability-weighted change in funded status (surplus) over six months.\n\nUnhedged surplus change, from the PV01 mismatch:\n  Rates -50 bp: assets +50 x 480,000 = +$24,000,000; liabilities +50 x 1,080,000 = +$54,000,000 -> surplus -$30,000,000\n  Rates +50 bp: the mirror image -> surplus +$30,000,000\nOverlay PV01 = 3.5 x $85,000 = $297,500 per bp.\n\nOVERLAY A - long 3.60% receiver swaption, premium 0.80% x 350,000,000 = $2,800,000\n  -50 bp: in the money by 50 bp -> +50 x 297,500 = +$14,875,000\n          -30,000,000 + 14,875,000 - 2,800,000 = -$17,925,000\n  +50 bp: expires worthless -> +30,000,000 - 2,800,000 = +$27,200,000\n  Expected = 0.55(-17,925,000) + 0.45(27,200,000) = -9,858,750 + 12,240,000 = +$2,381,250\n\nOVERLAY B - long 3.60% receiver / short 3.90% payer, net premium $0\n  -50 bp (rate 3.10%): receiver +$14,875,000, written payer worthless\n          -30,000,000 + 14,875,000 = -$15,125,000\n  +50 bp (rate 4.10%): written payer in the money by 4.10% - 3.90% = 20 bp -> -20 x 297,500 = -$5,950,000\n          +30,000,000 - 5,950,000 = +$24,050,000\n  Expected = 0.55(-15,125,000) + 0.45(24,050,000) = -8,318,750 + 10,822,500 = +$2,503,750   <- highest\n\nOVERLAY C - receive-fixed swap, $350 million notional\n  -50 bp: +14,875,000 - 30,000,000 = -$15,125,000\n  +50 bp: +30,000,000 - 14,875,000 = +$15,125,000\n  Expected = 0.55(-15,125,000) + 0.45(15,125,000) = -8,318,750 + 6,806,250 = -$1,512,500\n\nRanking: B (+$2,503,750) > A (+$2,381,250) >> C (-$1,512,500). B beats A by $122,500, under 5%, and the ordering cannot be guessed: the collar saves the full $2,800,000 premium but gives back 0.45 x $5,950,000 = $2,677,500 of expected upside on the written payer, so the two are decided by a margin of $122,500.\n\nAccepted reasoning (any ONE):\n* Highest expected funded-status change: the premium saved ($2,800,000, certain) exceeds the probability-weighted cost of the written payer ($2,677,500).\n* B keeps the same downside protection as A in the falling-rate scenario that drives funded-status deterioration (-$15,125,000 against A's -$17,925,000), because the receiver leg is identical and no premium is paid.\n* B retains most of the improvement if rates rise - the written payer only bites above 3.90%, costing 20 bp of the 50 bp move - whereas Overlay C surrenders the entire $15,125,000 rate-rise gain and is the only overlay with a negative expected value given the 0.45 probability of a rise.\n\nPARTIAL: 6=Overlay B + both scenarios valued for all three overlays and the probability weighting applied; 5=Overlay B with all three expected values but one scenario arithmetic slip; 4=Overlay B with A and B valued and C not; 3=Overlay A selected on correct arithmetic for both scenarios, on the defensible ground that it caps the downside without writing optionality (close call, wrong winner); 2=Overlay B with no probability weighting, or a correct unhedged -$30,000,000 / +$30,000,000 and overlay PV01 of $297,500 with the overlays not valued; 0=Overlay C, whose symmetric payoff gives up the rate-rise gain and alone has a negative expected value."
+              },
+              "candidate_los": [
+                "swaps_forwards_and_futures_strategies.a"
+              ],
+              "primary_reading_ids": [
+                "swaps_forwards_and_futures_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "swaps_tribeca_case_chelsea_stuyvesant_mc_q10",
+              "number": 10,
+              "stem": "Tribeca's plan has an asset PV01 of $480,000 and a liability PV01 of $1,080,000, so a 50 bp fall in rates reduces the surplus by $30,000,000 and a 50 bp rise increases it by $30,000,000. Stuyvesant considers a zero-premium swaption collar on $350 million of notional - buy a 3.60% receiver swaption for 80 bp and write a 3.90% payer swaption for 80 bp - where the 10-year swap rate is 3.60% and the swap PV01 is $85,000 per $100 million of notional. Using probabilities of 0.55 for a 50 bp fall and 0.45 for a 50 bp rise, the expected change in funded status under the collar is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "$2,381,250.",
+                "B": "$2,503,750.",
+                "C": "$5,181,250."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. $2,381,250 deducts the receiver's 80 bp premium (0.80% x 350,000,000 = $2,800,000) in both scenarios even though the written payer's premium fully funds it. That is the expected value of an outright long receiver swaption, not of the zero-premium collar.",
+                "B": "Correct. Overlay PV01 = 3.5 x 85,000 = $297,500. Rates -50 bp: receiver pays 50 x 297,500 = $14,875,000, written payer expires worthless, so the surplus change is -30,000,000 + 14,875,000 = -$15,125,000. Rates +50 bp (to 4.10%): the written 3.90% payer is in the money by 20 bp, costing 20 x 297,500 = $5,950,000, so the surplus change is 30,000,000 - 5,950,000 = +$24,050,000. Expected = 0.55(-15,125,000) + 0.45(24,050,000) = $2,503,750.",
+                "C": "Incorrect. $5,181,250 treats the written 3.90% payer as expiring worthless when the rate rises 50 bp to 4.10%, omitting its $5,950,000 loss: 0.55(-15,125,000) + 0.45(30,000,000). The error is measuring the written payer's moneyness from the 3.60% starting rate rather than from its 3.90% strike."
+              },
+              "candidate_los": [
+                "swaps_forwards_and_futures_strategies.a"
+              ],
+              "primary_reading_ids": [
+                "swaps_forwards_and_futures_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -7073,6 +7669,54 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "bristol_advisors_options_pathway_essay_q5",
+              "number": 5,
+              "stem": "Colenso prices three further 12-month structures on all 500,000 KEND shares (KEND at $56.00). Structure 1: buy the $48 put at $1.70 and write the $64 call at $1.80. Structure 2: buy the $49 put at $2.00, with no call written. Structure 3: buy the $52 put at $2.95 and write the $61 call at $2.55. For EACH structure, DETERMINE the maximum per-share loss and whether it satisfies Ashcroft's stated tolerance of a maximum loss of $8.40 per share, then RECOMMEND one structure and JUSTIFY your choice by reference to her remaining objectives. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: STRUCTURE 1 (BUY $48 PUT AT $1.70, WRITE $64 CALL AT $1.80).\n\nMetric: maximum per-share loss = $56.00 - put strike + net premium paid, tested against the $8.40 tolerance; then upside retained.\n\nSTRUCTURE 1 - collar, $48 put / $64 call\n  Net premium = 1.70 paid - 1.80 received = $0.10 CREDIT\n  Floor = 48.00 + 0.10 = $48.10; max loss = 56.00 - 48.10 = $7.90 (14.1% of $56)\n  $7.90 < $8.40 -> SATISFIES the tolerance\n  Maximum value = 64.00 + 0.10 = $64.10; upside retained = $8.10 per share\n  Income: 0.10 x 500,000 = $50,000 net credit\n\nSTRUCTURE 2 - protective put, $49 put, no call written\n  Net premium = $2.00 DEBIT\n  Floor = 49.00 - 2.00 = $47.00; max loss = 56.00 - 47.00 = $9.00 (16.1% of $56)\n  $9.00 > $8.40 -> BREACHES the tolerance by $0.60 per share ($300,000 in total)\n  Upside retained = unlimited, less the $2.00 premium\n  Income: none; costs 2.00 x 500,000 = $1,000,000\n\nSTRUCTURE 3 - collar, $52 put / $61 call\n  Net premium = 2.95 paid - 2.55 received = $0.40 DEBIT\n  Floor = 52.00 - 0.40 = $51.60; max loss = 56.00 - 51.60 = $4.40 (7.9% of $56)\n  $4.40 < $8.40 -> SATISFIES the tolerance\n  Maximum value = 61.00 - 0.40 = $60.60; upside retained = $4.60 per share\n  Income: none; costs 0.40 x 500,000 = $200,000\n\nNote the trap: Structure 2 buys a HIGHER put strike ($49 against $48) yet has the WORSE floor ($47.00 against $48.10), because the full $2.00 premium is paid rather than funded by a written call. The tolerance test cannot be done on strikes alone.\n\nAccepted reasoning (any ONE):\n* Structure 1 is the only structure that satisfies the $8.40 tolerance AND retains the greater upside of the two compliant structures ($8.10 against $4.60 per share).\n* Structure 1 is the only one of the three that generates income ($50,000 net credit) to fund lifestyle expenses, as Ashcroft requires, while Structures 2 and 3 cost $1,000,000 and $200,000.\n* No shares are sold, so no gain against the $32 basis is triggered, and the $48/$64 strikes are wide of the $56 market - 14% below and 14% above - so substantial risk of loss and opportunity for gain are retained and IRC Section 1259 constructive-sale treatment is far less likely than under Structure 3's tight $52/$61 band.\n\nPARTIAL: 6=all three maximum losses computed, the $8.40 test applied to each, Structure 1 recommended with an upside or income justification; 5=all three computed and Structure 1 recommended, justification thin; 4=Structure 1 recommended with only two structures costed, or Structure 3 recommended on a correctly computed floor with the upside give-up acknowledged; 3=Structure 3 recommended as 'safest' on correct arithmetic with no reference to upside or income (right method, wrong objective weighting); 2=Structure 1 recommended with no arithmetic, or Structure 2 recommended for unlimited upside with its $9.00 maximum loss correctly computed but the breach of the tolerance not recognised; 0=Structure 2 recommended on the grounds that the $49 strike gives the highest floor, which ignores the premium."
+              },
+              "candidate_los": [
+                "options_strategies.f",
+                "options_strategies.i"
+              ],
+              "primary_reading_ids": [
+                "options_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "bristol_advisors_options_pathway_mc_q6",
+              "number": 6,
+              "stem": "Colenso prices two further 12-month structures on Ashcroft's KEND shares (KEND at $56.00). Structure 1 is a collar: buy the $48 put at $1.70 and write the $64 call at $1.80. Structure 2 is a protective put: buy the $49 put at $2.00, with no call written. The amount by which Structure 2's maximum per-share loss exceeds Structure 1's is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "$1.00.",
+                "B": "$1.10.",
+                "C": "$2.10."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. $1.00 is the difference in put strikes alone ($49.00 - $48.00), which ignores each structure's net premium. Comparing strikes without premiums reverses the ranking: the $49 strike looks better even though the $2.00 paid for it leaves the lower floor.",
+                "B": "Correct. Structure 1 net premium = 1.70 - 1.80 = $0.10 credit, so maximum loss = 56.00 - (48.00 + 0.10) = $7.90. Structure 2 net premium = $2.00 debit, so maximum loss = 56.00 - (49.00 - 2.00) = $9.00. Difference = 9.00 - 7.90 = $1.10.",
+                "C": "Incorrect. $2.10 is the difference in net premium alone ($2.00 debit against a $0.10 credit), which treats the premiums as the whole of the difference and ignores that the two structures have different put strikes."
+              },
+              "candidate_los": [
+                "options_strategies.f"
+              ],
+              "primary_reading_ids": [
+                "options_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -7169,6 +7813,53 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "aventine_pension_swaps_pathway_essay_q5",
+              "number": 5,
+              "stem": "Kaminski must deliver the $2,385,600 of PV01 that Fitzsimmons wants to add (60% of the plan's duration gap) and has priced three overlays. Overlay 1: long Treasury bond futures, contract PV01 $105, all-in round-turn execution cost of $2.75 per contract per roll, rolled four times a year. Overlay 2: long Ultra Treasury bond futures, contract PV01 $160, all-in round-turn execution cost of $4.05 per contract per roll, rolled four times a year. Overlay 3: a cleared receive-fixed 10-year interest rate swap requiring $110 million of notional per $1 million of PV01, carrying a running clearing and bid-offer cost of 1.0 bp of notional per year plus initial margin of 3.5% of notional that must be posted in cash earning 2.60% against the plan's 6.50% expected asset return. DETERMINE which overlay delivers the required PV01 at the lowest expected annual all-in cost and RECOMMEND one to Fitzsimmons. JUSTIFY your choice. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: OVERLAY 2 (ULTRA TREASURY BOND FUTURES).\n\nMetric: expected annual all-in cost of delivering $2,385,600 of PV01.\n\nOVERLAY 1 - Treasury bond futures\n  Contracts = 2,385,600 / 105 = 22,720\n  Annual cost = 22,720 x $2.75 x 4 rolls = $249,920\n\nOVERLAY 2 - Ultra Treasury bond futures\n  Contracts = 2,385,600 / 160 = 14,910\n  Annual cost = 14,910 x $4.05 x 4 rolls = $241,542   <- lowest\n\nOVERLAY 3 - Receive-fixed 10-year swap\n  Notional = (2,385,600 / 1,000,000) x $110,000,000 = $262,416,000\n  Running cost = 1.0 bp x 262,416,000 = $26,242\n  Initial margin = 3.5% x 262,416,000 = $9,184,560\n  Margin funding drag = (6.50% - 2.60%) x 9,184,560 = 3.90% x 9,184,560 = $358,198\n  Annual cost = 26,242 + 358,198 = $384,439\n\nRanking: Overlay 2 ($241,542) < Overlay 1 ($249,920) < Overlay 3 ($384,439). Overlay 2 is cheaper than Overlay 1 by $8,378, a 3.5% saving; the two futures overlays cannot be ranked by eye because the Ultra's higher per-contract cost is more than offset by needing only 14,910 contracts instead of 22,720.\n\nAccepted reasoning (any ONE):\n* Lowest annual all-in cost per dollar of PV01 delivered: the Ultra's larger PV01 per contract (160 vs 105) cuts contract count by 34%, which dominates the 47% higher per-contract roll cost.\n* Both futures overlays avoid the swap's initial-margin funding drag, which is 93% of Overlay 3's cost ($358,198 of $384,439) and swamps its execution saving.\n* Overlay 2 reaches the PV01 target with the fewest contracts to roll, so the operational and roll-slippage exposure is also smallest.\n\nPARTIAL: 4=Overlay 2 + all three costs computed; 3=Overlay 2 with Overlay 1 also computed but the swap not costed; 2=Overlay 1 selected with correct arithmetic for both futures overlays (close call, wrong winner), OR Overlay 3 selected on the defensible grounds of precise duration matching, no CTD basis risk and no quarterly roll, with its cost computed; 1=correct verdict, no supporting arithmetic; 0=Overlay 3 chosen with no cost computed, or contracts sized off the full $3,976,000 gap rather than the 60% target."
+              },
+              "candidate_los": [
+                "swaps_forwards_and_futures_strategies.a"
+              ],
+              "primary_reading_ids": [
+                "swaps_forwards_and_futures_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "aventine_pension_swaps_pathway_mc_q6",
+              "number": 6,
+              "stem": "Kaminski sizes two futures overlays to deliver the $2,385,600 of PV01 that closes 60% of Aventine's duration gap. Treasury bond futures have a contract PV01 of $105 and an all-in round-turn cost of $2.75 per contract per roll; Ultra Treasury bond futures have a contract PV01 of $160 and an all-in round-turn cost of $4.05 per contract per roll. Both are rolled four times a year. The annual cost advantage of the Ultra bond futures overlay over the Treasury bond futures overlay is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "$2,095.",
+                "B": "$8,378.",
+                "C": "$13,967."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. $2,095 is the advantage per roll, not per year: (22,720 x $2.75) - (14,910 x $4.05) = $62,480 - $60,385.50 = $2,094.50. The error is omitting the four rolls per year.",
+                "B": "Correct. Treasury bond futures: 2,385,600 / 105 = 22,720 contracts; annual cost = 22,720 x $2.75 x 4 = $249,920. Ultra bond futures: 2,385,600 / 160 = 14,910 contracts; annual cost = 14,910 x $4.05 x 4 = $241,542. Advantage = 249,920 - 241,542 = $8,378.",
+                "C": "Incorrect. $13,967 sizes both overlays off the full $3,976,000 duration gap instead of the 60% target of $2,385,600: 3,976,000/105 = 37,867 contracts x $2.75 x 4 = $416,537, and 3,976,000/160 = 24,850 contracts x $4.05 x 4 = $402,570, a difference of $13,967. The error is hedging the entire gap rather than 60% of it."
+              },
+              "candidate_los": [
+                "swaps_forwards_and_futures_strategies.a"
+              ],
+              "primary_reading_ids": [
+                "swaps_forwards_and_futures_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -7262,6 +7953,32 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "maravella_global_currency_pathway_mc_q5",
+              "number": 5,
+              "stem": "Duarte compares two ways to carry Continental's USD hedge over six months. EUR/USD spot is 1.0450, the three-month forward is 1.0481 and the six-month forward is 1.0510. Rolling two three-month forwards costs 1.5 bp of notional per transaction and assumes the three-month forward points are unchanged at the roll date; a single six-month forward costs 1.5 bp of notional. The six-month cost advantage of the single six-month forward over the two rolled three-month forwards is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "2.07 bp.",
+                "B": "3.57 bp.",
+                "C": "7.13 bp."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 2.07 bp compares only the forward-point costs, 59.15 bp against 57.09 bp, and omits the bid-offer costs. The error is ignoring that rolling requires two transactions at 1.5 bp rather than one.",
+                "B": "Correct. Cost per period = 1 - (S/F). Three-month: 1 - (1.0450/1.0481) = 29.58 bp, so two quarters = 59.15 bp, plus 2 x 1.5 bp = 62.16 bp. Six-month: 1 - (1.0450/1.0510) = 57.09 bp, plus 1.5 bp = 58.59 bp. Advantage = 62.16 - 58.59 = 3.57 bp.",
+                "C": "Incorrect. 7.13 bp annualizes the six-month difference by doubling it (2 x 3.57). The error is reporting an annualized figure when both hedges were costed over the same six-month horizon."
+              },
+              "candidate_los": [
+                "currency_management_an_introduction.f"
+              ],
+              "primary_reading_ids": [
+                "currency_management_an_introduction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -9592,6 +10309,34 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "ldi_pm_pathway_shrewsbury_rumen_shrewsbury_mc_q11",
+              "number": 11,
+              "stem": "One of Shrewsbury's DB clients holds a foreign-currency bond sleeve and wants the currency overlay set to minimize the volatility of its domestic-currency return. The sleeve's domestic-currency return has a standard deviation of 12.5%, the currency return has a standard deviation of 9.0%, and the correlation between the two is 0.55. The minimum-variance hedge ratio is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "39.6%",
+                "B": "76.4%",
+                "C": "138.9%"
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "39.6% inverts the volatility ratio: 0.55 x (9.0 / 12.5) = 0.396. The asset-return volatility belongs in the numerator because the hedge is sized in units of currency exposure per unit of asset exposure.",
+                "B": "Correct. h* = rho(R_DC, R_FX) x [sigma(R_DC) / sigma(R_FX)] = 0.55 x (12.5 / 9.0) = 0.55 x 1.3889 = 0.7639, i.e. sell 76.4% of the sleeve's value forward.",
+                "C": "138.9% is the volatility ratio 12.5 / 9.0 with the correlation omitted. Dropping rho assumes the currency return explains the whole of the asset's domestic-currency return and overhedges by roughly 62 percentage points."
+              },
+              "candidate_los": [
+                "liability_driven_and_index_based_strategies.d",
+                "currency_management_an_introduction.h"
+              ],
+              "primary_reading_ids": [
+                "liability_driven_and_index_based_strategies",
+                "currency_management_an_introduction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -9872,6 +10617,34 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "credit_strategies_pm_pathway_central_county_central_county_mc_q12",
+              "number": 12,
+              "stem": "Larent tells McDown that CCHC's USD endowment could buy a sterling-denominated corporate bond yielding 5.35% instead of the comparable US corporate yielding 5.60%, hedging the currency fully with rolling 3-month forwards. The GBP 3-month rate is 4.85% and the USD 3-month rate is 5.25%. The currency-hedged yield advantage of the sterling bond over the US bond is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "-65 bp",
+                "B": "-25 bp",
+                "C": "+15 bp"
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "-65 bp inverts the sign of the interest rate differential, treating the hedge as a cost: 5.35 - (5.25 - 4.85) - 5.60 = -0.65%. A USD investor hedging a GBP asset sells GBP forward at a premium when GBP rates are BELOW USD rates, so the differential is earned, not paid.",
+                "B": "-25 bp is the raw yield difference, 5.35 - 5.60, with the hedge omitted altogether. That is the comparison Larent warns against: the unhedged yield says nothing about the return a USD investor actually realizes.",
+                "C": "Correct. Hedged yield = local yield + (domestic rate - foreign rate) = 5.35 + (5.25 - 4.85) = 5.75%. Against the 5.60% US corporate that is +15 bp. The 40 bp roll yield earned on selling GBP forward more than offsets the bond's 25 bp lower yield."
+              },
+              "candidate_los": [
+                "fixed_income_active_management_credit_strategies.i",
+                "currency_management_an_introduction.f"
+              ],
+              "primary_reading_ids": [
+                "fixed_income_active_management_credit_strategies",
+                "currency_management_an_introduction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true
             }
           ]
         },
@@ -10120,6 +10893,34 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "credit_strategies_pm_pathway_harlow_choate_harlow_choate_mc_q11",
+              "number": 11,
+              "stem": "Choate adds a euro-denominated corporate position to the Credit Opportunities Fund, which reports in USD. The position's foreign-currency return has a standard deviation of 6.5%, the EUR/USD return has a standard deviation of 8.0%, and the correlation between the two is 0.25. The standard deviation of the position's USD return is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "10.31%",
+                "B": "11.50%",
+                "C": "14.50%"
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "10.31% omits the interaction term: sqrt(0.065^2 + 0.080^2) = sqrt(0.010625) = 10.31%. With a positive correlation the cross-term 2 rho sigma_FC sigma_FX adds 0.0026 to the variance, so leaving it out understates risk by 119 bp.",
+                "B": "Correct. sigma^2(R_DC) = sigma^2_FC + sigma^2_FX + 2 rho sigma_FC sigma_FX = 0.004225 + 0.006400 + 2(0.25)(0.065)(0.080) = 0.004225 + 0.006400 + 0.002600 = 0.013225, so sigma = sqrt(0.013225) = 11.50%.",
+                "C": "14.50% adds the two standard deviations, 6.5 + 8.0. Standard deviations are not additive; only variances and the covariance term aggregate, and doing it this way would assume a correlation of +1.0."
+              },
+              "candidate_los": [
+                "overview_of_fixed_income_portfolio_management.b",
+                "currency_management_an_introduction.a"
+              ],
+              "primary_reading_ids": [
+                "overview_of_fixed_income_portfolio_management",
+                "currency_management_an_introduction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -10370,6 +11171,56 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 6,
+              "needs_calculator": true
+            },
+            {
+              "id": "credit_strategies_pm_pathway_mt_pleasant_advisers_ashley_wes_essay_q11",
+              "number": 11,
+              "stem": "Edisto Palma, whose benchmark is a EUR investment-grade corporate index yielding 2.30%, asks Stone to settle which non-EU market to buy. Palma will hedge the currency exposure fully back to EUR with rolling 3-month forwards, so the hedging cost is the short-term interest rate differential. The EUR 3-month rate is 2.10%. The candidates are: a US investment-grade corporate at a 4.72% yield with a USD 3-month rate of 4.35%; a sterling investment-grade corporate at a 4.48% yield with a GBP 3-month rate of 4.05%; and a Canadian investment-grade corporate at a 3.90% yield with a CAD 3-month rate of 3.55%. Credit quality, spread duration and expected credit losses are the same across the three. DETERMINE which market Palma should buy and JUSTIFY. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: THE STERLING (UK) CORPORATE.\n\nCurrency-hedged return = local yield - (local 3-month rate - EUR 3-month rate), i.e. the yield less the annualized cost of rolling the forward hedge:\n  US:     4.72 - (4.35 - 2.10) = 4.72 - 2.25 = 2.47%\n  UK:     4.48 - (4.05 - 2.10) = 4.48 - 1.95 = 2.53%  <- highest\n  Canada: 3.90 - (3.55 - 2.10) = 3.90 - 1.45 = 2.45%\nHedged pickup over the 2.30% EUR benchmark yield: UK +23 bp, US +17 bp, Canada +15 bp. The UK wins by 6 bp over the US even though the US yield is 24 bp higher, because the USD hedge costs 30 bp more per year.\n\nAccepted reasoning (any ONE):\n* Highest return after the cost of the currency hedge; the nominal yield ranking reverses once the forward points are charged.\n* The spread advantage of the US bond is more than negated by the cost of the currency hedge, which is Stone's own first suggestion.\n* With credit risk held equal, the hedged yield is the only relevant comparison for a EUR-benchmarked portfolio.\n\nPARTIAL: 4=UK + all three hedged yields computed; 3=UK with the UK and US arithmetic only; 2=UK asserted with the hedging-cost argument but no numbers; 1=US chosen but the hedging cost correctly computed and then misapplied (sign error); 0=US or Canada on nominal yield alone."
+              },
+              "candidate_los": [
+                "fixed_income_active_management_credit_strategies.i",
+                "currency_management_an_introduction.f"
+              ],
+              "primary_reading_ids": [
+                "fixed_income_active_management_credit_strategies",
+                "currency_management_an_introduction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "credit_strategies_pm_pathway_mt_pleasant_advisers_ashley_wes_mc_q12",
+              "number": 12,
+              "stem": "Stone evaluates a corporate bond for MPA with an OAS of 250 bp and a spread duration of 4.5. Over the next year he expects spreads on the issue to widen by 20 bp, a probability of default of 1.20% and a loss severity of 60%. The bond's expected excess return over the year is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "0.88%",
+                "B": "1.58%",
+                "C": "1.60%"
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. E[excess return] = spread income - (spread duration x change in spread) - (probability of default x loss severity) = 2.50% - (4.5 x 0.20%) - (1.20% x 60%) = 2.50% - 0.90% - 0.72% = 0.88%.",
+                "B": "1.58% applies the spread change without multiplying by spread duration: 2.50 - 0.20 - 0.72. The price effect of a spread move is the move times spread duration, so the widening costs 90 bp here, not 20 bp.",
+                "C": "1.60% is 2.50 - 0.90 with the credit loss omitted. Expected default loss, probability of default times loss severity, is a separate deduction from the spread change and removes a further 72 bp."
+              },
+              "candidate_los": [
+                "fixed_income_active_management_credit_strategies.h",
+                "fixed_income_active_management_credit_strategies.a"
+              ],
+              "primary_reading_ids": [
+                "fixed_income_active_management_credit_strategies"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]
@@ -10870,6 +11721,29 @@
               ],
               "primary_reading_ids": [
                 "overview_of_equity_portfolio_management"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "index_based_equity_strategies_arthur_camme_arthur_camme_essay_q11",
+              "number": 11,
+              "stem": "Sylvia Parker's foundation will hold a USD 100 million MSCI EAFE index sleeve, and Camme must set the currency overlay. The sleeve's foreign-currency return has a standard deviation of 14.0%, the currency basket return has a standard deviation of 7.0%, and the correlation between the two is -0.20. Parker is considering three overlays: no hedge (0%), a 60% hedge, or a full 100% hedge of the currency exposure. Her stated objective for this sleeve is the lowest volatility of USD returns. DETERMINE which overlay Camme should recommend and JUSTIFY. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: THE 60% HEDGE.\n\nWith hedge ratio h, the unhedged currency exposure is (1 - h):\n  sigma^2(R_DC) = sigma^2_FC + (1-h)^2 sigma^2_FX + 2(1-h) rho sigma_FC sigma_FX\n  rho sigma_FC sigma_FX = (-0.20)(0.14)(0.07) = -0.00196\n  h = 0%:   0.0196 + 0.0049 - 0.00392 = 0.020580 -> sigma = 14.35%\n  h = 60%:  0.0196 + (0.16)(0.0049) + 2(0.4)(-0.00196)\n            = 0.0196 + 0.000784 - 0.001568 = 0.018816 -> sigma = 13.72%  <- lowest\n  h = 100%: 0.0196 + 0 + 0 = 0.019600 -> sigma = 14.00%\nThe minimum-variance ratio confirms it: (1 - h*) = -rho x sigma_FC / sigma_FX = 0.20 x (14/7) = 0.40, so h* = 60%.\n\nAccepted reasoning (any ONE):\n* Because the correlation is negative, the residual 40% currency exposure is a partial hedge of the local equity return, so a full hedge RAISES volatility (14.00%) above the 60% hedge (13.72%).\n* 60% is the minimum-variance hedge ratio, h* = 1 - (-rho sigma_FC / sigma_FX); any other ratio sits on a higher point of the same parabola.\n* Hedging the last 40% removes a diversifying exposure and adds cost without lowering risk.\n\nPARTIAL: 4=60% + variance computed for all three ratios (or h* derived and shown to minimize); 3=60% with the 60% and 100% variances only; 2=60% asserted from the negative correlation without arithmetic; 1=100% chosen but the variance formula written with the cross term; 0=100% on 'a full hedge removes all currency risk', or 0% on 'currency is a diversifier' with no numbers."
+              },
+              "candidate_los": [
+                "currency_management_an_introduction.h",
+                "index_based_equity_strategies.f"
+              ],
+              "primary_reading_ids": [
+                "currency_management_an_introduction",
+                "index_based_equity_strategies"
               ],
               "data_quality": "complete",
               "data_quality_flags": [],
@@ -12130,6 +13004,28 @@
               "data_quality_flags": [],
               "points": 4,
               "needs_calculator": true
+            },
+            {
+              "id": "active_equity_investing_construction_the_epsilon_institute_t_essay_q11",
+              "number": 11,
+              "stem": "Lazare will leave 70% of the actively managed equity with Epsilon's existing managers, whose combined active risk is 3.00%, and give 30% to one new manager. Warrack's file shows: Manager F, active risk 4.00%, correlation of active returns with the existing managers 0.10; Manager G, active risk 2.50%, correlation 0.55; Manager H, active risk 6.00%, correlation -0.20. The Investment Committee's mandate is to minimize the active risk of the total equity structure. DETERMINE which manager Lazare should hire and JUSTIFY. Show any calculations.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "VERDICT: MANAGER H.\n\nTotal active risk of a two-sleeve structure:\n  sigma_A = sqrt( w_e^2 sigma_e^2 + w_c^2 sigma_c^2 + 2 w_e w_c rho sigma_e sigma_c ), w_e = 0.70, w_c = 0.30, sigma_e = 3.00%\n  w_e^2 sigma_e^2 = (0.49)(9.00) = 4.410 (%^2) for all three.\n  F: 4.410 + (0.09)(16.00) + 2(0.21)(0.10)(3)(4)\n     = 4.410 + 1.440 + 0.504 = 6.354 -> sigma_A = 2.52%\n  G: 4.410 + (0.09)(6.25) + 2(0.21)(0.55)(3)(2.5)\n     = 4.410 + 0.563 + 1.733 = 6.705 -> sigma_A = 2.59%\n  H: 4.410 + (0.09)(36.00) + 2(0.21)(-0.20)(3)(6)\n     = 4.410 + 3.240 - 1.512 = 6.138 -> sigma_A = 2.48%  <- lowest\nH wins by 4 bp over F, and G - the manager with the LOWEST standalone active risk - produces the HIGHEST total active risk, 2.59%.\n\nAccepted reasoning (any ONE):\n* Lowest total active risk: the negative correlation of H's active returns offsets 1.512 %^2 of variance, more than its larger standalone active risk adds at a 30% weight.\n* Active risk is not additive, so the correlation of active returns, not the standalone figure, drives the risk budget.\n\nPARTIAL: 4=H + total active risk computed for all three; 3=H with H and F computed; 2=H asserted on the diversification of a negative correlation without arithmetic; 1=G chosen but the combination formula written correctly with the covariance term; 0=G or F chosen on standalone active risk alone."
+              },
+              "candidate_los": [
+                "active_equity_investing_portfolio_construction.d",
+                "active_equity_investing_portfolio_construction.e"
+              ],
+              "primary_reading_ids": [
+                "active_equity_investing_portfolio_construction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 4,
+              "needs_calculator": true
             }
           ]
         },
@@ -12304,6 +13200,34 @@
               "data_quality": "complete",
               "data_quality_flags": [],
               "points": 4,
+              "needs_calculator": true
+            },
+            {
+              "id": "inflection_capital_case_scenario_derek_mulaney_mc_q9",
+              "number": 9,
+              "stem": "Mulaney's desk hedges a portfolio's EUR exposure by selling EUR one month forward and rolling the contract monthly. Spot is USD 1.0820 per EUR and the one-month outright forward is USD 1.0862 per EUR. If spot and the forward points are unchanged all year, the annualized roll yield the hedge earns is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "0.39%",
+                "B": "1.55%",
+                "C": "4.66%"
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "0.39% is the un-annualized one-month figure, (1.0862 / 1.0820) - 1 = 0.3882%. It is the roll yield for a single month, not for the year of twelve rolls the question specifies.",
+                "B": "1.55% annualizes the monthly figure by 4 rather than 12, 0.3882% x 4, the arithmetic that applies to a quarterly roll. Here the contract is rolled every month.",
+                "C": "Correct. Per roll, (1.0862 / 1.0820) - 1 = 42 pips / 1.0820 = 0.3882%; twelve rolls give 0.3882% x 12 = 4.66%. Selling EUR forward above spot earns the forward premium each month, so the hedge adds roughly 466 bp a year rather than costing anything."
+              },
+              "candidate_los": [
+                "trade_strategy_and_execution.f",
+                "currency_management_an_introduction.f"
+              ],
+              "primary_reading_ids": [
+                "trade_strategy_and_execution",
+                "currency_management_an_introduction"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
               "needs_calculator": true
             }
           ]

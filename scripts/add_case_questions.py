@@ -32,6 +32,7 @@ import collections
 import glob
 import json
 import os
+import sys
 
 BANK = "CFAL3/Resources/question_bank.json"
 KEYS = ("A", "B", "C")
@@ -148,14 +149,30 @@ def main() -> int:
         return 1
 
     # Append, numbering from the end of each case. Nothing already there moves.
+    #
+    # The id is REWRITTEN to match the number assigned here. Every id in the
+    # bank encodes its number (exeter_asset_martin_standish_essay_q5 is
+    # number 5), and an author cannot know what number its question will get,
+    # so whatever it proposed is replaced. Doing this is only safe because the
+    # question is new and nothing references it yet; an id already in the bank
+    # is never touched, since attempt history is keyed on it.
     per_case = collections.Counter()
+    final_ids = set(existing_ids)
     for q in sorted(accepted, key=lambda x: (x["case_id"], x["id"])):
-        case = cases[q["case_id"]]
+        case_id = q["case_id"]
+        case = cases[case_id]
         nxt = max((x["number"] for x in case["questions"]), default=0) + 1
         q = {k: v for k, v in q.items() if k != "case_id"}
         q["number"] = nxt
+        new_id = f"{case_id}_{q['type']}_q{nxt}"
+        if new_id in final_ids:
+            sys.exit(f"ABORT: renumbering {q['id']} would collide with {new_id}")
+        if new_id != q["id"]:
+            print(f"    id {q['id']} -> {new_id}")
+        q["id"] = new_id
+        final_ids.add(new_id)
         case["questions"].append(q)
-        per_case[case["id"]] += 1
+        per_case[case_id] += 1
 
     after = collections.Counter(
         q["type"] for c in cases.values() for q in c.get("questions", []))

@@ -38,9 +38,9 @@ final class QuestionBankIntegrityTests: XCTestCase {
         // v3 bank plus original SWF/Endowment cases: 497 (270 MC + 227 essay).
         // If the content pipeline changes these, update the pins deliberately.
         let qs = allQuestions(try loadBank())
-        XCTAssertEqual(qs.count, 497)
-        XCTAssertEqual(qs.filter { $0.type == .mc }.count, 270)
-        XCTAssertEqual(qs.filter { $0.type == .essay }.count, 227)
+        XCTAssertEqual(qs.count, 534)
+        XCTAssertEqual(qs.filter { $0.type == .mc }.count, 293)
+        XCTAssertEqual(qs.filter { $0.type == .essay }.count, 241)
     }
 
     /// LOS-scoped essays come from the existing bank. Do not invent items.
@@ -121,13 +121,13 @@ final class QuestionBankIntegrityTests: XCTestCase {
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
-        XCTAssertEqual(content.totalQuestions, 497)
+        XCTAssertEqual(content.totalQuestions, 534)
         XCTAssertEqual(content.totalDrillQuestions, 2_859)
         XCTAssertEqual(
             content.totalBankAndDrillQuestions,
             content.totalQuestions + content.totalDrillQuestions
         )
-        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_356)
+        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_393)
     }
 
     /// Every attemptable question is seeded a ReviewCard, so the due-count
