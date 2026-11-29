@@ -243,6 +243,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q8",
+          "number": 10,
+          "stem": "A concentrated fundamental manager has an information coefficient of 0.15 and takes 25 independent active positions a year. Using the fundamental law of active management, the manager's expected information ratio is closest to:",
+          "options": {
+            "A": "3.75.",
+            "B": "0.75.",
+            "C": "0.03."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.75 multiplies the information coefficient by breadth itself rather than by its square root. Independent bets diversify, so added value grows with the square root of their number; using breadth directly implies that doubling the number of positions doubles the information ratio, which overstates the benefit sharply.",
+            "B": "The fundamental law gives 0.15 times the square root of 25, which is 0.15(5), or 0.75. This is the classic fundamental profile: high skill per bet on few bets. The information ratio measures active return earned per unit of active risk, so skill and breadth are substitutes for one another.",
+            "C": "0.03 divides the information coefficient by the square root of breadth. More independent bets raise the expected information ratio by diversifying bet-specific noise, so breadth belongs in the numerator; dividing by it makes a broader process look worse than a narrow one."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.a",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q9",
+          "number": 11,
+          "stem": "A quantitative manager's signal has an information coefficient of 0.05. Using the fundamental law of active management, the number of independent active bets needed for an expected information ratio of 1.00 is closest to:",
+          "options": {
+            "A": "400.",
+            "B": "20.",
+            "C": "4.47."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Rearranging the fundamental law, breadth is the square of the information ratio divided by the information coefficient: (1.00/0.05) squared, or 20 squared, which is 400 bets. This is the quantitative profile in numbers, a very modest edge per bet made worthwhile by applying it across hundreds of positions.",
+            "B": "20 stops at the ratio of the information ratio to the information coefficient, which is the square root of breadth, not breadth. Forgetting to square understates the required number of bets twentyfold and would leave the manager far short of the target information ratio.",
+            "C": "4.47 takes the square root of 20 instead of squaring it, inverting the relationship. Breadth enters the fundamental law under a square root, so recovering breadth from a target information ratio requires squaring; taking a further root compounds the error in the wrong direction."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.a",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -478,6 +528,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q12",
+          "number": 10,
+          "stem": "A bottom-up manager screens candidates for growth at a reasonable price. One candidate trades at a trailing P/E of 21.0 with expected earnings growth of 15% a year. The stock's PEG ratio is closest to:",
+          "options": {
+            "A": "140.00.",
+            "B": "1.40.",
+            "C": "0.71."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "140.00 divides the P/E by growth stated as the decimal 0.15. The PEG convention expresses growth in percentage points so that a multiple equal to the growth rate scores 1.0; using a decimal destroys that benchmark and makes every stock look wildly expensive.",
+            "B": "The PEG ratio divides the price-earnings multiple by the expected growth rate in percentage points: 21.0/15, or 1.40. A reading modestly above 1.0 says the manager is paying a slight premium relative to growth, which is the trade-off a growth-at-a-reasonable-price screen is designed to police.",
+            "C": "0.71 inverts the ratio, dividing growth by the P/E. The inversion also reverses the interpretation: a high number would then signal cheapness, so a manager screening for low PEG readings would systematically select the most expensive names in the universe."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.b",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -688,6 +763,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q10",
+          "number": 9,
+          "stem": "A top-down manager holds sector ETFs weighted 32% technology, 10% health care, 24% financials, 6% energy, and 28% industrials, against benchmark weights of 22% technology, 16% health care, 20% financials, 12% energy, and 30% industrials. The portfolio's active share is closest to:",
+          "options": {
+            "A": "28.00%.",
+            "B": "14.00%.",
+            "C": "5.60%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "28.00% is the raw sum of the absolute weight differences, 10 + 6 + 4 + 6 + 2, without halving it. Each overweight is funded by an offsetting underweight, so the sum double counts every active decision; halving it keeps active share on a zero-to-one-hundred-percent scale.",
+            "B": "Active share halves the sum of absolute weight differences: (10 + 6 + 4 + 6 + 2)/2 gives 14.00%. Fourteen percent of the portfolio differs from the benchmark, a low figure typical of top-down sector tilts expressed through index ETFs rather than individual stock selection.",
+            "C": "5.60% averages the five absolute deviations instead of halving their sum. Active share is a share of portfolio value, so it depends on the total size of the deviations, not on how many sectors they were spread over; dividing by the sector count makes a portfolio look closer to its benchmark simply for having more sectors."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.c",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q11",
+          "number": 10,
+          "stem": "A top-down manager uses ETFs to overweight energy by 6 percentage points and to underweight utilities by 2 percentage points and consumer staples by 4 percentage points. Energy returns 15%, utilities return 5%, consumer staples return 7%, and the benchmark returns 9%. The allocation effect of these three sector bets is closest to:",
+          "options": {
+            "A": "52.00%.",
+            "B": "0.20%.",
+            "C": "0.52%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "52.00% leaves the active weights in percentage points while the excess returns are in percent, inflating every term by a factor of one hundred. Active weights must be decimals before they multiply a return, and a half-percent sector call cannot plausibly add fifty-two percent to a portfolio.",
+            "B": "0.20% applies the two underweights as though they were overweights. The sign of an active weight matters most when the sector underperforms: being 2 points light in utilities, which lagged the benchmark by 4 points, is a gain, not a loss, so flipping the signs discards much of the value the manager added.",
+            "C": "Each bet contributes its active weight times the sector's return less the benchmark return: 0.06(6%) + (-0.02)(-4%) + (-0.04)(-2%), or 0.36% + 0.08% + 0.08%, which is 0.52%. All three calls paid, since the overweight sector beat the benchmark and both underweight sectors trailed it. This is the allocation alpha a top-down manager seeks from sector views implemented with ETFs."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.c",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -973,6 +1098,106 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q4",
+          "number": 12,
+          "stem": "A quantitative manager standardizes a value signal across its universe. One stock's earnings yield is 7.2%, the universe mean earnings yield is 4.8%, and the universe standard deviation is 1.6%. The stock's value z-score is closest to:",
+          "options": {
+            "A": "1.50.",
+            "B": "0.50.",
+            "C": "-1.50."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Standardizing subtracts the universe mean and divides by the universe standard deviation: (7.2% - 4.8%)/1.6% gives +1.50. The stock's earnings yield sits one and a half standard deviations above the universe average, a strong cheapness signal. The z-score is what makes signals measured in different units comparable and combinable.",
+            "B": "0.50 divides the 2.4-percentage-point excess by the universe mean of 4.8% instead of by the standard deviation of 1.6%. The denominator must be the dispersion of the metric, because the z-score expresses the gap in standard deviations; dividing by the mean yields a percentage deviation with no distributional meaning.",
+            "C": "-1.50 reverses the numerator to mean minus observation. The sign of a z-score carries the signal's direction, so flipping it turns a cheap stock into an expensive one and would push the portfolio to underweight exactly the name the signal favors."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.d",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q5",
+          "number": 13,
+          "stem": "A factor model scores 12-month momentum for every stock in its universe. One stock's 12-month momentum is 4%, the universe mean is 12%, and the universe standard deviation is 16%. The stock's momentum z-score is closest to:",
+          "options": {
+            "A": "0.50.",
+            "B": "-0.67.",
+            "C": "-0.50."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.50 has the right magnitude but takes the numerator as mean minus observation. The stock's momentum is below the universe average, so the standardized score must be negative; reversing the subtraction would record a weak-momentum stock as a strong one.",
+            "B": "-0.67 divides the -8-percentage-point gap by the universe mean of 12% rather than by the standard deviation of 16%. Only the standard deviation converts a raw gap into standard-deviation units, which is what allows this momentum score to be averaged with value or quality scores.",
+            "C": "The z-score is (4% - 12%)/16%, which is -0.50. The stock's momentum is half a standard deviation below the universe average, a mildly negative signal. Standardizing in this way lets a momentum measured in return percent be combined with a value measure on a completely different scale."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.d",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q6",
+          "number": 14,
+          "stem": "A factor-based manager combines three standardized signals for one stock using equal weights: value at 1.80, quality at 0.60, and momentum at -0.90. The stock's equal-weighted composite factor score is closest to:",
+          "options": {
+            "A": "1.50.",
+            "B": "0.50.",
+            "C": "1.10."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.50 is the sum of the three z-scores, 1.80 + 0.60 - 0.90, without dividing by three. A composite must be an average so that it stays on the same standard-deviation scale as its components; summing instead inflates the score purely with the number of factors used.",
+            "B": "An equal-weighted composite averages the standardized scores: (1.80 + 0.60 - 0.90)/3 gives 0.50. The stock ranks half a standard deviation above average overall, with strong value and quality partly offset by weak momentum. The composite is the single ranking variable the portfolio tilt is then built on.",
+            "C": "1.10 averages the three scores but treats momentum as +0.90, dropping its minus sign. A negative z-score is information, not noise: ignoring it hides the fact that the factors disagree about this stock and overstates its attractiveness."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.d",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r16_active_eq_calc_q7",
+          "number": 15,
+          "stem": "A factor-based manager weights its composite 50% value, 30% momentum, and 20% quality. A stock scores 1.40 on value, -0.80 on momentum, and 0.50 on quality. The stock's weighted composite factor score is closest to:",
+          "options": {
+            "A": "0.37.",
+            "B": "1.04.",
+            "C": "0.56."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.37 is the simple average of the three z-scores, (1.40 - 0.80 + 0.50)/3, which ignores the stated weights. Weights encode the manager's conviction in each factor, so an equal-weighted score silently rebuilds a different strategy from the one the mandate specifies.",
+            "B": "1.04 applies the weights correctly but treats the momentum score as +0.80 instead of -0.80. Reversing the sign of an offsetting signal converts a moderately attractive stock into a top-ranked one and would badly oversize the position in the tilt.",
+            "C": "The weighted composite is 0.50(1.40) + 0.30(-0.80) + 0.20(0.50), which is 0.70 - 0.24 + 0.10, or 0.56. The stock's strong value score is partly offset by weak momentum, leaving a modest positive overall tilt. Weighting lets the manager lean on the factors it believes are most rewarded."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.d",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1183,6 +1408,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q13",
+          "number": 9,
+          "stem": "An activist builds a stake in a cash-rich company that has 50 million shares outstanding at $20 a share, net income of $60 million, and $200 million of excess cash. If the company uses the full excess cash to repurchase shares at $20, the post-buyback earnings per share is closest to:",
+          "options": {
+            "A": "$1.50.",
+            "B": "$1.20.",
+            "C": "$1.30."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The buyback retires $200 million at $20 a share, or 10 million shares, leaving 40 million outstanding, so earnings per share is $60 million divided by 40 million, or $1.50. Nothing was created operationally; the balance sheet was simply made more efficient, which is exactly the trapped value an activist targets at a cash-rich firm.",
+            "B": "$1.20 keeps the share count at 50 million, so it is earnings per share before the buyback. Leaving the denominator unchanged misses the whole mechanism of a repurchase, which unlocks value by shrinking the claim on unchanged earnings rather than by raising earnings.",
+            "C": "$1.30 computes shares repurchased as $200 million divided by the 50 million share count rather than by the $20 share price, giving 4 million shares instead of 10 million. Cash buys shares at their price, so the share price is the correct divisor; the error understates the repurchase and the earnings-per-share uplift."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.e",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1393,6 +1643,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q14",
+          "number": 9,
+          "stem": "A statistical arbitrage manager sees the A-to-B price ratio at 1.15, so it shorts 100 shares of A at $46 and buys 115 shares of B at $40, about $4,600 on each leg. The ratio then reverts to 1.00 with both stocks trading at $43. The profit on the pair is closest to:",
+          "options": {
+            "A": "$300.",
+            "B": "$600.",
+            "C": "$645."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "$300 counts only the short leg, 100 shares gaining $3 each as A falls from $46 to $43. A pairs trade is one position with two legs, and the long leg in B is what makes it market neutral; ignoring it discards more than half the profit and misrepresents the trade as a directional short.",
+            "B": "$600 applies 100 shares to both legs. Equal dollar amounts at different prices mean different share counts, and the 115 shares of B at $40 are what balance the $4,600 short in A; using matched share counts instead of matched dollars would also leave the position with unintended net market exposure.",
+            "C": "The short leg gains 100 times $3 as A falls to $43, or $300, and the long leg gains 115 times $3 as B rises to $43, or $345, for $645 in total. Both legs pay because the spread converged, not because the market moved. The risk is that the historical relationship has broken, in which case the ratio keeps widening instead of reverting."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.f",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1813,6 +2088,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r16_active_eq_calc_q15",
+          "number": 9,
+          "stem": "A quantitative backtest reports gross alpha of 3.60% a year on annual turnover of 160%, while round-trip trading costs are 0.90% of the value traded. The strategy's net alpha after trading costs is closest to:",
+          "options": {
+            "A": "2.16%.",
+            "B": "2.88%.",
+            "C": "2.70%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Trading costs are turnover times the round-trip cost: 1.60 times 0.90% is 1.44%, so net alpha is 3.60% - 1.44%, or 2.16%. Two-fifths of the gross alpha was consumed by trading, which is why neglecting turnover and transaction costs is one of the classic pitfalls of quantitative strategy creation.",
+            "B": "2.88% charges the cost against half the turnover, as if only one side of each trade were paid for. The 0.90% figure is already the round-trip cost of trading a given value, so halving the turnover against it double counts the round-trip adjustment and flatters the backtest.",
+            "C": "2.70% deducts the 0.90% cost once, ignoring turnover entirely. Cost scales with how much value is traded, so a strategy turning over 1.6 times its portfolio a year pays that cost 1.6 times; a high-turnover signal can look strong gross and be unprofitable net."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_strategies.h",
+          "reading_id": "active_equity_investing_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

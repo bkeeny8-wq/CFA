@@ -336,6 +336,106 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q13",
+          "number": 14,
+          "stem": "An analyst forecasts the price impact of her interest rate view on a corporate bond position. The position has a horizon modified duration of 7.0 and convexity of 80, and she expects the bond's yield to fall by 50 basis points over the horizon. Using the duration and convexity approximation, the expected percentage price change from her yield view is closest to:",
+          "options": {
+            "A": "3.50%.",
+            "B": "3.60%.",
+            "C": "3.70%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.50% is the duration-only estimate, -7.0 x (-0.0050), which drops the convexity term entirely. Convexity captures the curvature of the price-yield relationship and always adds to the estimated price change for a given squared yield move, so omitting it understates the gain on a rally.",
+            "B": "The duration term contributes -7.0 x (-0.0050) or 3.50%, and the convexity term contributes 0.5 x 80 x (0.0050)^2 or 0.10%, for 3.60% in total. This is the capital gain the analyst expects purely from her yield view, which sits alongside yield income and rolldown in the fixed-income return decomposition.",
+            "C": "3.70% comes from using 80 x (0.0050)^2 and forgetting the one-half in front of the convexity term, which doubles that component to 0.20%. The second-order Taylor term carries a factor of one-half, so dropping it overstates the convexity benefit."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q14",
+          "number": 15,
+          "stem": "A manager expects government bond yields to rise by 50 basis points over her one-year horizon. The bond she holds has a horizon modified duration of 4.8 and convexity of 40. Using the duration and convexity approximation, the expected percentage price change from this yield view is closest to:",
+          "options": {
+            "A": "-2.45%.",
+            "B": "-2.40%.",
+            "C": "-2.35%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "-2.45% subtracts the convexity term, -4.8 x 0.0050 - 0.5 x 40 x (0.0050)^2, as if rising yields made convexity a cost. Because the yield change is squared, the convexity term is positive for a move in either direction; it cushions the loss when yields rise rather than deepening it.",
+            "B": "-2.40% is the duration-only estimate, -4.8 x 0.0050, which drops the convexity term. Duration alone assumes a linear price-yield relationship and therefore overstates the loss from a yield increase.",
+            "C": "The duration term is -4.8 x 0.0050 or -2.40%, and the convexity term adds 0.5 x 40 x (0.0050)^2 or 0.05%, giving -2.35%. Positive convexity means the price falls by slightly less than duration alone predicts, so it reduces the expected capital loss."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q15",
+          "number": 16,
+          "stem": "A high-yield bond offers a promised yield to maturity of 7.80%. The analyst's credit work puts the annual probability of default at 2.5% and the expected recovery rate on the bond at 60% of par. The expected annual credit loss that should be deducted from the promised yield is closest to:",
+          "options": {
+            "A": "1.00%.",
+            "B": "1.50%.",
+            "C": "2.50%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Loss severity is one minus the recovery rate, 40%, so the expected credit loss is 2.5% x (1 - 0.60) or 1.00%. Deducting it converts the promised yield, which assumes no default, into an expected return of 6.80%.",
+            "B": "1.50% multiplies the default probability by the 60% recovery rate instead of by loss severity. Recovery is the part of par the investor keeps in default; only the complement, loss given default, is an expected loss.",
+            "C": "2.50% is the default probability alone, which implicitly assumes a total wipeout with zero recovery. Expected loss must be scaled by loss severity, because a defaulted bond normally returns part of par to holders."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q16",
+          "number": 17,
+          "stem": "A domestic investor forecasts the one-year return on a foreign-currency bond. The bond pays an annual coupon of 3.60 per 100 of par and currently trades at 96; on an unchanged yield curve it would be priced at 97.20 in one year. The investor expects the bond's yield to fall 25 basis points, and the position has a horizon modified duration of 4.0 and convexity of 32. Annual default probability is 1.0% with loss given default of 40%, and the foreign currency is expected to depreciate 0.50% against the investor's home currency. The expected one-year return is closest to:",
+          "options": {
+            "A": "5.11%.",
+            "B": "5.61%.",
+            "C": "6.11%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Yield income is 3.60/96 or 3.75%, rolldown is (97.20 - 96)/96 or 1.25%, the yield view adds -4.0 x (-0.0025) + 0.5 x 32 x (0.0025)^2 or 1.01%, expected credit loss is 1.0% x 40% or 0.40%, and the currency costs 0.50%, giving 5.11%. The decomposition states a horizon return in home-currency terms rather than a promised yield.",
+            "B": "5.61% omits the currency term and so reports the return in local-currency terms. For an unhedged foreign bond, expected currency appreciation or depreciation is a genuine component of the home-currency return and cannot be left out.",
+            "C": "6.11% adds the 0.50% currency move as a gain rather than subtracting it. The foreign currency is expected to depreciate, which reduces the home-currency value of the bond's cash flows, so the term enters negatively."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.a",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -956,6 +1056,131 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q17",
+          "number": 16,
+          "stem": "An analyst applies the Grinold-Kroner model to a developed equity market. The dividend yield is 2.6%, net share issuance is expected to increase shares outstanding by 0.4% per year, expected inflation is 2.3%, expected real earnings growth is 1.7%, and the price-to-earnings multiple is expected to contract by 0.8%. The expected equity return is closest to:",
+          "options": {
+            "A": "6.20%.",
+            "B": "5.40%.",
+            "C": "7.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "6.20% adds the 0.4% share issuance to the dividend yield instead of subtracting it. Net issuance dilutes existing holders, so the income return is the dividend yield minus the percentage change in shares; only buybacks, a negative share change, add to return.",
+            "B": "Income return is 2.6% - 0.4% or 2.2%, nominal earnings growth is 2.3% + 1.7% or 4.0%, and repricing is -0.8%, giving 5.40%. The model builds a forward-looking equity return from cash income, earnings growth, and the expected change in the valuation multiple.",
+            "C": "7.00% treats the multiple contraction as a positive 0.8% repricing contribution. A falling price-to-earnings ratio is a valuation headwind and subtracts from the expected return."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q18",
+          "number": 17,
+          "stem": "An analyst's capital market expectations put the expected return on an equity market at 7.0%. Her inputs are a dividend yield of 2.1%, net buybacks that shrink shares outstanding by 0.6% per year, expected inflation of 2.0%, and expected real earnings growth of 1.9%. Using the Grinold-Kroner model, the expected annual repricing of the price-to-earnings multiple implied by her forecast is closest to:",
+          "options": {
+            "A": "0.40%.",
+            "B": "1.60%.",
+            "C": "2.40%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Income return is 2.1% + 0.6% or 2.7% and nominal earnings growth is 2.0% + 1.9% or 3.9%, so repricing is 7.0% - 2.7% - 3.9% or 0.40%. The residual shows how much of the forecast return depends on multiple expansion rather than on income and growth.",
+            "B": "1.60% subtracts the 0.6% buyback from the dividend yield, treating the share change as dilution. Buybacks make the percentage change in shares negative, so the term -%ΔS raises the income return to 2.7%.",
+            "C": "2.40% omits expected inflation from the earnings growth term and uses only real growth of 1.9%. Grinold-Kroner grows nominal earnings, so inflation and real growth are both part of that component."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q19",
+          "number": 18,
+          "stem": "In setting up a Singer-Terhaar analysis, an analyst estimates that the global market portfolio has an expected return of 6.8% and a standard deviation of 15.0%, while the risk-free rate is 2.3%. The global Sharpe ratio she should use in the model is closest to:",
+          "options": {
+            "A": "0.45.",
+            "B": "3.33.",
+            "C": "0.30."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.45 divides the global market's total expected return of 6.8% by its 15.0% volatility. The numerator of a Sharpe ratio is the risk premium over the risk-free rate, not the total return, because only excess return compensates for risk.",
+            "B": "3.33 inverts the ratio, dividing the 15.0% volatility by the 4.5% risk premium. That gives units of risk per unit of return and cannot be used to price a market's risk premium in the model.",
+            "C": "The global risk premium is 6.8% - 2.3% or 4.5%, and dividing by 15.0% volatility gives 0.30. This is the global price of risk that Singer-Terhaar applies to each market's own volatility to build its risk premium."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q20",
+          "number": 19,
+          "stem": "An analyst applies the Singer-Terhaar model to an emerging equity market. The global market portfolio carries a risk premium of 3.6% with a standard deviation of 12%. The market in question has a standard deviation of 24%, a correlation with the global market portfolio of 0.60, and the analyst judges it to be 75% integrated with global capital markets. The blended equity risk premium for this market is closest to:",
+          "options": {
+            "A": "4.32%.",
+            "B": "5.04%.",
+            "C": "6.48%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "4.32% is the fully integrated premium, 0.60 x 24% x 0.30, used on its own. Because the market is only 75% integrated, part of its risk cannot be diversified away globally, so the segmented premium must also be weighted in.",
+            "B": "The global Sharpe ratio is 3.6/12 or 0.30, so the integrated premium is 0.60 x 24% x 0.30 or 4.32% and the segmented premium is 24% x 0.30 or 5.60%; weighting them 0.75 and 0.25 gives 5.04%. The blend prices the share of the market's risk that global investors can diversify and the share they cannot.",
+            "C": "6.48% reverses the integration weights, putting 0.75 on the segmented premium and 0.25 on the integrated one. The degree of integration is the weight on the integrated premium, so a 75% integrated market leans toward the lower, correlation-adjusted figure."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q21",
+          "number": 20,
+          "stem": "An analyst estimates the expected return on a thinly traded equity market using Singer-Terhaar. The global market portfolio has a risk premium of 4.0% and a standard deviation of 16%; this market has a standard deviation of 20% and a correlation of 0.80 with the global market portfolio, and is judged 60% integrated. The risk-free rate is 2.4% and the analyst adds an illiquidity premium of 0.5%. The expected return on this market is closest to:",
+          "options": {
+            "A": "7.30%.",
+            "B": "6.80%.",
+            "C": "7.90%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "With a global Sharpe ratio of 4.0/16 or 0.25, the integrated premium is 0.80 x 20% x 0.25 or 4.00% and the segmented premium is 20% x 0.25 or 5.00%, blending to 0.60 x 4.00% + 0.40 x 5.00% or 4.40%; adding 2.4% and 0.5% gives 7.30%. The result is a required return built from the global price of risk, the market's own risk, and its illiquidity.",
+            "B": "6.80% stops at the risk-free rate plus the blended premium and leaves out the 0.5% illiquidity premium. A thinly traded market requires extra compensation for the cost and difficulty of exiting the position, so that premium belongs in the required return.",
+            "C": "7.90% uses the fully segmented premium of 5.00%, which assumes a correlation of 1.0 with the global market. Because the market is 60% integrated, most of its risk is partly diversifiable globally and the premium must be blended down toward the integrated figure."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.c",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1448,6 +1673,81 @@
           "area_id": "asset_allocation",
           "difficulty": "medium",
           "curriculum_ref": "Capital Market Expectations, Part 2 - Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q22",
+          "number": 12,
+          "stem": "An office property is appraised at 90 million. Over the coming year it is expected to generate gross rental income of 7.2 million and to incur property operating expenses of 1.8 million, and the owner will pay 1.2 million of mortgage interest. The property's expected capitalization rate is closest to:",
+          "options": {
+            "A": "4.67%.",
+            "B": "8.00%.",
+            "C": "6.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "4.67% deducts the 1.2 million of mortgage interest as well, using 4.2 million over 90 million. Net operating income is measured before financing costs, so that the cap rate describes the property itself rather than the owner's capital structure.",
+            "B": "8.00% divides gross rental income of 7.2 million by value without deducting the 1.8 million of operating expenses. The cap rate numerator is income net of property-level operating costs, not gross rent.",
+            "C": "Net operating income is 7.2 million - 1.8 million or 5.4 million, and dividing by the 90 million value gives 6.00%. The cap rate is the property's current income yield and behaves like a Gordon-growth yield, rising with the required return and falling with expected income growth."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.e",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q23",
+          "number": 13,
+          "stem": "An investor is valuing an industrial property expected to produce net operating income of 3.6 million over the coming year. She requires a discount rate of 7.5% on the property and expects net operating income to grow 2.5% per year in perpetuity. Using the cap-rate approach, the value she should place on the property is closest to:",
+          "options": {
+            "A": "36.00 million.",
+            "B": "72.00 million.",
+            "C": "48.00 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "36.00 million adds the growth rate to the discount rate, capitalizing at 10.0% instead of 5.0%. Growth in net operating income reduces the cap rate and therefore raises value, so it must be subtracted from the discount rate.",
+            "B": "The implied cap rate is 7.5% - 2.5% or 5.0%, so value is 3.6 million divided by 0.05, or 72.00 million. This is the Gordon-growth form of a property valuation: the cap rate is the required return net of expected income growth.",
+            "C": "48.00 million capitalizes the 3.6 million at the full 7.5% discount rate and ignores growth altogether. That treats net operating income as a flat perpetuity and undervalues a property whose income is expected to rise."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.e",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r2_cme2_calc_q24",
+          "number": 14,
+          "stem": "A retail property with expected net operating income of 4.2 million has just transacted at a price of 70 million, and market participants expect its net operating income to grow 2.25% per year in perpetuity. The discount rate investors are implicitly applying to this property is closest to:",
+          "options": {
+            "A": "3.75%.",
+            "B": "6.00%.",
+            "C": "8.25%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.75% subtracts the 2.25% growth rate from the 6.00% cap rate instead of adding it. The relationship is cap rate approximately equal to discount rate minus growth, so solving for the discount rate means adding growth back to the cap rate.",
+            "B": "6.00% is the transaction cap rate itself, 4.2 million over 70 million, which equates the required return with the current income yield. That is only correct for a property with no expected income growth; here growth supplies part of the investor's total return.",
+            "C": "The transaction cap rate is 4.2/70 or 6.00%, and adding expected growth of 2.25% gives an implied discount rate of 8.25%. Backing the discount rate out of an observed cap rate shows what total return the market is pricing, income plus growth."
+          },
+          "type": "mc",
+          "primary_los": "capital_market_expectations_part_2_forecasting_asset_class_returns.e",
+          "reading_id": "capital_market_expectations_part_2_forecasting_asset_class_returns",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Capital Market Expectations, Part 2: Forecasting Asset Class Returns",
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true

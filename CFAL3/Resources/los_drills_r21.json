@@ -788,6 +788,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q8",
+          "number": 11,
+          "stem": "A long-only manager holds every benchmark constituent and deviates on only six names, with active weights of +3.6%, +2.8%, +1.6%, -2.4%, -3.0% and -2.6%. The portfolio's Active Share is closest to:",
+          "options": {
+            "A": "8.00%.",
+            "B": "16.00%.",
+            "C": "2.67%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The absolute active weights sum to 16.0%, and Active Share is half that sum, giving 8.00%. The halving avoids double-counting, because every overweight is funded by an offsetting underweight. Active Share measures how far the holdings depart from the benchmark, not how risky that departure is.",
+            "B": "16.00% is the sum of the absolute active weights with the halving step omitted. The overweights and the underweights describe the same set of deviations seen from two sides, so leaving out the one-half counts each deviation twice and can push the measure past its 100% ceiling.",
+            "C": "2.67% divides the 16.0% sum by the six deviating positions instead of by two. Active Share is defined as half the total absolute deviation, not an average per holding, so dividing by the position count would make the measure shrink simply because the manager spread the same bets more widely."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.c",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q9",
+          "number": 12,
+          "stem": "A portfolio holds Alpha at 12.0% against a benchmark weight of 8.0%, Beta at 5.0% against 9.0%, and Gamma at 2.0% against 7.0%, and it holds Delta at 5.0% although Delta has a benchmark weight of 0.0%. All other names match the benchmark. The portfolio's Active Share is closest to:",
+          "options": {
+            "A": "6.50%.",
+            "B": "18.00%.",
+            "C": "9.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "6.50% drops Delta, the holding that is absent from the benchmark. A position with a zero benchmark weight has an active weight equal to its entire portfolio weight, and such off-benchmark bets are exactly the kind of deviation Active Share is built to capture.",
+            "B": "18.00% is the sum of the absolute deviations reported without halving. The one-half belongs in the formula because the overweights and the underweights are two views of the same deviations, so omitting it double-counts the portfolio's differentiation.",
+            "C": "The absolute active weights are 4.0%, 4.0%, 5.0% and 5.0%, summing to 18.0%, and half of that is 9.00%. Active Share runs from 0 for an index replicate to 100% for a portfolio with no benchmark overlap, and it reflects only the size of the holdings differences."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.c",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q10",
+          "number": 13,
+          "stem": "A manager's active risk arises from two independent sources: factor tilts contributing 2.4% and stock selection contributing 3.2%. The portfolio's total active risk is closest to:",
+          "options": {
+            "A": "5.60%.",
+            "B": "4.00%.",
+            "C": "16.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.60% simply adds the two component standard deviations. Standard deviations of independent sources are not additive, only their variances are, so linear addition overstates total active risk and would make the manager think the budget is exhausted.",
+            "B": "Squaring and summing gives 5.76 plus 10.24, or 16.0, and the square root of that is 4.00%. Independent risk sources combine in quadrature, so the total is less than the sum of the parts. Active risk decomposes into a factor component and an idiosyncratic component in variance space, never in standard-deviation space.",
+            "C": "16.00% is the sum of the two variances reported without taking the square root, so it is active variance rather than active risk. Tracking error is a standard deviation and must be stated in the same units as the active returns it describes."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.c",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1063,6 +1138,31 @@
             "A": "Active risk squared equals the variance from factor tilts plus the idiosyncratic active variance, so the budget is split in variance space, not in standard-deviation space. The total budget allows variance of 5.0 squared, or 25, and the factor tilts consume 3.0 squared, or 9, leaving 16 for stock selection. The square root of 16 is 4.0%. Note that 3.0% and 4.0% of independent active risk together use the full 5.0% budget.",
             "B": "2.0% is the result of subtracting the standard deviations directly, 5.0% less 3.0%. Standard deviations are not additive or subtractive for independent sources; only variances are. Netting the standard deviations wastes budget and would leave the manager running only about 3.6% of total active risk rather than the 5.0% she is permitted.",
             "C": "5.8% is the square root of 25 + 9, which adds the factor variance to the total budget instead of removing it. That reverses the direction of the calculation: the factor tilts are a use of the budget already included in the 5.0% total, so their variance must be subtracted out to find what remains."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.d",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q11",
+          "number": 12,
+          "stem": "A mandate caps total active risk at 5.00%, and the manager has already committed 3.00% of active risk to factor tilts. Assuming the two sources are independent, the stock-specific active risk still available within the budget is closest to:",
+          "options": {
+            "A": "4.00%.",
+            "B": "2.00%.",
+            "C": "5.83%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Variances rather than standard deviations are additive, so the residual variance is 25.00 minus 9.00, or 16.00, and its square root is 4.00%. Risk budgeting therefore allows a 3.00% factor bet alongside a 4.00% stock-specific bet inside a 5.00% cap. Because independent risks add in quadrature, the budget stretches much further than linear arithmetic suggests.",
+            "B": "2.00% subtracts the factor tracking error from the total tracking error directly. Standard deviations of independent sources do not net out linearly, so this understates the stock-specific risk still available and leaves a large part of the active-risk budget unspent.",
+            "C": "5.83% adds the two variances and roots the total, which is the active risk that would result from spending a further 5.00% on top of the factor bet. The 5.00% figure is the ceiling on total active risk, not an extra allocation, so the calculation has to solve for the residual instead of adding to the tilt."
           },
           "type": "mc",
           "primary_los": "active_equity_investing_portfolio_construction.d",
@@ -1843,6 +1943,131 @@
             "A": "Rearranging IR = TC x IC x the square root of BR gives TC as the realized information ratio divided by the unconstrained information ratio. The square root of 196 is 14, so the unconstrained ratio is 0.05 x 14 = 0.70, and TC = 0.42 / 0.70 = 0.60. A transfer coefficient of 0.60 means roughly 40% of the manager's skill is being lost to the mandate's constraints, which is the signal the consultant should act on.",
             "B": "0.29 comes from multiplying the realized information ratio by the unconstrained one, 0.42 x 0.70, instead of dividing. The transfer coefficient is the fraction of the unconstrained ratio actually achieved, so the realized figure goes in the numerator and the unconstrained figure in the denominator.",
             "C": "0.04 comes from using breadth rather than the square root of breadth in the denominator: 0.42 / (0.05 x 196) = 0.42 / 9.8. Breadth always enters the fundamental law under a square root, and dropping it here inflates the denominator by a factor of 14 and makes the structure look almost entirely inefficient."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q12",
+          "number": 13,
+          "stem": "A systematic manager has an information coefficient of 0.04 and makes 100 independent active decisions a year, under a mandate with no binding constraints. The manager's expected information ratio is closest to:",
+          "options": {
+            "A": "4.00.",
+            "B": "2.00.",
+            "C": "0.40."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "4.00 multiplies the information coefficient by breadth itself rather than by the square root of breadth. Breadth sits under a root because each added independent bet diversifies the others, so the information ratio grows with the root of the bet count, not in proportion to it.",
+            "B": "2.00 takes the square root of the product of skill and breadth. Only breadth belongs under the root, while the information coefficient enters linearly, so rooting the whole product greatly flatters a small information coefficient.",
+            "C": "With no binding constraints the transfer coefficient is 1, so the information ratio is 0.04 times the square root of 100, or 0.40. The information ratio is expected active return per unit of active risk, and under the fundamental law it rests on skill and on the square root of breadth."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q13",
+          "number": 14,
+          "stem": "A manager has an information coefficient of 0.06, makes 144 independent active bets a year, and works under position and sector limits that give a transfer coefficient of 0.75. The manager's expected information ratio is closest to:",
+          "options": {
+            "A": "0.72.",
+            "B": "0.54.",
+            "C": "0.96."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.72 is the unconstrained information ratio, 0.06 times the square root of 144, with the transfer coefficient left out. Omitting the transfer coefficient assumes the active weights mirror the forecasts perfectly, which the position and sector limits prevent.",
+            "B": "The full law gives 0.75 times 0.06 times 12, or 0.54. The transfer coefficient scales the unconstrained 0.72 down to what the constrained portfolio can actually deliver, and it measures how faithfully the active weights reflect the forecasts, reaching 1 only without constraints.",
+            "C": "0.96 divides the unconstrained ratio by the transfer coefficient instead of multiplying by it. Constraints can only degrade the transfer of skill, so a transfer coefficient below 1 must lower the information ratio, and any answer above the unconstrained 0.72 is impossible."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q14",
+          "number": 15,
+          "stem": "A long-only manager with an information coefficient of 0.06 makes 400 independent active decisions a year and delivers an information ratio of 0.72. The transfer coefficient implied by this structure is closest to:",
+          "options": {
+            "A": "0.60.",
+            "B": "0.03.",
+            "C": "0.86."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Rearranging the full law, the transfer coefficient is 0.72 divided by 0.06 times the square root of 400, that is 0.72 divided by 1.20, or 0.60. A transfer coefficient of 0.60 says the long-only structure converts only about three-fifths of the ratio that this skill and breadth could support, which is the measure of the structure's efficiency.",
+            "B": "0.03 divides the delivered ratio by skill times breadth itself rather than times the square root of breadth. Breadth belongs under a root, and dropping it inflates the unconstrained benchmark ratio twentyfold here, leaving an implausibly low transfer coefficient.",
+            "C": "0.86 multiplies the delivered ratio by skill and the root of breadth instead of dividing by them. The transfer coefficient is the ratio of delivered to unconstrained performance, so it is recovered by division, and multiplying produces a figure with no interpretation."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q15",
+          "number": 16,
+          "stem": "A manager has an information coefficient of 0.04, breadth of 400 independent bets a year, a transfer coefficient of 0.60, and a target active risk of 3.5%. The expected active return is closest to:",
+          "options": {
+            "A": "2.80%.",
+            "B": "0.48%.",
+            "C": "1.68%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "2.80% omits the transfer coefficient, applying the unconstrained ratio of 0.80 to the 3.5% active risk. That is the active return an unconstrained manager with the same skill and breadth could expect, not what this constrained structure can deliver.",
+            "B": "0.48% is the constrained information ratio itself, reported as though it were a return. The information ratio is a unitless figure of return per unit of risk and has to be scaled by the active-risk target before it becomes an expected active return.",
+            "C": "The constrained information ratio is 0.60 times 0.04 times 20, or 0.48, and multiplying by the 3.5% active risk gives 1.68%. Expected active return is the information ratio spent across the active-risk budget, so skill, breadth, implementation efficiency and risk appetite all feed the answer."
+          },
+          "type": "mc",
+          "primary_los": "active_equity_investing_portfolio_construction.g",
+          "reading_id": "active_equity_investing_portfolio_construction",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Active Equity Investing: Portfolio Construction",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_active_eq_pc_calc_q16",
+          "number": 17,
+          "stem": "A manager has an information coefficient of 0.04, makes 225 independent bets a year, and targets active risk of 5.0%. Given that the mandate's long-only and position limits cut the transfer coefficient from 1.00 to 0.65, the reduction in expected active return is closest to:",
+          "options": {
+            "A": "1.95%.",
+            "B": "1.05%.",
+            "C": "0.35%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.95% is the constrained expected active return itself, not the amount the constraints cost. The comparison asked for is between the unconstrained 3.00% and the constrained figure, so this answer reports the surviving level rather than the shortfall.",
+            "B": "The unconstrained active return is 0.04 times 15 times 5.0%, or 3.00%, and at a transfer coefficient of 0.65 it falls to 1.95%, a reduction of 1.05%. Equivalently, the 0.35 shortfall in the transfer coefficient applied to the 3.00% unconstrained return gives the same 1.05%. That figure is the alpha price of the long-only and position limits.",
+            "C": "0.35% treats the 0.35 drop in the transfer coefficient as a direct reduction in percentage points of return. The transfer coefficient is a multiplicative scalar on the information ratio, so its shortfall must be applied to the unconstrained active return rather than subtracted from it."
           },
           "type": "mc",
           "primary_los": "active_equity_investing_portfolio_construction.g",

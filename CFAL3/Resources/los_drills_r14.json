@@ -403,6 +403,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r20_ims_calc_q4",
+          "number": 8,
+          "stem": "An asset owner replaced a passive index fund charging 0.06% of assets with an active manager charging 0.76% of assets, on a USD 300 million mandate. Over the four years that followed, the active manager's gross return exactly matched the index. The visible cost of this Type I error, measured as the incremental fees paid, is closest to:",
+          "options": {
+            "A": "8.40 million.",
+            "B": "9.12 million.",
+            "C": "2.10 million."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The active manager cost 0.70% a year more than the passive alternative, so 300 million at 0.70% for four years is 8.40 million. Hiring a manager with no skill is a Type I error against the null of no skill, and its cost is visible: fees paid for value that never arrived.",
+            "B": "9.12 million charges the active manager's full 0.76% fee for four years and ignores the 0.06% the owner would have paid the index fund anyway. Only the incremental fee is wasted, because the passive cost was unavoidable whichever manager was chosen.",
+            "C": "2.10 million is a single year's incremental fee, 300 million at 0.70%. The hiring error persisted for all four years the manager was retained, so the visible cost accumulates over the whole holding period rather than one year of it."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.b",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q5",
+          "number": 9,
+          "stem": "An investment committee reviewed eight managers and hired five of them. With full hindsight, three of the five managers it hired turned out to have no skill, two of the three it rejected turned out to be skilled, and the committee later fired one of the two skilled managers it had hired. Under the null hypothesis that a manager has no skill, the number of Type II errors the committee made is closest to:",
+          "options": {
+            "A": "2 errors.",
+            "B": "3 errors.",
+            "C": "6 errors."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "2 errors counts only the skilled managers turned away at the hiring stage. A continuation decision is the same hypothesis test applied to an incumbent, so firing a manager who does have skill is a third Type II error.",
+            "B": "A Type II error is failing to hire, or firing, a manager who does have skill: the two skilled managers rejected plus the one skilled manager fired give 3. The cost is hidden, because the owner never observes the return it passed up.",
+            "C": "6 errors adds the three unskilled managers that were hired, but those are Type I errors, paying active fees for no value. The two error types are tallied separately because their costs differ in kind, one visible and one invisible."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.b",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -788,6 +838,56 @@
             "A": "Upside capture = manager's up-market return / benchmark's up-market return = 12.6%/14.0% = 90%. Downside capture = manager's down-market return / benchmark's down-market return = -7.2%/-9.0% = 80%. The capture ratio is the upside capture divided by the downside capture = 90/80 = 1.13. A ratio above 1.0 means the manager keeps more of the benchmark's gains than of its losses, the convex profile an asset owner wants: up-capture above 100% with down-capture below 100% is ideal, but a ratio above 1.0 is favourable even when both are below 100%, as here.",
             "B": "1.75 is the manager's own up-market return divided by its own down-market loss, 12.6%/7.2%, which ignores the benchmark entirely. Capture is by definition relative: each leg must be scaled by what the benchmark did in that leg before the two are compared, otherwise the figure reflects how asymmetric the market was rather than how asymmetric the manager was.",
             "C": "0.89 inverts the ratio, dividing downside capture by upside capture, 80/90. The capture ratio is defined with upside capture in the numerator, so a manager with a desirable asymmetry produces a number above 1.0. Inverting it reverses the ranking and would make this manager look worse than one that captured more of the downside than of the upside."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.d",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q6",
+          "number": 9,
+          "stem": "In the months when its benchmark rose, a manager returned an average of 4.80% against the benchmark's 4.00%; in the months when the benchmark fell, the manager returned an average of -2.40% against the benchmark's -3.00%. The manager's capture ratio is closest to:",
+          "options": {
+            "A": "2.00.",
+            "B": "0.67.",
+            "C": "1.50."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "2.00 divides the manager's average up-market return by its average down-market return and never touches the benchmark. Capture is defined relative to the benchmark's own moves, so each half must be scaled by what the benchmark did in those months.",
+            "B": "0.67 inverts the ratio, dividing down-capture of 80% by up-capture of 120%. The convention is up-capture over down-capture, so a desirable asymmetry shows up as a number above 1.00 rather than below it.",
+            "C": "Up-capture is 4.80 over 4.00, or 120%, and down-capture is 2.40 over 3.00, or 80%, so the capture ratio is 120 over 80, giving 1.50. A ratio above 1.00 means the manager keeps more of the benchmark's gains than of its losses, the convex profile owners pay active fees for."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.d",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q7",
+          "number": 10,
+          "stem": "Over 20 quarters, the benchmark rose in 12 of them, averaging 10.00% in those quarters while the manager averaged 11.50%; the benchmark fell in the other 8 quarters, averaging -5.00% while the manager averaged -4.00%. The manager's downside capture ratio is closest to:",
+          "options": {
+            "A": "80%.",
+            "B": "125%.",
+            "C": "115%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Downside capture is the manager's average down-market return over the benchmark's, 4.00 over 5.00, or 80%. Below 100% it means the manager absorbed only four-fifths of the benchmark's declines, the defensive half of a convex return profile.",
+            "B": "125% inverts the ratio, dividing the benchmark's 5.00% decline by the manager's 4.00% decline. Capture ratios always put the manager in the numerator, so a manager that falls less than its benchmark must score below 100%, not above it.",
+            "C": "115% is the upside capture ratio, 11.50 over 10.00, computed from the rising quarters instead of the falling ones. Upside and downside capture answer different questions and are measured on separate subsets of periods."
           },
           "type": "mc",
           "primary_los": "investment_manager_selection.d",
@@ -1428,6 +1528,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r20_ims_calc_q12",
+          "number": 9,
+          "stem": "An owner can access a strategy through a pooled fund with an all-in cost of 0.65% of assets a year, or through a separately managed account charging 0.80% of assets a year plus USD 80,000 a year of custody and reporting costs. The mandate is USD 40 million. The additional annual cost of the separate account, in percentage points of assets, is closest to:",
+          "options": {
+            "A": "0.15 percentage points.",
+            "B": "0.20 percentage points.",
+            "C": "0.35 percentage points."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.15 percentage points is the management fee differential alone and omits the custody and reporting costs the owner bears directly in a separate account. Those costs are bundled inside a pooled fund's all-in figure, so leaving them out understates the true comparison.",
+            "B": "0.20 percentage points counts only the 80,000 of custody and reporting on 40 million and ignores the 0.15 percentage point higher management fee. Both elements are incremental, so the separate account's full cost disadvantage is the sum of the two.",
+            "C": "The separate account costs 0.80% plus 80,000 on 40 million, which is 0.20%, for an all-in 1.00%, versus 0.65% pooled, a difference of 0.35 percentage points. That premium buys direct ownership, tailored guidelines, tax-lot control, and full transparency."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.g",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1848,6 +1973,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q10",
+          "number": 9,
+          "stem": "A fulcrum fee pays a base of 0.70% of assets plus or minus 25% of the manager's active return against its benchmark. For the year the portfolio returned 9.20% while the benchmark returned 11.20%. The fee payable under this schedule is closest to:",
+          "options": {
+            "A": "0.20%.",
+            "B": "1.20%.",
+            "C": "0.70%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The active return is -2.00%, so the fee is the 0.70% base less 25% of 2.00%, or 0.70% minus 0.50%, giving 0.20%. A fulcrum fee is symmetric: the manager shares in shortfalls on the same terms as in outperformance, which blunts the incentive to gamble for the bonus.",
+            "B": "1.20% adds 25% of the 2.00% active return to the base, treating the adjustment as positive whatever its sign. The defining feature of a fulcrum schedule is that the adjustment carries the sign of the active return, so underperformance must reduce the fee.",
+            "C": "0.70% leaves the base fee unadjusted, as though the manager shared only in outperformance. That is a base-plus-bonus structure, not a fulcrum one, and it would pay the full base fee despite a 2.00% shortfall against the benchmark."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.i",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2048,6 +2198,81 @@
             "A": "3.35% is the unbounded fee, 0.60% + 0.25 x (18.0% - 7.0%) = 0.60% + 2.75% = 3.35%, with the cap left unapplied. The bound is the last step of the calculation and is the whole point of this structure: it limits what the client can pay in a very strong year, in exchange for the floor that protects the manager in a weak one.",
             "B": "3.10% applies the 2.50% cap to the performance share alone and then adds the base fee on top, 0.60% + 2.50%. The cap in this schedule is stated on the total annual fee, so it bounds base plus bonus together; capping only the bonus leaves the client paying more than the stated maximum.",
             "C": "Compute the fee first and apply the bound last. Excess return over the hurdle = 18.0% - 7.0% = 11.0%, so the performance share = 0.25 x 11.0% = 2.75% and the fee before bounds = 0.60% + 2.75% = 3.35%. That exceeds the 2.50% cap on the total fee, so the fee owed is 2.50%. The floor is irrelevant here because performance was strong; it would bind at 0.60% in a year when the return fell short of the hurdle."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.j",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q8",
+          "number": 9,
+          "stem": "A manager began the year with USD 200 million under management and the portfolio returned 15.00% gross, ending the year at USD 230 million. The fee schedule is 0.50% of beginning-of-period assets plus 15% of the return above a 5.00% hurdle, the performance fee also assessed on beginning-of-period assets. The total fee for the year is closest to:",
+          "options": {
+            "A": "5.50 million.",
+            "B": "4.00 million.",
+            "C": "4.15 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "5.50 million takes 15% of the whole 15.00% return rather than of the excess over the hurdle, giving a 4.50 million bonus on top of the 1.00 million base. The hurdle is the return the client is entitled to before the manager shares, so only the 10.00% above it is fee-bearing.",
+            "B": "The base fee is 0.50% of 200 million, or 1.00 million, and the bonus is 15% of the 10.00% excess over the hurdle on 200 million, or 3.00 million, for 4.00 million in total. The schedule pays the manager a flat minimum plus a defined share of the value added above an agreed threshold.",
+            "C": "4.15 million applies the 0.50% base fee to the 230 million ending value rather than the stated beginning-of-period assets, adding 0.15 million. Charging the base on ending assets also lets strong performance inflate the base fee, double-counting the return the bonus already rewards."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.j",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q9",
+          "number": 10,
+          "stem": "A fund's performance fee is 20% of gains above a high-water mark. A client's capital stood at USD 50.00 million when the high-water mark was last set, fell to USD 44.00 million at the end of the following year, and recovered to USD 53.00 million at the end of the year after that. The performance fee earned in that recovery year is closest to:",
+          "options": {
+            "A": "1.80 million.",
+            "B": "1.20 million.",
+            "C": "0.60 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.80 million charges 20% of the full 9.00 million gain from 44.00 million to 53.00 million, ignoring the high-water mark. That would pay the manager a second time for losses the client had already suffered, which is exactly what the high-water mark exists to prevent.",
+            "B": "1.20 million charges 20% of the 6.00 million recovery from 44.00 million back up to the 50.00 million high-water mark. Recovering ground already lost is not new value added, so that stretch of return is fee-free.",
+            "C": "Only the 3.00 million by which 53.00 million exceeds the 50.00 million high-water mark is fee-bearing, and 20% of it is 0.60 million. The high-water mark ensures the manager is paid once, and only once, for each new peak in client capital."
+          },
+          "type": "mc",
+          "primary_los": "investment_manager_selection.j",
+          "reading_id": "investment_manager_selection",
+          "area_id": "performance_measurement",
+          "difficulty": "medium",
+          "curriculum_ref": "Investment Manager Selection",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r20_ims_calc_q11",
+          "number": 11,
+          "stem": "A fee schedule pays a base of 0.45% of assets plus 25% of the return in excess of the 7.00% benchmark return, with the total fee floored at 0.45% and capped at 1.80%. The portfolio returned 15.00% for the year. The amount by which the cap reduces the fee the manager would otherwise have earned is closest to:",
+          "options": {
+            "A": "2.40 percentage points.",
+            "B": "0.65 percentage points.",
+            "C": "0.20 percentage points."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "2.40 percentage points takes the 25% share on the whole 15.00% return rather than on the 8.00% excess over the benchmark, producing a 4.20% uncapped fee. The share applies only to active return, so the benchmark return itself is never fee-bearing.",
+            "B": "The uncapped fee is 0.45% plus 25% of the 8.00% excess, or 2.45%, and the cap bites at 1.80%, so the manager forgoes 0.65 percentage points. Bounds are applied last, to the total fee, and the cap is what limits the option-like payoff a performance fee creates.",
+            "C": "0.20 percentage points compares the 2.00% bonus alone with the 1.80% cap and forgets that the base fee counts toward the capped total. The floor and the cap bound the whole fee, base included, not just the performance component."
           },
           "type": "mc",
           "primary_los": "investment_manager_selection.j",

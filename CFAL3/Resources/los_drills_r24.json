@@ -211,6 +211,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q6",
+          "number": 9,
+          "stem": "A credit analyst estimates that a single-B rated issuer has a 3.0% probability of default over the next year and that, in the event of default, holders would recover 55% of par. Using the reading's expected-loss decomposition, the expected annual credit loss on the bond is closest to:",
+          "options": {
+            "A": "1.35%.",
+            "B": "1.65%.",
+            "C": "3.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Loss given default is one minus the recovery rate, so LGD is 45%, and the expected loss is 3.0% x 45% = 1.35%. Expected credit loss is the average annual loss the spread must cover before the position earns anything; it says nothing about the severity of the rare default year itself.",
+            "B": "1.65% applies the 55% recovery rate as if it were the loss given default. Recovery and loss given default are complements, so using recovery overstates the loss whenever recovery exceeds 50%.",
+            "C": "3.00% reports the probability of default alone and omits loss given default entirely. Default does not destroy the whole position; only the unrecovered fraction is lost, so the probability must be scaled by severity."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.a",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q8",
+          "number": 10,
+          "stem": "A corporate bond has a modified duration of 6.2 and a spread duration of 4.5. Its option-adjusted spread widens from 180 bp to 240 bp while government yields are unchanged. The resulting percentage price change is closest to:",
+          "options": {
+            "A": "2.70%.",
+            "B": "-3.72%.",
+            "C": "-2.70%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "2.70% has the right magnitude but the wrong sign, treating a wider spread as a price gain. Price moves inversely to spread, so a widening of 60 bp is a loss to a long credit position.",
+            "B": "-3.72% uses the modified duration of 6.2 rather than the spread duration of 4.5. Modified duration captures sensitivity to the total yield change; only spread duration measures sensitivity to a move in the spread with government yields unchanged.",
+            "C": "The spread widens 60 bp, or 0.60%, so the price change is approximately -4.5 x 0.60% = -2.70%. Spread duration isolates the price sensitivity to the credit spread, which is the exposure a credit manager actually budgets and positions."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.a",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -436,6 +486,56 @@
             "A": "OAS = Z-spread - option cost = 185 - 55 = 130 bp. The bondholder is short the embedded call, so 55 bp of the quoted Z-spread is compensation for having sold optionality to the issuer rather than for credit and liquidity risk. Stripping it out leaves 130 bp as the true credit/liquidity spread, which is what makes OAS comparable with the spread on an option-free bond.",
             "B": "185 bp is the Z-spread used as it stands, with no option adjustment. The Z-spread is a constant spread over the spot curve that ignores embedded options, so for a callable it overstates credit compensation by the value of the option the investor has effectively written.",
             "C": "240 bp adds the 55 bp option cost to the Z-spread instead of subtracting it. Adding would be appropriate only if the investor were long the embedded option; with a call, the issuer holds the option and the investor's spread must be reduced by its value."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.b",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q14",
+          "number": 10,
+          "stem": "A callable corporate bond has a Z-spread of 185 bp and a G-spread of 170 bp. A rate-volatility model values the embedded call option at 45 bp. The bond's option-adjusted spread is closest to:",
+          "options": {
+            "A": "230 bp.",
+            "B": "125 bp.",
+            "C": "140 bp."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "230 bp adds the option cost to the Z-spread. The investor is short the call, so the option value is part of the quoted spread and must be removed, not added.",
+            "B": "125 bp subtracts the option cost from the G-spread of 170 bp. The option adjustment is defined on the Z-spread, which is the constant spread over the whole spot curve; the G-spread is a single-point measure over an interpolated government yield.",
+            "C": "The option-adjusted spread is the Z-spread less the option cost: 185 - 45 = 140 bp. Stripping the option value leaves the compensation for credit and liquidity risk alone, which is what makes the measure comparable across bonds with and without embedded options."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.b",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q15",
+          "number": 11,
+          "stem": "Two bonds of the same credit quality and maturity are compared. The callable bond has a Z-spread of 210 bp with an embedded call option valued at 55 bp, while the option-free bond has a Z-spread of 170 bp. The amount by which the option-free bond's option-adjusted spread exceeds the callable bond's is closest to:",
+          "options": {
+            "A": "15 bp.",
+            "B": "-40 bp.",
+            "C": "-95 bp."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The callable bond's option-adjusted spread is 210 - 55 = 155 bp, so the option-free bond exceeds it by 170 - 155 = 15 bp. On an option-adjusted basis the apparently tighter option-free bond actually pays more for credit and liquidity risk, which is why relative value must be judged on option-adjusted spread.",
+            "B": "-40 bp compares the two Z-spreads directly and concludes the callable bond is 40 bp cheaper. A callable bond's Z-spread is inflated by the option the investor is short, so comparing Z-spreads across bonds with and without options is not like for like.",
+            "C": "-95 bp adds the 55 bp option cost to the callable bond's Z-spread instead of subtracting it, giving 265 bp. That reverses the adjustment and makes a bond with a short option position look far more attractive than it is."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.b",
@@ -1161,6 +1261,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_cs_calc_q7",
+          "number": 7,
+          "stem": "A credit portfolio holds 60% of its market value in investment-grade bonds with a 1.0% annual probability of default and a 55% loss given default, and the remaining 40% in high-yield bonds with a 5.0% annual probability of default and a 65% loss given default. The expected annual credit loss for the whole portfolio is closest to:",
+          "options": {
+            "A": "1.90%.",
+            "B": "1.63%.",
+            "C": "2.60%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "1.90% averages the two sleeve loss rates equally, ignoring that only 40% of the portfolio sits in the high-yield sleeve. Expected loss aggregates by market-value weight, so an equal-weighted average overstates the contribution of the smaller, riskier sleeve.",
+            "B": "Each sleeve's expected loss is probability of default times loss given default, then weighted: 0.60 x 1.0% x 55% plus 0.40 x 5.0% x 65% gives 0.33% plus 1.30% = 1.63%. This is the average annual drag the portfolio's spread income has to overcome, and it must be paired with a tail measure because the loss distribution is heavily skewed.",
+            "C": "2.60% weights the probabilities of default correctly but never multiplies by loss given default. Probability of default alone measures how often a credit event happens, not how much of the position is actually lost."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.f",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1386,6 +1511,31 @@
             "A": "5,000,000 applies the recovery rate to the notional, 20,000,000 x 0.25, rather than the loss given default. Protection compensates the buyer for what is lost, not for what is recovered, so the multiplier is one minus the recovery rate.",
             "B": "14,700,000 nets the premium already paid, 20,000,000 x 0.0150 = 300,000, out of the settlement amount. The premium leg and the protection leg are separate cash flows: the credit event payout is the full loss given default, and premiums paid are a separate cost that affects the net profit on the trade but not the payout itself.",
             "C": "Payout = notional x (1 - recovery rate) = 20,000,000 x (1 - 0.25) = 15,000,000. Buying protection is a short credit position: the buyer pays 300,000 a year and is made whole for the 75% loss given default on the notional when the credit event occurs. The 300,000 premium already paid reduces the net gain on the trade but is not deducted from the settlement amount."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.g",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q16",
+          "number": 10,
+          "stem": "An investor buys 20 million notional of five-year CDS protection at a spread of 300 bp. One year later the reference entity defaults with a recovery rate of 35%. Given that one annual premium has been paid, the investor's net amount received is closest to:",
+          "options": {
+            "A": "13.00 million.",
+            "B": "12.40 million.",
+            "C": "6.40 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "13.00 million is the gross default payout with no deduction for the premium paid. The protection buyer funds the position with periodic premiums, so the net result of the trade is the payout less those payments.",
+            "B": "The payout is 20 million x (1 - 0.35) = 13.00 million and the annual premium is 20 million x 3.00% = 0.60 million, so the net is 12.40 million. Buying protection is a short credit position: the buyer pays carry and is paid when the credit deteriorates or defaults.",
+            "C": "6.40 million applies the 35% recovery rate as the payout fraction. The protection seller makes the buyer whole on the unrecovered portion, so the payout is based on one minus recovery, not on recovery itself."
           },
           "type": "mc",
           "primary_los": "fixed_income_active_management_credit_strategies.g",
@@ -1631,6 +1781,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q9",
+          "number": 10,
+          "stem": "A manager expects the spread on a long-dated credit holding to tighten by 35 bp over the next quarter. The bond has a spread duration of 7.0 and an empirical rate duration of 5.0. Assuming government yields are unchanged, the expected percentage price change from the spread move alone is closest to:",
+          "options": {
+            "A": "2.45%.",
+            "B": "1.75%.",
+            "C": "-2.45%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The spread change is -0.35%, so the price change is approximately -7.0 x (-0.35%) = +2.45%. A narrowing spread raises the price of a credit bond, which is why a tightening view argues for extending spread duration rather than shortening it.",
+            "B": "1.75% applies the empirical rate duration of 5.0 instead of the spread duration of 7.0. Empirical duration is estimated against government yields and is used for hedging rate risk; a pure spread move must be scaled by spread duration.",
+            "C": "-2.45% flips the sign of the spread change and treats a 35 bp tightening as a widening. Spread narrowing is a gain to a long credit position, so the sign of the spread change drives the sign of the return."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.h",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q10",
+          "number": 11,
+          "stem": "A high-yield bond trades at an option-adjusted spread of 240 bp. The bond's spread duration is 6.5 and its modified duration is 8.0. Using the reading's measure of spread risk, the bond's duration times spread is closest to:",
+          "options": {
+            "A": "19.20.",
+            "B": "15.60.",
+            "C": "8.90."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "19.20 multiplies the spread by the modified duration of 8.0. Duration times spread is built from spread duration, because the quantity being scaled is a proportional move in the spread, not in the total yield.",
+            "B": "Duration times spread is 6.5 x 2.40% = 15.60. It is preferred to spread duration alone because higher-spread bonds show proportionally larger spread moves, so the product captures true spread risk and is the unit in which spread risk is budgeted.",
+            "C": "8.90 adds the spread duration and the spread instead of multiplying them. The measure is a product precisely because a given percentage change in the spread hits a bond in proportion to both its spread level and its spread duration."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.h",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q12",
+          "number": 12,
+          "stem": "Over a one-year horizon a bond offers a spread of 1.60%. The manager expects the spread to widen by 0.25% and the bond's spread duration is 4.0. The probability of default is 1.5% and loss given default is 60%. The expected excess return is closest to:",
+          "options": {
+            "A": "-0.30%.",
+            "B": "0.60%.",
+            "C": "1.70%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Spread income of 1.60% less the spread-change loss of 0.25% x 4.0 = 1.00% less expected credit loss of 1.5% x 60% = 0.90% gives -0.30%. A negative expected excess return means the spread on offer does not pay for the expected widening and default losses under this view.",
+            "B": "0.60% subtracts the spread-change loss but omits expected credit loss. Default losses are a separate deduction from spread income, and leaving them out makes almost any wide-spread bond look attractive.",
+            "C": "1.70% adds the spread-change effect instead of subtracting it, treating the expected widening as a gain. A widening spread lowers the price of a long credit position, so the term must reduce the expected return."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.h",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1816,6 +2041,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_cs_calc_q17",
+          "number": 8,
+          "stem": "A US manager buys a euro-denominated corporate bond yielding 3.40%. The one-year euro risk-free rate is 2.10% and the one-year US dollar risk-free rate is 4.00%. The manager sells euros forward for one year to remove the currency exposure. Using the rate differential as the hedge adjustment, the approximate hedged return in US dollars is closest to:",
+          "options": {
+            "A": "1.50%.",
+            "B": "3.40%.",
+            "C": "5.30%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "1.50% subtracts the 1.90% rate differential instead of adding it, which is the adjustment for a euro-based investor hedging a dollar asset. The direction of the forward adjustment follows which currency carries the higher rate.",
+            "B": "3.40% is the local-currency yield with no hedge adjustment at all. Hedging with a forward is not free: the forward points embed the interest rate differential, which changes the return the US investor actually earns.",
+            "C": "The hedge adjustment is the rate differential of 4.00% - 2.10% = 1.90%, so the hedged return is approximately 3.40% + 1.90% = 5.30%. Hedging the currency isolates the credit and rate return of the bond, leaving a pure credit trade rather than a joint credit and currency bet."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.i",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2111,6 +2361,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r9_cs_calc_q11",
+          "number": 6,
+          "stem": "A risk engine reports that a credit portfolio has a spread duration of 6.0 and an average option-adjusted spread of 1.80%, while its benchmark has a spread duration of 5.0 and an average spread of 1.50%. The portfolio's active duration times spread versus the benchmark is closest to:",
+          "options": {
+            "A": "0.30.",
+            "B": "1.00.",
+            "C": "3.30."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "0.30 multiplies the difference in spread durations by the difference in spreads. Active exposure is the difference of the two duration times spread figures, not the product of the two differences.",
+            "B": "1.00 compares spread durations alone and ignores that the portfolio also carries a wider average spread. Spread duration by itself understates the active risk when the portfolio has moved down in quality.",
+            "C": "The portfolio's duration times spread is 6.0 x 1.80% = 10.80 and the benchmark's is 5.0 x 1.50% = 7.50, so the active figure is 3.30. A positive active reading means the portfolio is running more spread risk than its benchmark, the central output a manager monitors against the mandate."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.k",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r9_cs_calc_q13",
+          "number": 7,
+          "stem": "A manager's one-year projection for a credit sleeve uses a spread of 3.00%, an expected spread tightening of 0.20%, a spread duration of 5.5, a probability of default of 2.5% and a loss given default of 40%. The projected expected excess return is closest to:",
+          "options": {
+            "A": "0.90%.",
+            "B": "3.10%.",
+            "C": "1.60%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "0.90% flips the sign of the expected spread change and deducts 1.10% as though spreads were widening. A tightening spread is a price gain, so that term adds to the projection rather than subtracting from it.",
+            "B": "Spread income of 3.00% plus a tightening gain of 0.20% x 5.5 = 1.10% less expected credit loss of 2.5% x 40% = 1.00% gives 3.10%. The decomposition shows how much of a projected excess return is carry, how much is the spread view, and how much is given back in defaults.",
+            "C": "1.60% deducts the 2.5% probability of default directly as the credit loss and ignores loss given default. Only the unrecovered portion of a defaulted position is lost, so the probability must be multiplied by severity."
+          },
+          "type": "mc",
+          "primary_los": "fixed_income_active_management_credit_strategies.k",
+          "reading_id": "fixed_income_active_management_credit_strategies",
+          "area_id": "pm_pathway",
+          "difficulty": "medium",
+          "curriculum_ref": "Fixed-Income Active Management: Credit Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

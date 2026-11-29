@@ -161,6 +161,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q6",
+          "number": 7,
+          "stem": "An investor whose risk-aversion coefficient is 6 is evaluating a candidate portfolio with an expected return of 10.0% and a standard deviation of 12%. Using the standard mean-variance utility score, with returns and standard deviation stated in percent, the portfolio's utility score is closest to:",
+          "options": {
+            "A": "5.68.",
+            "B": "9.64.",
+            "C": "1.36."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The variance penalty is 0.005 x 6 x 12^2, or 4.32, so the utility score is 10.0 - 4.32, which equals 5.68. A utility score is a risk-adjusted return: the certainty-equivalent return this particular investor would accept in place of the risky portfolio.",
+            "B": "9.64 inserts the standard deviation of 12 where the formula requires variance of 144, giving a penalty of only 0.36. Variance, not volatility, is the quantity the mean-variance investor dislikes, and squaring is what makes the penalty rise disproportionately with risk.",
+            "C": "1.36 doubles the penalty to 8.64 by applying 0.01 rather than 0.005, which is the error of dropping the one-half from the one-half lambda sigma-squared term. The 0.005 scalar is the one-half combined with the conversion from percent to decimal units, so omitting it overstates the investor's distaste for risk twofold."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.a",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q7",
+          "number": 8,
+          "stem": "An investor with a risk-aversion coefficient of 3 must choose between portfolio P, with an expected return of 11% and a standard deviation of 20%, and portfolio Q, with an expected return of 7% and a standard deviation of 10%. Using mean-variance utility, the amount by which the preferred portfolio's utility score exceeds the rejected portfolio's is closest to:",
+          "options": {
+            "A": "3.85.",
+            "B": "0.50.",
+            "C": "5.00."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.85 comes from penalising standard deviation instead of variance, which gives scores of 10.70 for P and 6.85 for Q and wrongly reverses the ranking. Because the penalty grows with the square of volatility, P's 20% risk costs four times what Q's 10% costs, not twice.",
+            "B": "Portfolio P scores 11 - 0.005 x 3 x 400, or 5.00, and portfolio Q scores 7 - 0.005 x 3 x 100, or 5.50, so Q is preferred by 0.50. The gap shows that Q's 10 percentage points less volatility is worth more to this investor than P's 4 percentage points of extra expected return.",
+            "C": "5.00 drops the one-half embedded in the 0.005 scalar and doubles both penalties, producing -1.00 for P and 4.00 for Q and a spread of 5.00. Doubling the risk penalty exaggerates the advantage of the low-volatility portfolio and misstates the investor's trade-off."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.a",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -311,6 +361,31 @@
             "A": "60% reverses the two weights, applying 75% to the higher-risk corner portfolio and 25% to the lower-risk one. Solving w1 x 10.5 + (1 - w1) x 6.5 = 7.5 gives w1 = 0.25 for the higher-return corner portfolio, not 0.75; the required return of 7.5% sits only a quarter of the way up the 6.5% to 10.5% span, so the blend leans heavily toward the lower-risk corner portfolio.",
             "B": "50% is the simple average of the two corner portfolios' equity weights, which assumes an even blend. An even blend would deliver an expected return of 8.5%, the midpoint of 6.5% and 10.5%, well above what the investor requires. The blend has to be solved from the return requirement before the asset-class weights are interpolated.",
             "C": "First interpolate the blend from the expected returns: w1 x 10.5 + (1 - w1) x 6.5 = 7.5, so 4.0 x w1 = 1.0 and w1 = 0.25. Hold 25% of the higher-risk corner portfolio and 75% of the lower-risk one. Each asset-class weight is then the same blend of the two corner portfolios' weights: equities = 0.25 x 70% + 0.75 x 30% = 17.5% + 22.5% = 40%. Any efficient portfolio between adjacent corner portfolios is a linear combination of them, which is what makes this interpolation valid."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.b",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q8",
+          "number": 7,
+          "stem": "A long-only efficient frontier runs between two adjacent corner portfolios: the higher-risk corner portfolio has an expected return of 10.5% and the lower-risk corner portfolio has an expected return of 6.5%. An investor requires an expected return of 8.1% and holds no cash. The weight placed in the higher-risk corner portfolio is closest to:",
+          "options": {
+            "A": "60.00%.",
+            "B": "15.24%.",
+            "C": "40.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "60.00% is the weight of the lower-risk corner portfolio, obtained from 10.5 minus 8.1 over the 4.0 spread, reported against the wrong portfolio. Each corner portfolio's weight is the distance to the OTHER corner portfolio's return divided by the spread, so the labels must not be swapped.",
+            "B": "15.24% divides the 1.6 shortfall above the lower-risk corner portfolio by the higher-risk portfolio's 10.5% return rather than by the 4.0 spread between the two corner returns. The denominator in the interpolation is the gap the blend has to span, not the level of either return.",
+            "C": "Solving w x 10.5 plus (1 - w) x 6.5 for 8.1 gives w of 1.6 over 4.0, or 40.00%. Between adjacent corner portfolios the frontier is a straight line, so a 40/60 blend of the two corner portfolios' asset-class weights delivers the required return efficiently."
           },
           "type": "mc",
           "primary_los": "principles_of_asset_allocation.b",
@@ -986,6 +1061,81 @@
             "A": "1.00 comes from dividing the excess return by the absolute contribution to total risk rather than the marginal contribution. ACTR = 0.25 x 21.6% = 5.4%, which happens to equal the excess return here and produces a ratio of one. The optimality condition is stated in terms of MCTR, the risk added at the margin by a small increase in the position, so the capital weight must not be applied.",
             "B": "0.45 comes from dividing the excess return by the portfolio volatility of 12% and so omitting the beta. That is a Sharpe-style ratio of the position's excess return to total portfolio risk, not to the risk the position contributes. The beta of 1.80 scales portfolio volatility up to the position's marginal risk contribution and cannot be dropped.",
             "C": "MCTR = beta(i,P) x sigma_P = 1.80 x 12% = 21.6%. The ratio is then 5.4%/21.6% = 0.25. A risk budget is optimal when this ratio of expected excess return to MCTR is equal across every position, and that common ratio equals the portfolio's Sharpe ratio. If another position showed a ratio above 0.25, shifting risk toward it would improve the portfolio."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q9",
+          "number": 8,
+          "stem": "An asset class is 25% of a portfolio by market value. Its own standard deviation is 16%, its beta with respect to the portfolio is 1.35, and the portfolio's standard deviation is 11.0%. The asset class's marginal contribution to total risk is closest to:",
+          "options": {
+            "A": "14.85%.",
+            "B": "16.00%.",
+            "C": "3.71%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Marginal contribution to total risk is the beta to the portfolio times portfolio volatility, or 1.35 x 11.0%, which is 14.85%. It measures the change in portfolio volatility per unit increase in this asset class's weight, so it prices the risk of adding one more unit of the exposure.",
+            "B": "16.00% substitutes the asset class's standalone standard deviation for beta times portfolio volatility. Standalone volatility ignores how the asset class co-moves with everything else held, and it is exactly that covariance, captured in the beta to the portfolio, that determines marginal risk.",
+            "C": "3.71% multiplies the correct 14.85% by the 25% weight, which produces the absolute contribution to total risk rather than the marginal contribution. The weighted figure answers how much risk the position currently supplies, not how much volatility one extra unit of it would add."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q10",
+          "number": 9,
+          "stem": "A portfolio has a standard deviation of 15%. One holding accounts for 35% of portfolio market value and has a beta with respect to the portfolio of 1.4. The holding's absolute contribution to total risk is closest to:",
+          "options": {
+            "A": "21.00%.",
+            "B": "7.35%.",
+            "C": "5.25%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "21.00% is the marginal contribution to total risk, 1.4 x 15%, left unweighted. The marginal figure is a per-unit sensitivity, so it must be scaled by the position's actual weight before it can be read as the risk the holding supplies.",
+            "B": "The marginal contribution is 1.4 x 15%, or 21.00%, and weighting it by 0.35 gives an absolute contribution of 7.35%. Absolute contributions sum to portfolio volatility, so this holding accounts for 7.35 of the portfolio's 15 percentage points of risk.",
+            "C": "5.25% multiplies the 35% weight by portfolio volatility and omits the beta, treating the holding as though it moved one-for-one with the portfolio. With a beta of 1.4 the holding is riskier than the portfolio, so dropping beta understates its risk contribution."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.g",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q11",
+          "number": 10,
+          "stem": "A portfolio has a standard deviation of 12.5%. Asset B is 30% of the portfolio by market value, has its own standard deviation of 20%, and has a beta with respect to the portfolio of 1.5. Asset B's percentage contribution to total portfolio risk is closest to:",
+          "options": {
+            "A": "30.00%.",
+            "B": "28.13%.",
+            "C": "45.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "30.00% simply reports asset B's capital weight as its risk weight. The whole point of the decomposition is that capital weight and risk weight differ whenever an asset's beta to the portfolio is not 1.0, and asset B's beta of 1.5 makes its risk share larger than its money share.",
+            "B": "28.13% divides the 5.625% absolute contribution by asset B's own 20% volatility instead of the portfolio's 12.5%. Percentage contributions must be taken against portfolio volatility, because only then do the contributions of all holdings sum to 100%.",
+            "C": "The marginal contribution is 1.5 x 12.5%, or 18.75%, so the absolute contribution is 0.30 x 18.75%, or 5.625%, which is 45.00% of the portfolio's 12.5% volatility. Asset B therefore supplies almost half the portfolio's risk from under a third of its capital."
           },
           "type": "mc",
           "primary_los": "principles_of_asset_allocation.g",
@@ -1696,6 +1846,31 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q13",
+          "number": 7,
+          "stem": "A pension plan holds assets with a market value of 1,250 million and liabilities with a present value of 1,000 million. Under a hedging and return-seeking split, the plan funds a liability-hedging portfolio equal in size to the present value of the liabilities and invests the remainder in return-seeking assets. The share of total plan assets in the return-seeking portfolio is closest to:",
+          "options": {
+            "A": "80.00%.",
+            "B": "20.00%.",
+            "C": "25.00%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "80.00% is the 1,000 million liability-hedging portfolio as a share of the 1,250 million of assets, reported against the wrong sleeve. The two sleeves are complements, so the return-seeking share is what is left over once the hedge is fully funded.",
+            "B": "The surplus is 1,250 - 1,000, or 250 million, and that surplus is the return-seeking sleeve, so its share of assets is 250 over 1,250, or 20.00%. With a funded ratio of 1.25 the plan can immunise the whole liability and still take equity risk with the overfunding.",
+            "C": "25.00% divides the 250 million surplus by the 1,000 million present value of liabilities rather than by the 1,250 million of assets. That ratio describes the surplus relative to the liability, not the portion of the asset portfolio available for return-seeking investment."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.l",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1991,6 +2166,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r4_paa_calc_q12",
+          "number": 7,
+          "stem": "A manager builds a fully invested, unlevered two-asset risk parity portfolio in which each asset supplies the same absolute contribution to total risk. Asset A's beta with respect to the portfolio is 0.625 and asset B's beta is 2.50. The weight assigned to asset A is closest to:",
+          "options": {
+            "A": "80.00%.",
+            "B": "50.00%.",
+            "C": "20.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Equal absolute contributions require w_A x 0.625 to equal w_B x 2.50 with the weights summing to 1, so w_A is the reciprocal of 0.625 divided by the sum of the two reciprocals, or 1.6 over 2.0, which is 80.00%. Risk parity therefore gives the low-beta asset a large capital weight precisely so that its risk contribution matches the high-beta asset's.",
+            "B": "50.00% is the 1/N equal-weight answer, which equalises capital rather than risk. Equal money weights leave asset B supplying four times asset A's risk here, because its beta to the portfolio is four times as large.",
+            "C": "20.00% weights the assets in proportion to beta, 0.625 over 3.125, rather than inversely to beta. Weighting toward the higher-beta asset concentrates risk instead of spreading it, which is the opposite of what risk parity sets out to do."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.n",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r4_paa_calc_q14",
+          "number": 8,
+          "stem": "An adviser sets the equity weight using the 120-minus-age heuristic and reapplies the rule on each birthday. A client is 62 years old today. Under this policy, the client's equity weight at age 72 is closest to:",
+          "options": {
+            "A": "58.00%.",
+            "B": "28.00%.",
+            "C": "48.00%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "58.00% applies the rule at the client's current age of 62 and ignores the ten years of ageing. The heuristic's entire content is a glide path, so the weight has to be evaluated at the age in question, not held fixed at today's.",
+            "B": "28.00% uses the more conservative 100-minus-age variant at age 72. That variant exists, but it is a different rule, and mixing its intercept into a stated 120-minus-age policy understates equity by a constant 20 percentage points.",
+            "C": "The rule gives 120 - 72, or 48.00%, at age 72. The heuristic de-risks mechanically with age on the view that shortening horizons and shrinking human capital warrant less equity, though it takes no account of wealth, liabilities, or risk tolerance."
+          },
+          "type": "mc",
+          "primary_los": "principles_of_asset_allocation.n",
+          "reading_id": "principles_of_asset_allocation",
+          "area_id": "asset_allocation",
+          "difficulty": "medium",
+          "curriculum_ref": "Principles of Asset Allocation",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

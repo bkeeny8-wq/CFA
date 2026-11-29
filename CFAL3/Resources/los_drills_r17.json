@@ -418,6 +418,156 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q12",
+          "number": 17,
+          "stem": "A fixed-income portfolio has a basis point value of 62,400, and the manager wants to lift it to a target basis point value of 88,000 using bond futures whose basis point value is 64 per contract. Using the basis point value hedge ratio, the required futures position, where a positive number of contracts is a purchase, is closest to:",
+          "options": {
+            "A": "400 contracts.",
+            "B": "-400 contracts.",
+            "C": "-975 contracts."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The hedge ratio is the basis point value gap divided by the futures basis point value: (88,000 - 62,400)/64 = 400, so 400 contracts are bought. Buying bond futures adds basis point value and therefore duration, lifting the portfolio's rate sensitivity to target without buying any bonds.",
+            "B": "This reverses the numerator to portfolio basis point value minus target, dropping the sign of the adjustment. That sign flip would sell 400 contracts and cut the portfolio's basis point value to 36,800, moving duration away from the target rather than toward it.",
+            "C": "This is (0 - 62,400)/64, the trade that drives the portfolio's basis point value to zero. That is the full interest-rate hedge rather than the adjustment to a target basis point value of 88,000, so it answers a different question."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.a",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q13",
+          "number": 18,
+          "stem": "A 250,000,000 bond portfolio has a modified duration of 7.2 and the manager wants a modified duration of 4.8. The bond futures contract used for the overlay has a basis point value of 60 per contract, and basis point value is modified duration multiplied by 0.0001 and by market value. The number of contracts required, where a negative number is a sale, is closest to:",
+          "options": {
+            "A": "1000 contracts.",
+            "B": "-1000 contracts.",
+            "C": "2000 contracts."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This takes the numerator as portfolio basis point value minus target basis point value, dropping the sign of the adjustment. Buying 1,000 contracts would push duration above 7.2, whereas cutting duration from 7.2 to 4.8 requires selling futures.",
+            "B": "The portfolio basis point value is 7.2 x 0.0001 x 250,000,000 = 180,000 and the target is 4.8 x 0.0001 x 250,000,000 = 120,000, so N_f = (120,000 - 180,000)/60 = -1,000, a sale of 1,000 contracts. Short bond futures remove basis point value, shortening duration to target while the bonds themselves are left untouched.",
+            "C": "This divides the target basis point value of 120,000 by the futures basis point value and ignores the basis point value the portfolio already carries. The hedge ratio works on the gap between target and current exposure, so the existing 180,000 must be netted off first."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.a",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q14",
+          "number": 19,
+          "stem": "A bond portfolio has a market value of 80,000,000 and a modified duration of 6.25. Using the convention that basis point value is modified duration multiplied by 0.0001 and by market value, the portfolio's basis point value is closest to:",
+          "options": {
+            "A": "5000000.",
+            "B": "8000.",
+            "C": "50000."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This applies 0.01 rather than 0.0001, which measures the value change for a one percentage point move in yields. Basis point value is defined per single basis point, one hundredth of a percentage point, so the scaling factor must be 0.0001.",
+            "B": "This multiplies market value by 0.0001 but omits modified duration. Duration is what converts a yield move into a price move, so leaving it out understates the portfolio's rate sensitivity by a factor of 6.25.",
+            "C": "6.25 x 0.0001 x 80,000,000 = 50,000, so the portfolio gains or loses roughly 50,000 for each one basis point move in yields. Basis point value is the common currency of rate hedging, because the futures or swap overlay is sized by comparing the portfolio's basis point value with the target."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.a",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q15",
+          "number": 20,
+          "stem": "The cheapest-to-deliver bond for a bond futures contract has a basis point value of 96.00, and its conversion factor is 0.75. The basis point value of one futures contract is closest to:",
+          "options": {
+            "A": "128.00.",
+            "B": "72.00.",
+            "C": "96.00."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The futures basis point value is the cheapest-to-deliver bond's basis point value divided by the conversion factor: 96.00/0.75 = 128.00. The conversion factor standardises the deliverable bond to the contract's notional coupon, so a factor below one makes the contract more rate-sensitive than the bond it tracks.",
+            "B": "This multiplies the cheapest-to-deliver basis point value by the conversion factor instead of dividing by it. The inversion is the common error here, and with a conversion factor below one it wrongly makes the contract less rate-sensitive than the underlying bond.",
+            "C": "This uses the cheapest-to-deliver bond's own basis point value with no conversion-factor adjustment. The futures price is quoted on a standardised notional bond, so the deliverable bond's basis point value must be rescaled before it can be used in a hedge ratio."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.a",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q17",
+          "number": 21,
+          "stem": "A 200 million bond portfolio has a modified duration of 4 and the manager wants a modified duration of 7. An interest rate swap with a net duration of 6 is available. The swap notional principal required is closest to:",
+          "options": {
+            "A": "150 million.",
+            "B": "400 million.",
+            "C": "100 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This divides the duration gap by the portfolio's own duration of 4 instead of the swap's duration of 6. The denominator must be the duration of the instrument doing the work, since that is what determines how much exposure each unit of notional delivers.",
+            "B": "This inverts the ratio, multiplying by the swap duration and dividing by the duration gap. A swap carrying more duration per unit of notional requires less notional, not more, so the swap duration belongs in the denominator.",
+            "C": "NP = [(7 - 4) x 200 million]/6 = 100 million of receive-fixed notional. Receiving fixed is economically long a fixed-rate bond, so it adds the three years of duration needed, and the notional is only half the portfolio's size because the swap carries more duration per unit than the gap requires."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.a",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q18",
+          "number": 22,
+          "stem": "A 150 million bond portfolio has a modified duration of 8, and the manager wants to shorten it to 5 using an interest rate swap whose net duration is 7.5. The swap notional required, where a negative number indicates a pay-fixed swap, is closest to:",
+          "options": {
+            "A": "-60 million.",
+            "B": "60 million.",
+            "C": "-56.25 million."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "NP = [(5 - 8) x 150 million]/7.5 = -60 million, that is 60 million of pay-fixed notional. Paying fixed is economically short a fixed-rate bond, so it strips out the three years of duration and brings the portfolio to its target of 5 without selling any bonds.",
+            "B": "This reverses the numerator to portfolio duration minus target duration and so loses the sign. A positive notional in this formula means a receive-fixed swap, which would add duration and push the portfolio further above its target.",
+            "C": "This divides the duration gap by the portfolio's duration of 8 rather than the swap's duration of 7.5. The swap's duration is what translates notional into duration exposure, so using the portfolio's duration mis-sizes the overlay."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.a",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1263,6 +1413,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q19",
+          "number": 16,
+          "stem": "A 60,000,000 equity portfolio has a beta of 1.25 and the manager wants a beta of 0.75. The equity index futures contract has a beta of 1.00 and a value of 150,000 per contract. The number of contracts required, where a negative number is a sale, is closest to:",
+          "options": {
+            "A": "200 contracts.",
+            "B": "-200 contracts.",
+            "C": "-500 contracts."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This takes the beta difference as portfolio beta minus target beta, which drops the sign of the adjustment. Buying 200 contracts would lift the portfolio's effective beta to about 1.75 rather than lowering it to 0.75.",
+            "B": "N_f = [(0.75 - 1.25)/1.00] x [60,000,000/150,000] = -0.50 x 400 = -200, a sale of 200 contracts. Short index futures remove systematic exposure, cutting beta to the 0.75 target while the shares, and their stock-specific risk, stay in the portfolio.",
+            "C": "This is (-1.25/1.00) x 400, the trade that takes beta all the way to zero. That is the complete equity hedge, not the partial reduction to a target beta of 0.75 that the manager wants."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.c",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q26",
+          "number": 17,
+          "stem": "An investor enters a total return equity swap on a notional of 80,000,000, receiving the equity index total return and paying a financing rate. Over the period the index total return is 9.5% and the financing rate is 4.5%. The net cash flow to the investor is closest to:",
+          "options": {
+            "A": "11200000.",
+            "B": "7600000.",
+            "C": "4000000."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This adds the financing rate to the index return instead of subtracting it. The investor receives the index return and pays financing, so the two legs net against each other and the financing cost reduces the cash flow received.",
+            "B": "This takes the index return leg alone and ignores the financing leg the investor owes. A total return swap replicates a financed equity position, so the financing payment is an integral part of the net cash flow.",
+            "C": "The net is (9.5% - 4.5%) x 80,000,000 = 5.0% x 80,000,000 = 4,000,000 received. The swap delivers the economics of a financed equity position: index exposure funded synthetically, with no shares held but counterparty risk taken on."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.c",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1648,6 +1848,56 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q24",
+          "number": 16,
+          "stem": "An investor is long a variance swap with a vega notional of 180,000 and a strike volatility of 18%, where variance notional is vega notional divided by twice the strike volatility. Realized volatility over the life of the swap is 24%. The payoff to the long position is closest to:",
+          "options": {
+            "A": "1260000.",
+            "B": "1080000.",
+            "C": "2520000."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "The variance notional is 180,000/(2 x 18) = 5,000 and realized variance less strike variance is 576 - 324 = 252, so the payoff is 5,000 x 252 = 1,260,000 to the long. The long gains because realized volatility exceeded the volatility priced into the strike at inception.",
+            "B": "This applies the linear vega approximation, 180,000 x (24 - 18). A variance swap settles on variance rather than volatility, and that convexity means the linear estimate understates the payoff whenever volatility ends away from the strike.",
+            "C": "This omits the factor of two in the variance notional, using 180,000/18 = 10,000. The doubling comes from the sensitivity of variance to volatility at the strike, so dropping it doubles the implied vega exposure and the computed payoff."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.d",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q25",
+          "number": 17,
+          "stem": "A dealer is short a variance swap with a vega notional of 240,000 and a strike volatility of 30%, where variance notional is vega notional divided by twice the strike volatility. Realized volatility turns out to be 20%. The payoff to the short position is closest to:",
+          "options": {
+            "A": "-2000000.",
+            "B": "2000000.",
+            "C": "2400000."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This is the payoff to the long side, taking realized variance minus strike variance from the short's seat. The short receives strike variance and pays realized variance, so the sign reverses and realized volatility below the strike is a gain for the short.",
+            "B": "The variance notional is 240,000/(2 x 30) = 4,000 and strike variance less realized variance is 900 - 400 = 500, so the short gains 4,000 x 500 = 2,000,000. The short profits when realized volatility falls short of the strike, but its gain is capped because volatility cannot go below zero while its loss is unbounded.",
+            "C": "This uses the linear vega approximation of 240,000 x (30 - 20), settling on volatility rather than variance. Variance settlement is convex, so the linear figure misstates the payoff, here overstating what the short actually collects."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.d",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1983,6 +2233,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r17_swf_calc_q16",
+          "number": 14,
+          "stem": "A portfolio has a basis point value of 63,000 and a target basis point value of 105,000. The cheapest-to-deliver bond for the chosen futures contract has a basis point value of 105.00 and a conversion factor of 1.25. The number of futures contracts needed to reach the target, where a positive number is a purchase, is closest to:",
+          "options": {
+            "A": "320 contracts.",
+            "B": "500 contracts.",
+            "C": "400 contracts."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This multiplies the cheapest-to-deliver basis point value by the conversion factor, giving a futures basis point value of 131.25. Dividing by the conversion factor is what converts the deliverable bond's basis point value into the contract's, so inverting it overstates each contract's sensitivity and understates the count.",
+            "B": "The futures basis point value is 105.00/1.25 = 84.00 and the gap is 105,000 - 63,000 = 42,000, so N_f = 42,000/84.00 = 500 contracts bought. The long futures supply the missing 42,000 of basis point value, taking the portfolio to its target rate exposure without trading bonds.",
+            "C": "This divides the gap by the cheapest-to-deliver bond's basis point value of 105.00 and skips the conversion-factor step. A hedge ratio must use the basis point value of the instrument actually traded, which here is larger than that of the deliverable bond."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.e",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q20",
+          "number": 15,
+          "stem": "A 250,000,000 portfolio has a beta of 0.50 against its equity benchmark and the manager wants a beta of 1.00. The index futures contract has a beta of 1.25 and is worth 125,000 per contract. The number of contracts required, where a positive number is a purchase, is closest to:",
+          "options": {
+            "A": "1000 contracts.",
+            "B": "1600 contracts.",
+            "C": "800 contracts."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This omits the futures beta, dividing the beta gap by one instead of by 1.25. A contract with a beta above one delivers more market exposure per contract, so ignoring it overstates how many contracts are needed.",
+            "B": "This uses the target beta of 1.00 in the numerator instead of the gap between target and current beta. The portfolio already carries a beta of 0.50, so only the remaining half unit of market exposure has to be added synthetically.",
+            "C": "N_f = [(1.00 - 0.50)/1.25] x [250,000,000/125,000] = 0.40 x 2,000 = 800 contracts bought. The long futures add the missing half unit of market beta, lifting effective equity exposure to the benchmark without buying a single share."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.e",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q23",
+          "number": 16,
+          "stem": "A fund creates a synthetic bond position by holding 250,000,000 in cash, which carries no duration, and buying bond futures to give the position a modified duration of 4.8. Basis point value is modified duration multiplied by 0.0001 and by market value, each futures contract has a basis point value of 100, and one contract carries 125,000 of notional. The number of contracts to buy is closest to:",
+          "options": {
+            "A": "120000 contracts.",
+            "B": "2000 contracts.",
+            "C": "1200 contracts."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "This scales with 0.01 rather than 0.0001, pricing a one percentage point yield move instead of a one basis point move. Basis point value is per basis point by definition, so this overstates both the target basis point value and the contract count a hundredfold.",
+            "B": "This sizes the overlay like a cash equitization, dividing the cash by the 125,000 of notional per contract. That matches notional rather than interest rate risk, whereas a synthetic bond must be built to a basis point value target because duration, not notional, sets rate sensitivity.",
+            "C": "The target basis point value is 4.8 x 0.0001 x 250,000,000 = 120,000 and the cash contributes none, so contracts = 120,000/100 = 1,200 bought. Cash plus long bond futures replicates a bond: the cash earns interest while the futures supply the duration exposure."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.e",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -2333,6 +2658,56 @@
             "A": "400 is the number of contract-equivalents in the 90 million holding and sizes the hedge on market value alone, as though the portfolio's beta were 1.0. The portfolio carries 1.15 times the market's systematic risk, so hedging on value alone leaves 0.15 of beta unhedged and the position is not yet synthetic cash.",
             "B": "348 divides the 400 contract-equivalents by the portfolio beta of 1.15 instead of multiplying by it. A higher-beta portfolio needs more offsetting contracts, not fewer, so dividing moves the hedge in the wrong direction and leaves even more residual market exposure than hedging on value alone.",
             "C": "One contract controls 2,250 times 100, or 225,000 of index value, so the holding is worth 90 million divided by 225,000, or 400 contract-equivalents. Synthetic cash means a target beta of zero, so the hedge ratio is (0 minus 1.15) divided by 1.0, times 400, which is negative 460: sell 460 contracts. The combined position then earns roughly the risk-free rate, and buying the contracts back restores the equity exposure."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.f",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q21",
+          "number": 15,
+          "stem": "A fund is holding 45,000,000 of cash and wants equity exposure on that balance. The chosen equity index futures contract is priced at 2,250 with a multiplier of 100, and its beta is approximately 1.00. The number of contracts needed to equitize the cash is closest to:",
+          "options": {
+            "A": "200 contracts.",
+            "B": "20000 contracts.",
+            "C": "450000 contracts."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Each contract controls 2,250 x 100 = 225,000 of index exposure, so contracts = 45,000,000/225,000 = 200 bought. Equitizing the cash removes the drag of holding cash in a rising market while the balance itself stays available for liquidity and margin.",
+            "B": "This divides the cash by the futures price alone and omits the multiplier. The quoted price is an index level rather than a currency amount, so it must be multiplied by the contract multiplier to give the exposure one contract carries.",
+            "C": "This divides the cash by the multiplier alone and ignores the index price. Both the price and the multiplier are needed to value a contract, so using either on its own misstates exposure per contract by orders of magnitude."
+          },
+          "type": "mc",
+          "primary_los": "swaps_forwards_and_futures_strategies.f",
+          "reading_id": "swaps_forwards_and_futures_strategies",
+          "area_id": "derivatives_risk_management",
+          "difficulty": "medium",
+          "curriculum_ref": "Swaps, Forwards, and Futures Strategies",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r17_swf_calc_q22",
+          "number": 16,
+          "stem": "A manager holds 140,000,000 of equities and wants to convert 84,000,000 of that exposure into synthetic cash for three months. The index futures contract is priced at 1,400 with a multiplier of 250. The number of contracts to sell is closest to:",
+          "options": {
+            "A": "400 contracts.",
+            "B": "240 contracts.",
+            "C": "60000 contracts."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "This sizes the trade on the full 140,000,000 of equities rather than the 84,000,000 the manager wants de-equitized. Over-hedging leaves the portfolio net short the market on the extra 56,000,000 of coverage, which is a new position rather than a hedge.",
+            "B": "Each contract is worth 1,400 x 250 = 350,000, so contracts = 84,000,000/350,000 = 240 sold. Equities plus short index futures is synthetic cash: the short offsets market moves on that slice, leaving roughly the risk-free return, and the position reverses by buying the contracts back.",
+            "C": "This divides the de-equitized amount by the futures price and leaves out the multiplier of 250. Contract exposure is price multiplied by multiplier, so omitting the multiplier inflates the contract count 250-fold."
           },
           "type": "mc",
           "primary_los": "swaps_forwards_and_futures_strategies.f",

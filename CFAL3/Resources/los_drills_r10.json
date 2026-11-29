@@ -831,6 +831,81 @@
           "data_quality": "ok",
           "data_quality_flags": [],
           "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q13",
+          "number": 13,
+          "stem": "A university endowment applies a rolling-average spending rule at a rate of 4.5% to the average market value of its past four fiscal year-ends, which were 1,120 million, 1,180 million, 1,240 million, and 1,300 million. The spending amount for the coming year is closest to:",
+          "options": {
+            "A": "58.50 million.",
+            "B": "55.80 million.",
+            "C": "54.45 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "58.50 million applies the 4.5% rate to the most recent market value of 1,300 million alone. That fixed-rate approach is exactly what the rolling average replaces, because it passes every market swing straight through to the operating budget.",
+            "B": "55.80 million averages only the three most recent year-ends, giving 1,240 million. The rule specifies a four-year window; shortening it drops the lowest market value, raises spending, and weakens the smoothing the rule exists to provide.",
+            "C": "The four-year average market value is 1,210 million, and 4.5% of that is 54.45 million. Spending off a multi-year average stabilises the draw so one strong or weak market year does not swing the institution's budget."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.c",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q14",
+          "number": 14,
+          "stem": "A private foundation sets spending with a geometric smoothing rule that places a weight of 0.60 on the prior year's inflation-adjusted spending. Prior-year spending was 72 million, inflation was 2.5%, the spending rate is 4.8%, and the current market value is 1,600 million. Spending for the current year is closest to:",
+          "options": {
+            "A": "73.92 million.",
+            "B": "75.00 million.",
+            "C": "75.60 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "73.92 million carries prior spending forward at 72 million and omits the inflation adjustment. The rule inflates last year's spending before weighting it, so that the real purchasing power of the distribution is preserved rather than eroded each year.",
+            "B": "The smoothing term is 0.60 of 72 million inflated at 2.5%, or 44.28 million, and the market term is 0.40 of 4.8% of 1,600 million, or 30.72 million, for 75.00 million in total. Blending the two anchors spending to last year's level while letting market value pull it gradually.",
+            "C": "75.60 million reverses the weights, putting 0.60 on the market-based term and 0.40 on prior spending. The weight w belongs on the prior-year term; reversing it ties spending more tightly to current market value and makes the draw more volatile, defeating the smoothing."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.c",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q15",
+          "number": 15,
+          "stem": "An endowment targets a spending rate of 4.5%, expects inflation of 2.2%, and incurs investment and operating costs of 0.6%. Using the compounded formulation, the required return that preserves the fund's real value is closest to:",
+          "options": {
+            "A": "7.30%.",
+            "B": "6.80%.",
+            "C": "7.44%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "7.30% adds the three rates instead of compounding them. The additive version is only an approximation because it drops the cross-product terms, so it understates the return the fund actually needs.",
+            "B": "6.80% compounds spending with inflation but leaves the 0.6% cost layer out altogether. Investment and operating costs are paid out of the portfolio just as distributions are, so the return target must cover them too.",
+            "C": "Compounding the three layers gives 1.045 times 1.022 times 1.006, less 1, or 7.44%. That is the return needed to fund the distribution, keep pace with inflation, and cover costs, leaving the fund's real value intact in perpetuity."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.c",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1341,6 +1416,56 @@
             "C": "Surplus = plan assets - PV(liabilities). The liability is the whole obligation already accrued, so both components count: 1,400 + 900 = 2,300 million. Surplus = 2,150 - 2,300 = -150 million, a deficit of 150 million. The plan is underfunded, with a funded ratio of 2,150/2,300, or about 93%.",
             "A": "750 million is what is left after subtracting only the retiree liability, 2,150 - 1,400. Omitting the 900 million already accrued by active members understates the obligation badly; benefits accrued by active members are a present liability of the plan even though they are not yet in payment.",
             "B": "150 million is the right magnitude with the wrong sign, obtained by subtracting assets from liabilities, 2,300 - 2,150, and then reporting the result as a surplus. The sign is the whole answer here: assets fall short of liabilities, so the plan has a deficit, not a cushion."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.e",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q11",
+          "number": 13,
+          "stem": "A corporate defined benefit plan reports plan assets with a market value of 1,380 million and a present value of plan liabilities of 1,200 million. The plan's funded ratio is closest to:",
+          "options": {
+            "A": "115.00%.",
+            "B": "86.96%.",
+            "C": "15.00%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Dividing plan assets by the present value of liabilities gives 1,380 over 1,200, or 115.00%. A ratio above 100% marks a 180 million surplus, and that surplus is the cushion that gives a plan the capacity to take investment risk.",
+            "B": "86.96% inverts the ratio, dividing the present value of liabilities by plan assets. The funded ratio measures how much asset value stands behind each unit of promised benefit, so liabilities always sit in the denominator; inverting it makes an overfunded plan look underfunded.",
+            "C": "15.00% is the 180 million surplus expressed as a percentage of the liabilities, not the funded ratio. The funded ratio also counts the liabilities already covered, so it is 100% plus that surplus percentage."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.e",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q12",
+          "number": 14,
+          "stem": "A defined benefit plan holds assets of 924 million against a present value of liabilities of 1,100 million, and the sponsor immediately pays in a cash contribution of 66 million. The plan's funded ratio after the contribution is closest to:",
+          "options": {
+            "A": "84.00%.",
+            "B": "90.00%.",
+            "C": "111.11%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "84.00% is 924 over 1,100, the funded ratio before the contribution. A sponsor contribution is paid into the plan and raises plan assets at once, so it belongs in the numerator; omitting it understates funded status and overstates the de-risking the plan still needs.",
+            "B": "The contribution lifts plan assets to 990 million, and 990 over 1,100 is 90.00%. Closing part of the deficit this way raises funded status directly, which is why funding rules lean on sponsors to contribute cash rather than rely on market returns.",
+            "C": "111.11% inverts the post-contribution ratio, dividing 1,100 by 990. Liabilities are the denominator of the funded ratio, and inverting it turns a remaining 10% shortfall into an apparent surplus."
           },
           "type": "mc",
           "primary_los": "portfolio_management_for_institutional_investors.e",
@@ -2196,6 +2321,106 @@
             "A": "210 million is the fall in the value of the assets alone, 7.0 x 4,000 x 0.0075. It ignores the offsetting fall in the value of the liabilities, which drop by 5.0 x 3,600 x 0.0075, or 135 million. Only the net of the two money-duration effects hits surplus, which is why a liability-driven investor measures surplus risk rather than asset risk.",
             "B": "7.5 million comes from multiplying the leverage-adjusted duration gap by the surplus rather than by the assets: the gap is 7.0 - (3,600/4,000) x 5.0 = 2.5, and 2.5 x 400 x 0.0075 gives 7.5 million. The gap is expressed per unit of assets, so it must be applied to the 4,000 million asset base, not to the 400 million equity cushion.",
             "C": "Change in surplus is approximately -[D_A x A - D_L x L] x change in yield = -[7.0 x 4,000 - 5.0 x 3,600] x 0.0075 = -[28,000 - 18,000] x 0.0075 = -10,000 x 0.0075 = -75 million. Surplus falls from 400 million to 325 million, an 18.75% hit to the capital cushion from a 75 basis point move, because the assets carry the longer money duration."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q16",
+          "number": 12,
+          "stem": "A bank holds assets of 1,400 million with a duration of 4.5 and liabilities of 1,120 million with a duration of 2.5. The bank's leverage-adjusted duration gap is closest to:",
+          "options": {
+            "A": "2.50 years.",
+            "B": "2.00 years.",
+            "C": "1.38 years."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Liability duration is scaled by 1,120 over 1,400, or 0.80, so the gap is 4.5 less 0.80 times 2.5, or 2.50 years. A positive gap says asset money duration exceeds liability money duration, so rising rates would shrink the bank's surplus.",
+            "B": "2.00 years is the raw difference between the two durations with no leverage adjustment. Because liabilities are smaller than assets, their duration must be weighted by liabilities over assets before being netted, or the bank's true rate exposure is overstated.",
+            "C": "1.38 years weights liability duration by assets over liabilities, 1.25, rather than liabilities over assets. The smaller liability balance belongs in the numerator, since the point of the adjustment is to compare money durations on equal footing."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q17",
+          "number": 13,
+          "stem": "A bank's balance sheet shows assets of 2,000 million with a duration of 5.5 and liabilities of 1,800 million with a duration of 2.5. If interest rates rise by 75 basis points, the change in the bank's surplus is closest to:",
+          "options": {
+            "A": "48.75 million.",
+            "B": "-45.00 million.",
+            "C": "-48.75 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "48.75 million has the right magnitude but the wrong sign. Asset money duration exceeds liability money duration here, so a rate rise cuts asset values by more than liability values and the surplus falls rather than rises.",
+            "B": "-45.00 million applies the 3.0 duration difference to the asset total, as if assets and liabilities were the same size. The two money durations must be netted separately, 5.5 on 2,000 million against 2.5 on 1,800 million, because the balances differ.",
+            "C": "Asset money duration is 11,000 and liability money duration is 4,500, so the 6,500 difference times 0.0075 gives a surplus decline of 48.75 million. Against 200 million of equity, a 75 basis point move removes close to a quarter of the bank's capital, which is why the gap is managed near zero."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q18",
+          "number": 14,
+          "stem": "A bank funds assets of 1,500 million with liabilities of 1,275 million whose duration is 4.0. The asset duration that would immunize the bank's surplus against a small parallel change in interest rates is closest to:",
+          "options": {
+            "A": "3.40 years.",
+            "B": "4.00 years.",
+            "C": "4.71 years."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Immunizing surplus means equating money durations, so the target asset duration is 1,275 over 1,500 times 4.0, or 3.40 years. At that duration a small parallel rate move changes assets and liabilities by the same money amount and surplus is left untouched.",
+            "B": "4.00 years matches the liability duration directly and ignores that liabilities are only 85% of assets. Equal durations applied to unequal balances still leave asset money duration the larger of the two, so surplus would fall when rates rise.",
+            "C": "4.71 years scales liability duration by assets over liabilities instead of liabilities over assets. That lengthens the assets and widens the money-duration mismatch rather than closing it."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q19",
+          "number": 15,
+          "stem": "A life insurer holds assets of 1,050 million with a duration of 6.0 against policy liabilities of 1,000 million with a duration of 9.0. If interest rates rise by 50 basis points, the change in the insurer's surplus is closest to:",
+          "options": {
+            "A": "-13.50 million.",
+            "B": "13.50 million.",
+            "C": "15.75 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "-13.50 million has the correct magnitude but the wrong sign, the result of assuming assets are the longer side. Liability money duration of 9,000 exceeds asset money duration of 6,300, so a rate rise cuts the liabilities by more than the assets.",
+            "B": "The money-duration difference is 6,300 less 9,000, and negating that times 0.005 leaves surplus higher by 13.50 million. A negative leverage-adjusted gap like this one means falling rates, not rising rates, are the threat to the insurer's surplus.",
+            "C": "15.75 million applies the 3.0 duration shortfall to the asset total of 1,050 million. Liabilities stand at 1,000 million, not 1,050 million, so each side's money duration has to be computed on its own balance."
           },
           "type": "mc",
           "primary_los": "portfolio_management_for_institutional_investors.h",
