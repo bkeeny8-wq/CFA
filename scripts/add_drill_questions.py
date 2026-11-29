@@ -164,16 +164,60 @@ def main() -> int:
             print(f"holding {len(held)} back so the added count divides by three: "
                   + ", ".join(q["id"] for q in held))
 
-    # Permute toward equal thirds across the ADDED set.
+    # Permute toward equal thirds across the ADDED set, while refusing to
+    # extend a run of the same answer letter past three.
+    #
+    # Balance alone is not enough. The suite asserts longestRun <= 4, and its
+    # comment records the intent: "the permutation refuses a fourth repeat
+    # while any quota is left to refuse it with." A first version of this
+    # script balanced the keys and ignored runs, which took the corpus from a
+    # longest run of 3 to exactly 4 -- passing, with no margin left for the
+    # next batch. Runs are a real cue too: four of a letter reads as a pattern
+    # whether or not it is one, and the learner cannot tell.
+    #
+    # So the letter is chosen per question against the tail of the group it
+    # joins, and quota is only overridden when every letter would extend a run.
     per = len(accepted) // 3
     want_counts = {k: per for k in KEYS}
-    balanced = []
+    tails = {}
+    for los, (_, group) in group_of.items():
+        tails[los] = [q["correct"] for q in group.get("questions", [])]
+
+    def extends_run(los, letter, limit=4):
+        """True if appending `letter` would make `limit` of it in a row.
+
+        The suite allows 4, so refusing at 4 keeps every appended run to 3 and
+        leaves the existing margin where it was rather than spending it.
+        """
+        tail = tails[los]
+        run = 1
+        for prev in reversed(tail):
+            if prev != letter:
+                break
+            run += 1
+        return run >= limit
+
+    balanced, forced = [], []
     for q in sorted(accepted, key=lambda x: x["id"]):
-        want = max(KEYS, key=lambda k: (want_counts[k], k == q["correct"]))
+        los = q["primary_los"]
+        ok = [k for k in KEYS if want_counts[k] > 0 and not extends_run(los, k)]
+        if ok:
+            want = max(ok, key=lambda k: (want_counts[k], k == q["correct"]))
+        else:
+            # Every letter with quota left would extend a run, or quota is
+            # exhausted. Keep balance and record it, rather than silently
+            # breaking either rule.
+            want = max(KEYS, key=lambda k: (want_counts[k], k == q["correct"]))
+            forced.append((q["id"], want))
         balanced.append(permute(q, want))
         want_counts[want] -= 1
+        tails[los].append(want)
+
     added_keys = collections.Counter(q["correct"] for q in balanced)
     print(f"added keys after permutation: {dict(added_keys)}")
+    if forced:
+        print(f"  {len(forced)} placed on quota despite extending a run: "
+              + ", ".join(f"{i}->{k}" for i, k in forced))
 
     touched = set()
     for q in balanced:

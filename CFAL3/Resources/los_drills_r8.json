@@ -193,6 +193,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_altaa_calc_q1",
+          "number": 8,
+          "stem": "An investor blends public equities, with a volatility of 20%, and a diversifying alternative, with a volatility of 12%. The correlation between the two is 0.25, and the weights are 70% equities and 30% alternatives. The volatility of the blended portfolio is closest to:",
+          "options": {
+            "B": "17.60%.",
+            "A": "15.30%.",
+            "C": "14.46%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "17.60% is the weighted average of the two volatilities, 0.70 x 20% + 0.30 x 12%. Averaging the standalone volatilities is only correct when the two assets are perfectly correlated; at a correlation of 0.25 the covariance term is far smaller than that, and the whole point of the diversification role is that portfolio risk grows less than proportionally with correlation.",
+            "A": "Two-asset risk is sigma_p = sqrt(w_A^2 sigma_A^2 + w_B^2 sigma_B^2 + 2 w_A w_B rho sigma_A sigma_B) = sqrt(0.70^2 x 20^2 + 0.30^2 x 12^2 + 2 x 0.70 x 0.30 x 0.25 x 20 x 12) = sqrt(196 + 12.96 + 25.2) = sqrt(234.16) = 15.30%. The weighted average of the two volatilities is 17.60%, so the imperfect correlation removes about 2.3 percentage points of risk.",
+            "C": "14.46% comes from dropping the covariance term, that is sqrt(196 + 12.96), which assumes the two assets are uncorrelated. The correlation given is 0.25, not zero, so the cross term contributes a positive 2 x 0.70 x 0.30 x 0.25 x 20 x 12, or 25.2, and omitting it understates portfolio risk."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.a",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q2",
+          "number": 9,
+          "stem": "An equally weighted portfolio holds equities, with a volatility of 18%, and a diversifying hedge fund strategy, with a volatility of 8%. The correlation between the two is 0.20. Measured against the weighted average of the two standalone volatilities, the reduction in portfolio volatility is closest to:",
+          "options": {
+            "A": "3.15 percentage points.",
+            "B": "2.79 percentage points.",
+            "C": "2.45 percentage points."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "3.15 percentage points follows from setting the correlation to zero, which gives sqrt(81 + 16) of 9.85% and a gap of 13.00% less 9.85%. The stated correlation is a positive 0.20, so the cross term adds 14.4 to the variance and the genuine diversification benefit is smaller than the zero-correlation case.",
+            "B": "2.79 percentage points follows from writing the cross term once instead of twice: sqrt(81 + 16 + 7.2) of 10.21% against 13.00%. The covariance between the two holdings enters the variance twice, once for each ordering of the pair, so the term is 2 w_A w_B rho sigma_A sigma_B and not w_A w_B rho sigma_A sigma_B.",
+            "C": "Portfolio volatility is sqrt(0.50^2 x 18^2 + 0.50^2 x 8^2 + 2 x 0.50 x 0.50 x 0.20 x 18 x 8) = sqrt(81 + 16 + 14.4) = sqrt(111.4) = 10.55%. The weighted average of the standalone volatilities is 0.50 x 18% + 0.50 x 8%, or 13.00%, so the reduction is 13.00% less 10.55%, about 2.45 percentage points. A higher correlation would shrink this gap, which is why a role clarity check on correlation matters before an allocation is called a diversifier."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.a",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -353,6 +403,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_altaa_calc_q10",
+          "number": 7,
+          "stem": "An all-equity portfolio has a volatility of 18%. The investor shifts 25% of it into high-quality government bonds, which have a volatility of 5% and a correlation with equities of negative 0.20. The volatility of the resulting 75/25 portfolio is closest to:",
+          "options": {
+            "A": "13.56%.",
+            "B": "13.31%.",
+            "C": "13.80%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "13.56% comes from dropping the covariance term, sqrt(182.25 + 1.5625), which treats the correlation as zero. The bonds are negatively correlated with equities here, so the cross term subtracts from variance rather than contributing nothing, and ignoring it overstates portfolio risk.",
+            "B": "Two-asset risk is sqrt(0.75^2 x 18^2 + 0.25^2 x 5^2 + 2 x 0.75 x 0.25 x -0.20 x 18 x 5) = sqrt(182.25 + 1.5625 - 6.75) = sqrt(177.0625) = 13.31%. The negative correlation makes the cross term a deduction of 6.75 from variance, which is the dependable cushion high-quality bonds provide against a long equity position. The cost is the low expected return on the bonds, and in a low-yield setting both that return and the size of the cushion shrink.",
+            "C": "13.80% puts a positive sign on the correlation, adding 6.75 to variance instead of subtracting it. Flipping that sign throws away the whole point of the bond hedge: the cross term is negative because the two assets tend to move in opposite directions when equities sell off."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.b",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -538,6 +613,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_altaa_calc_q8",
+          "number": 8,
+          "stem": "An analyst decomposes a long/short equity fund's return into factor exposures of 0.60 to the equity factor, 0.25 to the credit factor, and 0.10 to the liquidity factor, plus 1.5% of idiosyncratic manager return. Over the period the equity factor returns 12%, the credit factor 4%, and the liquidity factor 2%. The fund's return is closest to:",
+          "options": {
+            "B": "7.2%.",
+            "C": "8.4%.",
+            "A": "9.9%."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "7.2% is the equity factor contribution on its own, 0.60 x 12%. The decomposition's point is that the fund is mostly equity risk, but the credit and liquidity factors and the manager's idiosyncratic return still contribute, and the question asks for the fund's total return rather than its equity-driven portion.",
+            "C": "8.4% sums the three factor contributions, 7.2% plus 1.0% plus 0.2%, but omits the 1.5% idiosyncratic manager return. The residual term is what the factor exposures do not explain, and it is part of the fund's realized return.",
+            "A": "The return is the sum of each exposure times its factor return, plus the residual: 0.60 x 12% + 0.25 x 4% + 0.10 x 2% + 1.5% = 7.2% + 1.0% + 0.2% + 1.5% = 9.9%. The equity factor alone accounts for 7.2 of those 9.9 percentage points, so under the risk-based lens this fund is largely more equity beta, even though the asset-class lens files it in a hedge fund bucket that looks like a diversifier."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.c",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -923,6 +1023,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_altaa_calc_q3",
+          "number": 9,
+          "stem": "A hedge fund earns a gross return of 14% for the year. It charges a management fee of 2% of assets and an incentive fee of 20% of the return in excess of the management fee. The investor's net return is closest to:",
+          "options": {
+            "A": "9.6%.",
+            "B": "9.2%.",
+            "C": "12.0%."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Net return is gross less management fee less 20% of the return above the management fee: 14% - 2% - 0.20 x (14% - 2%) = 14% - 2% - 2.4% = 9.6%. The total fee drag of 4.4% consumes close to a third of the gross return, which is why fee terms sit at the centre of alternatives due diligence.",
+            "B": "9.2% applies the 20% incentive fee to the full gross return, 0.20 x 14%, or 2.8%, rather than to the return in excess of the management fee. The fee schedule here charges the incentive only on the 12% left after the management fee, so the incentive fee is 2.4%, not 2.8%.",
+            "C": "12.0% deducts only the 2% management fee and omits the performance fee entirely. The incentive fee is the larger of the two charges at this level of gross return, and leaving it out is exactly the error that makes a fund's gross return look like something the investor receives."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.d",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q4",
+          "number": 10,
+          "stem": "A private fund delivers a gross return of 18%. Its terms are a management fee of 1.5% of assets plus an incentive fee of 20% of the return in excess of the management fee. The total fee drag for the year is closest to:",
+          "options": {
+            "A": "3.3%.",
+            "B": "4.8%.",
+            "C": "5.1%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "3.3% is the incentive fee alone, 0.20 x (18% - 1.5%). The management fee is charged as well and is part of the drag, so the two have to be summed rather than treated as alternatives to each other.",
+            "B": "Total fees are the management fee plus the incentive fee: 1.5% + 0.20 x (18% - 1.5%) = 1.5% + 3.3% = 4.8%. The net return is therefore 18% - 4.8%, or 13.2%, and the drag is about 27% of the gross return.",
+            "C": "5.1% charges the 20% incentive on the full 18% gross return, 1.5% + 3.6%, instead of on the 16.5% that remains after the management fee. The management fee is deducted before the incentive base is struck, so the incentive fee is 3.3%."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.d",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1518,6 +1668,31 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_altaa_calc_q9",
+          "number": 9,
+          "stem": "A portfolio holds 50% in public equities, 20% in a hedge fund whose return has an equity factor sensitivity of 0.50, and 30% in government bonds with no equity factor exposure. On a risk-factor basis, the portfolio's total equity factor exposure is closest to:",
+          "options": {
+            "C": "60%.",
+            "A": "50%.",
+            "B": "70%."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "Equity factor exposure is the sum over holdings of weight times equity factor sensitivity: 0.50 x 1.00 + 0.20 x 0.50 + 0.30 x 0.00 = 0.50 + 0.10 = 0.60, or 60%. The asset-class view reports a 50% equity allocation, so the factor view adds 10 percentage points of hidden equity risk sitting inside the hedge fund sleeve.",
+            "A": "50% is the asset-class answer, counting only the holding labelled equities. That is precisely the weakness of the traditional opportunity set: the hedge fund carries half its weight in equity factor exposure, which the asset-class label hides.",
+            "B": "70% treats the whole hedge fund allocation as equity, applying a sensitivity of 1.00 rather than the stated 0.50. Only half of the fund's exposure loads on the equity factor, so it contributes 0.20 x 0.50, or 10 percentage points, not the full 20."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.f",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1903,6 +2078,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r8_altaa_calc_q5",
+          "number": 9,
+          "stem": "A 2,000 million dollar portfolio holds 1,500 million in public assets and 500 million in private assets. Public markets then fall 20%, while the private holdings are carried at stale appraisal values and are not remarked. The private allocation's new share of the portfolio is closest to:",
+          "options": {
+            "A": "41.7%.",
+            "B": "25.0%.",
+            "C": "29.4%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "41.7% divides the private holdings by the fallen public assets alone, 500 / 1,200. The private share is measured against the whole portfolio, and the private assets themselves belong in that denominator, so the correct base is 1,200 plus 500.",
+            "B": "25.0% is the original private share and assumes it is unchanged. That would hold only if the private assets were marked down in step with public markets. They are carried at stale appraisal values here, so their reported value stays near 500 while the denominator shrinks, and the share has to rise.",
+            "C": "Private share is private value divided by the fallen total: public falls from 1,500 to 1,500 x 0.80, or 1,200, the private holdings stay at 500, the new total is 1,700, and 500 / 1,700 is 29.4%. The allocation rose from 25.0% to 29.4% with no new commitment and no change in the private assets themselves, purely because the denominator shrank, which is the denominator effect that liquidity planning has to anticipate."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.g",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q6",
+          "number": 10,
+          "stem": "Under a commitment pacing plan, an investor commits 90 million dollars to a new private equity fund at the start of every year, beginning in year 1. Each fund draws 25% of its commitment in each of its first four years. Total capital calls across the whole program in year 3 are closest to:",
+          "options": {
+            "A": "67.5 million dollars.",
+            "B": "90.0 million dollars.",
+            "C": "22.5 million dollars."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Each fund draws 0.25 x 90 million, or 22.5 million, in each of its first four years. In year 3 three vintages are drawing: the year 1 fund in its third drawdown year, the year 2 fund in its second, and the year 3 fund in its first. Total calls are 3 x 22.5 million, or 67.5 million. Only from year 4 onward are four vintages drawing at once, at which point annual calls level off at 90 million, equal to the annual commitment.",
+            "B": "90.0 million is the steady-state figure, reached in year 4 and after, when four vintages are drawing simultaneously. In year 3 only three vintages have been committed, so the program has not yet ramped to the point where annual calls equal the annual commitment.",
+            "C": "22.5 million counts only the newest fund's first drawdown and ignores the earlier vintages, which are still calling capital in year 3. The whole purpose of pacing across vintage years is that commitments overlap, so calls in any year come from several funds at once."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.g",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r8_altaa_calc_q7",
+          "number": 11,
+          "stem": "An investor commits 150 million dollars to a private fund that draws 25% of the commitment at the end of each of its first four years. By the end of year 2 the fund has returned 10 million dollars of distributions. The investor's cumulative net cash outflow to the fund is closest to:",
+          "options": {
+            "A": "75 million dollars.",
+            "B": "65 million dollars.",
+            "C": "85 million dollars."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "75 million is cumulative capital called and ignores the 10 million already distributed back. Net cash flow is the measure that matters for liquidity planning, and distributions received reduce the cash the investor has had to supply.",
+            "B": "Capital called by the end of year 2 is 2 x 0.25 x 150 million, or 75 million. Distributions of 10 million flow the other way, so the cumulative net outflow is 75 million less 10 million, or 65 million. Negative net cash flow in the early years is the J-curve: fees and calls run ahead of realizations, and only 75 million of the 150 million commitment has been drawn, so committed capital still exceeds invested capital by a wide margin.",
+            "C": "85 million adds the distribution to the calls instead of subtracting it, reversing the direction of that cash flow. A distribution is cash coming back from the fund to the investor, so it offsets the calls rather than adding to them."
+          },
+          "type": "mc",
+          "primary_los": "asset_allocation_to_alternative_investments.g",
+          "reading_id": "asset_allocation_to_alternative_investments",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Asset Allocation to Alternative Investments",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

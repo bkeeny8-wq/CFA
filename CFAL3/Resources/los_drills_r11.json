@@ -421,6 +421,131 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r14_trading_calc_q1",
+          "number": 9,
+          "stem": "A buy order is entered while the stock is quoted 24.98 bid and 25.02 asked. The order executes at 25.03. The effective spread on this trade is closest to:",
+          "options": {
+            "B": "0.03.",
+            "C": "0.04.",
+            "A": "0.06."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "0.03 is the raw difference between the execution price and the midquote, 25.03 - 25.00, left undoubled. The effective spread doubles that half-spread because it is meant to express the full round-trip cost of trading, not the one-way cost of this single fill.",
+            "C": "0.04 is the quoted spread, the ask less the bid, 25.02 - 24.98. The quoted spread measures what the market displayed; the effective spread measures what the order actually paid, and because this fill came 0.01 above the ask the effective spread is wider than the quoted spread, not equal to it.",
+            "A": "The midquote at order entry is the average of the bid and ask, (24.98 + 25.02) / 2 = 25.00. For a buy, effective spread = 2 x (execution price - midquote at order entry) = 2 x (25.03 - 25.00) = 0.06. The fill was worse than the displayed ask of 25.02, so the effective spread of 0.06 exceeds the quoted spread of 0.04, which is the signature of an order that moved the market against itself."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.b",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q2",
+          "number": 10,
+          "stem": "A sell order is entered when the midquote is 40.00. The market drifts lower while the order is worked, and by the time the order executes the midquote stands at 39.98. The fill price is 39.94. Measured against the midquote prevailing when the order was entered, the effective spread is closest to:",
+          "options": {
+            "A": "0.12.",
+            "B": "0.06.",
+            "C": "0.08."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "For a sell, effective spread = 2 x (midquote at order entry - execution price) = 2 x (40.00 - 39.94) = 0.12. The benchmark is fixed at the midquote prevailing when the order was entered, because that is the price the order could have been expected to achieve before it disturbed the market; any drift in the midquote afterwards is part of the cost being measured, not a reason to reset the benchmark.",
+            "B": "0.06 is the half-spread, 40.00 - 39.94, left undoubled. The measure doubles the half-spread so that it is comparable to a quoted bid-ask spread and expresses the full round-trip cost.",
+            "C": "0.08 comes from using the midquote at execution rather than at order entry, 2 x (39.98 - 39.94). Measuring against the later midquote quietly forgives the 0.02 of adverse drift that occurred while the order was being worked, which is precisely the cost the effective spread is designed to capture."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.b",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q3",
+          "number": 11,
+          "stem": "During one trading session a stock prints four trades: 5,000 shares at 20.00, 3,000 shares at 20.25, 1,500 shares at 20.40, and 500 shares at 20.90. The volume-weighted average price for the session is closest to:",
+          "options": {
+            "A": "20.39.",
+            "B": "20.45.",
+            "C": "20.18."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "20.39 is the equal-weighted average of the four trade prices, (20.00 + 20.25 + 20.40 + 20.90) / 4 = 20.3875. Treating each print as one observation ignores how many shares changed hands at each price. Here half the day's volume traded at 20.00 and only 5% at 20.90, so equal weighting badly overstates the average price paid.",
+            "B": "20.45 is the midpoint of the day's price range, (20.00 + 20.90) / 2. The high and the low are two prints out of four and carry 5,500 of the 10,000 shares between them, so their midpoint is not a weighted average of anything; VWAP uses every trade in the interval.",
+            "C": "VWAP = sum of (price x volume) / sum of volume. The numerator is 5,000 x 20.00 + 3,000 x 20.25 + 1,500 x 20.40 + 500 x 20.90 = 100,000 + 60,750 + 30,600 + 10,450 = 201,800, and total volume is 10,000 shares, so VWAP = 201,800 / 10,000 = 20.18. The figure sits well below the simple average of the prices because the heaviest volume traded at the lowest price."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.b",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q4",
+          "number": 12,
+          "stem": "A fund buys a block of shares at an average execution price of 25.08. The volume-weighted average price over the same trading interval is 25.00. The fund's VWAP transaction cost is closest to:",
+          "options": {
+            "A": "8.0 bps.",
+            "B": "32.0 bps.",
+            "C": "3.2 bps."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "8.0 bps comes from reading the 0.08 price difference straight off as basis points. The 0.08 is a currency amount per share, not a rate; it has to be divided by the VWAP benchmark before it can be expressed in basis points, and on a 25.00 stock 0.08 per share is a far larger relative cost than 8 bps.",
+            "B": "VWAP cost on a buy = (execution price - VWAP) / VWAP = (25.08 - 25.00) / 25.00 = 0.0032, or 32.0 bps. The sign is positive because the fund paid more than the average price available over the interval, so the measure records a cost rather than a saving.",
+            "C": "3.2 bps is 0.32% converted to basis points by multiplying by 10 instead of 100. One percent is 100 basis points, so 0.32% is 32 bps."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.b",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q5",
+          "number": 13,
+          "stem": "A buy order is entered when the midquote is 120.00 and it executes at 120.09. Five minutes after the trade the midquote stands at 120.05. The realized spread on the trade is closest to:",
+          "options": {
+            "A": "0.08.",
+            "B": "0.28.",
+            "C": "0.04."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Effective spread = 2 x (120.09 - 120.00) = 0.18. Price impact = 2 x (midquote shortly after the trade - midquote at the trade) = 2 x (120.05 - 120.00) = 0.10. Realized spread = effective spread - price impact = 0.18 - 0.10 = 0.08. The decomposition splits the 0.18 total into the 0.10 that reflects permanent information the trade revealed and the 0.08 the liquidity supplier actually keeps.",
+            "B": "0.28 results from adding the price impact to the effective spread rather than subtracting it. Price impact is a component of the effective spread, not an extra charge on top of it; the realized spread is the residual left after the impact is stripped out, so it must be smaller than the effective spread.",
+            "C": "0.04 is the difference of the two undoubled half-spreads, (120.09 - 120.00) - (120.05 - 120.00). Both the effective spread and the price impact are defined with the factor of two, so halving them both before differencing halves the answer."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.b",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -606,6 +731,131 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r14_trading_calc_q10",
+          "number": 8,
+          "stem": "A buy order's arrival price cost is measured at 34 basis points. Over the trading horizon the market index rose 15 basis points, and the stock's beta against that index is 1.2. The market-adjusted implementation cost is closest to:",
+          "options": {
+            "B": "16 bps.",
+            "A": "19 bps.",
+            "C": "52 bps."
+          },
+          "correct": "B",
+          "rationales": {
+            "B": "Market-adjusted cost = raw arrival cost - beta x market return over the trade. The market-driven portion is 1.2 x 15 = 18 bps, so the adjusted cost is 34 - 18 = 16 bps. The adjustment strips out the part of the price rise the trader could not have avoided, leaving the 16 bps attributable to the trading itself.",
+            "A": "19 bps subtracts the raw market return of 15 bps without scaling it by beta. A stock with a beta of 1.2 would be expected to move 18 bps for a 15 bps market move, so 15 bps understates the market-driven portion and leaves 3 bps of market noise sitting in the measured trading cost.",
+            "C": "52 bps adds the 18 bps market-driven portion instead of subtracting it. The market rose during the buy, which pushed the arrival cost up; removing that effect must lower the measured cost, not raise it. Adding would be right only if the market had fallen over the trading horizon."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.c",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q6",
+          "number": 9,
+          "stem": "A manager decides to buy 20,000 shares when the stock is trading at 50.00. By the time the order reaches the market the price has risen to 50.08. The order is filled for 12,000 shares at an average price of 50.20, and the balance is cancelled. The delay cost component of implementation shortfall is closest to:",
+          "options": {
+            "A": "$1,600.",
+            "B": "$960.",
+            "C": "$1,440."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "$1,600 applies the 0.08 per-share delay to all 20,000 shares the manager wanted, 20,000 x 0.08. Delay cost is a cost on shares actually bought; the 8,000 shares that were never filled bore no delay cost and are instead accounted for through opportunity cost, measured against the cancellation price.",
+            "B": "Delay cost = shares filled x (arrival price - decision price) = 12,000 x (50.08 - 50.00) = 12,000 x 0.08 = $960. This is the part of the execution cost incurred before the order ever reached the market, so it is measured from the decision price to the arrival price and charged only on the 12,000 shares that traded.",
+            "C": "$1,440 is the trading, or market impact, component rather than the delay component: 12,000 x (50.20 - 50.08). That piece measures the price movement from arrival to execution. The two together, $960 plus $1,440, make up the $2,400 total execution cost of 12,000 x (50.20 - 50.00)."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.c",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q7",
+          "number": 10,
+          "stem": "A portfolio manager decides to buy 40,000 shares at a decision price of 25.00. Only 30,000 shares are filled, at an average price of 25.30, and the unfilled balance is cancelled when the stock is trading at 25.75. The opportunity cost component of implementation shortfall is closest to:",
+          "options": {
+            "A": "$4,500.",
+            "B": "$30,000.",
+            "C": "$7,500."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "$4,500 measures the unfilled shares from the average execution price rather than the decision price, 10,000 x (25.75 - 25.30). Every component of implementation shortfall is anchored to the decision price, because the benchmark is the paper portfolio bought in full at the moment of the decision. Using 25.30 as the reference quietly excuses the 0.30 the stock had already moved before any shares were bought.",
+            "B": "$30,000 applies the 0.75 per-share price move to the whole 40,000-share order. Only the 10,000 shares that went unfilled generate opportunity cost; the 30,000 shares that traded are captured by the execution cost of 30,000 x (25.30 - 25.00), or $9,000.",
+            "C": "Opportunity cost = shares unfilled x (cancellation price - decision price) = 10,000 x (25.75 - 25.00) = 10,000 x 0.75 = $7,500. The 10,000 shares were never bought, and the stock ran 0.75 above the decision price before the order was pulled, so the paper portfolio captured a gain on those shares that the real portfolio missed."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.c",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q8",
+          "number": 11,
+          "stem": "A manager decides to buy 25,000 shares when the stock is trading at 80.00. The price is 80.10 when the order reaches the market. Of the order, 20,000 shares fill at an average price of 80.25, and the remaining 5,000 shares are cancelled when the stock is trading at 80.60. Commissions and fees come to 0.03 per share traded. Total implementation shortfall in currency terms is closest to:",
+          "options": {
+            "A": "$6,600.",
+            "B": "$8,600.",
+            "C": "$5,600."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "$6,600 measures the execution cost from the arrival price of 80.10 instead of the decision price of 80.00, giving 20,000 x 0.15, or $3,000, and so drops the $2,000 delay cost of 20,000 x (80.10 - 80.00). Delay cost is a real cost of the trade: the stock moved 0.10 against the manager between the decision and the order reaching the market, and implementation shortfall is built to capture exactly that slippage.",
+            "B": "Implementation shortfall = execution cost + opportunity cost + explicit fees. Execution cost = 20,000 x (80.25 - 80.00) = $5,000, which decomposes into delay of 20,000 x 0.10, or $2,000, and market impact of 20,000 x 0.15, or $3,000. Opportunity cost = 5,000 x (80.60 - 80.00) = $3,000. Fees = 20,000 x 0.03 = $600, charged only on shares that traded. Total = 5,000 + 3,000 + 600 = $8,600.",
+            "C": "$5,600 omits the opportunity cost on the 5,000 unfilled shares, summing only the $5,000 execution cost and $600 of fees. The point of implementation shortfall, as against a measure such as VWAP cost, is that it charges the manager for the shares that were never bought while the price ran away, so the $3,000 cannot be left out."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.c",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r14_trading_calc_q9",
+          "number": 12,
+          "stem": "A manager decides to buy 10,000 shares at a decision price of 40.00. Of the order, 8,000 shares fill at an average price of 40.30 and 2,000 shares go unfilled, cancelled when the stock is trading at 40.50. Commissions and fees are 0.025 per share traded. Implementation shortfall expressed in basis points of the paper portfolio is closest to:",
+          "options": {
+            "A": "65.0 bps.",
+            "B": "111.7 bps.",
+            "C": "90.0 bps."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "65.0 bps leaves out the opportunity cost on the 2,000 unfilled shares, dividing only the $2,400 execution cost plus $200 of fees by the $400,000 paper investment. The 2,000 shares were not bought while the stock rose 0.50 above the decision price, and that $1,000 of foregone gain belongs in the total.",
+            "B": "111.7 bps divides the correct $3,600 total by the amount actually invested, 8,000 x 40.30, or $322,400, rather than by the paper investment. The denominator must be the paper portfolio, 10,000 x 40.00, because the whole measure is a comparison against a portfolio bought in full at the decision price; using the smaller executed value inflates the cost.",
+            "C": "Paper investment = 10,000 x 40.00 = $400,000. Execution cost = 8,000 x (40.30 - 40.00) = $2,400. Opportunity cost = 2,000 x (40.50 - 40.00) = $1,000. Fees = 8,000 x 0.025 = $200. Total implementation shortfall = 2,400 + 1,000 + 200 = $3,600, and 3,600 / 400,000 = 0.90%, or 90.0 bps."
+          },
+          "type": "mc",
+          "primary_los": "trading_costs_and_electronic_markets.c",
+          "reading_id": "trading_costs_and_electronic_markets",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Trading Costs and Electronic Markets",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },

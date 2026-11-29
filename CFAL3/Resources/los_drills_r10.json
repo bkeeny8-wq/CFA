@@ -446,6 +446,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r13_inst_calc_q3",
+          "number": 9,
+          "stem": "A defined-benefit plan follows a de-risking glide path that sets return-seeking assets at 70% of the portfolio when the plan is 80% funded, 50% when it is 90% funded, 30% when it is fully funded, and 10% when it is 110% funded. Plan assets are 1,080 million and the present value of plan liabilities is 1,200 million. The policy allocation to return-seeking assets is closest to:",
+          "options": {
+            "A": "10%.",
+            "B": "70%.",
+            "C": "50%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "10% is the rung reached by computing the funded ratio upside down, 1,200/1,080, which gives about 111% and appears to place the plan at the overfunded end of the glide path. Inverting the ratio moves the plan from underfunded to overfunded and prescribes the opposite allocation.",
+            "B": "70% is the allocation at the 80% funded rung, reached by reading the 20% deficit figure, 120/1,200, as the distance to the lowest rung rather than computing the funded ratio itself. The plan's shortfall is 120 million against a 1,200 million liability, which is 90% funded, not 80% funded.",
+            "C": "Funded ratio = plan assets / PV(liabilities) = 1,080/1,200 = 0.90, or 90% funded. The glide path assigns 50% to return-seeking assets at that funded status. The logic of the glide path is that the cushion between assets and liabilities sets risk capacity, so return-seeking exposure falls as funded status improves and the plan locks in the gain."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.b",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q6",
+          "number": 10,
+          "stem": "An endowment has a spending rate of 4.5%, expects inflation of 2.0%, and incurs investment and operating costs of 0.6% of assets each year. Using the additive approximation, the endowment's required return is closest to:",
+          "options": {
+            "A": "6.5%.",
+            "B": "7.2%.",
+            "C": "7.1%."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "6.5% adds the spending rate and expected inflation but leaves out the 0.6% cost drag: 4.5 + 2.0. Costs are paid out of the portfolio just as spending is, so the portfolio has to earn them back; omitting them understates the hurdle and leaves the endowment losing real value over time.",
+            "B": "7.2% is the compounded version of the same inputs, (1.045)(1.020)(1.006) - 1, which comes to about 7.23%. It is a defensible figure, but the question asks for the additive approximation, which omits the small cross-product terms that compounding picks up.",
+            "C": "Required return is approximately the spending rate plus expected inflation plus costs: 4.5% + 2.0% + 0.6% = 7.1%. The portfolio must fund the annual distribution, keep pace with inflation so the real value is preserved for future beneficiaries, and cover the cost of running itself, so all three components are additive."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.b",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q7",
+          "number": 11,
+          "stem": "A private foundation has a spending rate of 5.0%, expects inflation of 3.0%, and bears investment and operating costs of 0.5% of assets each year. Compounding the three components rather than adding them, the foundation's required return is closest to:",
+          "options": {
+            "A": "8.15%.",
+            "B": "8.69%.",
+            "C": "8.50%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "8.15% compounds only spending and inflation, (1.050)(1.030) - 1, and leaves the cost factor out of the product. Costs are a third drag on the portfolio and belong in the chain alongside spending and inflation; dropping the factor understates the hurdle by roughly the cost rate itself.",
+            "B": "Required return = (1 + spending)(1 + inflation)(1 + costs) - 1 = (1.050)(1.030)(1.005) - 1. The first two factors give 1.0815, and multiplying by 1.005 gives 1.08691, so the required return is about 8.69%. Compounding is the more precise treatment because the three drags apply multiplicatively to the same asset base.",
+            "C": "8.50% is the additive approximation, 5.0 + 3.0 + 0.5. It is the usual shortcut and is close enough at low rates, but it omits the cross-product terms, so it understates the compounded figure by about 19 basis points here. The gap widens as the spending rate and inflation rise."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.b",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -706,6 +781,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r13_inst_calc_q4",
+          "number": 11,
+          "stem": "A university endowment applies a spending rate of 5.0% to a rolling four-year average of its market value. Its market values at the four most recent year-ends, from earliest to most recent, were 800 million, 900 million, 1,000 million and 1,100 million. Spending for the coming year under the rule is closest to:",
+          "options": {
+            "A": "50.0 million.",
+            "B": "47.5 million.",
+            "C": "55.0 million."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "50.0 million comes from averaging only the three most recent values, (900 + 1,000 + 1,100)/3 = 1,000 million, and applying the rate to that. The rule specifies a four-year window, and dropping the earliest and lowest value raises the average and defeats part of the smoothing the longer window is there to provide.",
+            "B": "Spending = rate x (N-year average market value). The four values sum to 800 + 900 + 1,000 + 1,100 = 3,800 million, so the four-year average market value is 3,800/4 = 950 million and spending = 0.05 x 950 = 47.5 million. Averaging the market value before applying the rate is what smooths the payout against market swings, so the endowment's budget does not have to move with each year's return.",
+            "C": "55.0 million applies the 5.0% rate directly to the most recent market value, 0.05 x 1,100. That is the unsmoothed calculation the rolling-average rule exists to avoid: it makes spending track the market value year by year, forcing procyclical budget cuts after a drawdown."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.c",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q5",
+          "number": 12,
+          "stem": "A foundation uses a geometric smoothing rule that places a weight of 0.75 on prior-year spending grown by inflation and the remaining weight on a spending rate applied to current market value. Prior-year spending was 40 million, expected inflation is 3.0%, the spending rate is 5.0%, and the current market value is 1,200 million. Spending for the coming year is closest to:",
+          "options": {
+            "A": "45.9 million.",
+            "B": "45.0 million.",
+            "C": "55.3 million."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Spending_t = w x [Spending_(t-1) x (1 + inflation)] + (1 - w) x [rate x MV]. The smoothing term is 0.75 x (40 x 1.03) = 0.75 x 41.2 = 30.9 million; the market term is 0.25 x (0.05 x 1,200) = 0.25 x 60 = 15.0 million. Spending is 30.9 + 15.0 = 45.9 million. The rule blends last year's inflation-adjusted payout with a market-based target, dampening the volatility of applying the rate directly.",
+            "B": "45.0 million is the result of carrying prior-year spending forward at 40 million without the inflation adjustment: 0.75 x 40 + 15.0 = 30.0 + 15.0. The inflation factor is what preserves the real value of the payout, so dropping it lets spending erode in purchasing-power terms year after year.",
+            "C": "55.3 million reverses the two weights, putting 0.25 on the smoothed term and 0.75 on the market term: 0.25 x 41.2 + 0.75 x 60 = 10.3 + 45.0. The heavier weight belongs on prior-year spending, because that is the term that supplies the smoothing; loading the market term reintroduces most of the volatility the rule is designed to remove."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.c",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1176,6 +1301,56 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r13_inst_calc_q1",
+          "number": 11,
+          "stem": "A private defined-benefit plan reports plan assets of 744 million and a present value of plan liabilities of 930 million. The plan's funded ratio is closest to:",
+          "options": {
+            "A": "125%.",
+            "B": "80%.",
+            "C": "20%."
+          },
+          "correct": "B",
+          "rationales": {
+            "A": "125% is the ratio computed upside down, dividing the liabilities by the assets: 930/744 = 1.25. Inverting the ratio turns an underfunded plan into an apparently overfunded one, which reverses the risk-capacity conclusion entirely. The funded ratio always puts plan assets in the numerator.",
+            "B": "Funded ratio = plan assets / PV(liabilities) = 744/930 = 0.80, or 80%. The plan is underfunded, with a deficit of 930 - 744 = 186 million. A funded ratio below 100% reduces risk capacity and raises the priority of hedging the liabilities through liability-driven investing.",
+            "C": "20% is the size of the shortfall measured against the liabilities, 186/930 = 0.20, rather than the funded ratio. That figure describes how large the deficit is, not what fraction of the liability the assets cover; the two are complements, since 80% funded implies a 20% shortfall."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.e",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q2",
+          "number": 12,
+          "stem": "A corporate defined-benefit plan holds plan assets with a market value of 2,150 million. The present value of benefits owed to retired members is 1,400 million and the present value of benefits already accrued by active members is 900 million. The plan's funded status is closest to:",
+          "options": {
+            "C": "A deficit of 150 million.",
+            "A": "A surplus of 750 million.",
+            "B": "A surplus of 150 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "C": "Surplus = plan assets - PV(liabilities). The liability is the whole obligation already accrued, so both components count: 1,400 + 900 = 2,300 million. Surplus = 2,150 - 2,300 = -150 million, a deficit of 150 million. The plan is underfunded, with a funded ratio of 2,150/2,300, or about 93%.",
+            "A": "750 million is what is left after subtracting only the retiree liability, 2,150 - 1,400. Omitting the 900 million already accrued by active members understates the obligation badly; benefits accrued by active members are a present liability of the plan even though they are not yet in payment.",
+            "B": "150 million is the right magnitude with the wrong sign, obtained by subtracting assets from liabilities, 2,300 - 2,150, and then reporting the result as a surplus. The sign is the whole answer here: assets fall short of liabilities, so the plan has a deficit, not a cushion."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.e",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     },
@@ -1956,6 +2131,81 @@
           "data_quality": "complete",
           "data_quality_flags": [],
           "needs_calculator": false
+        },
+        {
+          "id": "r13_inst_calc_q10",
+          "number": 9,
+          "stem": "A bank holds assets of 1,800 million and liabilities of 1,500 million, and the liabilities have a duration of 6.0. Management wants the bank's surplus to be insensitive to a parallel shift in rates. The asset duration that achieves this is closest to:",
+          "options": {
+            "B": "7.2.",
+            "A": "5.0.",
+            "C": "6.0."
+          },
+          "correct": "A",
+          "rationales": {
+            "B": "7.2 inverts the leverage ratio, scaling the liability duration by assets over liabilities: (1,800/1,500) x 6.0. That lengthens the assets instead of shortening them and leaves the asset money duration at 12,960 against a liability money duration of 9,000, a large positive gap that loses value when rates rise.",
+            "A": "Surplus is immunized when the money durations match, so D_A x A must equal D_L x L. That gives D_A = (L/A) x D_L = (1,500/1,800) x 6.0 = 0.8333 x 6.0 = 5.0. At that duration the asset and liability money durations are both 9,000, the leverage-adjusted duration gap is zero, and a parallel rate shift moves assets and liabilities by the same amount.",
+            "C": "6.0 matches the liability duration directly, which would immunize only if assets and liabilities were the same size. Because the assets exceed the liabilities, equal durations leave the assets with the larger money duration, 10,800 against 9,000, so the surplus still falls when rates rise. The leverage adjustment is what corrects for the different bases."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q8",
+          "number": 10,
+          "stem": "A bank holds assets of 2,500 million with an average duration of 6.0 and liabilities of 2,000 million with an average duration of 4.0. The bank's leverage-adjusted duration gap is closest to:",
+          "options": {
+            "A": "2.8.",
+            "B": "2.0.",
+            "C": "3.5."
+          },
+          "correct": "A",
+          "rationales": {
+            "A": "Leverage-adjusted duration gap = D_A - (L/A) x D_L = 6.0 - (2,000/2,500) x 4.0 = 6.0 - 0.80 x 4.0 = 6.0 - 3.2 = 2.8. Scaling the liability duration by the ratio of liabilities to assets is what makes the two durations comparable, because the liabilities sit on a smaller base than the assets. The gap is positive, so rising rates reduce the bank's surplus.",
+            "B": "2.0 is the raw difference between the two durations, 6.0 - 4.0, with the leverage adjustment left out. Subtracting durations directly treats the liability base as equal to the asset base, which overstates the liability's hedging contribution and understates the bank's exposure to a rate rise.",
+            "C": "3.5 applies the leverage ratio to the wrong side, scaling asset duration by assets over liabilities and then subtracting the liability duration: (2,500/2,000) x 6.0 - 4.0 = 7.5 - 4.0. The adjustment belongs on the liability duration, which has to be shrunk toward the asset base, not on the asset duration."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
+        },
+        {
+          "id": "r13_inst_calc_q9",
+          "number": 11,
+          "stem": "A life insurer holds assets of 4,000 million with a duration of 7.0 against policy liabilities of 3,600 million with a duration of 5.0, leaving a surplus of 400 million. Interest rates then rise by 75 basis points across the curve. The change in the insurer's surplus is closest to:",
+          "options": {
+            "A": "A decline of 210 million.",
+            "B": "A decline of 7.5 million.",
+            "C": "A decline of 75 million."
+          },
+          "correct": "C",
+          "rationales": {
+            "A": "210 million is the fall in the value of the assets alone, 7.0 x 4,000 x 0.0075. It ignores the offsetting fall in the value of the liabilities, which drop by 5.0 x 3,600 x 0.0075, or 135 million. Only the net of the two money-duration effects hits surplus, which is why a liability-driven investor measures surplus risk rather than asset risk.",
+            "B": "7.5 million comes from multiplying the leverage-adjusted duration gap by the surplus rather than by the assets: the gap is 7.0 - (3,600/4,000) x 5.0 = 2.5, and 2.5 x 400 x 0.0075 gives 7.5 million. The gap is expressed per unit of assets, so it must be applied to the 4,000 million asset base, not to the 400 million equity cushion.",
+            "C": "Change in surplus is approximately -[D_A x A - D_L x L] x change in yield = -[7.0 x 4,000 - 5.0 x 3,600] x 0.0075 = -[28,000 - 18,000] x 0.0075 = -10,000 x 0.0075 = -75 million. Surplus falls from 400 million to 325 million, an 18.75% hit to the capital cushion from a 75 basis point move, because the assets carry the longer money duration."
+          },
+          "type": "mc",
+          "primary_los": "portfolio_management_for_institutional_investors.h",
+          "reading_id": "portfolio_management_for_institutional_investors",
+          "area_id": "portfolio_construction",
+          "difficulty": "medium",
+          "curriculum_ref": "Portfolio Management for Institutional Investors",
+          "data_quality": "ok",
+          "data_quality_flags": [],
+          "needs_calculator": true
         }
       ]
     }

@@ -122,7 +122,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
         XCTAssertEqual(content.totalQuestions, 497)
-        XCTAssertEqual(content.totalDrillQuestions, 2_667)
+        XCTAssertEqual(content.totalDrillQuestions, 2_697)
         XCTAssertEqual(
             content.totalBankAndDrillQuestions,
             content.totalQuestions + content.totalDrillQuestions
@@ -393,7 +393,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(total, 2_667)
+        XCTAssertEqual(total, 2_697)
 
         let longest = Double(uniqueLongest) / Double(total)
         let shortest = Double(uniqueShortest) / Double(total)
@@ -443,9 +443,9 @@ final class QuestionBankIntegrityTests: XCTestCase {
             "the key is the only uppercase-initial option on \(loneUppercaseIsKey) drills — "
             + "it can be picked out without reading the stem")
 
-        XCTAssertEqual(keys["A"], 889)
-        XCTAssertEqual(keys["B"], 889)
-        XCTAssertEqual(keys["C"], 889)
+        XCTAssertEqual(keys["A"], 899)
+        XCTAssertEqual(keys["B"], 899)
+        XCTAssertEqual(keys["C"], 899)
     }
 
     // MARK: - House style
@@ -522,7 +522,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
         let items = drillItems(content)
-        XCTAssertEqual(items.count, 2_667)
+        XCTAssertEqual(items.count, 2_697)
 
         let boilerplate = try NSRegularExpression(
             pattern: #"That specification would be used as-is"#
