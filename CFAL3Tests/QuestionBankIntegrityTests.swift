@@ -1156,39 +1156,40 @@ final class QuestionBankIntegrityTests: XCTestCase {
 
     /// AMC `.a`–`.d`, PWM `.a`/`.c`, and alts `.b` now have original drill groups.
     ///
-    /// Each was written with six drills, and five still hold exactly six. Two
-    /// have taken computational drills on top: PWM `.c` seven, so it pins 13,
-    /// and alts `.b` two, so it pins 8. The original six `*_los_X_q1`–`q6` are
-    /// still in place in both, which is what this test exists to hold.
+    /// Each was written with six drills, and the invariant is that those six
+    /// survive. `originalDrills` counts only them, by the `_los_<letter>_q<n>`
+    /// id the authoring pass gave them; computational drills added later are
+    /// named `_calc_q<n>`, so the count does not move when one is filed into
+    /// these groups.
     ///
-    /// These equalities count the WHOLE group, so they move every time a
-    /// computational drill is filed into one of these seven LOS. They have now
-    /// been corrected twice in a day for that reason -- 6 to 8/7 when the first
-    /// simulator run found them stale, then 8/7 to 13/8 when the parameterised
-    /// pass added more. The invariant worth holding is the one the `>= 6` floor
-    /// below states, plus the original six surviving; the exact totals are
-    /// bookkeeping, and if they keep costing more than they catch, pin the
-    /// count of `_los_`-id drills at six instead of the group total.
+    /// This used to pin the WHOLE group, which moved every time a computational
+    /// drill landed here -- corrected twice in one day for that reason, 6 to
+    /// 8/7 when the first simulator run found the pins stale, then 8/7 to 13/8
+    /// when a parameterised pass added more. Both corrections were bookkeeping;
+    /// neither told anyone anything. Counting the originals states the rule the
+    /// test is actually for, and the `>= 6` floor still guards the group as a
+    /// whole, so deleting an original and adding two calc drills to cover for
+    /// it fails here rather than passing.
     func testPreviouslyEmptyOfficialLOSHaveOriginalDrills() throws {
         let content = ContentLoader()
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
-        func count(reading: String, letter: String) throws -> Int {
+        func originalDrills(reading: String, letter: String) throws -> Int {
             let bundle = try XCTUnwrap(content.drillBundle(forReading: reading))
             let group = try XCTUnwrap(bundle.drills.first { $0.losLetter == letter })
             XCTAssertEqual(group.losText, content.los(id: "\(reading).\(letter)")?.text)
             XCTAssertGreaterThanOrEqual(group.questions.count, 6)
-            return group.questions.count
+            return group.questions.filter { $0.id.contains("_los_\(letter)_q") }.count
         }
 
-        XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "a"), 6)
-        XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "b"), 6)
-        XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "c"), 6)
-        XCTAssertEqual(try count(reading: "asset_manager_code_of_professional_conduct", letter: "d"), 6)
-        XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "a"), 6)
-        XCTAssertEqual(try count(reading: "an_overview_of_private_wealth_management", letter: "c"), 13)
-        XCTAssertEqual(try count(reading: "asset_allocation_to_alternative_investments", letter: "b"), 8)
+        XCTAssertEqual(try originalDrills(reading: "asset_manager_code_of_professional_conduct", letter: "a"), 6)
+        XCTAssertEqual(try originalDrills(reading: "asset_manager_code_of_professional_conduct", letter: "b"), 6)
+        XCTAssertEqual(try originalDrills(reading: "asset_manager_code_of_professional_conduct", letter: "c"), 6)
+        XCTAssertEqual(try originalDrills(reading: "asset_manager_code_of_professional_conduct", letter: "d"), 6)
+        XCTAssertEqual(try originalDrills(reading: "an_overview_of_private_wealth_management", letter: "a"), 6)
+        XCTAssertEqual(try originalDrills(reading: "an_overview_of_private_wealth_management", letter: "c"), 6)
+        XCTAssertEqual(try originalDrills(reading: "asset_allocation_to_alternative_investments", letter: "b"), 6)
     }
 
     func testAssetManagerCodeHasOriginalStudyNotes() throws {
