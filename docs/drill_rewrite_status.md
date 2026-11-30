@@ -3,7 +3,7 @@
 The corpus is `CFAL3/Resources/los_drills_r*.json`: 3,168 multiple-choice
 drills across 247 LOS groups — the 2,667 this pass rewrote, plus the 501 added
 since it ran, nearly all computational drills. With the 534 bank questions the
-app holds 3,702 questions, 1,021 of which need a calculator. This file records what has been
+app holds 3,774 questions, 1,044 of which need a calculator. This file records what has been
 rewritten, what has been checked, and what is still outstanding, because the
 work ran across several sessions in ephemeral containers and the scratchpad
 does not survive.
@@ -46,7 +46,7 @@ Corpus measurements, all from `scripts/drill_style_lint.py` and
 - keys 1,056 / 1,056 / 1,056; answer-position transitions 0.3632 backward /
   0.3608 forward / 0.2759 same over 2,921 pairs, longest run 3
 - computational drills 573 of 3,168 (18.1%); with the bank's 448 of 534, the
-  app holds 1,021 calculator questions of 3,702 (27.6%)
+  app holds 1,044 calculator questions of 3,774 (27.7%)
 
 Recomputed over 3,168 drills. Four measurements of this corpus now exist:
 
@@ -274,3 +274,27 @@ what grounds:
 - `docs/drill_audit_sample_200.json` — the first sample run
 - `docs/drill_audit_complete_2095.json` — the full run over the first 2,290
 - `docs/drill_audit_group5_377.json` — the run over the last 377
+
+### Bank coverage
+
+Separately from the drills, 52 of the 247 learning outcomes had no QUESTION BANK
+item of any kind -- no item-set question in exam format, only drills. Eight new
+cases closed all 52: three for the largest single gaps (trading costs, which
+alone held 8, plus performance evaluation and GIPS) and five that each group
+several readings into one scene, which is how the bank's ethics scenarios have
+always worked -- they span up to seven readings apiece. The bank went 534 -> 606
+questions, 63 -> 71 cases, and **every one of the 247 LOS now carries at least
+one bank question.**
+
+`scripts/case_gate.py` is the gate. It enforces what the suite asserts about bank
+content -- MC options keyed A/B/C with the key among them, essay points in
+{4, 6, 8} with a model answer, 1-3 real LOS ids, clean unique titles -- and
+recomputes any arithmetic answer from a `check` expression.
+
+Two things worth keeping from that pass. First, the gate originally allowed essay
+points of "4 to 8" because all 240 existing essays happened to be 4, 6 or 8; the
+assertion is a SET, not a range, and only the real XCTest run caught the 7 that
+slipped through. Encode a rule from the assertion, not from the shape of the data
+that satisfies it. Second, the authors declined to tag LOS their vignettes did not
+genuinely test, which matters more than the coverage count: the spray-tagging test
+catches breadth only, never a single plausible-but-wrong tag.
