@@ -38,9 +38,9 @@ final class QuestionBankIntegrityTests: XCTestCase {
         // v3 bank plus original SWF/Endowment cases: 497 (270 MC + 227 essay).
         // If the content pipeline changes these, update the pins deliberately.
         let qs = allQuestions(try loadBank())
-        XCTAssertEqual(qs.count, 534)
-        XCTAssertEqual(qs.filter { $0.type == .mc }.count, 293)
-        XCTAssertEqual(qs.filter { $0.type == .essay }.count, 241)
+        XCTAssertEqual(qs.count, 561)
+        XCTAssertEqual(qs.filter { $0.type == .mc }.count, 311)
+        XCTAssertEqual(qs.filter { $0.type == .essay }.count, 250)
     }
 
     /// LOS-scoped essays come from the existing bank. Do not invent items.
@@ -64,19 +64,20 @@ final class QuestionBankIntegrityTests: XCTestCase {
                 }
             }
         }
-        // 149 when this was pinned, against 227 bank essays. "Add 37
-        // compute-and-compare case questions" took the bank to 241, and three
-        // of the added essays carry candidate_los tags reaching LOS no essay
-        // had covered before:
+        // How many LOS have at least one bank essay. It has risen twice, both
+        // times because essays were added, never because a tag went astray:
         //
-        //   active_equity_investing_portfolio_construction.e
-        //   asset_allocation_with_real_world_constraints.b
-        //   fixed_income_active_management_credit_strategies.i
+        //   149  at 227 essays, when this was first pinned
+        //   152  at 241, after "Add 37 compute-and-compare case questions"
+        //   165  at 250, after three new item-set cases for trading costs,
+        //        performance evaluation and GIPS -- readings that between them
+        //        held 18 LOS with no bank question of any kind
         //
-        // No LOS lost an essay, and the per-essay assertions above hold on all
-        // three, so this is coverage rising rather than a tag going astray.
-        // First measured on a simulator at d255605, where the stale 149 failed.
-        XCTAssertEqual(tagged.count, 152)
+        // No LOS has ever lost an essay here, and the per-essay assertions
+        // above hold on every one of them, so each rise is coverage widening.
+        // The 152 was first measured on a simulator at d255605, where the
+        // stale 149 failed.
+        XCTAssertEqual(tagged.count, 165)
         XCTAssertGreaterThan(total, 225, "essays can tag more than one LOS")
         XCTAssertEqual(content.essays(forLOS: "no.such.los").count, 0)
     }
@@ -133,13 +134,13 @@ final class QuestionBankIntegrityTests: XCTestCase {
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
-        XCTAssertEqual(content.totalQuestions, 534)
+        XCTAssertEqual(content.totalQuestions, 561)
         XCTAssertEqual(content.totalDrillQuestions, 3_168)
         XCTAssertEqual(
             content.totalBankAndDrillQuestions,
             content.totalQuestions + content.totalDrillQuestions
         )
-        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_702)
+        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_729)
     }
 
     /// Every attemptable question is seeded a ReviewCard, so the due-count

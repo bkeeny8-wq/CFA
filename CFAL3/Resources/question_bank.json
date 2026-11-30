@@ -4909,6 +4909,237 @@
               "needs_calculator": true
             }
           ]
+        },
+        {
+          "id": "caldermoor_asset_management_ines_brugada",
+          "topic_id": "portfolio_construction",
+          "title": "Caldermoor Asset Management (Ines Brugada)",
+          "vignette": "Caldermoor Asset Management is a $9.4 billion active equity manager. Ines Brugada, head of trading, chairs the firm's quarterly execution review together with execution analyst Dele Fagbamila, compliance officer Marek Szeliga, and portfolio manager Noor Haddadi.\n\nSzeliga opens with the venue map. Ten years ago roughly 85% of Caldermoor's equity volume was handed by telephone to floor brokers at two primary exchanges. The same names now trade across fourteen venues - three registered exchanges, six alternative trading systems, and five dark pools - and the desk's smart order router splits almost every parent order across at least four of them. Over the same decade Caldermoor's all-in commission rate fell from 4.1 cents to 0.7 cents per share, the desk replaced two telephone clerks with three software developers, and a rule change in the firm's main market ended the primary exchange's monopoly on execution and obliged brokers to route to the best displayed price. Haddadi adds that she now insists on anonymity for any order above 10% of a stock's average daily volume. Szeliga notes separately that Caldermoor's retail-facing affiliate sells its small-order flow to a wholesale market maker, which internalizes those orders against its own inventory and pays the affiliate a per-share rebate; he has asked whether routing decisions are being driven by the size of that rebate rather than by client outcomes.\n\nHaddadi's largest order of the quarter was a buy of 400,000 shares of Bridgenorth Logistics (BRDN), whose average daily volume is 650,000 shares. When the order reached the market the BRDN quote was $64.12 bid / $64.20 offered. By midday 140,000 shares had been filled at an average price of $64.22, and the remaining 260,000 shares were still to be worked. Twenty minutes after the last of those fills, the BRDN midquote stood at $64.20.\n\nThe desk also bought 45,000 shares of Vantis Grid Holdings (VANTIS) at an average price of $31.21. The VANTIS quote when that order arrived was $31.06 bid / $31.14 offered. Over the execution window the entire market in VANTIS printed four trades: 20,000 shares at $31.00, 40,000 shares at $31.10, 30,000 shares at $31.20, and 10,000 shares at $31.50.\n\nFagbamila's venue analytics identified three recurring counterparties in VANTIS. Participant 1 posts two-sided quotes in VANTIS continuously, revises them within microseconds of any change in the best bid and offer, and finishes almost every session with no net position. Participant 2 fires small orders into several venues within milliseconds of each earnings release or corporate announcement, taking whatever size is displayed, and holds the resulting position for a few minutes. Participant 3 buys VANTIS on one venue while simultaneously selling the related equity index future whenever the two prices diverge, unwinding within seconds. All three firms lease rack space inside the venues' own data centres and subscribe to the venues' direct proprietary data feeds; none of the three employs a fundamental research analyst. Caldermoor's own desk sits 40 kilometres from the matching engine and works from the consolidated quote feed.\n\nFagbamila summarizes his classification: \"Participant 1 is an information-motivated trader, acting on research-driven views about what VANTIS is worth. Participant 2 is a news trader. Participant 3 is an arbitrageur.\" He then argues that Caldermoor should hire two additional fundamental analysts in order to compete with Participants 1 and 3.\n\nThree incidents during the quarter concerned Szeliga. First, VANTIS fell 9% in 90 seconds on no news and recovered most of the decline within the following three minutes, after displayed depth on every venue briefly disappeared. Second, a broker's execution algorithm malfunctioned and resubmitted one of Caldermoor's parent orders eleven times in four seconds before a human intervened. Third, during one burst of activity a venue's public quote feed fell several seconds behind its own matching engine. Separately, the venue's surveillance group sent Szeliga three alerts. Alert 1: one participant entered and cancelled roughly 38,000 orders in VANTIS within a single second without executing any of them, and the public quote feed lagged throughout the burst. Alert 2: a broker's proprietary account bought BRDN during the three seconds between receiving Caldermoor's 400,000-share order and routing it to the market. Alert 3: a participant repeatedly placed large displayed sell orders in VANTIS at the offer, cancelled them within 40 milliseconds once the best bid had fallen, and then bought at the lower bid.\n\nBrugada must now decide how to work the 260,000 BRDN shares that remain unfilled. Haddadi has no near-term price view on BRDN and is indifferent to whether the order completes today or tomorrow. Brugada states that her single greatest concern is that other participants detect the size of the residual order.",
+          "questions": [
+            {
+              "number": 1,
+              "id": "caldermoor_asset_management_ines_brugada_q1",
+              "stem": "Based on the quote in place when the VANTIS order arrived and the average price the desk achieved, the effective spread on Caldermoor's VANTIS purchase is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "$0.11.",
+                "B": "$0.22.",
+                "C": "$0.30."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "This is the one-side deviation of the execution price from the arrival midquote, $31.21 - $31.10 = $0.11. The effective spread doubles that deviation so that it is comparable with a quoted bid-ask spread, so stopping at $0.11 understates the measure by half.",
+                "B": "Correct. The arrival midquote is ($31.06 + $31.14)/2 = $31.10, so the effective spread for a buy is 2 x ($31.21 - $31.10) = $0.22. Because $0.22 is far wider than the $0.08 quoted spread at arrival, the order clearly walked up the book and incurred market impact.",
+                "C": "This measures the execution price against the bid of $31.06 rather than the midquote: 2 x ($31.21 - $31.06) = $0.30. The effective spread is always referenced to the midquote at order arrival, not to the far side of the quote."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.b"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "2 * (31.21 - 31.10)"
+            },
+            {
+              "number": 2,
+              "id": "caldermoor_asset_management_ines_brugada_q2",
+              "stem": "Using the four VANTIS prints reported for the execution window, the market VWAP over that window is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "$31.11.",
+                "B": "$31.15.",
+                "C": "$31.20."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "This results from discarding the 10,000-share print at $31.50 as an outlier, giving $2,800,000/90,000 = $31.11. VWAP is computed over all volume in the interval; no print may be excluded because its price looks extreme.",
+                "B": "Correct. The numerator is 20,000 x $31.00 + 40,000 x $31.10 + 30,000 x $31.20 + 10,000 x $31.50 = $3,115,000, and total volume is 100,000 shares, so VWAP = $3,115,000/100,000 = $31.15. The desk's $31.21 average is therefore above VWAP, i.e. a cost of about 19 bps on a buy, not a saving.",
+                "C": "This is the unweighted arithmetic mean of the four print prices, ($31.00 + $31.10 + $31.20 + $31.50)/4 = $31.20. It overweights the small 10,000-share trade at $31.50 and underweights the 40,000-share trade at $31.10, which is precisely the error volume weighting exists to avoid."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.b"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "(20000 * 31.00 + 40000 * 31.10 + 30000 * 31.20 + 10000 * 31.50) / 100000"
+            },
+            {
+              "number": 3,
+              "id": "caldermoor_asset_management_ines_brugada_q3",
+              "stem": "Fagbamila's classification of the three recurring VANTIS counterparties is least accurate with respect to:",
+              "type": "mc",
+              "options": {
+                "A": "Participant 1.",
+                "B": "Participant 2.",
+                "C": "Participant 3."
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. Participant 1 quotes both sides of VANTIS continuously, re-prices within microseconds of each quote change, and ends the day flat - the profile of an electronic market maker that supplies liquidity to earn the spread, not of an information-motivated trader. An information-motivated trader takes directional positions from research-based valuation views and would not systematically carry no net position; the vignette also states that none of the three firms employs a fundamental analyst.",
+                "B": "Fagbamila is correct here. Participant 2 reacts within milliseconds to earnings releases and corporate announcements by taking displayed liquidity and holding briefly, which is the defining behaviour of a news trader.",
+                "C": "Fagbamila is correct here. Participant 3 buys the cash equity on one venue while simultaneously selling the related index future whenever the two prices diverge and unwinds within seconds, which is classic arbitrage activity keeping related instrument prices aligned."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.f"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 4,
+              "id": "caldermoor_asset_management_ines_brugada_q4",
+              "stem": "The surveillance alert sent to Szeliga that is best described as spoofing is:",
+              "type": "mc",
+              "options": {
+                "A": "Alert 1.",
+                "B": "Alert 2.",
+                "C": "Alert 3."
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "Alert 1 describes quote stuffing, not spoofing: roughly 38,000 orders entered and cancelled in one second with no executions, during which the venue's public feed lagged. The purpose there is to overload the market's message capacity and slow competitors, not to create a false price signal the participant then trades against.",
+                "B": "Alert 2 describes front running: the broker's proprietary account bought BRDN in the seconds between receiving Caldermoor's 400,000-share buy order and routing it, profiting from the anticipated impact of the client order. That abuse exploits knowledge of a specific incoming client order rather than fabricated order pressure.",
+                "C": "Correct. Alert 3 has every element of spoofing: large displayed sell orders entered with no intent to execute, cancelled within 40 milliseconds once the best bid had been pushed down by the false selling pressure, followed by a purchase on the other side at the now-lower bid. The hallmark is orders placed to be cancelled in order to move the price, then trading the opposite way."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.j"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 5,
+              "id": "caldermoor_asset_management_ines_brugada_q5",
+              "stem": "Of the three incidents that concerned Szeliga, consider the first: VANTIS fell 9% in 90 seconds on no news and then recovered most of the decline within three minutes after displayed depth vanished across every venue. The regulatory mechanism designed most directly to mitigate that specific risk is:",
+              "type": "mc",
+              "options": {
+                "A": "single-stock and market-wide circuit breakers with limit-up/limit-down price bands.",
+                "B": "mandatory kill switches together with pre-trade risk checks and algorithm testing requirements.",
+                "C": "message-to-trade ratio limits and fees on excessive order cancellations."
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. An abrupt, no-news collapse and rebound caused by liquidity evaporating is the flash-crash risk, and the regulatory answer is to pause or constrain trading: single-stock and market-wide circuit breakers, plus limit-up/limit-down bands that prevent executions outside a band around the recent reference price. These give liquidity time to replenish before prices dislocate further.",
+                "B": "Kill switches, pre-trade risk checks and algorithm testing are the mitigation for Szeliga's second incident - the broker algorithm that malfunctioned and resubmitted a parent order eleven times. They stop a runaway algorithm at source but do nothing to halt a market-wide price dislocation driven by many participants withdrawing quotes.",
+                "C": "Message limits and cancellation fees address Szeliga's third incident, the venue whose public quote feed fell seconds behind its matching engine under order-message overload. They protect venue capacity and data integrity; they are not the tool for arresting an extreme price move."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.i"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 6,
+              "id": "caldermoor_asset_management_ines_brugada_q6",
+              "stem": "Given Haddadi's instructions on the residual BRDN position and Brugada's stated concern, the most appropriate way to work the remaining 260,000 shares is:",
+              "type": "mc",
+              "options": {
+                "A": "a market order routed to the primary exchange, to take all displayed size immediately.",
+                "B": "a displayed limit order at the offer for the full 260,000 shares, to secure queue priority at a capped price.",
+                "C": "an iceberg order that displays only a small fraction of the size, worked alongside midpoint-pegged orders in non-displayed venues."
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "A market order buys execution certainty at the price of no price control and maximum market impact, and it immediately reveals size as it walks the book. Haddadi has no near-term view and is indifferent to finishing today, so there is no urgency to justify paying that impact.",
+                "B": "Displaying the entire 260,000-share residual - about 40% of BRDN's 650,000-share average daily volume - broadcasts exactly the information Brugada wants concealed. Queue priority is worth little once other participants can see the size and trade ahead of it.",
+                "C": "Correct. An iceberg order shows only a small displayed portion while the balance rests hidden, and midpoint-pegged orders in non-displayed venues add size without posting a quote, so both tools directly limit information leakage. The costs - lower queue priority on the hidden portion, and adverse-selection or pinging risk in the dark - are acceptable here because urgency is low and concealing size is the overriding objective."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.g"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 7,
+              "id": "caldermoor_asset_management_ines_brugada_essay_q7",
+              "stem": "Caldermoor's board has asked why the firm's equity order flow migrated from floor brokers to screens, and what the resulting venue landscape costs the desk. Using the facts in Szeliga's venue map, DESCRIBE three factors that drove the development of electronic trading systems, and DISCUSS two consequences of market fragmentation for Caldermoor's execution, including the issue Szeliga raises about the retail affiliate's order flow.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY - 6 points. Credit requires THREE drivers, each tied to a stated fact, plus TWO fragmentation consequences, one of which must engage the internalization / payment-for-order-flow point. Answers are terse by design; grade for accuracy and use of the vignette, not length.\n\n===\nPART i - DRIVERS of electronic trading (any THREE, each must cite a vignette fact):\n- Technology / cheaper and faster computing: two telephone clerks replaced by three software developers; smart order routing now splits every parent order across four or more venues; participants co-locate in venue data centres.\n- Pressure to cut trading costs: all-in commission fell from 4.1 cents to 0.7 cents per share, a cost reduction achievable only by automating what floor brokers did by phone.\n- Regulation opening venue competition: the rule change that ended the primary exchange's execution monopoly and obliged brokers to route to the best displayed price directly created the fourteen-venue landscape.\n- Investor demand for speed and anonymity: Haddadi now insists on anonymity for every order above 10% of average daily volume, which screens and non-displayed venues deliver and a floor broker cannot.\nNo credit for a generic 'markets modernized' with no fact attached.\n\n===\nPART ii - CONSEQUENCES of fragmentation (any TWO; at least ONE must be the internalization/PFOF point):\n- Scattered liquidity: the same names trade on three exchanges, six ATSs and five dark pools, so no single venue holds enough depth for a 400,000-share BRDN order; the desk must run smart order routing to aggregate liquidity and to evidence best execution.\n- Internalization and payment for order flow (REQUIRED as one of the two): the retail affiliate sells small-order flow to a wholesaler that internalizes it against its own inventory and pays a per-share rebate. Accept any ONE of: it creates a best-execution conflict because routing may follow the highest rebate rather than the best client outcome - exactly Szeliga's question; it diverts flow away from public venues and weakens public price discovery; while it can still deliver price improvement and low cost on small retail orders.\n- Weaker price discovery / pre-trade transparency: with five dark pools and internalized retail flow, a material share of volume never posts a quote, so the visible quote is a less reliable guide to where size can trade.\n- Higher complexity and monitoring burden: routing logic, venue-by-venue execution quality and maker-taker fee schedules must all be measured, and benchmark prices differ across venues.\n- Offsetting benefit (credit if stated alongside a cost): venue competition compressed explicit costs, consistent with the fall to 0.7 cents per share.\n\n===\nPARTIAL CREDIT (6 points):\n- 6 = three drivers with facts + two consequences, one being internalization/PFOF with the conflict or price-discovery point named.\n- 5 = three drivers with facts + two consequences, PFOF point thin.\n- 4 = three drivers + one consequence, or two drivers + two consequences.\n- 3 = three drivers, no usable consequence.\n- 2 = two drivers only, or a correct consequence discussion with one driver.\n- 1 = one correct element.\n- 0 = generic answer with no vignette facts, or blank."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.d",
+                "trading_costs_and_electronic_markets.e"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": false
+            },
+            {
+              "number": 8,
+              "id": "caldermoor_asset_management_ines_brugada_essay_q8",
+              "stem": "Fagbamila proposes hiring two additional fundamental analysts so that Caldermoor can compete with Participants 1 and 3. DISCUSS the comparative advantages that Participants 1 and 3 actually enjoy, identifying how those advantages are engineered, and CONTRAST the basis of their edge with the basis of Caldermoor's own information-motivated trading. State whether Fagbamila's proposal would close the gap he has identified.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY - 6 points. Credit requires (a) the advantage identified as SPEED/latency with at least two of its uses, (b) at least two of the engineering enablers named from the vignette, (c) the contrast with research-based trading, and (d) the verdict that the proposal does not close the latency gap. Answers are terse by design.\n\n===\nPART i - WHAT SPEED BUYS Participants 1 and 3 (any TWO of):\n- React to information and quote changes before others, so they trade against prices that are momentarily stale (latency arbitrage).\n- Electronic market making: Participant 1 re-prices two-sided quotes within microseconds of each change in the best bid and offer, which lets it earn the spread and liquidity rebates while avoiding being picked off by better-informed orders - and explains why it ends each session flat.\n- Cross-venue and cross-instrument arbitrage: Participant 3 captures fleeting divergences between VANTIS and the related index future and unwinds within seconds, which is only possible if both legs can be hit before the gap closes.\n- Order anticipation: detecting the footprint of a large institutional order and trading ahead of the remaining flow.\n\n===\nPART ii - HOW IT IS ENGINEERED (any TWO, must come from the vignette):\n- Co-location: all three firms lease rack space inside the venues' own data centres, while Caldermoor's desk sits 40 kilometres from the matching engine.\n- Direct proprietary data feeds rather than the consolidated feed Caldermoor uses - the consolidated tape arrives later, and can lag badly, as the venue incident showed.\n- Optimized hardware and code / automated order submission.\n\n===\nPART iii - CONTRAST with Caldermoor's information-motivated trading (required):\n- Their edge is TECHNOLOGICAL, not ANALYTICAL: it is in the speed of processing quotes and submitting orders over horizons of microseconds to seconds. The vignette states none of the three employs a fundamental research analyst.\n- Caldermoor's edge is informational/analytical: research-based views on value, realized over weeks to months, and it consumes liquidity to express them, as the 400,000-share BRDN order does.\n- Accept the ecosystem point: Participant 1 and much low-latency activity SUPPLY liquidity and tighten spreads; Participant 3's arbitrage keeps related prices aligned; Caldermoor and news traders CONSUME liquidity and drive price discovery. They are not competing for the same profit.\n- Accept as additional credit: liquidity supplied this way can be withdrawn abruptly under stress - consistent with the 9% VANTIS drop when displayed depth vanished on every venue.\n\n===\nPART iv - VERDICT on the proposal (required):\n- Fagbamila's proposal does NOT close the gap. More fundamental analysts add analytical capability where Participants 1 and 3 have none and compete on none; the gap is latency, and it is closed (if at all) by co-location, direct feeds and faster order handling - or, more sensibly, by execution tools that reduce the desk's exposure to being read by fast traders.\n\n===\nPARTIAL CREDIT (6 points):\n- 6 = two uses of speed + two enablers + the technology-vs-research contrast + the correct verdict.\n- 5 = one element above thin.\n- 4 = speed identified with one use and one enabler, plus the contrast OR the verdict.\n- 3 = speed correctly identified as the advantage with the contrast, no enablers.\n- 2 = speed identified, nothing developed.\n- 1 = a single correct point.\n- 0 = agrees that hiring analysts closes a latency gap, or blank."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.h",
+                "trading_costs_and_electronic_markets.f"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": false
+            },
+            {
+              "number": 9,
+              "id": "caldermoor_asset_management_ines_brugada_essay_q9",
+              "stem": "For the filled portion of Haddadi's BRDN buy order, CALCULATE the effective spread, the price impact and the realized spread. INTERPRET the effective spread against the quoted spread in place when the order arrived, EXPLAIN what the decomposition implies for the liquidity provider that filled the desk, and DISCUSS one reason a VWAP benchmark would be unreliable for this particular order.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY - 6 points. Credit requires the three figures (shown with method), the comparison with the quoted spread, the adverse-selection reading of the decomposition, and one valid VWAP objection grounded in this order's facts.\n\n===\nPART i - CALCULATIONS (method must be visible; figures required):\n- Arrival midquote = ($64.12 + $64.20)/2 = $64.16. Quoted spread at arrival = $64.20 - $64.12 = $0.08.\n- Effective spread (buy) = 2 x (execution price - arrival midquote) = 2 x ($64.22 - $64.16) = $0.12. (Accept ~18.7 bps of $64.16 as an additional expression.)\n- Price impact = 2 x (midquote shortly after the trade - midquote at the trade) = 2 x ($64.20 - $64.16) = $0.08.\n- Realized spread = effective spread - price impact = $0.12 - $0.08 = $0.04.\nNo credit for an undoubled $0.06, or for measuring against the $64.20 offer instead of the midquote.\n\n===\nPART ii - INTERPRETATION vs the quoted spread (required):\n- The $0.12 effective spread is 50% wider than the $0.08 quoted spread, which means the desk did not get filled inside the quote: the order consumed displayed depth and walked up the book. Effective spread above quoted spread is the signature of market impact on a buy.\n\n===\nPART iii - WHAT THE DECOMPOSITION MEANS FOR THE LIQUIDITY PROVIDER (required; any ONE accepted):\n- Of the $0.12 collected, $0.08 was permanent price impact and only $0.04 was retained as realized spread - the provider kept about one third of the gross spread.\n- The price moved against the provider after the fill, i.e. it sold to an informed buyer: a high price impact relative to the effective spread is evidence of adverse selection.\n- Accept the consequence: faced with this adverse-selection cost in BRDN, providers will quote wider or less size, raising Caldermoor's future cost - which is why the remaining 260,000 shares must be worked carefully.\n\n===\nPART iv - WHY VWAP IS UNRELIABLE HERE (any ONE):\n- Order size versus volume: the 400,000-share parent order is about 62% of BRDN's 650,000-share average daily volume, so Caldermoor's own prints would dominate the day's VWAP. The desk would effectively be benchmarking itself against its own trading.\n- Unfilled shares: 260,000 of the 400,000 shares are still unexecuted. VWAP measures only what was filled and ignores the opportunity cost of the residual entirely - the reason implementation shortfall is the preferred benchmark.\n- Gameability: VWAP can be hit simply by matching the market's volume profile, so a flattering VWAP number would say nothing about whether the strategy was right for a high-urgency or high-alpha order.\n\n===\nPARTIAL CREDIT (6 points):\n- 6 = all three figures correct with method + quoted-spread comparison + adverse-selection reading + a valid VWAP objection.\n- 5 = all three figures + three of the four narrative elements.\n- 4 = all three figures correct, one narrative element.\n- 3 = effective spread and one of impact/realized correct, with any one narrative element.\n- 2 = effective spread correct only.\n- 1 = correct midquote or correct method stated with arithmetic errors.\n- 0 = undoubled or wrong-reference calculations with no usable narrative, or blank."
+              },
+              "candidate_los": [
+                "trading_costs_and_electronic_markets.b"
+              ],
+              "primary_reading_ids": [
+                "trading_costs_and_electronic_markets"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": true
+            }
+          ]
         }
       ]
     },
@@ -6158,6 +6389,477 @@
               ],
               "data_quality": "complete",
               "data_quality_flags": [],
+              "needs_calculator": true
+            }
+          ]
+        },
+        {
+          "id": "thornbury_asset_partners_imogen_vasquez",
+          "topic_id": "performance_measurement",
+          "title": "Thornbury Asset Partners (Imogen Vasquez)",
+          "vignette": "Thornbury Asset Partners is a $6.2 billion investment manager headquartered in\nHartford with a research office in Edinburgh. The two offices are separate legal\nentities but are held out to clients under the single Thornbury brand, share one\ninvestment committee, and report performance from one system. After an institutional\nconsultant told Thornbury it screens out managers that do not claim compliance with\nthe Global Investment Performance Standards (GIPS), managing partner Roland Devlin\ncommitted the firm to claiming compliance effective 1 January 2027. Imogen Vasquez,\nhired in September 2026 as director of performance, is running the pre-claim review\nand has a list of unresolved items.\n\nThornbury manages four strategies. Core Equity ($1.9 billion) is a benchmark-relative\nlarge-cap strategy run against a broad domestic index with a 45-position model\nportfolio and a 2.0% tracking-error budget. Concentrated Equity ($0.6 billion),\nlaunched in March 2023, holds 12 to 15 positions, is managed without reference to any\nindex, and targets tracking error above 6%. Diversified Balanced ($2.4 billion)\nincludes a $0.4 billion private credit sleeve. Emerging Markets Debt ($0.9 billion)\nbegan at Thornbury in October 2025.\n\nAt the opening meeting Devlin makes three statements:\nStatement 1: \"The GIPS standards are voluntary, so a firm that chooses not to claim\ncompliance is not thereby in breach of any regulation.\"\nStatement 2: \"Once we claim compliance we can market the Core Equity composite as\nGIPS-compliant, which assures a prospect that the returns we report for that composite\nhave been found to be accurate.\"\nStatement 3: \"The benefit to a prospective client is that standardized calculation and\ndisclosure let them set our record beside other compliant firms on a like-for-like\nbasis.\"\n\nVasquez next reviews four accounts whose treatment is unresolved:\n- Hollinger Trust ($310 million, fee-paying), managed to Core Equity. The client's\npolicy prohibits tobacco, firearms and thermal coal, together 3.1% of the Core Equity\nbenchmark; the managers confirm the screen does not change how they build the\nportfolio or their tracking-error budget.\n- Ardmore Industrial Pension ($225 million, fee-paying), nominally Core Equity. The\nclient requires written pre-approval of every trade before execution and declined 6 of\nthe 14 trades proposed in the past year. Nine of the strategy's 45 model positions are\nabsent and cash has averaged 11% against the strategy's 2% norm.\n- Lanark Family Account ($45 million, pays no management fee), the family trust of a\nThornbury partner, managed to Core Equity with no client-imposed restrictions.\n- Kestrel Endowment ($180 million, fee-paying). The client contributed, and for tax\nreasons may not sell, a single legacy stock now worth 42% of the account; Thornbury\ndirects only the remaining 58% and cannot carry the position sizes Core Equity calls\nfor.\n\nThe Core Equity composite's three members for 2026 were each fully discretionary and\nfee-paying and had no external cash flows during the year: CE-1 began 2026 at $600\nmillion and returned 8.4%, CE-2 began at $300 million and returned 11.5%, and CE-3\nbegan at $100 million and returned 2.0%. A fourth Core Equity account, Brightlow\nMunicipal Retirement ($140 million, fee-paying, unrestricted), had been in the\ncomposite since 2019 and terminated on 30 September 2025. Separately, the Marchmont\naccount in Diversified Balanced began 2026 at $400 million, was valued at $420 million\nimmediately before a client withdrawal of $120 million on 30 June, and ended the year\nat $324 million.\n\nPriya Ranganathan, head of institutional marketing, makes four proposals:\nProposal 1: Combine the Core Equity and Concentrated Equity portfolios into a single\n\"Thornbury Domestic Equity\" composite, because the two strategies' realized returns\nover 2024-2026 were within 70 basis points of each other.\nProposal 2: Split the Core Equity accounts, which are all run to the identical model\nportfolio and benchmark, into separate \"Core Equity - Endowments\" and \"Core Equity -\nCorporate Pensions\" composites, because consultants ask about each client type.\nProposal 3: Record the Concentrated Equity composite's creation date as March 2023, so\nthat the strategy's strong 2023 and 2024 results are captured in the composite.\nProposal 4: Remove Brightlow from the Core Equity composite history for all periods,\nsince Brightlow is no longer a client.\n\nVasquez also questions the pricing of a Vexley Holdings Tier 2 bond held in\nDiversified Balanced. That bond has not traded for 23 business days. Three dealers\nprovide firm bid quotes on a second Vexley Tier 2 issue of identical structure and\nseniority maturing three months later, and a pricing service publishes observable\ncredit spreads for the issuer's curve. Thornbury's valuation committee proposes\ninstead to carry the position at the output of its own discounted cash flow model\nusing an internally estimated illiquidity premium, on the view that the model is more\naccurate than a stale market print.\n\nFinally, Thornbury's Emerging Markets Debt capability came from a team Devlin hired\naway from another manager. Four of the five members of that team's investment\ncommittee joined Thornbury; the fifth, a junior credit analyst, did not. The team\nbrought its research process, position and risk limits, and the complete set of\nmonthly valuations and holdings records, which Thornbury has confirmed are sufficient\nto support the reported returns. The team managed the strategy at the prior firm\nthrough 31 March 2025, served garden leave from April through September 2025, and\nbegan managing the strategy at Thornbury on 1 October 2025. Devlin wants the prior\nfirm's 2019-2025 record linked to Thornbury's Emerging Markets Debt composite.",
+          "questions": [
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_q1",
+              "number": 1,
+              "stem": "Of the three statements Devlin makes at the opening meeting, the one that is least\naccurate is Statement:",
+              "type": "mc",
+              "options": {
+                "A": "1.",
+                "B": "2.",
+                "C": "3."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. Statement 1 is accurate. The GIPS standards are voluntary, ethical standards for calculating and presenting performance; they are not regulation, and a firm that declines to claim compliance breaches nothing by that fact alone. What a firm may not do is claim compliance it has not earned.",
+                "B": "Correct. Statement 2 is wrong twice over. Compliance with the GIPS standards is a firm-wide claim: only the firm can claim compliance, so Thornbury cannot market the Core Equity composite as \"GIPS-compliant\" while leaving the rest of the firm outside the claim. Nor does a claim of compliance assure a prospect that reported returns are accurate; it attests that the firm meets the required provisions, and even independent verification tests firm-wide composite construction and the design of policies and procedures rather than certifying any composite's figures.",
+                "C": "Incorrect. Statement 3 is accurate and states the central benefit to prospective clients. By standardizing how returns are computed and what must be disclosed, the standards make records across compliant firms comparable on a like-for-like basis and remove the selective presentation that once made comparison impossible."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.a",
+                "overview_of_the_global_investment_performance_standards.b"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_q2",
+              "number": 2,
+              "stem": "Based on the facts Vasquez has gathered, the account Thornbury is most likely required\nto include in at least one composite is the:",
+              "type": "mc",
+              "options": {
+                "A": "Lanark Family Account.",
+                "B": "Ardmore Industrial Pension.",
+                "C": "Hollinger Trust."
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "Incorrect. Lanark is fully discretionary, but it pays no management fee. The required provision reaches all actual, fee-paying, discretionary portfolios; a non-fee-paying portfolio need not be included, although Thornbury may include it if it chooses and then discloses the percentage of composite assets that are non-fee-paying.",
+                "B": "Incorrect. Ardmore is fee-paying but is not discretionary. The client's trade-by-trade veto has kept nine of the 45 model positions out of the portfolio and driven cash to 11% against a 2% norm, so the restriction materially prevents Thornbury from implementing the Core Equity strategy. A non-discretionary portfolio is excluded from composites.",
+                "C": "Correct. Hollinger is fee-paying and remains discretionary. A client-imposed restriction removes discretion only if it genuinely prevents the firm from carrying out the strategy; an exclusion screen covering 3.1% of the benchmark that the managers confirm does not change portfolio construction or the tracking-error budget is a minor constraint, not a bar. A fee-paying discretionary portfolio must be in at least one composite."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.f",
+                "overview_of_the_global_investment_performance_standards.b"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_q3",
+              "number": 3,
+              "stem": "Ranganathan's Proposal 1 is best described as:",
+              "type": "mc",
+              "options": {
+                "A": "not permitted, because portfolios may be grouped into a composite only when they\nare managed to a similar investment mandate, objective or strategy, and the two\nstrategies are not.",
+                "B": "permitted, because the two strategies' realized returns over 2024-2026 were within\n70 basis points, so a combined composite does not mislead a prospect.",
+                "C": "not permitted, because the GIPS standards require composites to be defined by\naccount size and client type so that the fee schedule within a composite is uniform."
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. A composite is an aggregation of portfolios managed to a similar investment mandate, objective or strategy, and that similarity is what makes the composite return meaningful to a prospect considering that strategy. Core Equity is benchmark-relative with a 45-position model and a 2.0% tracking-error budget; Concentrated Equity holds 12 to 15 positions, is run without reference to an index and targets tracking error above 6%. These are different mandates and belong in separate composites.",
+                "B": "Incorrect. Similarity of realized return is not the test; similarity of mandate, objective or strategy is. Returns that happened to converge over three years say nothing about whether the two strategies are the same, and a prospect shown a blended figure would be given the record of a strategy Thornbury does not actually offer.",
+                "C": "Incorrect. The conclusion is right but the reason is wrong, and a wrong reason here would push Thornbury into Proposal 2's error. Composites are defined by investment mandate, objective or strategy, not by account size or client type. A firm may apply a documented minimum-asset level for composite inclusion, but that is a consistently applied policy, not the basis on which composites are defined."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.g",
+                "overview_of_the_global_investment_performance_standards.h"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_q4",
+              "number": 4,
+              "stem": "The valuation committee's proposed treatment of the Vexley Tier 2 bond is best\ndescribed as:",
+              "type": "mc",
+              "options": {
+                "A": "inconsistent with the recommended valuation hierarchy, because the dealer quotes on\nthe comparable Vexley issue and the published issuer spreads are observable inputs\nthat rank above the committee's own unobservable model inputs.",
+                "B": "consistent with the recommended valuation hierarchy, because a bond that has not\ntraded for 23 business days has no observable market input and must therefore be\nmodeled.",
+                "C": "inconsistent with the recommended valuation hierarchy, because every fixed-income\nposition must be carried at an unadjusted quoted price in an active market."
+              },
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. The hierarchy runs from unadjusted quoted prices in active markets for identical investments (Level 1), to quoted prices for similar investments or identical investments in inactive markets and other observable market-based inputs (Level 2), and only then to subjective, unobservable inputs (Level 3). Firm dealer bids on a Vexley Tier 2 issue of identical structure and seniority, plus a pricing service's observable issuer spreads, are Level 2 inputs. A firm moves down the hierarchy only when the higher-level inputs are unavailable, so the committee may not jump to its own model.",
+                "B": "Incorrect. Absence of a recent trade in this specific bond removes the Level 1 input, not every observable input. Level 2 exists precisely for this case: quotes on similar instruments and other observable market-based data. Treating a 23-day gap as license to model would let the firm set its own price whenever a position was merely thinly traded.",
+                "C": "Incorrect. The verdict is right but the stated rule is not. The hierarchy prefers unadjusted active-market quotes for identical instruments, it does not require them; if it did, no illiquid credit or private holding could ever be valued. The reason the proposal fails is that an available Level 2 input is being skipped in favor of a Level 3 input."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.d"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_q5",
+              "number": 5,
+              "stem": "Asset-weighting its members by beginning-of-period value, the Core Equity composite's\n2026 return is closest to:",
+              "type": "mc",
+              "options": {
+                "A": "7.30%.",
+                "B": "8.69%.",
+                "C": "9.43%."
+              },
+              "correct": "B",
+              "rationales": {
+                "A": "Incorrect. 7.30% = (8.4% + 11.5% + 2.0%) / 3 is the equal-weighted average of the three portfolio returns. The GIPS standards require composite returns to be asset-weighted, so this figure may not be presented: it gives the $100 million portfolio the same influence as one six times its size and understates what the strategy actually earned on the dollars managed.",
+                "B": "Correct. Weights are beginning values over the $1,000 million total: 60%, 30% and 10%. Composite return = (600 x 8.4% + 300 x 11.5% + 100 x 2.0%) / 1,000 = (5,040 + 3,450 + 200) / 1,000 = 8.69%. No weighted cash-flow adjustment is needed because none of the three members had an external cash flow during the year.",
+                "C": "Incorrect. 9.43% = (600 x 8.4% + 300 x 11.5%) / 900 drops CE-3, the one member that lagged. Excluding a portfolio from the composite because of its return is exactly the cherry-picking the composite-construction rules exist to prevent; CE-3 is fee-paying and discretionary and must stay in."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.e"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "(600*8.4 + 300*11.5 + 100*2.0)/1000"
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_q6",
+              "number": 6,
+              "stem": "The 2026 time-weighted return that Thornbury should report for the Marchmont account\nis closest to:",
+              "type": "mc",
+              "options": {
+                "A": "11.0%.",
+                "B": "13.0%.",
+                "C": "13.4%."
+              },
+              "correct": "C",
+              "rationales": {
+                "A": "Incorrect. 11.0% = (324 + 120) / 400 - 1 adds the withdrawal back and treats 2026 as a single period, ignoring the revaluation at the flow date. That leaves the client's decision to take $120 million out of the account embedded in the reported figure, which is precisely the distortion a time-weighted return is required to remove.",
+                "B": "Incorrect. 13.0% = 5.0% + 8.0% adds the two sub-period returns arithmetically. Sub-period returns must be linked geometrically, not summed; the sum omits the compounding term and understates the true return here by 40 basis points.",
+                "C": "Correct. The $120 million withdrawal is a large external cash flow, so the portfolio is valued on the flow date and the sub-periods are linked. First sub-period = 420 / 400 - 1 = 5.0%. Post-flow base = 420 - 120 = $300 million, so the second sub-period = 324 / 300 - 1 = 8.0%. Time-weighted return = (1.05)(1.08) - 1 = 13.4%, which reflects Thornbury's decisions and not the timing or size of a flow the client controlled."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.c"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "((420/400)*(324/300)-1)*100"
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_essay_q7",
+              "number": 7,
+              "stem": "For EACH of the four accounts Vasquez reviewed - Hollinger Trust, Ardmore Industrial\nPension, Lanark Family Account and Kestrel Endowment - DETERMINE (i) whether the\naccount is likely to be considered discretionary and (ii) whether Thornbury is required\nto include it in at least one composite. JUSTIFY each determination with one reason\ndrawn from the facts.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY - credit requires the correct pair of verdicts on each account PLUS one accepted justification drawn from the stated facts. Answers are terse by design; grade for accuracy, not length. The governing test: a portfolio is discretionary if the firm has enough freedom to implement its intended strategy, and client restrictions remove discretion only if they MATERIALLY PREVENT the strategy. Required inclusion reaches all ACTUAL, FEE-PAYING, DISCRETIONARY portfolios.\n\n===\nHOLLINGER TRUST: DISCRETIONARY = YES. REQUIRED IN A COMPOSITE = YES.\nAccepted justifications (any ONE):\n- The screened sectors are 3.1% of the benchmark and the managers confirm portfolio construction and the 2.0% tracking-error budget are unchanged, so the restriction does not prevent the strategy.\n- A minor, non-binding constraint does not remove discretion; fee-paying and discretionary, so inclusion is required.\n- Credit for noting the account may go into the Core Equity composite, or into a separate screened composite if Thornbury runs enough such accounts as a distinct mandate.\n\n===\nARDMORE INDUSTRIAL PENSION: DISCRETIONARY = NO. REQUIRED IN A COMPOSITE = NO (must be EXCLUDED).\nAccepted justifications (any ONE):\n- Trade-by-trade client pre-approval with 6 of 14 trades vetoed strips the firm of the freedom to implement the strategy.\n- Nine of 45 model positions absent and cash at 11% against a 2% norm shows the strategy is materially not being implemented.\n- Non-discretionary portfolios are excluded from composites, notwithstanding that Ardmore is fee-paying.\n\n===\nLANARK FAMILY ACCOUNT: DISCRETIONARY = YES. REQUIRED IN A COMPOSITE = NO.\nAccepted justifications (any ONE):\n- No client-imposed restrictions, so discretion is intact, but the account pays no management fee and the requirement reaches fee-paying portfolios only.\n- Thornbury MAY include it voluntarily; if it does, it must disclose the percentage of composite assets that are non-fee-paying.\n- Full credit requires separating the two verdicts: discretionary but not required. A single \"exclude because related party\" with no fee reasoning earns partial credit only.\n\n===\nKESTREL ENDOWMENT: DISCRETIONARY = NO. REQUIRED IN A COMPOSITE = NO (must be EXCLUDED).\nAccepted justifications (any ONE):\n- A legacy holding at 42% of the account that cannot be sold leaves Thornbury directing only 58% and unable to carry Core Equity's position sizes - the restriction materially prevents the strategy.\n- Contrast with Hollinger is the point: scale of the constraint, not its existence, decides discretion.\n- Credit for noting a carve-out of the managed 58% could be included only if it were managed separately with its own cash balance.\n\n===\nPARTIAL CREDIT (8 points):\n- 8 = correct discretion AND inclusion verdicts with accepted reasoning on all 4 accounts.\n- 6 = all 4 correct on both verdicts, thin or missing reasoning on 1.\n- 5 = 3 of 4 fully correct with reasoning.\n- 3 = 2 of 4 fully correct with reasoning, or all 4 discretion verdicts correct with no inclusion verdicts.\n- 2 = correct verdicts with no reasoning anywhere, or 1 of 4 fully correct.\n- 0 = states that any client restriction removes discretion, or that all fee-paying accounts must be included regardless of discretion."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.f",
+                "overview_of_the_global_investment_performance_standards.b"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 8,
+              "needs_calculator": false
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_essay_q8",
+              "number": 8,
+              "stem": "DETERMINE whether Thornbury may link the prior firm's 2019-2025 Emerging Markets Debt\nrecord to its own Emerging Markets Debt composite, and JUSTIFY your determination by\nreference to EACH of the conditions for portability.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY - the verdict and the failing condition must both be identified. Full credit requires the candidate to work through all four portability conditions against the facts, not merely assert the conclusion.\n\n===\nVERDICT: NO - the prior record may NOT be linked to, or used to represent, Thornbury's Emerging Markets Debt composite.\n\n===\nTHE FOUR CONDITIONS, ALL of which must hold (portability is conjunctive):\n(1) Substantially ALL the investment decision makers moved to the new firm.\n(2) The decision-making PROCESS remains substantially intact and independent at the new firm.\n(3) The new firm has the RECORDS to support the reported performance.\n(4) There is NO BREAK in the track record.\n\n===\nAPPLICATION TO THE FACTS (full credit requires all four addressed):\n- Condition 1: MET. Four of the five investment committee members moved; the one who did not is a junior credit analyst, so substantially all decision makers transferred.\n- Condition 2: MET. The research process and the position and risk limits came across intact and are run independently at Thornbury.\n- Condition 3: MET. The complete set of monthly valuations and holdings records transferred and Thornbury has confirmed they support the reported returns.\n- Condition 4: FAILED. The team managed the strategy at the prior firm only through 31 March 2025 and did not begin managing it at Thornbury until 1 October 2025 - a six-month gap (April through September 2025) during garden leave in which no one was running the strategy. That is a break in the track record.\nBecause ALL four conditions must be satisfied and condition 4 is not, the 2019-2025 history cannot be ported, however strong the other three are.\n\n===\nACCEPTED ADDITIONAL POINTS (not required for full credit):\n- Thornbury's compliant Emerging Markets Debt record therefore begins 1 October 2025; a prospect may be shown the prior record only separately and clearly labeled as the performance of another firm, not linked to or presented as Thornbury's.\n- Credit for the rationale: the rule stops a firm from acquiring a favorable history it did not continuously produce.\n\n===\nPARTIAL CREDIT (6 points):\n- 6 = correct verdict, the break in the record identified as the failing condition, and all four conditions stated and applied.\n- 5 = correct verdict and failing condition identified, three of four conditions applied.\n- 4 = correct verdict and the break correctly identified, other conditions listed but not applied to the facts.\n- 2 = correct verdict with no identification of which condition fails, or correct verdict justified only by the missing fifth team member (wrong reason - that condition is met).\n- 1 = all four conditions correctly listed with a wrong verdict.\n- 0 = concludes the record may be linked, or treats the conditions as alternatives rather than all required."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.j"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": false
+            },
+            {
+              "id": "thornbury_asset_partners_imogen_vasquez_essay_q9",
+              "number": 9,
+              "stem": "EVALUATE Ranganathan's Proposals 2, 3 and 4 for consistency with the GIPS standards.\nFor each, state whether it is permitted and EXPLAIN why.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY - each proposal needs a verdict plus one accepted explanation. All three are defective; a candidate who passes any of them earns no credit on that part.\n\n===\nPROPOSAL 2 (split Core Equity into Endowments and Corporate Pensions composites): NOT PERMITTED.\nAccepted explanations (any ONE):\n- Composites must be defined by investment MANDATE, OBJECTIVE or STRATEGY. These accounts are run to the identical model portfolio and benchmark, so client type is not a strategy distinction and does not define a composite.\n- Splitting a single strategy on a non-strategy attribute lets the firm present whichever sub-group performed better, which is the selective presentation the composite rules exist to prevent.\n- Accepted qualifier: if the two client groups genuinely carried DIFFERENT mandates or objectives (for example different income, liquidity or exclusion requirements), separate composites would then be appropriate - but on these facts they do not.\n\n===\nPROPOSAL 3 (record the Concentrated Equity creation date as March 2023): NOT PERMITTED.\nAccepted explanations (any ONE):\n- The INCEPTION date (when the first portfolio in the strategy began, March 2023) and the CREATION date (when the firm actually grouped the portfolios into the composite, 2027 here) are distinct and both must be disclosed; the creation date cannot be backdated.\n- A composite may not be created retroactively to capture a favorable past period - the specific abuse the two-date disclosure guards against.\n- Accepted and credited refinement: the 2023-2026 performance itself may still be presented if it meets the requirements and the records support it; what is prohibited is misstating WHEN the composite was created, and the stated motive (capturing strong 2023-2024 results) is itself the warning sign.\n\n===\nPROPOSAL 4 (remove Brightlow from the Core Equity composite history for all periods): NOT PERMITTED.\nAccepted explanations (any ONE):\n- TERMINATED portfolios must remain in the composite's history for the periods in which they were managed, through their last full measurement period. Brightlow stays in the history for 2019 through its termination on 30 September 2025.\n- A terminated portfolio is removed only prospectively; it is never stripped from past periods. Removing it retroactively would rewrite the composite's record and overstate or understate history according to how the account performed.\n- Credit for the contrast with new portfolios, which are ADDED on a timely and consistent basis per documented policy - the symmetry being that neither addition nor removal may be timed to flatter returns.\n\n===\nPARTIAL CREDIT (6 points):\n- 6 = correct verdict with an accepted explanation on all three.\n- 5 = all three verdicts correct, thin reasoning on 1.\n- 4 = two of three with verdict and accepted explanation.\n- 2 = one of three with verdict and accepted explanation, or all three verdicts with no reasoning.\n- 0 = permits any of the three proposals, or argues composites may be defined by client type."
+              },
+              "candidate_los": [
+                "overview_of_the_global_investment_performance_standards.g",
+                "overview_of_the_global_investment_performance_standards.h"
+              ],
+              "primary_reading_ids": [
+                "overview_of_the_global_investment_performance_standards"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": false
+            }
+          ]
+        },
+        {
+          "id": "trellis_harbour_advisory_noor_delacroix",
+          "topic_id": "performance_measurement",
+          "title": "Trellis Harbour Advisory (Noor Delacroix)",
+          "vignette": "Trellis Harbour Advisory is an independent investment consultant to mid-sized corporate retirement schemes. Noor Delacroix, a senior consultant at the firm, is attending the annual performance review of the Calder Rail Retirement Scheme, a closed defined benefit plan with GBP 2.9 billion of assets, a funded ratio of 96%, and projected benefit payments with a duration of 14.2 years. The trustees judge the scheme against a liability-based benchmark: the return on a cash-flow-matched portfolio of government and high-grade corporate bonds constructed to replicate the scheme's projected benefit payments. Imelda Saravanan chairs the investment committee; Petr Blazek is the scheme's junior investment analyst.\n\nDelacroix begins with the scheme's result for the year, built up one decision at a time. Holding the entire fund at the risk-free rate would have returned 2.4%. The trustees' strategic policy mix added 3.9% over cash, bringing the cumulative figure to 6.3%. The asset-category benchmarks the trustees chose to implement that mix added a further 0.4%, to 6.7%. The scheme's external managers added 0.6% net of fees against their own benchmarks, to 7.3%. Finally, staff deviations from the policy weights cost 0.5%, leaving a total fund return of 6.8% for the year. Over the same twelve months the present value of the scheme's projected benefit payments rose 8.1%.\n\nBlazek has been reading the attribution reports and offers three statements:\n\nStatement 1: \"The level-by-level build-up you have just shown us -- risk-free rate, policy mix, category benchmarks, managers, allocation deviation -- is micro attribution, because its last two levels are about individual managers and individual portfolio weights.\"\n\nStatement 2: \"Return attribution and risk attribution are two presentations of the same decomposition, so whichever decision contributed most of a manager's active return is also the decision that consumed most of its active risk.\"\n\nStatement 3: \"The allocation, selection and interaction decomposition the custodian runs on the Fenwick equity portfolio is micro attribution.\"\n\nDelacroix then turns to the attribution pack the scheme's custodian produces, and identifies three shortcomings. First, the equity attribution is built from month-end holdings snapshots, while Fenwick Global Equity trades actively within the month: for the year under review the custodian's allocation, selection and interaction effects sum to +1.67%, against a measured active return of +1.95%, leaving an unexplained residual of 0.28%. Second, the custodian decomposes the return of the scheme's bond manager, Ardmore Fixed Income, into sector allocation, selection and interaction buckets, although Ardmore's investment process is organized entirely around duration, curve shape and spread decisions. Third, the pack is delivered five months after the period end, by which time the committee has already renewed two of the mandates it covers.\n\nDelacroix therefore presents Trellis Harbour's own decomposition of Ardmore's +0.90% active return for the year: income and carry +0.42%, yield-curve and duration positioning -0.55%, spread positioning +0.78%, currency +0.19%, and issue selection +0.06%. She reminds the committee of the mandate's terms. Ardmore is permitted to add value through carry, through sector and spread positioning, and through bottom-up issue selection; it is required to hold the portfolio's duration within 0.25 years of its benchmark's duration, and to hedge all non-domestic currency exposure in full.\n\nTrellis Harbour also decomposes Ardmore's active risk. The portfolio's tracking error against its benchmark was 1.50% for the year, an active variance of 2.25 in percent squared, of which yield-curve and duration positioning accounted for 1.44, spread positioning 0.49, issue selection 0.16, and the interaction among them 0.16.\n\nBlazek proposes retiring the liability-based benchmark altogether. He would judge the scheme against a broad domestic aggregate bond index, which he notes is investable, priced daily and easier for trustees to follow, and separately against the median return of a universe of comparable closed corporate schemes, which he argues shows whether Calder Rail is keeping up with its peers.\n\nSaravanan closes by asking which of the scheme's two equity managers has demonstrated genuine skill. Fenwick Global Equity, funded sixteen years ago, has delivered an annualized active return of 2.1% against its benchmark with annualized tracking error of 3.5%; its benchmark is a broad global large-cap index, while the portfolio has carried a persistent small-cap and value tilt, and the correlation between Fenwick's active return and the difference between its benchmark's return and the broad global market return has been 0.62. Quillon Street Partners, a small-cap manager funded four years ago, has delivered an annualized active return of 4.8% with annualized tracking error of 8.0%; all but 0.4 percentage points of its cumulative outperformance was earned in a single twelve-month period, and its lead portfolio manager left the firm eighteen months ago.",
+          "questions": [
+            {
+              "number": 1,
+              "id": "trellis_harbour_advisory_noor_delacroix_q1",
+              "stem": "Blazek's three statements about the scheme's attribution analyses are most accurate with respect to:",
+              "options": {
+                "A": "Statement 1.",
+                "B": "Statement 2.",
+                "C": "Statement 3."
+              },
+              "type": "mc",
+              "correct": "C",
+              "rationales": {
+                "A": "Statement 1 is incorrect. The build-up Delacroix presented runs from the risk-free rate through the policy mix, the category benchmarks, the managers and the allocation deviation to the total fund return -- the six decision levels of MACRO attribution, conducted at the fund-sponsor level. That the later levels isolate manager value added does not make it micro attribution; it is still an evaluation of the sponsor's own decision chain.",
+                "B": "Statement 2 is incorrect. Return attribution decomposes the realized active return; risk attribution decomposes the active risk (tracking error). They are complements, not two views of one decomposition, and Ardmore is the counterexample: spread positioning contributed the most return (+0.78%) but only 0.49 of the 2.25 active variance, while duration positioning consumed 1.44 of the variance and subtracted 0.55% from return.",
+                "C": "Statement 3 is correct. An allocation, selection and interaction decomposition -- the Brinson model -- applied to one manager's portfolio is MICRO attribution, conducted at the individual portfolio level. Micro attribution asks how this manager added value; macro attribution asks how the whole fund's decisions did."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.c"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 2,
+              "id": "trellis_harbour_advisory_noor_delacroix_q2",
+              "stem": "Of the three shortcomings Delacroix identifies in the custodian's attribution pack, the one that most directly reflects a failure of the attribution to be consistent with the investment decision-making process is:",
+              "options": {
+                "A": "the 0.28% residual left in the equity attribution.",
+                "B": "the decomposition of Ardmore's return into sector allocation, selection and interaction effects.",
+                "C": "the five-month delay in delivering the pack."
+              },
+              "type": "mc",
+              "correct": "B",
+              "rationales": {
+                "A": "The 0.28% residual is a failure to RECONCILE, not a failure of consistency with the decision process: an effective attribution's effects must sum to the total active return with nothing unexplained. Here the residual arises because the holdings-based approach prices month-end snapshots and so misses Fenwick's intraperiod trading.",
+                "B": "Correct. An effective attribution process decomposes return along the same decisions the manager actually makes. Ardmore's process is organized around duration, curve shape and spread, so a sector allocation/selection/interaction grid tells the committee nothing about the decisions Ardmore takes -- which is precisely why Delacroix substitutes a fixed-income decomposition.",
+                "C": "The five-month lag is a failure of TIMELINESS, which costs the committee the ability to act on the analysis -- two mandates were renewed before the pack arrived. That is a data and actionability defect, not a mismatch between the decomposition and the manager's decisions."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.b",
+                "portfolio_performance_evaluation.d"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 3,
+              "id": "trellis_harbour_advisory_noor_delacroix_q3",
+              "stem": "Based on the terms of Ardmore's mandate, the portion of its +0.90% active return produced by sources the mandate permits it to pursue is closest to:",
+              "options": {
+                "A": "0.84%.",
+                "B": "0.90%.",
+                "C": "1.26%."
+              },
+              "type": "mc",
+              "correct": "C",
+              "rationales": {
+                "A": "0.84% is spread positioning (+0.78%) plus issue selection (+0.06%), omitting income and carry. Carry is expressly among the sources the mandate permits Ardmore to use, and the carry differential against the benchmark follows from the sector and spread posture the mandate authorizes, so it belongs in the permitted total.",
+                "B": "0.90% is the TOTAL active return, which mixes the permitted sources with the two that are not permitted. Taking it as the answer is the error of reading the attribution output without reference to the mandate -- it conceals the fact that Ardmore has been running both a duration bet and unhedged currency.",
+                "C": "Correct. The mandate permits carry (+0.42%), spread and sector positioning (+0.78%) and issue selection (+0.06%), which sum to +1.26%. The remaining effects -- yield-curve and duration positioning -0.55% and currency +0.19% -- come from decisions the mandate forbids, and net to -0.36%, reconciling to the +0.90% total. Ardmore's permitted decisions did better than its headline active return suggests, while it breached both the duration band and the full-hedging requirement."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.f",
+                "portfolio_performance_evaluation.b"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "0.42 + 0.78 + 0.06"
+            },
+            {
+              "number": 4,
+              "id": "trellis_harbour_advisory_noor_delacroix_q4",
+              "stem": "Comparing Trellis Harbour's return attribution for Ardmore with its risk attribution, the most accurate conclusion is that:",
+              "options": {
+                "A": "yield-curve and duration positioning consumed the largest single share of Ardmore's active risk while subtracting from its active return.",
+                "B": "spread positioning both contributed the most to Ardmore's active return and consumed the largest share of its active risk.",
+                "C": "because the effects reconcile to Ardmore's reported totals in both reports, the two analyses convey the same information about where Ardmore placed its bets."
+              },
+              "type": "mc",
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. Duration positioning accounted for 1.44 of the 2.25 active variance -- 64%, the largest single contribution -- while contributing -0.55% to active return. This is exactly the mismatch risk attribution exists to surface: the largest consumer of the risk budget was a losing decision, and the return attribution alone would not have revealed it.",
+                "B": "Spread positioning did contribute the most return (+0.78%), but it accounted for only 0.49 of the 2.25 active variance, well below duration's 1.44. Assuming the two rankings must coincide is the error Blazek makes in Statement 2.",
+                "C": "Both decompositions do reconcile to their respective totals, but they decompose different quantities -- realized active return in one case, active risk (tracking error) in the other -- and here they point in opposite directions. Reconciliation is a property of a sound attribution, not evidence that return and risk attribution are redundant."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.c",
+                "portfolio_performance_evaluation.f"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": false
+            },
+            {
+              "number": 5,
+              "id": "trellis_harbour_advisory_noor_delacroix_q5",
+              "stem": "The scheme's total fund return for the year measured against the trustees' liability-based benchmark is closest to:",
+              "options": {
+                "A": "-1.30 percentage points.",
+                "B": "+0.10 percentage points.",
+                "C": "+4.40 percentage points."
+              },
+              "type": "mc",
+              "correct": "A",
+              "rationales": {
+                "A": "Correct. The liability-based benchmark is the return on the cash-flow-matched portfolio replicating the benefit payments, proxied by the 8.1% rise in the present value of those payments. The fund returned 6.8%, so it fell 1.30 percentage points short of its liabilities: the funded ratio deteriorated despite a positive absolute return and positive manager value added.",
+                "B": "+0.10 percentage points compares the 6.8% fund return with the 6.7% cumulative asset-based figure through the category-benchmark level. That is an asset-only comparison against the policy benchmark, which is the question a liability-based benchmark is designed NOT to answer -- it cannot tell the trustees whether the assets kept pace with the obligations.",
+                "C": "+4.40 percentage points is the fund return less the 2.4% risk-free level (6.8% - 2.4%). That is the return earned above cash, one level of the macro build-up, and says nothing about the liabilities."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.i",
+                "portfolio_performance_evaluation.c"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "6.8 - 8.1"
+            },
+            {
+              "number": 6,
+              "id": "trellis_harbour_advisory_noor_delacroix_q6",
+              "stem": "The t-statistic of Quillon Street Partners' annualized active return, calculated as its information ratio scaled by the square root of the number of years in its record, is closest to:",
+              "options": {
+                "A": "0.60.",
+                "B": "1.20.",
+                "C": "2.40."
+              },
+              "type": "mc",
+              "correct": "B",
+              "rationales": {
+                "A": "0.60 is Quillon's information ratio alone (4.8% / 8.0%), with no scaling for the length of the record. The information ratio measures value added per unit of active risk; it becomes a test of significance only once it is multiplied by the square root of the number of years.",
+                "B": "Correct. Information ratio = 4.8 / 8.0 = 0.60, and t = 0.60 x the square root of 4 = 0.60 x 2 = 1.20. That is well below the roughly 2.0 threshold for significance at the 5% level, so four years of a 4.8% active return at 8.0% tracking error does not statistically distinguish Quillon's record from luck.",
+                "C": "2.40 scales the information ratio by n rather than the square root of n (0.60 x 4). Scaling by n overstates the reliability of a short record dramatically; the correct factor grows with the square root of time, which is why proving skill takes so many years."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.p"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "needs_calculator": true,
+              "check": "(4.8 / 8.0) * 4 ** 0.5"
+            },
+            {
+              "id": "trellis_harbour_advisory_noor_delacroix_essay_q7",
+              "number": 7,
+              "stem": "Delacroix tells the committee that the custodian's attribution pack falls short on three of the attributes of an effective attribution process. For EACH of the three shortcomings she identifies, IDENTIFY the attribute of an effective attribution process that it violates and EXPLAIN the consequence for the committee.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY -- full credit requires the correct attribute plus ANY one accepted consequence for each of the three shortcomings. Answers are terse by design; grade for accuracy, not length.\n\n===\nPART i -- the 0.28% unexplained residual in the equity attribution (+1.67% of effects vs +1.95% measured active return).\nATTRIBUTE VIOLATED: the attribution must RECONCILE -- the effects must sum to the total active return with no unexplained residual.\nAccepted consequences (any ONE suffices):\n- 14% of Fenwick's active return (0.28 of 1.95) is unassigned, so the committee cannot say which decisions produced it.\n- The residual arises from the HOLDINGS-BASED data: month-end snapshots miss Fenwick's intraperiod trading, so trading decisions are invisible.\n- Credit/blame may be misassigned to the effects that were measured; the pack cannot be used to judge the process.\n- Accept: a transactions-based approach would capture the intraperiod trades and close the residual.\n\n===\nPART ii -- Ardmore's return decomposed into sector allocation, selection and interaction buckets.\nATTRIBUTE VIOLATED: the attribution must be CONSISTENT WITH THE INVESTMENT DECISION-MAKING PROCESS -- it must decompose return along the decisions the manager actually makes.\nAccepted consequences (any ONE suffices):\n- Ardmore decides on duration, curve shape and spread; an equity-style sector grid reports effects that correspond to no decision Ardmore takes.\n- The output is not actionable: the committee cannot tell whether Ardmore's duration or spread calls added value, nor detect the duration-band and currency-hedging breaches.\n- Accept: a fixed-income decomposition (carry, yield curve, spread, currency, selection) is required, which is what Delacroix substitutes.\n\n===\nPART iii -- the pack delivered five months after period end, after two mandates were renewed.\nATTRIBUTE VIOLATED: the attribution must use ACCURATE AND TIMELY DATA / be timely enough to be actionable.\nAccepted consequences (any ONE suffices):\n- Decisions were already taken without the analysis; the pack informs nothing.\n- Mandates were renewed on stale evidence, so a manager failing its process could be retained.\n- Attribution that arrives after the decision has no feedback value in the investment process.\n\n===\nPARTIAL CREDIT (6 points):\n- 6 = correct attribute and an accepted consequence on all three.\n- 5 = correct attribute on all three, consequence on two.\n- 4 = correct attribute and consequence on two.\n- 2 = correct attribute and consequence on one, or all three attributes named with no consequences.\n- 1 = one attribute named, no consequence.\n- 0 = none correct or blank.\nNO CREDIT for generic praise of 'better data' without naming the attribute."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.b",
+                "portfolio_performance_evaluation.d"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 6,
+              "needs_calculator": false
+            },
+            {
+              "id": "trellis_harbour_advisory_noor_delacroix_essay_q8",
+              "number": 8,
+              "stem": "Blazek proposes retiring the scheme's liability-based benchmark in favour of a broad domestic aggregate bond index together with a peer universe of comparable closed schemes. EVALUATE Blazek's proposal, and DISCUSS two uses of a liability-based benchmark that Calder Rail would lose by adopting it.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY -- verdict plus ANY two accepted uses and ANY one accepted criticism of each of Blazek's two substitutes. Terse answers are expected.\n\n===\nVERDICT: Blazek's proposal should be REJECTED. Neither substitute measures what matters to a 96%-funded closed scheme with 14.2-year liabilities -- whether the assets are keeping pace with the obligations.\n\n===\nUSES OF A LIABILITY-BASED BENCHMARK THAT WOULD BE LOST (any TWO suffice):\n- It measures performance against the scheme's ACTUAL OBJECTIVE -- funding the benefit payments -- rather than against a market. The year makes the point: the fund returned 6.8% while the liabilities rose 8.1%, so a 1.3 percentage point shortfall and a weakening funded ratio were recorded despite a positive return and positive manager value added. An aggregate-index comparison would have shown none of this.\n- It captures the liabilities' interest-rate and duration exposure (14.2 years), so performance reflects the asset-liability mismatch and the hedge ratio the trustees have chosen.\n- It disciplines the strategic asset allocation and the surplus/funded-ratio risk budget: the policy mix and any deviation from it can be judged by their effect on the funding position.\n- It is the appropriate benchmark for an LDI or hedging mandate, where the manager's job is to track the liability cash flows rather than beat an index.\n- Accept: it supports contribution policy, de-risking triggers and glide-path decisions, which depend on the funding position, not on relative market returns.\n\n===\nCRITICISM OF THE AGGREGATE BOND INDEX (any ONE suffices):\n- It is investable and measurable, as Blazek says, but it is NOT APPROPRIATE: its duration and cash-flow profile are unrelated to the scheme's 14.2-year liabilities, so beating it is consistent with a worsening funded ratio.\n- It converts the scheme's objective from funding the liabilities into an asset-only relative-return contest.\n- Accept: a misspecified benchmark corrupts BOTH attribution and appraisal -- the trustees' allocation and hedging decisions would be credited or blamed wrongly.\n\n===\nCRITICISM OF THE PEER UNIVERSE (any ONE suffices):\n- A median-manager/peer universe is NOT INVESTABLE and NOT SPECIFIED IN ADVANCE -- the median is unknown until after the period, and cannot be held passively, so it fails the basic validity properties.\n- It is ambiguous and unaccountable: constituents and weights are not defined, and no one can be held to it.\n- Peer schemes have different liabilities, funding levels and covenants, so 'keeping up with peers' is not evidence that Calder Rail is funding its own obligations.\n- Accept: survivorship and self-selection bias in the universe.\n\n===\nPARTIAL CREDIT (7 points):\n- 7 = reject verdict + two accepted uses + a criticism of each substitute.\n- 6 = reject verdict + two uses + a criticism of one substitute.\n- 4 = reject verdict + one use + one criticism.\n- 2 = reject verdict with one supporting point of any kind.\n- 1 = reject verdict unsupported.\n- 0 = accepts the proposal, or blank.\nNO CREDIT for arguing the aggregate index is invalid merely because it is a bond index."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.i",
+                "portfolio_performance_evaluation.j"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 7,
+              "needs_calculator": false
+            },
+            {
+              "id": "trellis_harbour_advisory_noor_delacroix_essay_q9",
+              "number": 9,
+              "stem": "CALCULATE the information ratio and the approximate t-statistic of annualized active return for Fenwick Global Equity and for Quillon Street Partners. DETERMINE which record better supports a conclusion of genuine skill, and JUSTIFY your answer with reference to statistical significance, consistency, and the quality of each manager's benchmark.",
+              "type": "essay",
+              "options": null,
+              "correct": null,
+              "rationales": {
+                "model_answer": "GRADING KEY -- both calculations plus a defended verdict. Either verdict can earn full credit if the justification engages all three dimensions; the unqualified verdicts below cannot.\n\n===\nPART i -- CALCULATIONS (must show both).\nFenwick: IR = 2.1 / 3.5 = 0.60. t = 0.60 x sqrt(16) = 0.60 x 4 = 2.40.\nQuillon: IR = 4.8 / 8.0 = 0.60. t = 0.60 x sqrt(4) = 0.60 x 2 = 1.20.\nKey observation worth credit: the two managers have the SAME information ratio; only the length of the record differs. Quillon's higher raw active return is not higher skill per unit of active risk.\n\n===\nPART ii -- STATISTICAL SIGNIFICANCE.\n- Fenwick's t of 2.40 clears the roughly 2.0 bar for the 5% level; Quillon's 1.20 does not.\n- Accept: it took Fenwick sixteen years at IR 0.60 to get there -- skill is hard to prove statistically, and four years cannot do it at any plausible IR.\n\n===\nPART iii -- CONSISTENCY.\n- Quillon fails: all but 0.4pp of its cumulative outperformance came in a SINGLE twelve-month period, so the record is one episode, not persistent value added.\n- Accept: the lead portfolio manager's departure eighteen months ago breaks the link between the record and the process going forward -- the track record may not even belong to the current team.\n- Fenwick's value added is spread across sixteen years, which is consistent with a repeatable process.\n\n===\nPART iv -- BENCHMARK QUALITY (the decisive qualification).\n- Fenwick's benchmark is MISSPECIFIED: a broad global large-cap index against a portfolio with a persistent small-cap and value tilt, and corr(P-B, B-M) = 0.62 against the roughly zero a benchmark with low systematic bias would show.\n- Consequence: Fenwick's 2.1% 'alpha' may be the payoff to a style tilt rather than skill, and misspecification corrupts appraisal as well as attribution -- the t of 2.40 is a statistically significant measurement of the WRONG quantity.\n- Required remedy for credit: re-measure Fenwick against an appropriate custom or style benchmark that strips the small-cap value tilt, then retest.\n\n===\nPART v -- VERDICT.\nAccepted full-credit verdict: FENWICK's record is the stronger of the two -- significant and consistent -- but it is not yet evidence of skill, because the alpha has not been separated from its style tilt; Quillon's is neither significant nor consistent and is not evidence of skill at all. Equally accepted: NEITHER manager has demonstrated skill on the evidence presented, provided both the significance/consistency points and the benchmark-misspecification point are made.\n\n===\nPARTIAL CREDIT (8 points):\n- 8 = both IRs and both t-stats correct + significance + consistency + benchmark misspecification + defended verdict.\n- 6 = both calculations correct + two of the three dimensions + verdict.\n- 4 = both calculations correct + one dimension + verdict.\n- 3 = calculations correct, verdict unsupported.\n- 2 = one manager's calculation correct, or a correct qualitative argument with no calculations.\n- 0 = blank, or Quillon chosen on its higher raw active return.\nNO CREDIT for 'Quillon is better because 4.8% > 2.1%' -- a high raw active return is not skill."
+              },
+              "candidate_los": [
+                "portfolio_performance_evaluation.p",
+                "portfolio_performance_evaluation.l"
+              ],
+              "primary_reading_ids": [
+                "portfolio_performance_evaluation"
+              ],
+              "data_quality": "complete",
+              "data_quality_flags": [],
+              "points": 8,
               "needs_calculator": true
             }
           ]
