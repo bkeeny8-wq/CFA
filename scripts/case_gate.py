@@ -132,8 +132,11 @@ def check_case(case, known_los, titles, case_ids, qids, stems, topics):
             if not isinstance(rat, dict) or set(rat) != {"model_answer"}:
                 p.append(f"{tag}: essay rationales must be exactly {{model_answer}}")
             pts = q.get("points")
-            if not isinstance(pts, int) or not 4 <= pts <= 8:
-                p.append(f"{tag}: essay points must be an int 4-8, got {pts!r}")
+            # The suite asserts points are in {4, 6, 8} -- even values only. An
+            # earlier version of this gate allowed any int 4-8 and let a 7
+            # through, which only the real XCTest run caught.
+            if pts not in (4, 6, 8):
+                p.append(f"{tag}: essay points must be 4, 6 or 8, got {pts!r}")
     return p
 
 
