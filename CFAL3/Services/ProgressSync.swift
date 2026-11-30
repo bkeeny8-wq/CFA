@@ -1,0 +1,278 @@
+import Foundation
+import SwiftData
+
+/// Keeps a fresh progress export in iCloud Drive, and picks up the exports
+/// other devices leave there, so a second device does not re-serve questions
+/// the first one already answered.
+///
+/// This is deliberately NOT CloudKit sync. SwiftData can sync a store through
+/// CloudKit, but CloudKit forbids `@Attribute(.unique)`, and all seven models
+/// here carry one. Five of those are natural keys -- `cardId`, `questionId`,
+/// `losId`, `dateKey`, `key` -- so dropping the constraint would let two
+/// offline devices each insert a row for the same logical card, and every one
+/// of the 38 insert sites and 27 single-row lookups in the app would have to
+/// learn to merge duplicates. The merge semantics are the hard part: two
+/// divergent SM-2 states for one card have no automatically correct answer.
+///
+/// `ProgressBackup` plus `ProgressMerge` already solve that problem carefully
+/// for manual import, and they key off the unique constraints rather than
+/// fighting them. This type just automates moving the file, which gets the
+/// benefit at a fraction of the risk and needs no schema change.
+///
+/// What it is NOT: a scheduled job. iOS has no cron. `BGAppRefreshTask` is
+/// opportunistic -- the system decides whether and when, and it never fires
+/// after a force-quit -- so a file written "daily" cannot be promised. Export
+/// runs when the app comes to the foreground and the last one has gone stale,
+/// which on a device used daily amounts to the same thing and does not lie
+/// about it.
+enum ProgressSync {
+
+    // MARK: - Decisions
+    //
+    // Pure functions over dates, kept separate from any file IO so the rules
+    // can be tested without iCloud, a container, or a device.
+
+    /// How stale an export may get before the next foreground rewrites it.
+    static let exportInterval: TimeInterval = 12 * 60 * 60
+
+    /// Export when nothing has been written yet, or when the last write has
+    /// aged past `interval`.
+    static func shouldExport(
+        lastExport: Date?,
+        now: Date,
+        interval: TimeInterval = exportInterval
+    ) -> Bool {
+        guard let lastExport else { return true }
+        return now.timeIntervalSince(lastExport) >= interval
+    }
+
+    /// Import a peer's file when it carries progress newer than whatever was
+    /// last taken from that peer.
+    ///
+    /// Strictly greater-than, not `>=`. Re-importing a file already applied
+    /// is not harmless: it is pure work, it would re-report every row as
+    /// "updated" on every launch, and it is the same `>=`-over-equal-dates
+    /// mistake `ProgressMerge` was written to undo.
+    static func shouldImport(remoteExportedAt: Date, lastImported: Date?) -> Bool {
+        guard let lastImported else { return true }
+        return remoteExportedAt > lastImported
+    }
+
+    // MARK: - Device identity
+    //
+    // One file per device rather than one shared file. Two devices writing the
+    // same name would clobber each other, and the loser's progress would be
+    // gone rather than merged.
+
+    private static let deviceIDKey = "progressSync.deviceID"
+
+    /// A stable id for this install, minted on first use.
+    ///
+    /// A UUID rather than the device's name: reading `UIDevice.current.name`
+    /// would be friendlier in the Files app, but nothing in this project
+    /// imports UIKit and a sync file name is not worth being the first thing
+    /// that does. Settings shows the id so the file is still identifiable.
+    static func deviceID(defaults: UserDefaults) -> String {
+        if let existing = defaults.string(forKey: deviceIDKey), !existing.isEmpty {
+            return existing
+        }
+        let minted = String(UUID().uuidString.prefix(8)).lowercased()
+        defaults.set(minted, forKey: deviceIDKey)
+        return minted
+    }
+
+    static let filePrefix = "cfal3-progress-"
+    static let fileExtension = "json"
+
+    static func fileName(for deviceID: String) -> String {
+        "\(filePrefix)\(deviceID).\(fileExtension)"
+    }
+
+    /// The device that wrote a file, or nil if the name is not one of ours.
+    static func deviceID(fromFileName name: String) -> String? {
+        guard name.hasPrefix(filePrefix), name.hasSuffix(".\(fileExtension)") else { return nil }
+        let id = name.dropFirst(filePrefix.count).dropLast(fileExtension.count + 1)
+        return id.isEmpty ? nil : String(id)
+    }
+
+    // MARK: - Recorded state
+
+    private static let lastExportKey = "progressSync.lastExportAt"
+    private static func lastImportKey(peer: String) -> String {
+        "progressSync.lastImportAt.\(peer)"
+    }
+
+    static func lastExport(defaults: UserDefaults) -> Date? {
+        defaults.object(forKey: lastExportKey) as? Date
+    }
+
+    static func recordExport(at date: Date, defaults: UserDefaults) {
+        defaults.set(date, forKey: lastExportKey)
+    }
+
+    /// Tracked per peer, so picking up the iPad's file does not make the app
+    /// think it has already seen a laptop's.
+    static func lastImport(peer: String, defaults: UserDefaults) -> Date? {
+        defaults.object(forKey: lastImportKey(peer: peer)) as? Date
+    }
+
+    static func recordImport(peer: String, at date: Date, defaults: UserDefaults) {
+        defaults.set(date, forKey: lastImportKey(peer: peer))
+    }
+
+    // MARK: - iCloud location
+
+    /// The app's iCloud Drive Documents folder, or nil when iCloud is
+    /// unavailable -- not signed in, disabled for the app, or the entitlement
+    /// is missing. Every caller treats nil as "sync is off", never as an
+    /// error, because that is the normal state until the capability is added
+    /// in Xcode.
+    static func documentsURL(fileManager: FileManager = .default) -> URL? {
+        guard let container = fileManager.url(forUbiquityContainerIdentifier: nil) else {
+            return nil
+        }
+        return container.appendingPathComponent("Documents", isDirectory: true)
+    }
+
+    // MARK: - Export
+
+    /// Write this device's payload to iCloud Drive under its own name.
+    ///
+    /// Overwrites in place rather than accumulating timestamped files the way
+    /// the manual export does: this one is a current-state mirror, and a
+    /// folder filling with dated copies is a different feature.
+    @discardableResult
+    static func export(
+        _ payload: ExportPayload,
+        defaults: UserDefaults,
+        fileManager: FileManager = .default
+    ) throws -> URL? {
+        guard let documents = documentsURL(fileManager: fileManager) else { return nil }
+        if !fileManager.fileExists(atPath: documents.path) {
+            try fileManager.createDirectory(at: documents, withIntermediateDirectories: true)
+        }
+        let url = documents.appendingPathComponent(fileName(for: deviceID(defaults: defaults)))
+        let data = try JSONEncoder().encode(payload)
+        try data.write(to: url, options: .atomic)
+        recordExport(at: payload.exportedAt, defaults: defaults)
+        return url
+    }
+
+    // MARK: - Peers
+
+    /// Why a peer's file cannot be read yet, or the fact that it can.
+    enum PeerStatus: Equatable {
+        /// Downloaded and newer than anything taken from this peer before.
+        case ready(peer: String, exportedAt: Date)
+        /// In iCloud but not on this device yet. A download has been asked
+        /// for; the next foreground will find it.
+        case downloading(peer: String)
+        /// Present and readable, but carries nothing newer than last time.
+        case alreadyApplied(peer: String)
+    }
+
+    /// Every other device's export in the folder, this device's own excluded.
+    static func peerFileURLs(
+        defaults: UserDefaults,
+        fileManager: FileManager = .default
+    ) -> [URL] {
+        guard let documents = documentsURL(fileManager: fileManager),
+              let entries = try? fileManager.contentsOfDirectory(
+                at: documents,
+                includingPropertiesForKeys: nil,
+                options: [.skipsHiddenFiles]
+              )
+        else { return [] }
+        let mine = deviceID(defaults: defaults)
+        return entries.filter { url in
+            guard let peer = deviceID(fromFileName: url.lastPathComponent) else { return false }
+            return peer != mine
+        }
+    }
+
+    /// Whether iCloud has finished bringing a file down. A file can be listed
+    /// long before its contents exist locally, and `Data(contentsOf:)` on one
+    /// that has not arrived fails -- so this is asked first rather than
+    /// discovering it through a thrown error.
+    static func isDownloaded(_ url: URL) -> Bool {
+        let values = try? url.resourceValues(forKeys: [.ubiquitousItemDownloadingStatusKey])
+        guard let status = values?.ubiquitousItemDownloadingStatus else {
+            // Not a ubiquitous item at all, e.g. a local file in a test.
+            return true
+        }
+        return status == .current || status == .downloaded
+    }
+
+    /// Classify one peer file without applying it. Decoding happens here
+    /// because `exportedAt` is inside the payload, which is the only honest
+    /// source for how fresh the peer's progress is -- a file's modification
+    /// date changes when iCloud moves it around.
+    static func inspect(
+        _ url: URL,
+        defaults: UserDefaults,
+        fileManager: FileManager = .default
+    ) -> PeerStatus? {
+        guard let peer = deviceID(fromFileName: url.lastPathComponent) else { return nil }
+        guard isDownloaded(url) else {
+            try? fileManager.startDownloadingUbiquitousItem(at: url)
+            return .downloading(peer: peer)
+        }
+        guard let payload = try? ProgressBackup.decode(from: url) else { return nil }
+        guard shouldImport(
+            remoteExportedAt: payload.exportedAt,
+            lastImported: lastImport(peer: peer, defaults: defaults)
+        ) else {
+            return .alreadyApplied(peer: peer)
+        }
+        return .ready(peer: peer, exportedAt: payload.exportedAt)
+    }
+}
+
+// MARK: - Running an export
+
+extension ProgressSync {
+
+    /// Gather everything and write this device's file, if the last one has
+    /// gone stale.
+    ///
+    /// Errors are swallowed on purpose. This runs at launch behind the user's
+    /// back, and a sync that cannot write -- no iCloud, no network, a full
+    /// container -- must not interrupt a study session or surface an alert
+    /// over the Plan tab. Settings shows the last successful export, so a
+    /// silent failure is visible to anyone who looks, which is the right
+    /// trade for a convenience feature.
+    @MainActor
+    @discardableResult
+    static func exportIfStale(
+        context: ModelContext,
+        defaults: UserDefaults,
+        now: Date = .now
+    ) -> Bool {
+        guard documentsURL() != nil else { return false }
+        guard shouldExport(lastExport: lastExport(defaults: defaults), now: now) else {
+            return false
+        }
+        do {
+            let attempts = try context.fetch(FetchDescriptor<Attempt>())
+            let cards = try context.fetch(FetchDescriptor<ReviewCard>())
+            let sessions = try context.fetch(FetchDescriptor<Session>())
+            let losStatuses = try context.fetch(FetchDescriptor<LOSStudyStatus>())
+            let days = try context.fetch(FetchDescriptor<DayCompletion>())
+            let flashcards = try context.fetch(FetchDescriptor<FlashcardProgress>())
+            let blocks = try context.fetch(FetchDescriptor<ScheduleBlockResult>())
+            let payload = ProgressBackup.payload(
+                attempts: attempts,
+                cards: cards,
+                sessions: sessions,
+                losStudyStatuses: losStatuses,
+                dayCompletions: days,
+                flashcardProgress: flashcards,
+                blockResults: blocks
+            )
+            let written = try export(payload, defaults: defaults)
+            return written != nil
+        } catch {
+            return false
+        }
+    }
+}

@@ -102,6 +102,13 @@ struct CFAL3App: App {
                         await contentLoader.loadOffMainActor()
                     }
                     contentLoader.bootstrapReviewCards(context: sharedModelContainer.mainContext)
+                    // Last, and after bootstrap, so the file mirrors the store
+                    // the user will actually see. No-ops when iCloud is
+                    // unavailable or the last export is still fresh.
+                    ProgressSync.exportIfStale(
+                        context: sharedModelContainer.mainContext,
+                        defaults: UITestMode.defaults
+                    )
                 }
         }
         .modelContainer(sharedModelContainer)
