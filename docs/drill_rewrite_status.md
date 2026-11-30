@@ -125,11 +125,16 @@ Two lessons worth keeping:
   group hit a run of four against a ceiling of four.
   `scripts/rebalance_drill_keys.py` permutes the key letter among a pass's own
   drills, reassigning the same multiset so the global counts cannot move.
-- **The seven group totals in `testPreviouslyEmptyOfficialLOSHaveOriginalDrills`
-  are fragile.** They count whole groups, so they moved twice in one day as
-  computational drills landed in them: 6 → 8/7, then 8/7 → 13/8. The invariant
-  worth holding is the original six surviving plus the `>= 6` floor; pinning the
-  count of `_los_`-id drills would be stable. Left as a decision, not taken.
+- **A pin that counts the wrong thing breaks on every legitimate change.**
+  `testPreviouslyEmptyOfficialLOSHaveOriginalDrills` pinned seven whole-group
+  counts, so each moved when a computational drill landed in its group: 6 →
+  8/7, then 8/7 → 13/8, twice in one day, neither correction telling anyone
+  anything. It now counts the six originally authored drills by their
+  `_los_<letter>_q<n>` ids — later computational drills are named `_calc_q<n>`
+  — so all seven pin at 6 and stay there. That is **stronger**, not looser:
+  deleting an original while adding two calc drills to cover the hole left a
+  plausible-looking group total under the old pin, and fails under this one.
+  The `>= 6` floor still guards the group as a whole.
 
 The third wave took a different tack, and it is the one worth reusing. By then
 every reading had been drilled forward, so instead of new formulas it **inverted
