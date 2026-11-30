@@ -102,9 +102,22 @@ struct CFAL3App: App {
                         await contentLoader.loadOffMainActor()
                     }
                     contentLoader.bootstrapReviewCards(context: sharedModelContainer.mainContext)
-                    // Last, and after bootstrap, so the file mirrors the store
-                    // the user will actually see. No-ops when iCloud is
-                    // unavailable or the last export is still fresh.
+                    // Catch up on the other device, then mirror the result.
+                    //
+                    // Import first: exporting first would ship a view of the
+                    // world from before the peer's file was read, and the
+                    // other device would then import that back as news.
+                    //
+                    // Both no-op when iCloud is unavailable — not signed in,
+                    // or the capability not yet added — and the export also
+                    // no-ops while the last one is still fresh. Content is
+                    // loaded by this point, which the import needs to resolve
+                    // a card's reading and LOS.
+                    ProgressSync.applyPeersIfNewer(
+                        context: sharedModelContainer.mainContext,
+                        content: contentLoader,
+                        defaults: UITestMode.defaults
+                    )
                     ProgressSync.exportIfStale(
                         context: sharedModelContainer.mainContext,
                         defaults: UITestMode.defaults

@@ -22,6 +22,7 @@ struct SettingsView: View {
     @State private var showResetConfirm = false
     @State private var showClearAttemptsConfirm = false
     @State private var resetSummary: String?
+    @State private var syncSummary: String?
 
     var body: some View {
         List {
@@ -74,6 +75,19 @@ struct SettingsView: View {
                 Text("Backups")
             } footer: {
                 Text(importSummary ?? "Attempts, review schedule, sessions, and LOS states export as one JSON file. Import merges — newer data wins, nothing is deleted.")
+            }
+
+            Section {
+                Button {
+                    syncNow()
+                } label: {
+                    Label("Sync now", systemImage: "arrow.triangle.2.circlepath")
+                }
+                .disabled(!syncAvailable)
+            } header: {
+                Text("iCloud sync")
+            } footer: {
+                Text(syncFooter)
             }
 
             Section {
@@ -264,254 +278,66 @@ struct SettingsView: View {
             let needsAccess = url.startAccessingSecurityScopedResource()
             defer { if needsAccess { url.stopAccessingSecurityScopedResource() } }
             let payload = try ProgressBackup.decode(from: url)
-
-            var inserted = 0
-            var updated = 0
-            var skipped = 0
-
-            let existingAttemptIDs = Set(attempts.map(\.id))
-            for item in payload.attempts {
-                if existingAttemptIDs.contains(item.id) {
-                    skipped += 1
-                    continue
-                }
-                modelContext.insert(Attempt(
-                    id: item.id,
-                    questionId: item.questionId,
-                    caseId: item.caseId,
-                    topicId: item.topicId,
-                    timestamp: item.timestamp,
-                    durationSeconds: item.durationSeconds,
-                    selectedOption: item.selectedOption,
-                    wasCorrect: item.wasCorrect,
-                    essayText: item.essayText,
-                    grade: item.grade,
-                    claudeFeedback: item.claudeFeedback,
-                    reasoningText: item.reasoningText,
-                    quality: item.quality,
-                    pointsEarned: item.pointsEarned,
-                    pointsPossible: item.pointsPossible
-                ))
-                inserted += 1
-            }
-
-            let cardsByQuestion = Dictionary(uniqueKeysWithValues: cards.map { ($0.questionId, $0) })
-            for item in payload.reviewCards {
-                if let local = cardsByQuestion[item.questionId] {
-                    if ProgressMerge.importWins(
-                        imported: item.lastAttemptedAt,
-                        local: local.lastAttemptedAt
-                    ) {
-                        local.easeFactor = item.easeFactor
-                        local.interval = item.interval
-                        local.repetitions = item.repetitions
-                        local.dueDate = item.dueDate
-                        local.totalAttempts = item.totalAttempts
-                        local.totalCorrect = item.totalCorrect
-                        local.lastAttemptedAt = item.lastAttemptedAt
-                        local.flaggedForReview = item.flaggedForReview
-                        updated += 1
-                    } else {
-                        skipped += 1
-                    }
-                } else {
-                    let meta = importCardMetadata(for: item)
-                    let card = ReviewCard(
-                        questionId: item.questionId,
-                        caseId: meta.caseId,
-                        topicId: meta.topicId,
-                        readingIds: meta.readingIds,
-                        losIds: meta.losIds
-                    )
-                    card.easeFactor = item.easeFactor
-                    card.interval = item.interval
-                    card.repetitions = item.repetitions
-                    card.dueDate = item.dueDate
-                    card.totalAttempts = item.totalAttempts
-                    card.totalCorrect = item.totalCorrect
-                    card.lastAttemptedAt = item.lastAttemptedAt
-                    card.flaggedForReview = item.flaggedForReview
-                    modelContext.insert(card)
-                    inserted += 1
-                }
-            }
-
-            // Same newer-wins merge as review cards. Absent in backups written
-            // before flashcards shipped, which is why the field is optional.
-            let progressByCard = Dictionary(
-                flashcardProgress.map { ($0.cardId, $0) }, uniquingKeysWith: { a, _ in a }
+            let summary = try ProgressImporter.apply(
+                payload,
+                context: modelContext,
+                content: content,
+                attempts: attempts,
+                cards: cards,
+                sessions: sessions,
+                losStudyStatuses: losStudyStatuses,
+                dayCompletions: dayCompletions,
+                flashcardProgress: flashcardProgress,
+                blockResults: blockResults
             )
-            for item in payload.flashcardProgress ?? [] {
-                guard let card = content.flashcard(id: item.cardId) else {
-                    skipped += 1
-                    continue
-                }
-                let local = progressByCard[item.cardId] ?? {
-                    let row = FlashcardProgress(
-                        cardId: item.cardId,
-                        readingId: item.readingId ?? card.readingID,
-                        areaId: item.areaId ?? card.areaID
-                    )
-                    modelContext.insert(row)
-                    inserted += 1
-                    return row
-                }()
-                guard ProgressMerge.importWins(
-                    imported: item.lastAttemptedAt,
-                    local: local.lastAttemptedAt
-                ) else {
-                    skipped += 1
-                    continue
-                }
-                local.easeFactor = item.easeFactor
-                local.interval = item.interval
-                local.repetitions = item.repetitions
-                local.dueDate = item.dueDate
-                local.totalAttempts = item.totalAttempts
-                local.totalCorrect = item.totalCorrect
-                local.lastAttemptedAt = item.lastAttemptedAt
-                local.firstAttemptedAt = item.firstAttemptedAt
-                local.flaggedForReview = item.flaggedForReview
-                updated += 1
-            }
-
-            let existingSessionIDs = Set(sessions.map(\.id))
-            for item in payload.sessions {
-                if existingSessionIDs.contains(item.id) {
-                    skipped += 1
-                    continue
-                }
-                modelContext.insert(Session(
-                    id: item.id,
-                    startedAt: item.startedAt,
-                    endedAt: item.endedAt,
-                    mode: item.mode,
-                    filterDescription: item.filterDescription,
-                    attemptIds: item.attemptIds
-                ))
-                inserted += 1
-            }
-
-            let statusesByLOS = Dictionary(uniqueKeysWithValues: losStudyStatuses.map { ($0.losId, $0) })
-            for item in payload.losStudyStatuses {
-                if let local = statusesByLOS[item.losId] {
-                    if item.updatedAt >= local.updatedAt {
-                        local.readingId = item.readingId
-                        local.areaId = item.areaId
-                        local.state = item.state
-                        local.notes = item.notes
-                        local.updatedAt = item.updatedAt
-                        updated += 1
-                    } else {
-                        skipped += 1
-                    }
-                } else {
-                    modelContext.insert(LOSStudyStatus(
-                        losId: item.losId,
-                        readingId: item.readingId,
-                        areaId: item.areaId,
-                        state: LOSStudyState(rawValue: item.state) ?? .notStarted,
-                        notes: item.notes,
-                        updatedAt: item.updatedAt
-                    ))
-                    inserted += 1
-                }
-            }
-
-            try modelContext.save()
-            // Day completions (plan check-offs): upsert by dateKey.
-            if let items = payload.dayCompletions {
-                let existing = Dictionary(uniqueKeysWithValues:
-                    dayCompletions.map { ($0.dateKey, $0) })
-                for item in items {
-                    if let row = existing[item.dateKey] {
-                        if row.completedHours != item.completedHours {
-                            row.completedHours = item.completedHours
-                            updated += 1
-                        } else { skipped += 1 }
-                    } else {
-                        modelContext.insert(DayCompletion(
-                            dateKey: item.dateKey,
-                            completedHours: item.completedHours))
-                        inserted += 1
-                    }
-                }
-            }
-
-            // Recorded sittings: upsert by the block's result key. Newer-wins
-            // on recordedAt like the card arms, because the same block can be
-            // re-recorded on either device after a correction.
-            if let items = payload.blockResults {
-                let existing = Dictionary(
-                    blockResults.map { ($0.key, $0) }, uniquingKeysWith: { a, _ in a }
-                )
-                for item in items {
-                    guard let row = existing[item.key] else {
-                        modelContext.insert(ScheduleBlockResult(
-                            key: item.key,
-                            dateKey: item.dateKey,
-                            blockStart: item.blockStart,
-                            blockLabel: item.blockLabel,
-                            readingID: item.readingID,
-                            source: item.source,
-                            questionsAttempted: item.questionsAttempted,
-                            questionsCorrect: item.questionsCorrect,
-                            pointsEarned: item.pointsEarned,
-                            pointsPossible: item.pointsPossible,
-                            ranOutOfTime: item.ranOutOfTime,
-                            confidence: item.confidence,
-                            recordedAt: item.recordedAt))
-                        inserted += 1
-                        continue
-                    }
-                    guard ProgressMerge.importWins(
-                        imported: item.recordedAt, local: row.recordedAt
-                    ) else {
-                        skipped += 1
-                        continue
-                    }
-                    row.blockLabel = item.blockLabel
-                    row.readingID = item.readingID
-                    row.source = item.source
-                    row.questionsAttempted = item.questionsAttempted
-                    row.questionsCorrect = item.questionsCorrect
-                    row.pointsEarned = item.pointsEarned
-                    row.pointsPossible = item.pointsPossible
-                    row.ranOutOfTime = item.ranOutOfTime
-                    row.confidence = item.confidence
-                    row.recordedAt = item.recordedAt
-                    updated += 1
-                }
-            }
-
-            importSummary = "Imported: \(inserted) new, \(updated) updated, \(skipped) skipped"
+            importSummary = summary.description
         } catch {
             modelContext.rollback()
             importSummary = "Import failed: \(error.localizedDescription)"
         }
     }
 
-    private func importCardMetadata(for item: ReviewCardExport) -> (caseId: String, topicId: String, readingIds: [String], losIds: [String]) {
-        if let caseId = item.caseId, let topicId = item.topicId {
-            return (caseId, topicId, item.readingIds ?? [], item.losIds ?? [])
+    /// True only when iCloud Drive is actually usable. Nil container means
+    /// the capability is missing or the user is signed out, and sync being
+    /// off is a normal state rather than an error to report.
+    private var syncAvailable: Bool { ProgressSync.documentsURL() != nil }
+
+    private var syncFooter: String {
+        if let syncSummary { return syncSummary }
+        guard syncAvailable else {
+            return "Turn on iCloud Drive to keep a current copy of your progress in iCloud and pick up the other device's on launch."
         }
-        if let q = content.question(id: item.questionId),
-           let ctx = content.context(for: item.questionId) {
-            return (ctx.caseId, ctx.topicId, q.primaryReadingIDs, q.candidateLOS)
+        guard let last = ProgressSync.lastExport(defaults: UITestMode.defaults) else {
+            return "Each device writes its own file and reads the others when the app opens. Nothing has been written from this device yet."
         }
-        if let drill = content.drillQuestion(id: item.questionId) {
-            return (
-                DrillAttemptContext.caseId(readingID: drill.readingID),
-                drill.areaID,
-                [drill.readingID],
-                [drill.primaryLOS]
-            )
-        }
-        return (
-            item.caseId ?? "imported",
-            item.topicId ?? "imported",
-            item.readingIds ?? [],
-            item.losIds ?? []
+        return "This device last wrote \(last.formatted(date: .abbreviated, time: .shortened)). Each device keeps its own file and reads the others when the app opens."
+    }
+
+    /// The same two steps the app runs at launch, on demand: read the other
+    /// devices, then rewrite this one's file so it reflects the merge.
+    private func syncNow() {
+        let applied = ProgressSync.applyPeersIfNewer(
+            context: modelContext,
+            content: content,
+            defaults: UITestMode.defaults
         )
+        let wrote = ProgressSync.exportIfStale(
+            context: modelContext,
+            defaults: UITestMode.defaults,
+            force: true
+        )
+        let changes = applied.values.reduce(into: ProgressImportSummary()) { total, one in
+            total.inserted += one.inserted
+            total.updated += one.updated
+            total.skipped += one.skipped
+        }
+        if applied.isEmpty {
+            syncSummary = wrote
+                ? "Nothing new from other devices. This device's file was rewritten."
+                : "Nothing new from other devices, and this device's file could not be written."
+        } else {
+            let peers = applied.count == 1 ? "1 device" : "\(applied.count) devices"
+            syncSummary = "Merged from \(peers): \(changes.inserted) new, \(changes.updated) updated, \(changes.skipped) skipped."
+        }
     }
 }

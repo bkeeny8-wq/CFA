@@ -246,10 +246,11 @@ extension ProgressSync {
     static func exportIfStale(
         context: ModelContext,
         defaults: UserDefaults,
-        now: Date = .now
+        now: Date = .now,
+        force: Bool = false
     ) -> Bool {
         guard documentsURL() != nil else { return false }
-        guard shouldExport(lastExport: lastExport(defaults: defaults), now: now) else {
+        guard force || shouldExport(lastExport: lastExport(defaults: defaults), now: now) else {
             return false
         }
         do {
@@ -274,5 +275,60 @@ extension ProgressSync {
         } catch {
             return false
         }
+    }
+
+    /// Apply every peer export that carries progress newer than the last one
+    /// taken from that peer, and return what each one did.
+    ///
+    /// Run BEFORE `exportIfStale` at launch, so this device's own file
+    /// reflects the merged state rather than shipping back a view of the
+    /// world from before the peer's was read.
+    ///
+    /// A peer whose file is still downloading is left for next time; asking
+    /// iCloud for it is all `inspect` can usefully do, since blocking a launch
+    /// on a network fetch is worse than catching up an hour later.
+    @MainActor
+    @discardableResult
+    static func applyPeersIfNewer(
+        context: ModelContext,
+        content: ContentLoader,
+        defaults: UserDefaults
+    ) -> [String: ProgressImportSummary] {
+        var applied: [String: ProgressImportSummary] = [:]
+        for url in peerFileURLs(defaults: defaults) {
+            guard let status = inspect(url, defaults: defaults),
+                  case .ready(let peer, let exportedAt) = status
+            else { continue }
+            do {
+                let payload = try ProgressBackup.decode(from: url)
+                let attempts = try context.fetch(FetchDescriptor<Attempt>())
+                let cards = try context.fetch(FetchDescriptor<ReviewCard>())
+                let sessions = try context.fetch(FetchDescriptor<Session>())
+                let losStatuses = try context.fetch(FetchDescriptor<LOSStudyStatus>())
+                let days = try context.fetch(FetchDescriptor<DayCompletion>())
+                let flashcards = try context.fetch(FetchDescriptor<FlashcardProgress>())
+                let blocks = try context.fetch(FetchDescriptor<ScheduleBlockResult>())
+                let summary = try ProgressImporter.apply(
+                    payload,
+                    context: context,
+                    content: content,
+                    attempts: attempts,
+                    cards: cards,
+                    sessions: sessions,
+                    losStudyStatuses: losStatuses,
+                    dayCompletions: days,
+                    flashcardProgress: flashcards,
+                    blockResults: blocks
+                )
+                // Stamped with the payload's own `exportedAt`, not `.now`:
+                // the question is how fresh the PEER's progress was, and a
+                // local clock would make a slow device look up to date.
+                recordImport(peer: peer, at: exportedAt, defaults: defaults)
+                applied[peer] = summary
+            } catch {
+                context.rollback()
+            }
+        }
+        return applied
     }
 }

@@ -185,4 +185,22 @@ final class ProgressSyncTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: url) }
         XCTAssertTrue(ProgressSync.isDownloaded(url))
     }
+
+    // MARK: - What an import reports
+
+    /// The wording Settings has always shown, now produced by the summary
+    /// rather than built inline in the view.
+    func testTheSummaryReadsTheWayTheSettingsLineAlwaysHas() {
+        let summary = ProgressImportSummary(inserted: 3, updated: 2, skipped: 1)
+        XCTAssertEqual(summary.description, "Imported: 3 new, 2 updated, 1 skipped")
+    }
+
+    /// "Nothing changed" means nothing was written, not that nothing was
+    /// looked at. A run that skips a thousand already-current rows did no
+    /// work worth reporting as a change.
+    func testASummaryThatOnlySkippedCountsAsNoChange() {
+        XCTAssertTrue(ProgressImportSummary(inserted: 0, updated: 0, skipped: 900).isEmpty)
+        XCTAssertFalse(ProgressImportSummary(inserted: 1, updated: 0, skipped: 0).isEmpty)
+        XCTAssertFalse(ProgressImportSummary(inserted: 0, updated: 1, skipped: 0).isEmpty)
+    }
 }
