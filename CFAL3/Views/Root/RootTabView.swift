@@ -266,25 +266,20 @@ private struct RootTabContent: View {
 
     /// A page in its NavigationStack.
     ///
-    /// At compact width this also carries Settings. The sidebar owns that
-    /// button at regular width, and the sidebar does not exist on a phone, so
-    /// without this Settings is unreachable there.
+    /// This used to carry a Settings button at compact width, reasoning that
+    /// the sidebar owns one at regular width and a phone has no sidebar. The
+    /// reasoning was right and the button never rendered: all nine pages call
+    /// `.toolbar(.hidden, for: .navigationBar)`, so there was no bar to hang
+    /// it on. Settings was unreachable on a phone for the whole time a button
+    /// existed to prevent exactly that, because nothing here runs at compact
+    /// width to catch it.
+    ///
+    /// It now sits in `HomeView`'s own header, which is chrome a phone
+    /// actually draws. Anything put back here needs a page that shows its
+    /// navigation bar, and none of them do.
     private func stack(for tab: AppTab) -> some View {
         NavigationStack {
             page(for: tab)
-                .toolbar {
-                    if horizontalSizeClass == .compact {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button {
-                                router.showSettings = true
-                            } label: {
-                                Image(systemName: "gearshape")
-                            }
-                            .accessibilityLabel("Settings")
-                            .accessibilityIdentifier("tab.settings")
-                        }
-                    }
-                }
         }
     }
 

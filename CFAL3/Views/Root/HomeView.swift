@@ -88,6 +88,28 @@ struct HomeView: View {
                     .background(Capsule().fill(Theme.cardFill))
                     .shadow(color: Color.black.opacity(0.04), radius: 8, y: 2)
             }
+            // The phone's only way into Settings.
+            //
+            // At regular width the sidebar carries it. At compact width there
+            // is no sidebar, and the toolbar button that was added to cover
+            // that never appeared: every one of the nine tab pages calls
+            // `.toolbar(.hidden, for: .navigationBar)`, which hides the bar
+            // the button lives on. So it goes in a header the page draws
+            // itself, which is the only chrome a phone actually sees.
+            if horizontalSizeClass == .compact {
+                Button {
+                    router.showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.pine)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Theme.cardFill))
+                        .shadow(color: Color.black.opacity(0.04), radius: 8, y: 2)
+                }
+                .accessibilityLabel("Settings")
+                .accessibilityIdentifier("tab.settings")
+            }
         }
     }
 
