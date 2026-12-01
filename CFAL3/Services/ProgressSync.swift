@@ -32,18 +32,39 @@ enum ProgressSync {
     // Pure functions over dates, kept separate from any file IO so the rules
     // can be tested without iCloud, a container, or a device.
 
-    /// How stale an export may get before the next foreground rewrites it.
+    /// The hour, local time, the daily export is aimed at: early afternoon,
+    /// away from the morning drills and the evening sitting. Nothing fires AT
+    /// this hour -- iOS has no cron -- it is the point after which the next
+    /// foreground writes the day's file.
+    static let exportAnchorHour = 13
+
+    /// The backstop: however the anchor falls, a file this old is rewritten.
+    ///
+    /// Without it, an export anchored at midday would leave everything after
+    /// it stranded until the next day -- an evening on the iPad would not
+    /// reach the phone the following morning, which is the whole point of the
+    /// feature. The anchor gives a predictable daily write; this keeps the
+    /// rest of the day honest.
     static let exportInterval: TimeInterval = 12 * 60 * 60
 
-    /// Export when nothing has been written yet, or when the last write has
-    /// aged past `interval`.
+    /// Export when nothing has been written yet, when the day's anchor has
+    /// passed and the last write predates it, or when the last write has aged
+    /// past the backstop.
     static func shouldExport(
         lastExport: Date?,
         now: Date,
-        interval: TimeInterval = exportInterval
+        anchorHour: Int = exportAnchorHour,
+        backstop: TimeInterval = exportInterval,
+        calendar: Calendar = .current
     ) -> Bool {
         guard let lastExport else { return true }
-        return now.timeIntervalSince(lastExport) >= interval
+        if now.timeIntervalSince(lastExport) >= backstop { return true }
+        guard let anchor = calendar.date(
+            bySettingHour: anchorHour, minute: 0, second: 0, of: now
+        ) else {
+            return false
+        }
+        return now >= anchor && lastExport < anchor
     }
 
     /// Import a peer's file when it carries progress newer than whatever was

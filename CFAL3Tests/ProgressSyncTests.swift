@@ -24,44 +24,89 @@ final class ProgressSyncTests: XCTestCase {
     }
 
     // MARK: - When to export
+    //
+    // Anchored to an hour of the day, with a staleness backstop. Fixed to UTC
+    // and explicit dates rather than offsets from "now", because an
+    // anchor-on-the-clock rule tested relative to the real clock passes or
+    // fails depending on what time the suite is run.
+
+    private let utc: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(secondsFromGMT: 0)!
+        return c
+    }()
+
+    /// 2027-03-<day> at the given hour, UTC.
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        utc.date(from: DateComponents(
+            year: 2027, month: 3, day: day, hour: hour, minute: minute
+        ))!
+    }
+
+    private func due(last: Date?, now: Date) -> Bool {
+        ProgressSync.shouldExport(lastExport: last, now: now, calendar: utc)
+    }
 
     func testAFirstRunAlwaysExports() {
         XCTAssertTrue(
-            ProgressSync.shouldExport(lastExport: nil, now: t0),
+            due(last: nil, now: at(10, 9)),
             "with no export on record there is no file for the other device to read"
         )
     }
 
-    func testAFreshExportIsNotRewritten() {
+    /// Morning study must not trigger a write. The anchor is the point of the
+    /// feature: the day's export lands when the user is not mid-session.
+    func testNothingIsWrittenBeforeTheDaysAnchor() {
         XCTAssertFalse(
-            ProgressSync.shouldExport(lastExport: t0.addingTimeInterval(-60), now: t0),
-            "rewriting on every foreground would churn iCloud for nothing"
+            due(last: at(10, 9), now: at(10, 11)),
+            "11:00 is before the 13:00 anchor and the file is only two hours old"
         )
     }
 
-    func testAStaleExportIsRewritten() {
-        let stale = t0.addingTimeInterval(-(ProgressSync.exportInterval + 1))
-        XCTAssertTrue(ProgressSync.shouldExport(lastExport: stale, now: t0))
+    func testTheFirstForegroundAfterTheAnchorWrites() {
+        XCTAssertTrue(
+            due(last: at(10, 9), now: at(10, 14)),
+            "the anchor has passed and the morning's file predates it"
+        )
     }
 
-    /// The boundary is inclusive, so a device opened at the same time each day
-    /// still refreshes rather than drifting a day behind by a second.
-    func testExportingIsDueExactlyAtTheInterval() {
-        let exactly = t0.addingTimeInterval(-ProgressSync.exportInterval)
-        XCTAssertTrue(ProgressSync.shouldExport(lastExport: exactly, now: t0))
+    func testTheAnchorFiresOnlyOncePerDay() {
+        XCTAssertFalse(
+            due(last: at(10, 13, 30), now: at(10, 18)),
+            "today's anchored write already happened; the evening must not churn"
+        )
+    }
+
+    /// Inclusive, so opening the app at exactly the anchor still counts rather
+    /// than waiting for the next launch.
+    func testTheAnchorHourItselfCounts() {
+        XCTAssertTrue(due(last: at(10, 12), now: at(10, 13)))
+    }
+
+    /// THE reason the backstop exists. An evening on the iPad is written long
+    /// after the anchor has gone; without this it would sit unexported until
+    /// the following afternoon and the phone would re-serve those questions
+    /// all the next morning -- exactly what the feature is for.
+    func testAnEveningSessionStillReachesTheOtherDeviceNextMorning() {
+        XCTAssertTrue(
+            due(last: at(9, 14), now: at(10, 9)),
+            "19 hours old, so the backstop writes it even though the anchor has not come round"
+        )
+    }
+
+    func testTheBackstopIsInclusive() {
+        let last = at(10, 0)
+        XCTAssertTrue(due(last: last, now: last.addingTimeInterval(ProgressSync.exportInterval)))
     }
 
     /// A clock moved backwards -- a timezone change, a manual correction --
     /// must not wedge export off permanently waiting for time to catch up.
     func testAnExportDatedInTheFutureStillEventuallyRewrites() {
-        let future = t0.addingTimeInterval(3600)
-        XCTAssertFalse(ProgressSync.shouldExport(lastExport: future, now: t0))
+        let future = at(11, 9)
+        XCTAssertFalse(due(last: future, now: at(10, 9)))
         XCTAssertTrue(
-            ProgressSync.shouldExport(
-                lastExport: future,
-                now: future.addingTimeInterval(ProgressSync.exportInterval)
-            ),
-            "once real time passes the interval again, export resumes"
+            due(last: future, now: at(11, 14)),
+            "once the clock passes the next anchor, export resumes"
         )
     }
 
