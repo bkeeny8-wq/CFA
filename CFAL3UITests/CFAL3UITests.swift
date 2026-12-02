@@ -436,7 +436,7 @@ final class CFAL3UITests: XCTestCase {
         setColumn("sidebar", hidden: false)
 
         tab("Notes").tap()
-        XCTAssertTrue(notesBook("Ethics").waitForExistence(timeout: 10))
+        XCTAssertTrue(notesBook("Ethics").waitForExistence(timeout: 10), "Notes did not list its books")
         saveScreenshot("sidebar-shown-notes")
         setColumn("sidebar", hidden: true)
         XCTAssertTrue(notesBook("Ethics").waitForExistence(timeout: 10),
@@ -456,7 +456,7 @@ final class CFAL3UITests: XCTestCase {
         setColumn("sidebar", hidden: false)
 
         tab("Progress").tap()
-        XCTAssertTrue(progressCoverage().waitForExistence(timeout: 10))
+        XCTAssertTrue(progressCoverage().waitForExistence(timeout: 10), "Progress did not show LOS coverage")
         saveScreenshot("sidebar-shown-progress")
         setColumn("sidebar", hidden: true)
         XCTAssertTrue(progressCoverage().waitForExistence(timeout: 10),
