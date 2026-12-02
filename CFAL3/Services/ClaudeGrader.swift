@@ -2,37 +2,63 @@ import Foundation
 import Observation
 
 enum GraderModel: String, CaseIterable, Identifiable {
-    // Model IDs verified against Anthropic's models documentation.
-    // Fable 5 is the highest-capability tier and the default for grading
+    // The current generation, from Anthropic's model list as of November
+    // 2026. Each is cheaper per token than the model it replaced, so moving
+    // the picker forward is also a cost reduction. None of these IDs has
+    // been exercised against the live API from this codebase yet; `legacy`
+    // below is what a refused one falls back to.
+    // Fable is the highest-capability tier and stays the default for grading
     // accuracy; Haiku is the budget option for quick checks.
-    case fable = "claude-fable-5"
-    case opus = "claude-opus-4-8"
-    case sonnet = "claude-sonnet-4-6"
-    case haiku = "claude-haiku-4-5-20251001"
+    case fable = "claude-fable-5-2"
+    case opus = "claude-opus-5-5"
+    case sonnet = "claude-sonnet-5-5"
+    case haiku = "claude-haiku-5-5"
 
     var id: String { rawValue }
 
     var displayName: String {
         switch self {
-        case .fable: return "Fable 5 (most accurate)"
-        case .opus: return "Opus 4.8"
-        case .sonnet: return "Sonnet 4.6"
-        case .haiku: return "Haiku 4.5 (fastest)"
+        case .fable: return "Fable 5.2 (most accurate)"
+        case .opus: return "Opus 5.5"
+        case .sonnet: return "Sonnet 5.5"
+        case .haiku: return "Haiku 5.5 (fastest)"
         }
     }
 
-    /// `max_tokens` bounds reasoning AND the reply. On a model that always
-    /// reasons, a budget sized for the reply alone is spent thinking and the
-    /// response is cut off before the grading JSON is emitted — which the
-    /// parser then reports as an unreadable response. A flat 2000 made the
-    /// default model fail on any non-trivial essay.
+    /// `max_tokens` bounds reasoning AND the reply. Every model here reasons
+    /// before it answers, so a budget sized for the reply alone is spent
+    /// thinking and the response is cut off before the grading JSON is
+    /// emitted — which the parser then reports as an unreadable response. A
+    /// flat 2000 made the default model fail on any non-trivial essay.
     var maxTokens: Int {
         switch self {
         case .fable: return 12_000
         case .opus: return 8_000
-        case .sonnet: return 4_000
-        case .haiku: return 2_000
+        case .sonnet: return 6_000
+        case .haiku: return 4_000
         }
+    }
+
+    /// The model this tier sent before the picker moved to the current
+    /// generation, with the cap it was sent under.
+    ///
+    /// Two jobs. A preference stored by an older build names one of these and
+    /// has to map onto its successor rather than silently resetting to the
+    /// default. And a proxy that has not been redeployed only allows these,
+    /// so a grade refused for its model is retried on the predecessor instead
+    /// of failing — the app must not depend on the order two things ship in.
+    var legacy: (id: String, maxTokens: Int) {
+        switch self {
+        case .fable: return ("claude-fable-5", 12_000)
+        case .opus: return ("claude-opus-4-8", 8_000)
+        case .sonnet: return ("claude-sonnet-4-6", 4_000)
+        case .haiku: return ("claude-haiku-4-5-20251001", 2_000)
+        }
+    }
+
+    /// Reads a current ID or the ID an older build stored for the same tier.
+    static func resolve(stored raw: String) -> GraderModel? {
+        GraderModel(rawValue: raw) ?? allCases.first { $0.legacy.id == raw }
     }
 }
 
@@ -46,7 +72,7 @@ final class ClaudeGrader {
 
     private static func loadStoredModel() -> GraderModel {
         if let raw = UITestMode.defaults.string(forKey: "graderModel"),
-           let model = GraderModel(rawValue: raw) {
+           let model = GraderModel.resolve(stored: raw) {
             return model
         }
         return .fable
@@ -318,6 +344,19 @@ final class ClaudeGrader {
     Do not include prose outside the JSON. Do not wrap it in code fences.
     """
 
+    /// Sent with every grade. Not every model defaults to the same level — the
+    /// current Opus and Haiku default to medium — and a grade should not get
+    /// shallower because the picker moved.
+    static let gradingEffort = "high"
+
+    /// Yielded into the text stream when the API hands the request to another
+    /// model partway through, which it can do if the first model declines.
+    /// Whatever came before is an abandoned partial reply, and gluing a fresh
+    /// JSON object onto half of one makes both unreadable, so `collectStream`
+    /// starts again from here. A control character, so it cannot occur in a
+    /// reply.
+    static let streamReset = "\u{1}reset\u{1}"
+
     /// The route for one-tap diagnoses.
     ///
     /// A diagnosis is a short, bounded piece of reasoning about one question,
@@ -326,9 +365,10 @@ final class ClaudeGrader {
     /// the expensive one. This model is a fifth of the default's price per
     /// token and well within the task.
     ///
-    /// It is not in the user's model picker and may not be on the deployed
-    /// proxy's allowlist, so `diagnoseMiss` falls back to the selected model
-    /// when this one is refused.
+    /// Fixed rather than following the picker: someone who has chosen the most
+    /// accurate model for essays has not thereby asked to pay its price per
+    /// missed drill. `diagnoseMiss` falls back to the selected model when
+    /// this one is refused.
     static let quickModel = "claude-sonnet-5-5"
     /// Reasoning is always on for this model and is billed inside the cap, so
     /// the cap has to cover thinking plus a reply with a worked solution.
@@ -374,7 +414,8 @@ final class ClaudeGrader {
             guard Self.shouldFallBackFromQuickRoute(error) else { throw error }
             let raw = try await collectStream(streamGrading(
                 system: Self.diagnosisSystemPrompt,
-                userMessage: message
+                userMessage: message,
+                effort: Self.gradingEffort
             ))
             return try GradingResponseParser.parseDiagnosis(raw)
         }
@@ -444,7 +485,11 @@ final class ClaudeGrader {
             canonicalAnswer: canonicalAnswer,
             points: points
         )
-        return streamGrading(system: Self.systemPrompt, userMessage: userMessage)
+        return streamGrading(
+            system: Self.systemPrompt,
+            userMessage: userMessage,
+            effort: Self.gradingEffort
+        )
     }
 
     func gradeReasoning(
@@ -472,13 +517,21 @@ final class ClaudeGrader {
 
         Grade whether the candidate's reasoning path is sound.
         """
-        return streamGrading(system: Self.reasoningSystemPrompt, userMessage: userMessage)
+        return streamGrading(
+            system: Self.reasoningSystemPrompt,
+            userMessage: userMessage,
+            effort: Self.gradingEffort
+        )
     }
 
     func collectStream(_ stream: AsyncThrowingStream<String, Error>) async throws -> String {
         var full = ""
         for try await chunk in stream {
-            full += chunk
+            if chunk == Self.streamReset {
+                full = ""
+            } else {
+                full += chunk
+            }
         }
         return full
     }
@@ -524,6 +577,21 @@ final class ClaudeGrader {
         return message
     }
 
+    /// The predecessor to retry on, when `error` says the model was the
+    /// problem: a proxy that predates the current IDs answers 400 "model not
+    /// allowed", and an account without access answers 404. Any other 400 is
+    /// about the request, and repeating it on an older model would only fail
+    /// again more slowly.
+    static func legacyFallback(
+        for modelID: String,
+        after error: ClaudeGraderError
+    ) -> (id: String, maxTokens: Int)? {
+        guard let tier = GraderModel(rawValue: modelID),
+              case .apiError(let status, let message) = error else { return nil }
+        let refusedByProxy = status == 400 && (message ?? "").hasPrefix("model not allowed")
+        return (refusedByProxy || status == 404) ? tier.legacy : nil
+    }
+
     /// Transient statuses eligible for a single bounded retry.
     static func isRetryable(status: Int) -> Bool {
         status == 429 || (500...529).contains(status)
@@ -541,14 +609,17 @@ final class ClaudeGrader {
                 do {
                     var yieldedAny = false
                     var attempt = 0
+                    var activeModel = model ?? self.selectedModel.rawValue
+                    var activeMaxTokens = maxTokens ?? self.selectedModel.maxTokens
+                    var triedLegacy = false
                     while true {
                         attempt += 1
                         do {
                             try await self.performStream(
                                 system: system,
                                 userMessage: userMessage,
-                                model: model ?? self.selectedModel.rawValue,
-                                maxTokens: maxTokens ?? self.selectedModel.maxTokens,
+                                model: activeModel,
+                                maxTokens: activeMaxTokens,
                                 effort: effort,
                                 onText: { text in
                                     yieldedAny = true
@@ -557,6 +628,17 @@ final class ClaudeGrader {
                             )
                             break
                         } catch let error as ClaudeGraderError {
+                            // Refused for the model itself: step back to the
+                            // one this tier used to send. Does not count as
+                            // the transient retry below.
+                            if !triedLegacy, !yieldedAny,
+                               let legacy = Self.legacyFallback(for: activeModel, after: error) {
+                                triedLegacy = true
+                                activeModel = legacy.id
+                                activeMaxTokens = legacy.maxTokens
+                                attempt -= 1
+                                continue
+                            }
                             if case .apiError(let status, _) = error,
                                attempt == 1, !yieldedAny,
                                Self.isRetryable(status: status) {
@@ -641,13 +723,30 @@ final class ClaudeGrader {
                    let text = delta["text"] as? String {
                     onText(text)
                 }
+            case "content_block_start":
+                // The API moved this request to another model after the first
+                // declined. Drop the abandoned partial; see `streamReset`.
+                if let block = json["content_block"] as? [String: Any],
+                   block["type"] as? String == "fallback" {
+                    onText(Self.streamReset)
+                }
+            case "message_delta":
+                // A decline is a successful response with nothing usable in
+                // it. Reported as what it is, rather than left for the parser
+                // to describe as an unreadable grade.
+                if let delta = json["delta"] as? [String: Any],
+                   delta["stop_reason"] as? String == "refusal" {
+                    throw ClaudeGraderError.streamError(
+                        message: "the model declined this request. Switch grader model in Settings and submit again."
+                    )
+                }
             case "message_stop":
                 break streamLoop
             case "error":
                 let message = (json["error"] as? [String: Any])?["message"] as? String
                 throw ClaudeGraderError.streamError(message: message ?? "unknown error")
             default:
-                continue   // ping, message_start, content_block_start/stop, message_delta
+                continue   // ping, message_start, content_block_stop
             }
         }
     }

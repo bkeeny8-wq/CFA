@@ -32,24 +32,49 @@
 //   ANTHROPIC_API_KEY  — the real Anthropic key
 //   PROXY_TOKEN        — the value the app sends as a bearer token
 
-// Keys must match GraderModel.rawValue, and maxTokens must match
-// GraderModel.maxTokens, in CFAL3/Services/ClaudeGrader.swift. The app sends
-// exactly these values, so clamping never affects real traffic — it only
-// stops a caller asking for a 128k output.
+// Keys must match GraderModel.rawValue and GraderModel.legacy.id, and
+// maxTokens the matching caps, in CFAL3/Services/ClaudeGrader.swift. The app
+// sends exactly these values, so clamping never affects real traffic — it
+// only stops a caller asking for a 128k output.
+//
+// The first four are what the current app sends. The older four stay because
+// builds already installed still send them, and because the app steps back
+// to them when an account has no access to a current model.
 //
 // `effort` marks models that accept output_config.effort. Haiku 4.5 rejects
 // the field outright, so it is forwarded only where this says so.
+//
+// `fallbacks` marks models whose safety classifiers can decline a request and
+// that support a server-side rerun on another model. See REFUSAL FALLBACK.
 const MODELS = {
+  "claude-fable-5-2": { maxTokens: 12000, effort: true, fallbacks: true },
+  "claude-opus-5-5": { maxTokens: 8000, effort: true, fallbacks: true },
+  // Also ClaudeGrader.quickModel, for the one-tap "why did I miss this?".
+  "claude-sonnet-5-5": { maxTokens: 6000, effort: true, fallbacks: true },
+  // No server-side fallback exists for this model; adding the parameter
+  // would do nothing on a decline.
+  "claude-haiku-5-5": { maxTokens: 4000, effort: true },
   "claude-fable-5": { maxTokens: 12000, effort: true },
   "claude-opus-4-8": { maxTokens: 8000, effort: true },
   "claude-sonnet-4-6": { maxTokens: 4000, effort: true },
   "claude-haiku-4-5": { maxTokens: 2000 },
   // The date-suffixed spelling the app actually sends for Haiku.
   "claude-haiku-4-5-20251001": { maxTokens: 2000 },
-  // Not in the app's model picker: ClaudeGrader.quickModel, used for the
-  // one-tap "why did I miss this?" on a multiple-choice question.
-  "claude-sonnet-5-5": { maxTokens: 6000, effort: true },
 };
+
+// REFUSAL FALLBACK
+//
+// The newest models run classifiers that can decline a request outright: a
+// normal 200 whose stop reason is "refusal" and whose content is empty. For a
+// finance essay that is unlikely, but when it happens the candidate has
+// written an answer and gets nothing back. With this, the API reruns a
+// declined request on the model Anthropic recommends for that category,
+// inside the same call.
+//
+// It is a beta. If the header or the parameter is ever rejected, the request
+// is sent again without them (see the fetch handler), so the worst case is
+// the behaviour there was before: a decline is a decline.
+const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 
 // The levels the app is allowed to ask for. "xhigh" and "max" exist upstream
 // and are left out on purpose: nothing here needs them, and they are the
@@ -185,7 +210,12 @@ function buildUpstreamBody(raw) {
     upstream.output_config = { effort: raw.effort };
   }
 
-  return { body: JSON.stringify(upstream) };
+  if (!spec.fallbacks) return { body: JSON.stringify(upstream) };
+  return {
+    body: JSON.stringify({ ...upstream, fallbacks: "default" }),
+    beta: FALLBACK_BETA,
+    plainBody: JSON.stringify(upstream),
+  };
 }
 
 export default {
@@ -230,17 +260,29 @@ export default {
       return apiError(400, "invalid_request_error", built.error);
     }
 
-    let upstream;
-    try {
-      upstream = await fetch("https://api.anthropic.com/v1/messages", {
+    const send = (body, beta) =>
+      fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
           "content-type": "application/json",
           "x-api-key": env.ANTHROPIC_API_KEY,
           "anthropic-version": "2023-06-01",
+          ...(beta ? { "anthropic-beta": beta } : {}),
         },
-        body: built.body,
+        body,
       });
+
+    let upstream;
+    try {
+      upstream = await send(built.body, built.beta);
+      // A 400 on a request that carried the fallback beta may be the beta
+      // itself being refused. Once more without it: a grade with no refusal
+      // fallback is worth more than no grade. A 400 for any other reason
+      // fails the same way again and is returned as it is.
+      if (upstream.status === 400 && built.plainBody) {
+        console.log(JSON.stringify({ event: "fallback_beta_retry" }));
+        upstream = await send(built.plainBody, null);
+      }
     } catch (e) {
       console.log(JSON.stringify({ event: "upstream_error", error: String(e) }));
       return apiError(502, "api_error", "Upstream request failed.");

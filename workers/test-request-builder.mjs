@@ -25,7 +25,19 @@ r = JSON.parse(build({ model: "claude-fable-5", stream: true, system: "", messag
 ok("empty system omitted", !("system" in r));
 r = JSON.parse(build({ model: "claude-fable-5", stream: true, system: "S", tools: [{}], thinking: {}, messages: [{ role: "user", content: "q" }] }).body);
 ok("unknown fields still dropped", !("tools" in r) && !("thinking" in r));
-ok("unknown model still refused", !!build({ model: "claude-opus-5-5", stream: true, system: "S", messages: [{ role: "user", content: "q" }] }).error);
+ok("unknown model still refused", !!build({ model: "claude-opus-9", stream: true, system: "S", messages: [{ role: "user", content: "q" }] }).error);
 r = JSON.parse(build({ model: "claude-fable-5", stream: true, system: "S", messages: [{ role: "user", content: "a" }, { role: "assistant", content: essay }] }).body);
 ok("only the first user message is split", typeof r.messages[1].content === "string");
+const one = (model, extra = {}) => build({ model, stream: true, system: "S", messages: [{ role: "user", content: "q" }], ...extra });
+for (const m of ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"]) {
+  const b = one(m, { effort: "high" });
+  const withFb = JSON.parse(b.body), plain = JSON.parse(b.plainBody);
+  ok(`${m}: fallbacks + beta, and a plain body to retry with`, withFb.fallbacks === "default" && b.beta === "server-side-fallback-2026-07-01" && !("fallbacks" in plain) && plain.output_config.effort === "high");
+}
+for (const m of ["claude-haiku-5-5", "claude-fable-5", "claude-opus-4-8", "claude-sonnet-4-6", "claude-haiku-4-5-20251001"]) {
+  const b = one(m);
+  ok(`${m}: allowed, no fallback beta`, !b.error && !b.beta && !b.plainBody && !("fallbacks" in JSON.parse(b.body)));
+}
+ok("haiku 5.5 takes effort and its own cap", JSON.parse(one("claude-haiku-5-5", { effort: "high", max_tokens: 9999 }).body).max_tokens === 4000 && JSON.parse(one("claude-haiku-5-5", { effort: "high" }).body).output_config.effort === "high");
+ok("a caller cannot set fallbacks itself", !("fallbacks" in JSON.parse(one("claude-haiku-5-5", { fallbacks: [{ model: "x" }] }).body)));
 process.exit(fail ? 1 : 0);

@@ -118,4 +118,72 @@ final class ClaudeGraderErrorTests: XCTestCase {
         XCTAssertFalse(ClaudeGrader.shouldFallBackFromQuickRoute(ClaudeGraderError.notConfigured))
         XCTAssertFalse(ClaudeGrader.shouldFallBackFromQuickRoute(URLError(.notConnectedToInternet)))
     }
+
+    // MARK: - Model generations
+
+    /// A build that stored "claude-fable-5" must come back as the same tier,
+    /// not silently reset to the default — which for a Haiku user would be a
+    /// large, unannounced price increase.
+    func testAPreferenceStoredByAnOlderBuildKeepsItsTier() {
+        XCTAssertEqual(GraderModel.resolve(stored: "claude-fable-5"), .fable)
+        XCTAssertEqual(GraderModel.resolve(stored: "claude-opus-4-8"), .opus)
+        XCTAssertEqual(GraderModel.resolve(stored: "claude-sonnet-4-6"), .sonnet)
+        XCTAssertEqual(GraderModel.resolve(stored: "claude-haiku-4-5-20251001"), .haiku)
+        for model in GraderModel.allCases {
+            XCTAssertEqual(GraderModel.resolve(stored: model.rawValue), model)
+        }
+        XCTAssertNil(GraderModel.resolve(stored: "gpt-4"))
+
+        UserDefaults.standard.set("claude-haiku-4-5-20251001", forKey: "graderModel")
+        XCTAssertEqual(ClaudeGrader().selectedModel, .haiku)
+        UserDefaults.standard.removeObject(forKey: "graderModel")
+    }
+
+    func testEveryTierHasADistinctPredecessor() {
+        let current = Set(GraderModel.allCases.map(\.rawValue))
+        let legacy = GraderModel.allCases.map(\.legacy.id)
+        XCTAssertEqual(Set(legacy).count, legacy.count)
+        XCTAssertTrue(current.isDisjoint(with: legacy),
+                      "a legacy ID equal to a current one would retry on itself")
+        for model in GraderModel.allCases {
+            XCTAssertGreaterThan(model.maxTokens, 0)
+            XCTAssertFalse(model.displayName.isEmpty)
+        }
+    }
+
+    /// Step back to the predecessor only when the model was what got refused.
+    func testLegacyFallbackIsOnlyForARefusedModel() {
+        func legacy(_ status: Int, _ message: String?) -> String? {
+            ClaudeGrader.legacyFallback(
+                for: GraderModel.fable.rawValue,
+                after: .apiError(status: status, message: message)
+            )?.id
+        }
+        XCTAssertEqual(legacy(400, "model not allowed: claude-fable-5-2"), "claude-fable-5",
+                       "a proxy that has not been redeployed")
+        XCTAssertEqual(legacy(404, nil), "claude-fable-5", "an account without the model")
+        XCTAssertNil(legacy(400, "messages too long"), "a bad request is bad on any model")
+        XCTAssertNil(legacy(400, nil))
+        XCTAssertNil(legacy(401, nil))
+        XCTAssertNil(legacy(429, nil))
+        XCTAssertNil(ClaudeGrader.legacyFallback(
+            for: "claude-fable-5",
+            after: .apiError(status: 404, message: nil)
+        ), "the predecessor has no predecessor, so the retry cannot loop")
+        XCTAssertNil(ClaudeGrader.legacyFallback(for: GraderModel.fable.rawValue, after: .notConfigured))
+    }
+
+    /// When the API hands a declined request to another model mid-stream, the
+    /// first model's partial reply must not be glued to the second's.
+    func testAStreamResetDiscardsWhatCameBefore() async throws {
+        let stream = AsyncThrowingStream<String, Error> { continuation in
+            for chunk in ["{\"grade\": 1, \"verd", ClaudeGrader.streamReset, "{\"grade\": 4,", " \"verdict\": \"ok\"}"] {
+                continuation.yield(chunk)
+            }
+            continuation.finish()
+        }
+        let text = try await ClaudeGrader().collectStream(stream)
+        XCTAssertEqual(text, "{\"grade\": 4, \"verdict\": \"ok\"}")
+        XCTAssertEqual(try GradingResponseParser.parse(text).grade, 4)
+    }
 }
