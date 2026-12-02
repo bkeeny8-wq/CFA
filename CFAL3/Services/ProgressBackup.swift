@@ -33,7 +33,8 @@ enum ProgressBackup {
                     reasoningText: $0.reasoningText,
                     quality: $0.quality,
                     pointsEarned: $0.pointsEarned,
-                    pointsPossible: $0.pointsPossible
+                    pointsPossible: $0.pointsPossible,
+                    errorType: $0.errorType
                 )
             },
             // Only cards the user has actually touched, matching the
@@ -200,6 +201,8 @@ struct AttemptExport: Codable {
     let quality: Int?
     let pointsEarned: Int?
     let pointsPossible: Int?
+    /// Optional, so a backup written before this field existed still decodes.
+    let errorType: String?
 }
 
 struct ReviewCardExport: Codable {

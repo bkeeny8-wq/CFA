@@ -22,6 +22,15 @@ final class Attempt {
     var pointsEarned: Int?
     var pointsPossible: Int?
 
+    /// `GradingErrorType.rawValue` for why points were lost, when a grader
+    /// said. A raw string rather than the enum so a category added later, or
+    /// one a newer build wrote and this one does not know, survives a sync
+    /// round trip instead of failing to decode.
+    ///
+    /// Optional with no default in the schema, which is what lets SwiftData
+    /// add the column to an existing store without a migration plan.
+    var errorType: String?
+
     init(
         id: UUID = UUID(),
         questionId: String,
@@ -37,7 +46,8 @@ final class Attempt {
         reasoningText: String? = nil,
         quality: Int? = nil,
         pointsEarned: Int? = nil,
-        pointsPossible: Int? = nil
+        pointsPossible: Int? = nil,
+        errorType: String? = nil
     ) {
         self.id = id
         self.questionId = questionId
@@ -54,5 +64,6 @@ final class Attempt {
         self.quality = quality
         self.pointsEarned = pointsEarned
         self.pointsPossible = pointsPossible
+        self.errorType = errorType
     }
 }

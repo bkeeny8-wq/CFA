@@ -49,6 +49,7 @@ struct ProgressDashboardView: View {
                     emptyCaseCallout(coverage)
                     bookGrid(topicProgress, coverage: coverage)
                 }
+                errorBreakdownCard
                 weeklySparkline
             }
             .padding(horizontalSizeClass == .regular ? 24 : 16)
@@ -58,6 +59,53 @@ struct ProgressDashboardView: View {
         .accessibilityIdentifier("progress.dashboard")
         .onAppear {
             seedSelection(coverage)
+        }
+    }
+
+    /// Where graded points have been going, by cause.
+    ///
+    /// Absent until the grader has categorised at least one miss, so a fresh
+    /// install is not shown an empty chart about mistakes it has not made.
+    @ViewBuilder
+    private var errorBreakdownCard: some View {
+        let rows = ProgressStats.errorBreakdown(attempts: attempts)
+        if !rows.isEmpty {
+            let total = rows.reduce(0) { $0 + $1.count }
+            let largest = rows.first?.count ?? 1
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Where points go")
+                        .font(.headline)
+                        .foregroundStyle(Theme.ink)
+                    Text("\(total) graded \(total == 1 ? "miss" : "misses"), by the main cause the grader gave.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.dust)
+                }
+                ForEach(rows) { row in
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text(row.type.label)
+                                .font(.subheadline)
+                                .foregroundStyle(Theme.ink)
+                            Spacer()
+                            Text("\(row.count)")
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(Theme.dust)
+                        }
+                        GeometryReader { geo in
+                            RoundedRectangle(cornerRadius: 3)
+                                .fill(Theme.pine.opacity(0.75))
+                                .frame(width: max(6, geo.size.width * CGFloat(row.count) / CGFloat(largest)))
+                        }
+                        .frame(height: 6)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(row.type.label): \(row.count)")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cfaCard()
+            .accessibilityIdentifier("progress.errorBreakdown")
         }
     }
 

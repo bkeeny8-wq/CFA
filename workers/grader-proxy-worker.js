@@ -16,7 +16,8 @@
 //   * a request body rebuilt from an allowlist, so this cannot be used as a
 //     general-purpose Anthropic endpoint — no tools, no agents, no web search,
 //     no code execution, no 200k-token prompts,
-//   * a request size cap.
+//   * a request size cap,
+//   * an effort level limited to low / medium / high.
 //
 // Deliberately NOT here: spend metering and a kill-switch endpoint. Both need
 // durable state, and both duplicate controls that already exist for free and
@@ -35,14 +36,66 @@
 // GraderModel.maxTokens, in CFAL3/Services/ClaudeGrader.swift. The app sends
 // exactly these values, so clamping never affects real traffic — it only
 // stops a caller asking for a 128k output.
+//
+// `effort` marks models that accept output_config.effort. Haiku 4.5 rejects
+// the field outright, so it is forwarded only where this says so.
 const MODELS = {
-  "claude-fable-5": { maxTokens: 12000 },
-  "claude-opus-4-8": { maxTokens: 8000 },
-  "claude-sonnet-4-6": { maxTokens: 4000 },
+  "claude-fable-5": { maxTokens: 12000, effort: true },
+  "claude-opus-4-8": { maxTokens: 8000, effort: true },
+  "claude-sonnet-4-6": { maxTokens: 4000, effort: true },
   "claude-haiku-4-5": { maxTokens: 2000 },
   // The date-suffixed spelling the app actually sends for Haiku.
   "claude-haiku-4-5-20251001": { maxTokens: 2000 },
+  // Not in the app's model picker: ClaudeGrader.quickModel, used for the
+  // one-tap "why did I miss this?" on a multiple-choice question.
+  "claude-sonnet-5-5": { maxTokens: 6000, effort: true },
 };
+
+// The levels the app is allowed to ask for. "xhigh" and "max" exist upstream
+// and are left out on purpose: nothing here needs them, and they are the
+// expensive end of the range.
+const EFFORT_LEVELS = new Set(["low", "medium", "high"]);
+
+// PROMPT CACHING
+//
+// Every grade resends the same instruction block, and every question in a
+// case resends the same vignette. Both are marked as cache breakpoints so a
+// repeat within five minutes is read at about a tenth of the input price.
+//
+// The app knows nothing about this. It sends `system` as a string and the
+// user message as a string, exactly as before, and the split happens here:
+// the app's messages start "CASE VIGNETTE:\n...\n\nQUESTION:\n...", and
+// everything before that marker is the part that repeats.
+//
+// Two things this does not do. It does not cache below the model's minimum
+// prefix (about 500 tokens on the newest models, 1,000 on Opus 4.8 and Sonnet
+// 4.6, 4,000 on Haiku 4.5) -- the API ignores the marker silently there, so
+// Haiku grades are simply not discounted. And it does not cache across
+// models: a diagnosis on the quick model and a grade on the picker's model
+// keep separate entries.
+const CACHE = { type: "ephemeral" };
+const VIGNETTE_PREFIX = "CASE VIGNETTE:\n";
+const QUESTION_MARKER = "\n\nQUESTION:\n";
+// Not worth a breakpoint for a few lines: a vignette this short is below the
+// minimum on its own and only rides along with the instruction block.
+const MIN_CACHED_VIGNETTE_CHARS = 1200;
+
+/**
+ * The first user message as content blocks, with the vignette as its own
+ * cached block when there is one. Anything that does not have the expected
+ * shape goes through as the plain string it arrived as.
+ */
+function withCachedVignette(content) {
+  if (!content.startsWith(VIGNETTE_PREFIX)) return content;
+  const cut = content.indexOf(QUESTION_MARKER);
+  if (cut < MIN_CACHED_VIGNETTE_CHARS) return content;
+  return [
+    { type: "text", text: content.slice(0, cut), cache_control: CACHE },
+    // Leading newlines dropped: a text block may not be whitespace-only, and
+    // the question reads the same without them.
+    { type: "text", text: content.slice(cut).replace(/^\n+/, "") },
+  ];
+}
 
 // Measured against the bundled content: the largest real grading request is
 // ~12,200 characters of content and ~18 KB of body, so these sit at roughly
@@ -103,21 +156,36 @@ function buildUpstreamBody(raw) {
     if (typeof m.content !== "string") return { error: "message content must be a string" };
     contentChars += m.content.length;
     if (contentChars > MAX_CONTENT_CHARS) return { error: "messages too long" };
-    messages.push({ role: m.role, content: m.content });
+    const first = messages.length === 0 && m.role === "user";
+    messages.push({
+      role: m.role,
+      content: first ? withCachedVignette(m.content) : m.content,
+    });
   }
 
   const requested = Number.isInteger(raw.max_tokens) ? raw.max_tokens : spec.maxTokens;
   const maxTokens = Math.max(1, Math.min(requested, spec.maxTokens));
 
-  return {
-    body: JSON.stringify({
-      model: raw.model,
-      max_tokens: maxTokens,
-      stream: true,
-      system,
-      messages,
-    }),
+  const upstream = {
+    model: raw.model,
+    max_tokens: maxTokens,
+    stream: true,
+    // An empty text block is rejected upstream, so an empty system prompt is
+    // left out rather than wrapped.
+    ...(system.length > 0
+      ? { system: [{ type: "text", text: system, cache_control: CACHE }] }
+      : {}),
+    messages,
   };
+
+  // A value outside the list, or a model that does not take the field, is
+  // dropped rather than refused: effort is a tuning hint, and losing it must
+  // not cost the candidate their grade.
+  if (spec.effort && EFFORT_LEVELS.has(raw.effort)) {
+    upstream.output_config = { effort: raw.effort };
+  }
+
+  return { body: JSON.stringify(upstream) };
 }
 
 export default {

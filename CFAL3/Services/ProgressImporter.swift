@@ -42,10 +42,28 @@ enum ProgressImporter {
     ) throws -> ProgressImportSummary {
         var summary = ProgressImportSummary()
 
-        let existingAttemptIDs = Set(attempts.map(\.id))
+        let existingAttempts = Dictionary(
+            attempts.map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
         for item in payload.attempts {
-            if existingAttemptIDs.contains(item.id) {
-                summary.skipped += 1
+            if let existing = existingAttempts[item.id] {
+                // An attempt is otherwise immutable once written, with one
+                // exception: "why did I miss this?" can be asked after the
+                // attempt has already synced, which adds a category and
+                // appends to the feedback. Without this the other device
+                // keeps the bare attempt forever and its error breakdown
+                // undercounts. The incoming feedback is taken whole because a
+                // diagnosis only ever appends to what was there.
+                if existing.errorType == nil, let incoming = item.errorType {
+                    existing.errorType = incoming
+                    if let feedback = item.claudeFeedback, !feedback.isEmpty {
+                        existing.claudeFeedback = feedback
+                    }
+                    summary.updated += 1
+                } else {
+                    summary.skipped += 1
+                }
                 continue
             }
             context.insert(Attempt(
@@ -63,7 +81,8 @@ enum ProgressImporter {
                 reasoningText: item.reasoningText,
                 quality: item.quality,
                 pointsEarned: item.pointsEarned,
-                pointsPossible: item.pointsPossible
+                pointsPossible: item.pointsPossible,
+                errorType: item.errorType
             ))
             summary.inserted += 1
         }

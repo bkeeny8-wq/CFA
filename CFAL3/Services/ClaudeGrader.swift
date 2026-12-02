@@ -135,6 +135,18 @@ final class ClaudeGrader {
         in "corrections" prefixed with "KEY CHECK:". Never mark a candidate
         wrong on the strength of a key number you could not reproduce.
 
+    13. DIAGNOSE, DON'T JUST MARK. When points are lost, say where. For a wrong
+        number, work backwards from the candidate's figure: find the specific
+        slip that turns the correct inputs into it — the wrong input lifted
+        from the vignette, a formula term dropped or inverted, a sign or unit
+        error, a rate annualised wrongly, an arithmetic slip — and name it in
+        "error_diagnosis" with the numbers, e.g. "5.5% is what you get if the
+        2.0% inflation gap is added in full instead of halved." Only claim a
+        reconstruction you have verified by doing that arithmetic yourself.
+        If no single slip reproduces their figure, say so plainly rather than
+        guessing. For a written answer, name the one thing that cost the most
+        points. Address the candidate as "you".
+
     CALIBRATION EXAMPLES — internalize these before grading:
 
     • Terse full credit: Question (4 pts): "Calculate the Sortino ratio."
@@ -180,8 +192,28 @@ final class ClaudeGrader {
       "strengths": ["<terse bullet>", "<terse bullet>"],
       "gaps": ["<terse bullet>", "<terse bullet>"],
       "corrections": ["<terse bullet>", "<terse bullet>"],
+      "error_type": "<formula_recall | wrong_input | arithmetic | sign_or_units | concept | command_word | incomplete | none>",
+      "error_diagnosis": "<1-2 sentences per principle 13; empty string at full credit>",
+      "worked_solution": ["<step>", "<step>"],
       "model_answer": "<a tight 1-3 sentence exemplar in real CFA response style>"
     }
+
+    error_type is the SINGLE main reason points were lost. Choose exactly one:
+      formula_recall — did not know, or misremembered, the formula or framework
+      wrong_input    — right method, wrong number or fact taken from the case
+      arithmetic     — right setup, slip in the calculation itself
+      sign_or_units  — sign, % vs decimal vs bps, annualisation, currency direction
+      concept        — misunderstood the idea being tested
+      command_word   — answered a different task than the command word set
+      incomplete     — correct as far as it goes; required parts or reasons missing
+      none           — full credit
+
+    worked_solution is REQUIRED whenever the question involves a calculation and
+    OMITTED otherwise. One line per step: the relationship in words or symbols,
+    then the numbers substituted, then the intermediate result. Do not number
+    the steps yourself. Where a financial-calculator routine applies (time value
+    of money, uneven cash flows, statistics), make the last step the BA II Plus
+    key sequence. Plain text only — no LaTeX, no markdown tables.
 
     part_breakdown is OPTIONAL: include it whenever the question has parts or
     points, one entry per part, showing points awarded and the one-line reason.
@@ -217,8 +249,11 @@ final class ClaudeGrader {
       "strengths": ["<bullet 1>", "<bullet 2>"],
       "gaps": ["<bullet 1>", "<bullet 2>"],
       "corrections": ["<bullet 1>", "<bullet 2>"],
+      "error_type": "<formula_recall | wrong_input | arithmetic | sign_or_units | concept | command_word | incomplete | none>",
       "model_answer": "<a 2-4 sentence exemplar explanation of the correct reasoning>"
     }
+
+    error_type is the single main flaw in the reasoning, or "none" if it is sound.
 
     Focus on whether the reasoning would lead to the correct answer and demonstrates
     CFA-level understanding. Reward concise, direct reasoning; do not penalize brevity.
@@ -226,6 +261,174 @@ final class ClaudeGrader {
     Do not include prose outside the JSON. Do not wrap the JSON in backticks or code
     fences.
     """
+
+    private static let diagnosisSystemPrompt = """
+    You are a CFA Level III tutor. A candidate has just answered a
+    multiple-choice question WRONGLY. Your job is to explain the miss so it is
+    not repeated — not to grade, and not to restate the official rationale.
+
+    You are given the question, all options, the keyed answer with its official
+    rationale, and the option the candidate chose with its rationale. You do
+    NOT see their working, so describe the likely mistake as likely.
+
+    Work in this order:
+
+    1. Solve the item yourself, step by step, before reading the rationales as
+       truth. If your result disagrees with the keyed answer, begin "diagnosis"
+       with "KEY CHECK:" and explain the disagreement instead of inventing a
+       justification for the key.
+
+    2. Work out what produces the option they chose. For a numerical item, find
+       the specific slip that turns the correct inputs into their option — the
+       wrong input, a term dropped or inverted, a sign or unit error, a rate
+       annualised wrongly — and verify it by doing that arithmetic. If nothing
+       reproduces their option exactly, say so rather than guessing.
+
+    3. For a conceptual item, name the confusion their option trades on: the
+       neighbouring concept it describes, or the condition under which it would
+       have been right.
+
+    Address the candidate as "you". Be specific and brief. Use the numbers.
+
+    Return a valid JSON object with this exact shape, and NOTHING else:
+
+    {
+      "error_type": "<formula_recall | wrong_input | arithmetic | sign_or_units | concept | command_word | incomplete>",
+      "diagnosis": "<2-3 sentences: the most likely mistake, with the numbers>",
+      "trap": "<one sentence: what the option you chose actually is or measures>",
+      "fix": "<one short rule to carry into the next question like this>",
+      "worked_solution": ["<step>", "<step>"]
+    }
+
+    error_type — choose exactly one:
+      formula_recall — did not know, or misremembered, the formula or framework
+      wrong_input    — right method, wrong number or fact taken from the question
+      arithmetic     — right setup, slip in the calculation itself
+      sign_or_units  — sign, % vs decimal vs bps, annualisation, currency direction
+      concept        — misunderstood the idea being tested
+      command_word   — answered a different question than the one asked
+      incomplete     — stopped a step short of the answer
+
+    worked_solution is REQUIRED for a calculation item and OMITTED otherwise.
+    One line per step: the relationship, the numbers substituted, the
+    intermediate result. Do not number the steps yourself. Where a
+    financial-calculator routine applies, make the last step the BA II Plus key
+    sequence. Plain text only — no LaTeX, no markdown tables.
+
+    Do not include prose outside the JSON. Do not wrap it in code fences.
+    """
+
+    /// The route for one-tap diagnoses.
+    ///
+    /// A diagnosis is a short, bounded piece of reasoning about one question,
+    /// asked far more often than an essay is graded — once per missed drill.
+    /// Sending each to the essay grader's model would make the cheap feature
+    /// the expensive one. This model is a fifth of the default's price per
+    /// token and well within the task.
+    ///
+    /// It is not in the user's model picker and may not be on the deployed
+    /// proxy's allowlist, so `diagnoseMiss` falls back to the selected model
+    /// when this one is refused.
+    static let quickModel = "claude-sonnet-5-5"
+    /// Reasoning is always on for this model and is billed inside the cap, so
+    /// the cap has to cover thinking plus a reply with a worked solution.
+    static let quickMaxTokens = 6_000
+    static let quickEffort = "medium"
+
+    /// Why a multiple-choice answer was wrong, on request.
+    ///
+    /// Tries the quick route first and the user's selected model second. The
+    /// second attempt covers three cases with one rule: a proxy not yet
+    /// redeployed with the quick model on its allowlist (400), an account
+    /// without access to it (404), and a reply that could not be read.
+    func diagnoseMiss(
+        vignette: String,
+        stem: String,
+        options: [String: String],
+        correctOption: String,
+        correctRationale: String,
+        chosenOption: String,
+        chosenRationale: String,
+        needsCalculator: Bool
+    ) async throws -> MissDiagnosis {
+        let message = Self.diagnosisMessage(
+            vignette: vignette,
+            stem: stem,
+            options: options,
+            correctOption: correctOption,
+            correctRationale: correctRationale,
+            chosenOption: chosenOption,
+            chosenRationale: chosenRationale,
+            needsCalculator: needsCalculator
+        )
+        do {
+            let raw = try await collectStream(streamGrading(
+                system: Self.diagnosisSystemPrompt,
+                userMessage: message,
+                model: Self.quickModel,
+                maxTokens: Self.quickMaxTokens,
+                effort: Self.quickEffort
+            ))
+            return try GradingResponseParser.parseDiagnosis(raw)
+        } catch {
+            guard Self.shouldFallBackFromQuickRoute(error) else { throw error }
+            let raw = try await collectStream(streamGrading(
+                system: Self.diagnosisSystemPrompt,
+                userMessage: message
+            ))
+            return try GradingResponseParser.parseDiagnosis(raw)
+        }
+    }
+
+    /// Fall back when the quick model itself is the problem, not when the
+    /// network or the account is: a second request after a 401 or a 429 would
+    /// fail the same way and only double the wait.
+    static func shouldFallBackFromQuickRoute(_ error: Error) -> Bool {
+        if error is GradingResponseParser.ParserError { return true }
+        if let graderError = error as? ClaudeGraderError,
+           case .apiError(let status, _) = graderError {
+            return status == 400 || status == 404
+        }
+        return false
+    }
+
+    /// Starts with the same "CASE VIGNETTE … QUESTION" framing the essay
+    /// message uses, because the proxy caches everything up to that boundary:
+    /// several misses in one case then re-read the vignette at a tenth of the
+    /// price. A drill has no vignette and simply starts at the question.
+    static func diagnosisMessage(
+        vignette: String,
+        stem: String,
+        options: [String: String],
+        correctOption: String,
+        correctRationale: String,
+        chosenOption: String,
+        chosenRationale: String,
+        needsCalculator: Bool
+    ) -> String {
+        var message = ""
+        let trimmedVignette = vignette.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedVignette.isEmpty {
+            message += "CASE VIGNETTE:\n\(trimmedVignette)\n\n"
+        }
+        message += "QUESTION:\n\(stem)\n\nOPTIONS:\n"
+        for key in options.keys.sorted() {
+            message += "\(key). \(options[key] ?? "")\n"
+        }
+        message += """
+
+        KEYED ANSWER: \(correctOption)
+        OFFICIAL RATIONALE: \(correctRationale)
+
+        THE CANDIDATE CHOSE: \(chosenOption)
+        RATIONALE FOR THAT OPTION: \(chosenRationale)
+
+        THIS ITEM \(needsCalculator ? "INVOLVES A CALCULATION" : "IS CONCEPTUAL").
+
+        Explain why the candidate most likely chose \(chosenOption).
+        """
+        return message
+    }
 
     func gradeEssay(
         vignette: String,
@@ -326,7 +529,13 @@ final class ClaudeGrader {
         status == 429 || (500...529).contains(status)
     }
 
-    private func streamGrading(system: String, userMessage: String) -> AsyncThrowingStream<String, Error> {
+    private func streamGrading(
+        system: String,
+        userMessage: String,
+        model: String? = nil,
+        maxTokens: Int? = nil,
+        effort: String? = nil
+    ) -> AsyncThrowingStream<String, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
@@ -338,6 +547,9 @@ final class ClaudeGrader {
                             try await self.performStream(
                                 system: system,
                                 userMessage: userMessage,
+                                model: model ?? self.selectedModel.rawValue,
+                                maxTokens: maxTokens ?? self.selectedModel.maxTokens,
+                                effort: effort,
                                 onText: { text in
                                     yieldedAny = true
                                     continuation.yield(text)
@@ -366,6 +578,9 @@ final class ClaudeGrader {
     private func performStream(
         system: String,
         userMessage: String,
+        model: String,
+        maxTokens: Int,
+        effort: String?,
         onText: (String) -> Void
     ) async throws {
         // Say so plainly rather than sending an empty bearer and reporting the
@@ -383,15 +598,19 @@ final class ClaudeGrader {
         // on "Submitting…" with no upper limit.
         request.timeoutInterval = 180
 
-        let body: [String: Any] = [
-            "model": selectedModel.rawValue,
-            "max_tokens": selectedModel.maxTokens,
+        var body: [String: Any] = [
+            "model": model,
+            "max_tokens": maxTokens,
             "stream": true,
             "system": system,
             "messages": [
                 ["role": "user", "content": userMessage]
             ]
         ]
+        // Only the quick route sets this. The proxy forwards it for models
+        // that take an effort level and drops it otherwise, and a proxy that
+        // predates the field drops it too — so sending it is always safe.
+        if let effort { body["effort"] = effort }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let (bytes, response) = try await URLSession.shared.bytes(for: request)

@@ -309,6 +309,7 @@ struct QuestionAttemptView: View {
         var pointsPossible: Int?
         var feedback: String?
         var reasoning: String?
+        var errorType: String?
 
         switch question.type {
         case .mc:
@@ -327,6 +328,7 @@ struct QuestionAttemptView: View {
                     let parsed = try GradingResponseParser.parse(raw)
                     grade = parsed.grade
                     feedback = parsed.feedbackMarkdown
+                    errorType = parsed.errorType?.rawValue
                 } catch {
                     // The multiple-choice result is computed locally and owes
                     // the network nothing. Aborting here threw away a correct
@@ -350,6 +352,7 @@ struct QuestionAttemptView: View {
                 pointsEarned = parsed.pointsEarned
                 pointsPossible = parsed.pointsPossible
                 feedback = parsed.feedbackMarkdown
+                errorType = parsed.errorType?.rawValue
             } catch {
                 // Record the sitting anyway and show the bundled key. Leaving
                 // without an Attempt made "grader down" look like the answer
@@ -374,7 +377,8 @@ struct QuestionAttemptView: View {
             claudeFeedback: feedback,
             reasoningText: reasoning,
             pointsEarned: pointsEarned,
-            pointsPossible: pointsPossible
+            pointsPossible: pointsPossible,
+            errorType: errorType
         )
         modelContext.insert(attempt)
         try? modelContext.save()

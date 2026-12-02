@@ -6,6 +6,7 @@ struct GradingResultView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(StudySessionCoordinator.self) private var sessionCoordinator
+    @Environment(ClaudeGrader.self) private var grader
     @Query private var cards: [ReviewCard]
 
     let attempt: Attempt
@@ -16,6 +17,9 @@ struct GradingResultView: View {
     @State private var selectedQuality: Int?
     @State private var showAllRationales = false
     @State private var savedQuality = false
+    @State private var isDiagnosing = false
+    @State private var diagnosisError: String?
+    @State private var diagnosisTask: Task<Void, Never>?
 
     private var reviewCard: ReviewCard? {
         cards.first { $0.questionId == attempt.questionId }
@@ -37,6 +41,7 @@ struct GradingResultView: View {
                 verdictCard
                 partScoresCard
                 graderNotesCard
+                missDiagnosisCard
                 guidelineAnswerCard
                 yourAnswerCard
                 footerRow
@@ -53,6 +58,100 @@ struct GradingResultView: View {
         .navigationBarBackButtonHidden(!standalone && sessionCoordinator.isActive)
         .onAppear {
             selectedQuality = ReviewRating.nearest(defaultQuality).rawValue
+        }
+        .onDisappear {
+            diagnosisTask?.cancel()
+            diagnosisTask = nil
+        }
+    }
+
+    /// A missed multiple-choice answer that has not been explained yet, on a
+    /// build that can reach the grader.
+    private var canDiagnoseMiss: Bool {
+        question.type == .mc
+            && attempt.wasCorrect == false
+            && attempt.selectedOption != nil
+            && question.correct != nil
+            && attempt.errorType == nil
+            && GraderConfig.isGraderConfigured
+    }
+
+    /// One tap, no typing. The canned rationale says why the keyed answer is
+    /// right; this asks the different question of which mistake leads to the
+    /// option that was actually picked, which is the one a candidate needs
+    /// answered after a miss on a calculation.
+    @ViewBuilder
+    private var missDiagnosisCard: some View {
+        if canDiagnoseMiss {
+            VStack(alignment: .leading, spacing: 8) {
+                Button {
+                    startDiagnosis()
+                } label: {
+                    HStack(spacing: 8) {
+                        if isDiagnosing {
+                            ProgressView().controlSize(.small)
+                        } else {
+                            Image(systemName: "questionmark.circle")
+                        }
+                        Text(isDiagnosing ? "Working out what went wrong…" : "Why did I miss this?")
+                            .font(.body.weight(.medium))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(Theme.accent)
+                .disabled(isDiagnosing)
+                .accessibilityIdentifier("result.diagnoseMiss")
+
+                if let diagnosisError {
+                    Text(diagnosisError)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cfaCard()
+        }
+    }
+
+    private func startDiagnosis() {
+        guard !isDiagnosing,
+              let chosen = attempt.selectedOption,
+              let correct = question.correct else { return }
+        isDiagnosing = true
+        diagnosisError = nil
+
+        diagnosisTask = Task { @MainActor in
+            defer { isDiagnosing = false }
+            do {
+                let diagnosis = try await grader.diagnoseMiss(
+                    vignette: caseStudy?.vignette ?? "",
+                    stem: question.stem,
+                    options: question.options ?? [:],
+                    correctOption: correct,
+                    correctRationale: question.rationales?[correct] ?? "",
+                    chosenOption: chosen,
+                    chosenRationale: question.rationales?[chosen] ?? "",
+                    // Unclassified is treated as needing one, the same safe
+                    // default the rest of the app uses.
+                    needsCalculator: question.needsCalculator ?? true
+                )
+                guard !Task.isCancelled else { return }
+                // Appended, never replacing: a reasoning critique written at
+                // submit time is still worth having beside the diagnosis.
+                let existing = attempt.claudeFeedback ?? ""
+                attempt.claudeFeedback = existing.isEmpty
+                    ? diagnosis.feedbackMarkdown
+                    : existing + "\n\n" + diagnosis.feedbackMarkdown
+                // An uncategorised diagnosis is still recorded as done, so the
+                // button does not offer to spend tokens on the same question
+                // twice; "concept" is the closest honest default for a miss.
+                attempt.errorType = (diagnosis.errorType ?? .concept).rawValue
+                try? modelContext.save()
+            } catch {
+                guard !Task.isCancelled else { return }
+                diagnosisError = "Couldn't get an explanation: \(error.localizedDescription)"
+            }
         }
     }
 

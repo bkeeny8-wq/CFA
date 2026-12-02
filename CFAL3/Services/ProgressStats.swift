@@ -44,7 +44,42 @@ struct LOSAreaCoverage {
     let readings: [LOSReadingCoverage]
 }
 
+/// One row of the error breakdown: a category and how often it cost points.
+struct ErrorTypeCount: Equatable, Identifiable {
+    let type: GradingErrorType
+    let count: Int
+    var id: String { type.rawValue }
+}
+
 enum ProgressStats {
+    /// How graded misses divide by cause, most frequent first.
+    ///
+    /// Takes the raw stored strings rather than attempts so it can be tested
+    /// without a model container. "none" and anything unrecognised are left
+    /// out: the first is not an error, and the second is a category this
+    /// build does not know how to name.
+    ///
+    /// Ties keep the declaration order of `GradingErrorType`, so the list does
+    /// not reshuffle between launches when two causes are level.
+    static func errorBreakdown(rawTypes: [String?]) -> [ErrorTypeCount] {
+        var counts: [GradingErrorType: Int] = [:]
+        for raw in rawTypes {
+            guard let type = GradingErrorType.parse(raw), type != .none else { continue }
+            counts[type, default: 0] += 1
+        }
+        let order = GradingErrorType.allCases
+        return counts
+            .map { ErrorTypeCount(type: $0.key, count: $0.value) }
+            .sorted { lhs, rhs in
+                if lhs.count != rhs.count { return lhs.count > rhs.count }
+                return (order.firstIndex(of: lhs.type) ?? 0) < (order.firstIndex(of: rhs.type) ?? 0)
+            }
+    }
+
+    static func errorBreakdown(attempts: [Attempt]) -> [ErrorTypeCount] {
+        errorBreakdown(rawTypes: attempts.map(\.errorType))
+    }
+
     static let legacyTopicMap: [String: String] = [
         "cme_1": "asset_allocation",
         "cme_2": "asset_allocation",
