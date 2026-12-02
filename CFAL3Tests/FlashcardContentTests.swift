@@ -16,19 +16,56 @@ final class FlashcardContentTests: XCTestCase {
     func testDeckLoadsAndIsNonTrivial() {
         let content = loadedContent()
         XCTAssertNil(content.loadError, content.loadError ?? "")
-        XCTAssertEqual(content.totalFlashcards, 2_997, "atomized deck size")
+        XCTAssertEqual(content.totalFlashcards, 449, "collapsed deck size")
         XCTAssertEqual(content.allFlashcards.count, content.totalFlashcards)
     }
 
-    func testAtomizedBacksStayShort() {
+    /// THE regression, and the reason the deck was unusable for months.
+    ///
+    /// An atomising pass split long bullet backs into one card per bullet so
+    /// that an SRS rating would mean one idea. It split the BACK and copied
+    /// the WHOLE FRONT onto every atom, so 449 real questions became 2,997
+    /// cards that each asked for everything and answered one thing:
+    ///
+    ///     front: "...what are the seven steps?   part 2 of 10"
+    ///     back:  "- 1. Specify the set of expectations needed..."
+    ///
+    /// You recalled all seven, saw one, and had to rate yourself on a question
+    /// you had got right -- then met it again nine more times. A front asked
+    /// more than once is the shape of that bug, whatever the card count says.
+    func testEveryQuestionIsAskedExactlyOnce() {
         let cards = loadedContent().allFlashcards
-        let words = cards.map { $0.back.split { $0.isWhitespace || $0.isNewline }.count }.sorted()
-        XCTAssertFalse(words.isEmpty)
-        let median = words[words.count / 2]
-        XCTAssertLessThanOrEqual(median, 40, "median back should be one idea, not a note")
-        let p90 = words[Int(Double(words.count) * 0.9)]
-        XCTAssertLessThanOrEqual(p90, 50)
-        XCTAssertLessThanOrEqual(words.last ?? 0, 49, "no remaining booklet-length backs")
+        let fronts = cards.map { $0.front.trimmingCharacters(in: .whitespacesAndNewlines) }
+        XCTAssertEqual(
+            Set(fronts).count, cards.count,
+            "a front shared by two cards means one answer has been split across them"
+        )
+    }
+
+    /// The same bug seen from the other side: the positional label it left
+    /// behind. Nothing in a prompt should be telling the reader which slice of
+    /// its own answer this card happens to hold.
+    func testNoFrontCarriesAPartLabel() {
+        let label = /part \d+ of \d+/.ignoresCase()
+        for card in loadedContent().allFlashcards {
+            XCTAssertNil(
+                try? label.firstMatch(in: card.front),
+                "front of \(card.id) still carries a part label"
+            )
+        }
+    }
+
+    /// A back holds a whole answer now, so a very short one means a fragment
+    /// survived rather than a card being terse.
+    func testNoBackIsAStrandedFragment() {
+        let cards = loadedContent().allFlashcards
+        for card in cards {
+            let words = card.back.split { $0.isWhitespace || $0.isNewline }.count
+            XCTAssertGreaterThanOrEqual(
+                words, 15,
+                "back of \(card.id) is \(words) words — a fragment, not an answer"
+            )
+        }
     }
 
     /// The reported bug: splitting a long back into atoms labelled each atom
@@ -48,23 +85,16 @@ final class FlashcardContentTests: XCTestCase {
         }
     }
 
-    /// Atoms of one source card share a base id, so their part numbers must
-    /// run 1...n over exactly that group. Re-splitting an already-split card
-    /// used to leave stale counts like "part 2 of 3" in a group of six.
-    func testPartLabelsNumberTheirOwnGroup() {
-        let cards = loadedContent().allFlashcards
-        let base = { (id: String) in id.replacing(/(_p\d+)+$/, with: "") }
-        var totals: [String: Int] = [:]
-        for card in cards { totals[base(card.id), default: 0] += 1 }
-
-        var seen: [String: Int] = [:]
-        for card in cards {
-            let group = base(card.id)
-            seen[group, default: 0] += 1
-            let expected = totals[group] == 1
-                ? nil : "part \(seen[group]!) of \(totals[group]!)"
-            let suffix = card.front.components(separatedBy: "\n\n").dropFirst().first
-            XCTAssertEqual(suffix, expected, "wrong part label on \(card.id)")
+    /// Every card is a whole source card again, so none should carry the
+    /// `_pN` id suffix the atomiser gave its slices. The collapse kept each
+    /// group's original un-suffixed id precisely so the SRS history attached
+    /// to it survived; a `_pN` id here means a slice was kept instead.
+    func testNoCardKeepsAnAtomIDSuffix() {
+        for card in loadedContent().allFlashcards {
+            XCTAssertNil(
+                try? /_p\d+$/.firstMatch(in: card.id),
+                "\(card.id) is an atom's id, not a source card's"
+            )
         }
     }
 
