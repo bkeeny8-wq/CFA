@@ -35,7 +35,7 @@ numbers are in `CFAL3UITests/CFAL3UITests.swift`.
 | test | line | fails at | message |
 |---|---|---|---|
 | `testNoScreenOffersMoreThanOneLeftColumnControl` | 368 | 390 | the command-word list did not appear |
-| `testTheFoldedSidebarLooksRightOnEveryScreen` | 429 | 439 or 459 | *(no message)* |
+| `testTheFoldedSidebarLooksRightOnEveryScreen` | 429 | 459 | Progress did not show LOS coverage |
 | `testCanReturnToPracticeAfterOpeningAVignette` | 497 | 514 | could not get back to the quiz builder |
 | `testNotesAndCardsAreSeparateDestinations` | 644 | 676 | the Cards destination did not show its today row |
 
@@ -44,9 +44,10 @@ What each was doing when it gave up:
 - **command-word list** — walks Notes → first reading → taps the Command words
   tab, then waits 15s for `commandwords.word.discuss`. The earlier half of the
   test, counting left-column controls on Notes, passes.
-- **folded sidebar** — has two assertions carrying no message, so the bundle
-  does not say which failed: `notesBook("Ethics")` after tapping Notes (439),
-  or `progressCoverage()` after tapping Progress (459).
+- **folded sidebar** — gets through Today, Notes and a reading, then taps
+  Progress and waits 10s for `progress.losCoverage` (459). Its two bare
+  assertions were given messages on 1 December, which is how this was
+  narrowed from "Notes or Progress" to Progress.
 - **back to Practice** — Cases → Ethics → a case → Practice tab, then waits for
   `practice.scopeSummary`. Reaching the vignette works; returning does not.
 - **Cards today row** — Notes → expand a book → open a reading → Cards tab,
