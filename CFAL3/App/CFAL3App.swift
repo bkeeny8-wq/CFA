@@ -53,6 +53,9 @@ struct CFAL3App: App {
     @State private var sessionCoordinator = StudySessionCoordinator()
     @State private var practicePref = PracticeBuilderPreference(defaults: UITestMode.defaults)
     @State private var leftColumns = LeftColumnPreference(defaults: UITestMode.defaults)
+    /// Owned by the app, not the Audio page: an episode has to keep playing
+    /// when you leave that tab, and a player held by a view dies with it.
+    @State private var audioPlayer = AudioPlayer(defaults: UITestMode.defaults)
 
     /// True when the on-disk store could not be opened and the app is running
     /// against a temporary one, so the UI can say so instead of looking as if
@@ -130,6 +133,7 @@ struct CFAL3App: App {
                 .environment(sessionCoordinator)
                 .environment(practicePref)
                 .environment(leftColumns)
+                .environment(audioPlayer)
                 .environment(\.storeUnavailable, storeFailure != nil)
                 .task {
                     GraderConfig.purgeLegacyAPIKey()

@@ -28,5 +28,33 @@
 	     which the app treats as "grading not configured". -->
 	<key>GraderProxyToken</key>
 	<string>$(GRADER_PROXY_TOKEN)</string>
+	<!-- Commute audio keeps playing with the screen off. Without this the
+	     AVAudioSession is torn down the moment the app is backgrounded, and
+	     an episode stops when the phone goes in a pocket — which is the only
+	     state it is ever listened to in. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<!-- Exposes the app's iCloud container in Finder and the Files app, so
+	     episodes can be dragged into CFA L3 → Audio from a Mac instead of
+	     imported one at a time on the device.
+
+	     iOS reads this when the container is first set up, so on a device
+	     that already created the container for ProgressSync the folder may
+	     not appear until the app is reinstalled. AudioLibraryView's import
+	     button exists so the feature does not depend on it either way. -->
+	<key>NSUbiquitousContainers</key>
+	<dict>
+		<key>iCloud.com.brandonkeeny.CFAL3</key>
+		<dict>
+			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
+			<true/>
+			<key>NSUbiquitousContainerName</key>
+			<string>CFA L3</string>
+			<key>NSUbiquitousContainerSupportedFolderLevels</key>
+			<string>Any</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

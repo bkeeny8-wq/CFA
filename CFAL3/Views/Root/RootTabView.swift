@@ -6,6 +6,7 @@ enum AppTab: Hashable, CaseIterable, Identifiable {
     case today
     case plan
     case notes
+    case audio
     case mmReview
     case cards
     case practice
@@ -20,6 +21,7 @@ enum AppTab: Hashable, CaseIterable, Identifiable {
         case .today: return "Today"
         case .plan: return "Plan"
         case .notes: return "Notes"
+        case .audio: return "Audio"
         case .mmReview: return "MM Review"
         case .cards: return "Cards"
         case .practice: return "Practice"
@@ -34,6 +36,7 @@ enum AppTab: Hashable, CaseIterable, Identifiable {
         case .today: return "calendar"
         case .plan: return "calendar.badge.clock"
         case .notes: return "checklist"
+        case .audio: return "headphones"
         case .mmReview: return "doc.richtext"
         case .cards: return "rectangle.on.rectangle.angled"
         case .practice: return "target"
@@ -51,9 +54,16 @@ enum AppTab: Hashable, CaseIterable, Identifiable {
     /// desk-bound destinations — Notes, MM Review, Cases, Command words — go
     /// to More, where reaching them costs a tap you would only pay sitting
     /// down. The sidebar keeps `allCases` order, which is the reading order.
+    ///
+    /// Audio takes the second slot, ahead of Plan, because it is the only
+    /// thing here you can do while actually moving: drills and cards need a
+    /// hand and an eye, and an episode needs neither. Plan drops into More,
+    /// which is the right trade — reviewing the schedule is something you do
+    /// sitting down, and it was already competing for a slot with two
+    /// activities that earn theirs on the train.
     static let compactOrder: [AppTab] = [
-        .today, .practice, .cards, .plan,
-        .notes, .progress, .cases, .commandWords, .mmReview,
+        .today, .audio, .practice, .cards,
+        .plan, .notes, .progress, .cases, .commandWords, .mmReview,
     ]
 
     /// Sidebar rows are addressed by identifier. UITests used to hunt a
@@ -255,6 +265,7 @@ private struct RootTabContent: View {
         case .today: HomeView()
         case .plan: PlanView()
         case .notes: StudyPlannerView()
+        case .audio: AudioLibraryView()
         case .mmReview: MMReviewView()
         case .cards: FlashcardsHomeView()
         case .practice: PracticeBuilderView()

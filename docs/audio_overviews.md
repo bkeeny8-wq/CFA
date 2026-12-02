@@ -51,6 +51,40 @@ over exactly the distinctions Level 3 tests. Paste this into Customise:
 The last sentence earns its place. Without it the hosts smooth over precisely
 the edges that get marked.
 
+## Getting them into the app
+
+The Audio tab lists every episode in the app's iCloud folder, downloads one on
+request, and gives the space back on demand. iCloud does the transferring; the
+app only decides what to show.
+
+**Name each file after the `.txt` it came from.** Keep the number and the slug
+— `01-capital-market-expectations-part-1-framework-and-macro-consi.m4a` — and
+the app shows that reading's full title, punctuation and all. A file named
+anything else still appears and still plays; it just sorts after the syllabus
+and reads as its own filename.
+
+Two ways in, and the first is the one to use for a batch:
+
+1. **From the Mac.** iCloud Drive → **CFA L3** → **Audio**, and drag them in.
+2. **On the device.** Audio tab → **Import audio**, which copies from Files
+   into the same folder.
+
+If **CFA L3** does not appear in iCloud Drive, that is expected on a device
+whose container already existed before this feature: iOS reads the folder's
+visibility settings when the container is first created, so it may take a
+reinstall to show up. The import button exists so nothing depends on it.
+
+In the list, each episode is in one of three states — in iCloud, downloading
+with a percentage, or on the device with its size. **Remove** evicts the local
+copy and leaves the episode listed, because clearing space on a phone should
+not delete the file off the iPad as well.
+
+Playback keeps going with the screen locked, shows on the lock screen, takes
+the skip controls there, and remembers where you stopped — resuming a few
+seconds early so an interrupted sentence starts again. 1×, 1.25× and 1.5×.
+An episode you finished starts from the top next time rather than replaying
+its last half-minute.
+
 ## Order to do them in
 
 Follow the file numbering — it is curriculum order, Asset Allocation through to

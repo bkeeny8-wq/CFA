@@ -30,14 +30,25 @@ final class AppTabTests: XCTestCase {
     /// iOS shows four tabs and folds the rest into More. The plan puts 128
     /// commute legs on a phone, all of them drills from this app's own bank,
     /// so Practice and Cards have to be reachable without opening More.
+    ///
+    /// Audio holds the fourth claim and Plan gives way for it: an episode is
+    /// the only thing in the app you can start while walking, where a drill
+    /// needs a hand and an eye. Plan is a sit-down review, so it costs a tap.
+    /// That trade is a judgement, which is why it is written down as an
+    /// assertion rather than left to the order of a literal.
     func testTheVisibleTabsAreTheOnesAPhoneIsFor() {
         let visible = AppTab.compactOrder.prefix(4)
         XCTAssertTrue(visible.contains(.today), "Today should not be behind More")
         XCTAssertTrue(visible.contains(.practice), "Practice is the commute leg")
         XCTAssertTrue(visible.contains(.cards), "Cards is the other phone-sized sitting")
+        XCTAssertTrue(visible.contains(.audio), "Audio is the hands-free commute leg")
         XCTAssertFalse(
             visible.contains(.mmReview),
             "MM Review is desk work — it reads PDFs — and should be in More"
+        )
+        XCTAssertFalse(
+            visible.contains(.plan),
+            "Plan yielded its slot to Audio; if it comes back, say which one left"
         )
     }
 

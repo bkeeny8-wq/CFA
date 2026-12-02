@@ -24,7 +24,7 @@ final class CFAL3UITests: XCTestCase {
     private var app: XCUIApplication!
 
     private static let tabNames = [
-        "Today", "Plan", "Notes", "MM Review", "Cards", "Practice", "Command words", "Cases", "Progress"
+        "Today", "Plan", "Notes", "Audio", "MM Review", "Cards", "Practice", "Command words", "Cases", "Progress"
     ]
 
     override func setUpWithError() throws {

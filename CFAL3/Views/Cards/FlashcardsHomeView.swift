@@ -19,7 +19,7 @@ struct FlashcardsHomeView: View {
     /// for the same job on two screens that sit next to each other.
     ///
     /// The selections are this screen's own, not Practice's: they scope
-    /// different corpora (2,997 cards vs 3,164 questions) and narrowing one
+    /// different corpora (449 cards vs 3,774 questions) and narrowing one
     /// has no business narrowing the other.
     @State private var selectedTopics: Set<String> = []
     @State private var selectedReadings: Set<String> = []
