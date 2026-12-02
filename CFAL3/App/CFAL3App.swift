@@ -66,9 +66,31 @@ struct CFAL3App: App {
             LOSStudyStatus.self, DayCompletion.self, FlashcardProgress.self,
             ScheduleBlockResult.self
         ])
+        // `cloudKitDatabase: .none` is load-bearing, not tidying.
+        //
+        // It defaults to `.automatic`, which means SwiftData decides whether
+        // to drive this store through CloudKit by looking at the app's iCloud
+        // entitlement. While there was no entitlement that inferred "off". The
+        // moment one was added for ProgressSync, SwiftData began validating
+        // this schema for CloudKit — and CloudKit forbids @Attribute(.unique),
+        // which every model here uses and five use as a natural key. Container
+        // creation threw, the in-memory fallback threw for the same reason,
+        // and the app trapped in init() before showing a single pixel.
+        //
+        // That incompatibility is exactly why progress syncs as a file in
+        // iCloud Drive instead of through CloudKit. The entitlement is still
+        // needed — url(forUbiquityContainerIdentifier:) requires it — so the
+        // two have to be stated separately: grant iCloud Drive, decline
+        // CloudKit. Removing this line puts the launch crash straight back.
+        let memoryOnly = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: true,
+            cloudKitDatabase: .none
+        )
         let config = ModelConfiguration(
             schema: schema,
-            isStoredInMemoryOnly: UITestMode.isActive
+            isStoredInMemoryOnly: UITestMode.isActive,
+            cloudKitDatabase: .none
         )
         do {
             sharedModelContainer = try ModelContainer(for: schema, configurations: [config])
@@ -80,10 +102,23 @@ struct CFAL3App: App {
             // so the app opens and can explain itself — the file on disk is
             // left untouched and stays recoverable.
             storeFailure = error
-            sharedModelContainer = try! ModelContainer(
-                for: schema,
-                configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)]
-            )
+            do {
+                sharedModelContainer = try ModelContainer(for: schema, configurations: [memoryOnly])
+            } catch let fallbackError {
+                // Both routes gone means the schema itself is unusable, not
+                // that a store is unreadable, so there is nothing to fall back
+                // to. This was a bare `try!`, which crashes as an unlabelled
+                // SIGTRAP and took a crash report and five rounds of
+                // bisection to identify. Say what happened instead: a
+                // fatalError message lands in the crash log's termination
+                // reason, where whoever reads it next will see both errors.
+                fatalError("""
+                    SwiftData could not open any container, on disk or in memory.
+                    Both failures below; the schema is the common factor.
+                    on-disk:   \(error)
+                    in-memory: \(fallbackError)
+                    """)
+            }
         }
     }
 

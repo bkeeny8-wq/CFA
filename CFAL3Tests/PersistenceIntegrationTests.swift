@@ -21,9 +21,20 @@ final class PersistenceIntegrationTests: XCTestCase {
             LOSStudyStatus.self, DayCompletion.self, FlashcardProgress.self,
             ScheduleBlockResult.self
         ])
+        // `.none` for the same reason the app passes it: the default is
+        // `.automatic`, which reads the host app's iCloud entitlement and
+        // validates this schema for CloudKit if it finds one. CloudKit
+        // forbids @Attribute(.unique), which all seven models use, so these
+        // tests go from passing to throwing here the moment the app gains an
+        // entitlement — with nothing in the test changing. Unit tests run
+        // inside the app process, so they inherit it.
         container = try ModelContainer(
             for: schema,
-            configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)]
+            configurations: [ModelConfiguration(
+                schema: schema,
+                isStoredInMemoryOnly: true,
+                cloudKitDatabase: .none
+            )]
         )
         context = ModelContext(container)
         content = ContentLoader()
