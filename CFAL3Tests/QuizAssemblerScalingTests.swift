@@ -339,9 +339,16 @@ final class CalculatorFilterTests: XCTestCase {
                       "\(unclassified.count) unclassified, e.g. \(unclassified.prefix(3))")
     }
 
-    /// The counts the commute plan is sized against. 2,670 phone-friendly
-    /// questions is roughly 90 hours of material for 82 hours of commuting;
+    /// The counts the commute plan is sized against. 2,713 phone-friendly
+    /// questions is roughly 91 hours of material for 82 hours of commuting;
     /// if this number collapses, the plan's February load changes with it.
+    ///
+    /// Both pins moved the first time this suite was run end to end, for
+    /// different reasons. The drill figure was simply wrong: the corpus
+    /// already held 2,595 phone-friendly drills at d255605, before any of the
+    /// computational waves, and all 309 drills those waves added need a
+    /// calculator, so none of them is counted here. The bank figure is real
+    /// growth — 48 new MC, 32 of which need no calculator.
     func testPhonePoolIsBigEnoughToPlanAround() throws {
         let content = loadedContent()
         let bank = try XCTUnwrap(content.questionBank)
@@ -351,11 +358,15 @@ final class CalculatorFilterTests: XCTestCase {
         let drillPhone = content.losDrillBundles.values
             .flatMap(\.drills).flatMap(\.questions).filter(\.isPhoneFriendly).count
 
-        XCTAssertEqual(bankPhone, 86)
-        XCTAssertEqual(drillPhone, 2584)
+        XCTAssertEqual(bankPhone, 118)
+        XCTAssertEqual(drillPhone, 2595)
 
         // No essay is ever phone work: they are written answers carrying
-        // 1,018 marks of workings between them.
+        // 1,242 marks of workings between them. This is the assertion that
+        // caught 17 item-set essays going in as needs_calculator: false —
+        // on an essay that flag means "not phone work", not "has arithmetic",
+        // which is why all 136 essays with no digit in the stem are true.
+        // scripts/case_gate.py now refuses an essay that is not.
         let phoneEssays = bank.topics.flatMap(\.cases).flatMap(\.questions)
             .filter { $0.type == .essay && $0.isPhoneFriendly }
         XCTAssertTrue(phoneEssays.isEmpty, "\(phoneEssays.count) essays called phone work")

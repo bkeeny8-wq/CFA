@@ -176,9 +176,16 @@ final class CommandWordContentTests: XCTestCase {
         return verbs
     }
 
-    /// Five verbs match no essay STEM — the bank commands with eight verbs
+    /// Four verbs match no essay STEM — the bank commands with eight verbs
     /// and these are not among them. That set is pinned so a later content
     /// drop is noticed rather than quietly closing it.
+    ///
+    /// It was five until the item-set waves, which gave CONTRAST six stems of
+    /// its own ("CONTRAST the Brackenridge agreement with the Oakhanger…").
+    /// So the pin fired for exactly the reason it was written: a content drop
+    /// closed part of the gap. Shrinking this set does not weaken the suite —
+    /// the invariant that every verb has something to practise is asserted
+    /// separately, in testEveryWordHasPracticeThroughTheStatementsItLeads.
     func testTheStemGapIsKnownAndDeclared() throws {
         let content = try loadedContent()
         let words = try words(content)
@@ -190,7 +197,7 @@ final class CommandWordContentTests: XCTestCase {
 
         XCTAssertEqual(
             withoutStemEssays,
-            ["contrast", "demonstrate", "distinguish", "formulate", "select"],
+            ["demonstrate", "distinguish", "formulate", "select"],
             "the set of command words with no essay stem changed"
         )
     }
@@ -243,11 +250,17 @@ final class CommandWordContentTests: XCTestCase {
         }
     }
 
-    /// The five stem-gap words are exactly the ones this route rescues, and
+    /// The four stem-gap words are exactly the ones this route rescues, and
     /// the counts are pinned because they are the argument for the feature.
+    ///
+    /// Two pins moved with the item-set waves, both upward. `contrast` left
+    /// the set entirely once it had six essay stems of its own, and
+    /// `demonstrate` went 14 → 17 because those waves also added essays on
+    /// statements it leads. The feature is still load-bearing on the four
+    /// that remain: demonstrate 0 → 17 by stem → LOS, formulate 0 → 11.
     func testTheStatementRouteRescuesTheStemGapWords() throws {
         let content = try loadedContent()
-        let rescued = ["contrast": 2, "demonstrate": 14, "distinguish": 3, "formulate": 11, "select": 2]
+        let rescued = ["demonstrate": 17, "distinguish": 3, "formulate": 11, "select": 2]
 
         for (word, expected) in rescued {
             XCTAssertTrue(

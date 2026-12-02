@@ -45,8 +45,11 @@ Corpus measurements, all from `scripts/drill_style_lint.py` and
 - best knowledge-free strategy 0.4192, from 0.735
 - keys 1,056 / 1,056 / 1,056; answer-position transitions 0.3632 backward /
   0.3608 forward / 0.2759 same over 2,921 pairs, longest run 3
-- computational drills 573 of 3,168 (18.1%); with the bank's 448 of 534, the
-  app holds 1,044 calculator questions of 3,774 (27.7%)
+- computational drills 573 of 3,168 (18.1%); the bank adds 223 calculator MC
+  of 341, so 796 of the app's 3,509 auto-graded items (22.7%) are calculator
+  work. An earlier figure of 1,044 of 3,774 (27.7%) counted essays as well,
+  which overstates it: every essay carries `needs_calculator = true` because
+  on an essay that flag means "not phone work", not "has arithmetic"
 
 Recomputed over 3,168 drills. Four measurements of this corpus now exist:
 

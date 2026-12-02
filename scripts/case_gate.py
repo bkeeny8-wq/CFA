@@ -124,6 +124,18 @@ def check_case(case, known_los, titles, case_ids, qids, stems, topics):
             elif q.get("needs_calculator"):
                 p.append(f"{tag}: needs_calculator is true but no check expression given")
         else:
+            # `needs_calculator` on an essay means "not phone work", NOT
+            # "arithmetic required": the commute plan sizes its phone pool as
+            # needs_calculator == false, and an essay is a written answer you
+            # cannot give on a train whether or not it holds a number. Every
+            # essay predating the item-set waves is true, including the 136
+            # with no digit anywhere in the stem. An earlier version of this
+            # gate only checked the field was a bool, so 17 essays went in as
+            # false and joined the phone pool; the suite's own assertion that
+            # no essay is ever phone work is what caught it.
+            if q.get("needs_calculator") is not True:
+                p.append(f"{tag}: essay needs_calculator must be true "
+                         f"— no essay is phone work")
             if q.get("options") is not None:
                 p.append(f"{tag}: essay options must be null")
             if q.get("correct") is not None:

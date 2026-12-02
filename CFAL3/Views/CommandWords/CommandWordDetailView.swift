@@ -24,16 +24,16 @@ struct CommandWordDetailView: View {
     }
 
     /// Bank essays whose STEM uses this verb — practice for the command
-    /// format. Empty for five of the seventeen words, because the bank's
-    /// stems command with only twelve of the seventeen verbs.
+    /// format. Empty for four of the seventeen words, because the bank's
+    /// stems command with only thirteen of the seventeen verbs.
     private var essaysUsingWord: [Question] {
         content.essays(forCommandWord: word.word)
     }
 
     /// Bank essays on the STATEMENTS this verb leads — practice for the
     /// material, whatever command their own stem happens to use. Never empty:
-    /// this is what gives contrast, demonstrate, distinguish, formulate and
-    /// select something to sit at all.
+    /// this is what gives demonstrate, distinguish, formulate and select
+    /// something to sit at all.
     private var essaysOnItsStatements: [Question] {
         content.essays(leadingLOSFor: word.word)
     }

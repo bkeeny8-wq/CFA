@@ -280,14 +280,17 @@ final class ContentLoader {
     ///
     /// This is the practice hand-off that actually works, and it exists
     /// because matching on the stem does not. The outline commands with
-    /// seventeen verbs; only twelve of them ever command a bank essay stem —
-    /// and four of those twelve (DESCRIBE, COMPARE, INTERPRET, ANALYZE) do it
-    /// exactly once, which is why a top-N frequency count makes it look like
-    /// eight. So five verbs — contrast, demonstrate, distinguish,
-    /// formulate, select — matched no essay at all by stem, while the
-    /// statements they lead are covered perfectly well by essays that ask
+    /// seventeen verbs; only thirteen of them ever command a bank essay stem,
+    /// and the tail of those thirteen is thin — ANALYZE once, COMPARE and
+    /// INTERPRET twice each, DESCRIBE three times — which is why a top-N
+    /// frequency count makes it look like eight. So four verbs — demonstrate,
+    /// distinguish, formulate, select — match no essay at all by stem, while
+    /// the statements they lead are covered perfectly well by essays that ask
     /// about them using a different command. Routing through the LOS finds
-    /// those: demonstrate goes from 0 essays to 14, formulate 0 to 11.
+    /// those: demonstrate goes from 0 essays to 17, formulate 0 to 11.
+    ///
+    /// It was five verbs and twelve until the item-set waves gave CONTRAST
+    /// six stems of its own.
     ///
     /// Both hand-offs are kept. Stem matching practises the command FORMAT;
     /// this practises the MATERIAL. They are different exercises, so the page
