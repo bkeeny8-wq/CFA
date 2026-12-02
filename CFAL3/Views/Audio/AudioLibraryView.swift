@@ -25,7 +25,7 @@ struct AudioLibraryView: View {
     }
 
     private var downloading: Bool {
-        episodes.contains { if case .downloading = $0.state { return true } else { return false } }
+        episodes.contains { $0.state == .downloading }
     }
 
     private var residentCount: Int { episodes.filter(\.isDownloaded).count }
@@ -249,8 +249,8 @@ struct AudioLibraryView: View {
     /// while fetching, size once resident, where you left off if anywhere.
     private func detail(_ episode: AudioLibrary.Episode) -> String {
         switch episode.state {
-        case .downloading(let fraction):
-            return "Downloading… \(Int(fraction * 100))%"
+        case .downloading:
+            return "Downloading…"
         case .notDownloaded:
             return "In iCloud"
         case .downloaded:

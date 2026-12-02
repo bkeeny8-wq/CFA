@@ -74,8 +74,8 @@ whose container already existed before this feature: iOS reads the folder's
 visibility settings when the container is first created, so it may take a
 reinstall to show up. The import button exists so nothing depends on it.
 
-In the list, each episode is in one of three states — in iCloud, downloading
-with a percentage, or on the device with its size. **Remove** evicts the local
+In the list, each episode is in one of three states — in iCloud, downloading,
+or on the device with its size. **Remove** evicts the local
 copy and leaves the episode listed, because clearing space on a phone should
 not delete the file off the iPad as well.
 

@@ -106,7 +106,9 @@ enum AudioLibrary {
 
     enum DownloadState: Equatable {
         case notDownloaded
-        case downloading(fraction: Double)
+        /// No percentage: iOS only reports one through an NSMetadataQuery,
+        /// and a spinner says the same thing for far less machinery.
+        case downloading
         case downloaded
     }
 
@@ -138,7 +140,6 @@ enum AudioLibrary {
         guard let folder else { return [] }
         let keys: [URLResourceKey] = [
             .ubiquitousItemDownloadingStatusKey,
-            .ubiquitousItemPercentDownloadedKey,
             .ubiquitousItemIsDownloadingKey,
             .fileSizeKey,
         ]
@@ -161,8 +162,7 @@ enum AudioLibrary {
             if downloaded {
                 state = .downloaded
             } else if raw[.ubiquitousItemIsDownloadingKey] as? Bool == true {
-                let percent = (raw[.ubiquitousItemPercentDownloadedKey] as? Double) ?? 0
-                state = .downloading(fraction: min(max(percent / 100, 0), 1))
+                state = .downloading
             } else {
                 state = .notDownloaded
             }
