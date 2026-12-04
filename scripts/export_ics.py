@@ -33,7 +33,7 @@ BOOK = {
     5: "Ethics",
     6: "PM Pathway",
 }
-BANK = {"app": "Daybook", "mm": "MarkMeldrum", "cfai": "CFA Institute"}
+BANK = {"app": "Daybook", "mm": "MarkMeldrum", "cfai": "CFA Institute", "eoc": "CFA EOC"}
 
 # The question bank and the review PDFs do not always number a book's modules
 # the same way. Meldrum's Ethics PDF runs nine modules and has no "Application

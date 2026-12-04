@@ -825,4 +825,91 @@ final class StudyScheduleTests: XCTestCase {
         let mock = try block(#"{"start":"06:00","label":"MOCK: Practice Exam","minutes":360,"kind":"mock"}"#)
         XCTAssertNil(PlanExercise.describe(mock, content: content, attempted: []))
     }
+
+    // MARK: - Block titles: "Source - Book # - Reading"
+
+    func testAQuestionBlockTitleIsSourceBookAndReading() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        func title(_ json: String) throws -> String {
+            StudyDisplay.scheduleBlockTitle(try block(json), content: content)
+        }
+        XCTAssertEqual(
+            try title(#"{"start":"06:00","label":"App Q: B1 Capital Market Expectations, Part 1","minutes":60,"kind":"questions","book":1,"reading_id":"capital_market_expectations_part_1_framework_and_macro_considerations","question_source":"app"}"#),
+            "CFA App - Book 1 - CME pt 1"
+        )
+        XCTAssertEqual(
+            try title(#"{"start":"08:00","label":"MM Q: B4 Options Strategies","minutes":60,"kind":"questions","book":4,"reading_id":"options_strategies","question_source":"mm"}"#),
+            "Mark Meldrum - Book 4 - Options strategies"
+        )
+        XCTAssertEqual(
+            try title(#"{"start":"08:00","label":"CFAI Q: B3 GIPS","minutes":60,"kind":"questions","book":3,"reading_id":"overview_of_the_global_investment_performance_standards","question_source":"cfai"}"#),
+            "CFAI Learning Ecosystem - Book 3 - GIPS"
+        )
+        XCTAssertEqual(
+            try title(#"{"start":"08:00","label":"EOC: B6 Yield Curve Strategies","minutes":60,"kind":"questions","book":6,"reading_id":"yield_curve_strategies","question_source":"eoc"}"#),
+            "CFA EOC - Book 6 - Yield curve strategies"
+        )
+        XCTAssertEqual(
+            try title(#"{"start":"06:00","label":"App Q: B5 Standards I and II","minutes":60,"kind":"questions","book":5,"reading_id":"guidance_standard_i_professionalism","also_covers":["guidance_standard_ii_integrity_capital_markets"],"question_source":"app"}"#),
+            "CFA App - Book 5 - Standard I + Standard II"
+        )
+        XCTAssertEqual(
+            try title(#"{"start":"06:00","label":"WEAK: lowest-scoring reading","minutes":60,"kind":"questions","question_source":"cfai"}"#),
+            "CFAI Learning Ecosystem - Weakest reading"
+        )
+        // Not a question sitting: keeps the old reading-name title.
+        XCTAssertEqual(
+            try title(#"{"start":"06:00","label":"MOCK: Deep 3 Practice Exam 1","minutes":360,"kind":"mock"}"#),
+            "MOCK: Deep 3 Practice Exam 1"
+        )
+    }
+
+    /// Every reading a question block points at has a short name, so no
+    /// block falls back to a forty-word module title.
+    func testEveryScheduledReadingHasAShortTitleName() {
+        for day in schedule.days {
+            for block in day.blocks where block.kind == .questions {
+                for id in block.readingIDs {
+                    XCTAssertNotNil(StudyDisplay.readingTitleNames[id],
+                                    "\(day.date) \(block.label): no short name for \(id)")
+                }
+            }
+        }
+    }
+
+    // MARK: - End-of-chapter questions
+
+    func testEndOfChapterCountsCoverEveryModule() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+        let banks = try XCTUnwrap(content.externalBanks)
+        let eoc = try XCTUnwrap(banks.endOfChapter, "end-of-chapter counts are in the file")
+        XCTAssertEqual(Set(eoc.byReading.keys), Set(banks.cfaInstitute.byReading.keys),
+                       "one count per module, keyed like the CFA Institute bank")
+        XCTAssertEqual(eoc.byReading.values.reduce(0, +), eoc.total)
+        XCTAssertEqual(eoc.total, 626)
+        XCTAssertEqual(eoc.byReading["case_study_in_portfolio_management_institutional_swf"], 0)
+    }
+
+    func testAnEndOfChapterBlockSaysHowManyAreInTheModule() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        let full = try block(#"{"start":"08:00","label":"EOC: B4 Options Strategies","minutes":60,"kind":"questions","book":4,"reading_id":"options_strategies","question_source":"eoc"}"#)
+        XCTAssertEqual(full.questionSource, .eoc)
+        XCTAssertEqual(PlanExercise.describe(full, content: content, attempted: [])?.line,
+                       "CFA curriculum · end-of-chapter · about 20 at 3 min each · 23 in this module")
+
+        let thin = try block(#"{"start":"08:00","label":"EOC: B5 Standard VII","minutes":60,"kind":"questions","book":5,"reading_id":"guidance_standard_vii_responsibilities","question_source":"eoc"}"#)
+        XCTAssertEqual(PlanExercise.describe(thin, content: content, attempted: [])?.line,
+                       "CFA curriculum · end-of-chapter · all 3 in this module")
+
+        XCTAssertEqual(BlockSourceBadge.text(for: .eoc), "EOC")
+        XCTAssertFalse(ScheduleBlockSource.eoc.isAnsweredInThisApp)
+    }
 }

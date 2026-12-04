@@ -1,10 +1,11 @@
 {
   "as_of": "2026-12-04",
   "pace_seconds": {
-    "_comment": "Seconds per question, wall clock, including reading the feedback. app_drill is measured: the median over 27 in-app sessions of eight or more questions, 29 November to 4 December 2026. meldrum is measured: 745 questions over 38 sessions, 14 to 21 November. cfa_institute is ASSUMED at exam pace for item sets, three minutes a question, because no sitting on that bank has been timed yet; replace it once one has.",
+    "_comment": "Seconds per question, wall clock, including reading the feedback. app_drill is measured: the median over 27 in-app sessions of eight or more questions, 29 November to 4 December 2026. meldrum is measured: 745 questions over 38 sessions, 14 to 21 November. cfa_institute is ASSUMED at exam pace for item sets, three minutes a question, because no sitting on that bank has been timed yet; replace it once one has. end_of_chapter is ASSUMED at the same three minutes: the curriculum's practice problems are item sets in exam format, and none has been timed.",
     "app_drill": 45,
     "meldrum": 49,
-    "cfa_institute": 180
+    "cfa_institute": 180,
+    "end_of_chapter": 180
   },
   "cfa_institute": {
     "_comment": "CFA Institute Learning Ecosystem practice questions, read off the candidate dashboard on 4 December 2026. One entry per learning module that maps to a reading. The SWF case study module lists no practice questions.",
@@ -58,7 +59,55 @@
   "meldrum": {
     "_comment": "Mark Meldrum question bank size by book, from scripts/mm_scores.json. The bank is not broken down by reading here.",
     "total": 1577,
-    "by_book": { "1": 351, "2": 317, "3": 156, "4": 175, "5": 167, "6": 411 }
+    "by_book": {
+      "1": 351,
+      "2": 317,
+      "3": 156,
+      "4": 175,
+      "5": 167,
+      "6": 411
+    }
   },
-  "end_of_chapter": null
+  "end_of_chapter": {
+    "_comment": "The curriculum's own end-of-chapter practice problems: the PRACTICE PROBLEMS section of each learning module in the 2027 Level III volumes 1 to 6 (CFAI PDFs on Brandon's Mac). Counted automatically from the PDFs on 4 December 2026, so close rather than exact. Keys follow cfa_institute.by_reading, module for module.",
+    "total": 626,
+    "by_reading": {
+      "capital_market_expectations_part_1_framework_and_macro_considerations": 16,
+      "capital_market_expectations_part_2_forecasting_asset_class_returns": 30,
+      "overview_of_asset_allocation": 8,
+      "principles_of_asset_allocation": 18,
+      "asset_allocation_with_real_world_constraints": 20,
+      "overview_of_equity_portfolio_management": 11,
+      "overview_of_fixed_income_portfolio_management": 12,
+      "asset_allocation_to_alternative_investments": 20,
+      "an_overview_of_private_wealth_management": 22,
+      "portfolio_management_for_institutional_investors": 18,
+      "trading_costs_and_electronic_markets": 16,
+      "case_study_in_portfolio_management_institutional_swf": 0,
+      "portfolio_performance_evaluation": 14,
+      "investment_manager_selection": 43,
+      "overview_of_the_global_investment_performance_standards": 25,
+      "options_strategies": 23,
+      "swaps_forwards_and_futures_strategies": 24,
+      "currency_management_an_introduction": 35,
+      "code_and_standards": 10,
+      "guidance_standard_i_professionalism": 6,
+      "guidance_standard_ii_integrity_capital_markets": 5,
+      "guidance_standard_iii_duties_to_clients": 12,
+      "guidance_standard_iv_duties_to_employers": 3,
+      "guidance_standard_v_investment_analysis": 3,
+      "guidance_standard_vi_conflicts_of_interest": 4,
+      "guidance_standard_vii_responsibilities": 3,
+      "application_of_code_and_standards_l3": 47,
+      "asset_manager_code_of_professional_conduct": 12,
+      "index_based_equity_strategies": 14,
+      "active_equity_investing_strategies": 19,
+      "active_equity_investing_portfolio_construction": 15,
+      "liability_driven_and_index_based_strategies": 25,
+      "yield_curve_strategies": 21,
+      "fixed_income_active_management_credit_strategies": 35,
+      "trade_strategy_and_execution": 26,
+      "case_study_in_portfolio_management_institutional_endowment": 11
+    }
+  }
 }

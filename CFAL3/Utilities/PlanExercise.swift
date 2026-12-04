@@ -13,11 +13,15 @@ struct ExternalBanks: Codable {
         let appDrill: Int
         let meldrum: Int
         let cfaInstitute: Int
+        /// Optional so a file written before the books were counted still
+        /// decodes; a missing pace falls back to the CFA Institute one.
+        let endOfChapter: Int?
 
         enum CodingKeys: String, CodingKey {
             case appDrill = "app_drill"
             case meldrum
             case cfaInstitute = "cfa_institute"
+            case endOfChapter = "end_of_chapter"
         }
     }
 
@@ -53,13 +57,15 @@ struct ExternalBanks: Codable {
         }
     }
 
-    /// The curriculum's own end-of-chapter questions. Nil until they have
-    /// been counted from the books; nothing is shown for a source with no
-    /// numbers behind it.
+    /// The curriculum's own end-of-chapter practice problems, counted from
+    /// the six volumes. Nil in a file that predates the count; nothing is
+    /// shown for a source with no numbers behind it.
     struct EndOfChapter: Codable {
+        let total: Int?
         let byReading: [String: Int]
 
         enum CodingKeys: String, CodingKey {
+            case total
             case byReading = "by_reading"
         }
     }
@@ -150,6 +156,8 @@ struct PlanExercise: Equatable {
                                 howMuch: parts.joined(separator: " · "))
         case .cfai:
             return describeCFAInstitute(block, content: content, banks: banks)
+        case .eoc:
+            return describeEndOfChapter(block, banks: banks)
         case .other:
             return nil
         }
@@ -248,5 +256,40 @@ struct PlanExercise: Equatable {
             }
         }
         return PlanExercise(what: what, howMuch: parts.joined(separator: " · "))
+    }
+
+    private static func describeEndOfChapter(
+        _ block: ScheduleBlock,
+        banks: ExternalBanks?
+    ) -> PlanExercise {
+        let what = "CFA curriculum · end-of-chapter"
+        guard let banks else { return PlanExercise(what: what, howMuch: nil) }
+        let pace = banks.paceSeconds.endOfChapter ?? banks.paceSeconds.cfaInstitute
+
+        guard let counts = banks.endOfChapter?.byReading,
+              let readingID = block.readingID,
+              let inModule = counts[readingID] else {
+            return PlanExercise(
+                what: what,
+                howMuch: sitting(available: nil, minutes: block.minutes, secondsEach: pace)
+            )
+        }
+        if inModule == 0 {
+            return PlanExercise(what: what, howMuch: "no practice problems in this module")
+        }
+        if inModule <= capacity(minutes: block.minutes, secondsEach: pace) {
+            return PlanExercise(
+                what: what,
+                howMuch: sitting(available: inModule, minutes: block.minutes, secondsEach: pace)
+                    + " in this module"
+            )
+        }
+        return PlanExercise(
+            what: what,
+            howMuch: [
+                sitting(available: inModule, minutes: block.minutes, secondsEach: pace),
+                "\(inModule) in this module",
+            ].joined(separator: " · ")
+        )
     }
 }
