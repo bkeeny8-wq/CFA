@@ -299,7 +299,7 @@ private struct RootTabContent: View {
     ///
     /// Four UI tests failed on exactly this for months, and they were the
     /// only four that open a detail page and then switch tab; see
-    /// docs/known_failing_ui_tests.md.
+    /// docs/ui_tests.md.
     private func stack(for tab: AppTab) -> some View {
         NavigationStack {
             page(for: tab)
