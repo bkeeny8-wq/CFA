@@ -33,7 +33,7 @@ BOOK = {
     5: "Ethics",
     6: "PM Pathway",
 }
-BANK = {"app": "Daybook", "mm": "MarkMeldrum", "cfai": "CFA Institute"}
+BANK = {"app": "Daybook", "mm": "MarkMeldrum", "cfai": "CFA Institute", "eoc": "CFA EOC"}
 
 # The question bank and the review PDFs do not always number a book's modules
 # the same way. Meldrum's Ethics PDF runs nine modules and has no "Application
@@ -102,7 +102,7 @@ def fold(line):
 
 def strip_code(label):
     """Drop the bank prefix the plan writes: "MM Q: B6 Liability-Driven…"."""
-    for prefix in ("MM Q:", "App Q:", "CFAI Q:", "MM Video:", "MOCK:", "REVIEW:",
+    for prefix in ("MM Q:", "App Q:", "App Case:", "CFAI Q:", "EOC:", "MM Video:", "MOCK:", "REVIEW:",
                    "WEAK:", "Commute out:", "Commute back:"):
         if label.startswith(prefix):
             rest = label[len(prefix):].strip()

@@ -17,6 +17,7 @@ import calendar
 import collections
 import datetime
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -27,13 +28,13 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEDULE = ROOT / "CFAL3" / "Resources" / "study_schedule.json"
 MM_REVIEW = ROOT / "CFAL3" / "Resources" / "mm_review.json"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 MONTHS = [(2026, 11), (2026, 12), (2027, 1), (2027, 2)]
 
 BOOK_TINT = {1: "#7A8B6F", 2: "#8A7A5E", 3: "#6E7F8A", 4: "#9A6A5A",
              5: "#7E6F8A", 6: "#2C5A4F"}
-BANK_LABEL = {"app": "App", "mm": "MM", "cfai": "CFAI"}
+BANK_LABEL = {"app": "App", "mm": "MM", "cfai": "CFAI", "eoc": "EOC"}
 
 # Without this every Ethics cell reads "Guidance for Standard ..." and the
 # seven of them are indistinguishable at 5.8pt. Longest first so a prefix
@@ -78,7 +79,7 @@ SHORTEN = [
     ("Options Strategies", "Options"),
 ]
 
-PREFIX = re.compile(r"^(MM Q|App Q|CFAI Q|MM Video|MOCK|REVIEW|WEAK|"
+PREFIX = re.compile(r"^(MM Q|App Q|App Case|CFAI Q|EOC|MM Video|MOCK|REVIEW|WEAK|"
                     r"Commute out|Commute back):\s*")
 
 

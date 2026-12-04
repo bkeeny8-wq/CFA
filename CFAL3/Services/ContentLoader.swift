@@ -16,6 +16,7 @@ final class ContentLoader {
     private(set) var mmReview: MMReviewBundle?
     private(set) var cycleMap: CycleMap?
     private(set) var playbook: InstrumentPlaybook?
+    private(set) var externalBanks: ExternalBanks?
     private(set) var commandWordBundle: CommandWordBundle?
     private(set) var loadError: String?
 
@@ -139,6 +140,7 @@ final class ContentLoader {
         let commandWords: CommandWordBundle?
         let cycleMap: CycleMap?
         let playbook: InstrumentPlaybook?
+        let externalBanks: ExternalBanks?
     }
 
     private static func decodeSnapshot() throws -> ContentSnapshot {
@@ -160,6 +162,9 @@ final class ContentLoader {
         // Optional like the rest: a decode failure hides the playbook entry
         // card rather than taking the whole content load down.
         let playbook: InstrumentPlaybook? = try? decodeJSON("instrument_playbook")
+        // Optional too: without it a plan block names its source and says no
+        // more, which is what every block did before the file existed.
+        let externalBanks: ExternalBanks? = try? decodeJSON("external_banks")
         #if DEBUG
         if cycleMap == nil {
             print("CFAL3: cycle_map.json failed to decode")
@@ -189,7 +194,8 @@ final class ContentLoader {
             mmReview: mmReview,
             commandWords: commandWords,
             cycleMap: cycleMap,
-            playbook: playbook
+            playbook: playbook,
+            externalBanks: externalBanks
         )
     }
 
@@ -228,6 +234,7 @@ final class ContentLoader {
         mmReview = snapshot.mmReview
         cycleMap = snapshot.cycleMap
         playbook = snapshot.playbook
+        externalBanks = snapshot.externalBanks
         applyFlashcards(snapshot.flashcardBundle)
         applyCommandWords(snapshot.commandWords)
         rebuildIndexes(from: snapshot.bank, los: snapshot.los, notes: snapshot.notes)

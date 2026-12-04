@@ -307,10 +307,25 @@ struct HomeView: View {
                                             .foregroundStyle(Theme.copper)
                                             .accessibilityHidden(true)
                                     }
-                                    Text("\(block.start)  ·  \(StudyDisplay.scheduleKindLabel(block))  ·  \(StudyDisplay.scheduleBlockTitle(block, content: content))")
-                                        .font(.subheadline)
-                                        .foregroundStyle(Theme.ink)
-                                        .lineLimit(1)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("\(block.start)  ·  \(StudyDisplay.scheduleKindLabel(block))  ·  \(StudyDisplay.scheduleBlockTitle(block, content: content))")
+                                            .font(.subheadline)
+                                            .foregroundStyle(Theme.ink)
+                                            .lineLimit(1)
+                                        // Which bank and how many questions,
+                                        // so the day can be read without
+                                        // opening Plan.
+                                        if let exercise = PlanExercise.describe(
+                                            block,
+                                            content: content,
+                                            attempted: Set(attempts.map(\.questionId))
+                                        ) {
+                                            Text(exercise.line)
+                                                .font(.caption)
+                                                .foregroundStyle(Theme.dust)
+                                                .lineLimit(2)
+                                        }
+                                    }
                                 }
                                 .accessibilityElement(children: .combine)
                                 .accessibilityIdentifier(

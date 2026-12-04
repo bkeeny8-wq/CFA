@@ -89,9 +89,16 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// `needs_calculator = false` — except on a reading with no drills, where
     /// the leg is `kind = listen` and plays the reading's audio episode.
     let commute: Bool?
+    /// The bank case an app block sits, when the block is an essay sitting
+    /// rather than drills. From 20 December the plan's time in this app moves
+    /// from recall drills to written answers, and "do some essays on this
+    /// reading" is not a plan: the block names the case, so each case is sat
+    /// once and the row can start it. Nil on every other block.
+    let caseID: String?
 
     enum CodingKeys: String, CodingKey {
         case start, label, minutes, kind, book
+        case caseID = "case_id"
         case readingID = "reading_id"
         case questionSource = "question_source"
         case alsoCovers = "also_covers"
@@ -126,6 +133,9 @@ enum ScheduleBlockSource: String, Codable {
     /// CFA Institute's own online question bank, 1,126 questions. Added when
     /// the plan was rebuilt around all three banks rather than two.
     case cfai
+    /// The curriculum's own end-of-chapter practice problems, worked from the
+    /// books. About 626 across the six volumes.
+    case eoc
     case other
 
     /// Matches ScheduleBlockKind below. Without it one typo in one of 300
@@ -139,6 +149,18 @@ enum ScheduleBlockSource: String, Codable {
     }
 
     var isMeldrum: Bool { self == .mm }
+
+    /// The source as the first part of a block's title:
+    /// "CFA App - Book 1 - CME pt 1". Nil for an unknown source.
+    var titleName: String? {
+        switch self {
+        case .app: return "CFA App"
+        case .mm: return "Mark Meldrum"
+        case .cfai: return "CFAI Learning Ecosystem"
+        case .eoc: return "CFA EOC"
+        case .other: return nil
+        }
+    }
 
     /// Whether this app can actually start the questions. False for Meldrum
     /// and for CFA Institute's own bank: offering in-app drills there sends

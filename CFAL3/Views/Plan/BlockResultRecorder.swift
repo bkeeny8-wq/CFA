@@ -39,7 +39,7 @@ struct BlockSourceBadge: View {
         switch source {
         case .app: return Theme.pine
         case .mm: return Theme.copper
-        case .cfai: return Theme.ink
+        case .cfai, .eoc: return Theme.ink
         case .other: return Theme.dust
         }
     }
@@ -52,6 +52,7 @@ struct BlockSourceBadge: View {
         case .app: return "App"
         case .mm: return "MM"
         case .cfai: return "CFAI"
+        case .eoc: return "EOC"
         case .other: return nil
         }
     }
@@ -62,6 +63,7 @@ struct BlockSourceBadge: View {
         case .app: return "Answer in this app"
         case .mm: return "Answer in Mark Meldrum's app"
         case .cfai: return "Answer in the CFA Institute online bank"
+        case .eoc: return "Answer the end-of-chapter problems in the curriculum books"
         case .other: return "Unknown source"
         }
     }

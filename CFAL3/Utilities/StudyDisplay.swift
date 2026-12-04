@@ -121,7 +121,13 @@ enum StudyDisplay {
 
     /// Plan JSON still carries MM codes (`D3: B1-M1 …`). Today and Plan show
     /// the reading name; the code is a production leftover, not a study label.
+    ///
+    /// A question block reads "Source - Book # - Reading":
+    /// "CFA App - Book 1 - CME pt 1". Everything else keeps the reading name.
     static func scheduleBlockTitle(_ block: ScheduleBlock, content: ContentLoader) -> String {
+        if let title = questionBlockTitle(block, content: content) {
+            return title
+        }
         if let id = block.readingID, let match = content.reading(id: id) {
             return readingShortTitle(match.reading, content: content)
         }
@@ -168,6 +174,81 @@ enum StudyDisplay {
         if lower.contains("commute back") { return "Commute back" }
         return "Commute"
     }
+
+    /// "CFA App - Book 1 - CME pt 1". Nil for anything that is not a question
+    /// sitting with a known source (notes, mocks, reviews, audio).
+    ///
+    /// A bundled ethics block names both readings ("Standard I + Standard
+    /// II"). A block with no reading is the weak-spot slot, which picks its
+    /// reading on the day, so it says that instead of a book.
+    static func questionBlockTitle(_ block: ScheduleBlock, content: ContentLoader) -> String? {
+        guard block.kind == .questions, let source = block.questionSource?.titleName else {
+            return nil
+        }
+        let readings = block.readingIDs
+        guard !readings.isEmpty else {
+            return "\(source) - Weakest reading"
+        }
+        let names = readings
+            .map { readingTitleName($0, content: content) ?? stripPlanCode(block.label) }
+            .joined(separator: " + ")
+        guard let book = block.book else { return "\(source) - \(names)" }
+        return "\(source) - Book \(book) - \(names)"
+    }
+
+    /// The short name a block title uses for a reading. Falls back to the
+    /// reading's own short title for an id this table does not know.
+    static func readingTitleName(_ readingID: String, content: ContentLoader) -> String? {
+        if let short = readingTitleNames[readingID] { return short }
+        return content.reading(id: readingID).map { readingShortTitle($0.reading, content: content) }
+    }
+
+    /// Short enough for one line on Today. Keyed by reading id, in curriculum
+    /// order, Book 1 to Book 6.
+    static let readingTitleNames: [String: String] = [
+        // Book 1
+        "capital_market_expectations_part_1_framework_and_macro_considerations": "CME pt 1",
+        "capital_market_expectations_part_2_forecasting_asset_class_returns": "CME pt 2",
+        "overview_of_asset_allocation": "Asset allocation overview",
+        "principles_of_asset_allocation": "Principles of asset allocation",
+        "asset_allocation_with_real_world_constraints": "Asset allocation with constraints",
+        // Book 2
+        "overview_of_equity_portfolio_management": "Equity PM overview",
+        "overview_of_fixed_income_portfolio_management": "Fixed income PM overview",
+        "asset_allocation_to_alternative_investments": "Alternative investments",
+        "an_overview_of_private_wealth_management": "Private wealth",
+        "portfolio_management_for_institutional_investors": "Institutional investors",
+        "trading_costs_and_electronic_markets": "Trading costs",
+        "case_study_in_portfolio_management_institutional_swf": "SWF case study",
+        // Book 3
+        "portfolio_performance_evaluation": "Performance evaluation",
+        "investment_manager_selection": "Manager selection",
+        "overview_of_the_global_investment_performance_standards": "GIPS",
+        // Book 4
+        "options_strategies": "Options strategies",
+        "swaps_forwards_and_futures_strategies": "Swaps, forwards & futures",
+        "currency_management_an_introduction": "Currency management",
+        // Book 5
+        "code_and_standards": "Code & Standards",
+        "guidance_standard_i_professionalism": "Standard I",
+        "guidance_standard_ii_integrity_capital_markets": "Standard II",
+        "guidance_standard_iii_duties_to_clients": "Standard III",
+        "guidance_standard_iv_duties_to_employers": "Standard IV",
+        "guidance_standard_v_investment_analysis": "Standard V",
+        "guidance_standard_vi_conflicts_of_interest": "Standard VI",
+        "guidance_standard_vii_responsibilities": "Standard VII",
+        "application_of_code_and_standards_l3": "Applying the Code & Standards",
+        "asset_manager_code_of_professional_conduct": "Asset Manager Code",
+        // Book 6
+        "index_based_equity_strategies": "Index equity",
+        "active_equity_investing_strategies": "Active equity strategies",
+        "active_equity_investing_portfolio_construction": "Active equity construction",
+        "liability_driven_and_index_based_strategies": "LDI & index fixed income",
+        "yield_curve_strategies": "Yield curve strategies",
+        "fixed_income_active_management_credit_strategies": "Credit strategies",
+        "trade_strategy_and_execution": "Trade execution",
+        "case_study_in_portfolio_management_institutional_endowment": "Endowment case study",
+    ]
 
     static func stripPlanCode(_ label: String) -> String {
         let pattern = #"^(?:D\d+|MM Video|MM Q|MM):\s*(?:B\d+-M\d+\s+)?"#
