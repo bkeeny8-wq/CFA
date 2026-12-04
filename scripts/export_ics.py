@@ -185,7 +185,12 @@ def describe(block, day, modules):
                      f"underlying Standards this reading applies.")
     if block.get("question_source"):
         lines.append(f"Answer in: {BANK.get(block['question_source'], block['question_source'])}")
-    if leg_of(block):
+    if block["kind"] == "listen":
+        ep = block.get("audio_episode")
+        lines.append("Listen: your audio episode for this reading"
+                     + (f" (Podcast Audio, episode {ep})" if ep else "")
+                     + ". Nothing to answer.")
+    elif leg_of(block):
         lines.append("On the phone, no calculator — these drills are classified "
                      "as needing neither calculator nor scratch working.")
     desk = sum(b["minutes"] for b in day["blocks"] if not b.get("commute"))
@@ -200,7 +205,7 @@ def describe(block, day, modules):
 def categories(block):
     cats = ["CFA L3"]
     cats.append("Commute" if block.get("commute") else "Desk")
-    cats.append({"mock": "Mock", "review": "Review", "video": "Video"}
+    cats.append({"mock": "Mock", "review": "Review", "video": "Video", "listen": "Audio"}
                 .get(block["kind"], "Drills"))
     if block.get("book"):
         cats.append(BOOK[block["book"]])

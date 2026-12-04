@@ -16,6 +16,9 @@ struct AudioLibraryView: View {
     @State private var folder: URL?
     @State private var showImporter = false
     @State private var notice: String?
+    /// The episode whose trash button was tapped, while the choice between
+    /// clearing the download and deleting it everywhere is on screen.
+    @State private var pendingRemoval: AudioLibrary.Episode?
     /// Redrawn on a timer while anything is mid-download, because iCloud
     /// reports progress through resource values rather than a callback.
     @State private var refreshToken = 0
@@ -39,6 +42,16 @@ struct AudioLibraryView: View {
             VStack(alignment: .leading, spacing: 20) {
                 header
 
+                // Under the header, not after the list: with a full library
+                // the bottom of the list is off screen, and a remove that
+                // reports nowhere visible reads as a remove that did nothing.
+                if let notice {
+                    Text(notice)
+                        .font(.footnote)
+                        .foregroundStyle(Theme.dust)
+                        .accessibilityIdentifier("audio.notice")
+                }
+
                 if folder == nil {
                     unavailable
                 } else if episodes.isEmpty {
@@ -50,11 +63,6 @@ struct AudioLibraryView: View {
                     list
                 }
 
-                if let notice {
-                    Text(notice)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.dust)
-                }
             }
             .padding(20)
         }
@@ -67,6 +75,21 @@ struct AudioLibraryView: View {
                 try? await Task.sleep(for: .seconds(1))
                 reload()
             }
+        }
+        .confirmationDialog(
+            pendingRemoval?.title ?? "",
+            isPresented: Binding(
+                get: { pendingRemoval != nil },
+                set: { if !$0 { pendingRemoval = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: pendingRemoval
+        ) { episode in
+            if episode.isDownloaded {
+                Button("Remove download (keep in iCloud)") { remove(episode) }
+            }
+            Button("Delete from all devices", role: .destructive) { delete(episode) }
+            Button("Cancel", role: .cancel) {}
         }
         .fileImporter(
             isPresented: $showImporter,
@@ -81,14 +104,34 @@ struct AudioLibraryView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Audio")
-                .font(Theme.serif(.largeTitle, weight: .semibold))
-                .foregroundStyle(Theme.ink)
+            HStack(alignment: .firstTextBaseline) {
+                Text("Audio")
+                    .font(Theme.serif(.largeTitle, weight: .semibold))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                // Always reachable while there is a folder to import into.
+                // It used to live only in the empty state, so the first
+                // import hid the way to do a second one.
+                if folder != nil {
+                    importButton
+                }
+            }
             Text(subtitle)
                 .font(.subheadline)
                 .foregroundStyle(Theme.dust)
         }
         .accessibilityIdentifier("audio.header")
+    }
+
+    private var importButton: some View {
+        Button {
+            showImporter = true
+        } label: {
+            Label("Import audio", systemImage: "square.and.arrow.down")
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(Theme.pine)
+        .accessibilityIdentifier("audio.import")
     }
 
     private var subtitle: String {
@@ -119,17 +162,9 @@ struct AudioLibraryView: View {
             Text("No episodes yet")
                 .font(.headline)
                 .foregroundStyle(Theme.ink)
-            Text("Put .m4a files in the CFA L3 → Audio folder in iCloud Drive, or import them here. Name each one after the .txt it was made from — \"01-…\" — and it will show that reading's title.")
+            Text("Put .m4a files in the CFA L3 → Audio folder in iCloud Drive, or use Import audio above. Name each one after the .txt it was made from — \"01-…\" — and it will show that reading's title.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.dust)
-            Button {
-                showImporter = true
-            } label: {
-                Label("Import audio", systemImage: "square.and.arrow.down")
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.pine)
-            .accessibilityIdentifier("audio.import")
         }
         .cfaCard()
         .accessibilityIdentifier("audio.empty")
@@ -273,16 +308,20 @@ struct AudioLibraryView: View {
         case .downloading:
             ProgressView().controlSize(.small)
         case .notDownloaded:
-            Button {
-                AudioLibrary.download(episode.url)
-                reload()
-            } label: {
-                Image(systemName: "arrow.down.circle")
-                    .font(.title3)
+            HStack(spacing: 14) {
+                Button {
+                    AudioLibrary.download(episode.url)
+                    reload()
+                } label: {
+                    Image(systemName: "arrow.down.circle")
+                        .font(.title3)
+                }
+                .foregroundStyle(Theme.pine)
+                .accessibilityLabel("Download \(episode.title)")
+
+                trashButton(episode)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(Theme.pine)
-            .accessibilityLabel("Download \(episode.title)")
         case .downloaded:
             HStack(spacing: 14) {
                 Button { player.play(episode) } label: {
@@ -293,16 +332,21 @@ struct AudioLibraryView: View {
                 .accessibilityLabel(playing(episode) && player.isPlaying
                                     ? "Pause \(episode.title)" : "Play \(episode.title)")
 
-                Button { remove(episode) } label: {
-                    Image(systemName: "trash")
-                        .font(.subheadline)
-                }
-                .foregroundStyle(Theme.copper)
-                .accessibilityLabel("Remove \(episode.title) from this device")
+                trashButton(episode)
             }
             .buttonStyle(.plain)
             .foregroundStyle(Theme.pine)
         }
+    }
+
+    private func trashButton(_ episode: AudioLibrary.Episode) -> some View {
+        Button { pendingRemoval = episode } label: {
+            Image(systemName: "trash")
+                .font(.subheadline)
+        }
+        .foregroundStyle(Theme.copper)
+        .accessibilityLabel("Remove or delete \(episode.title)")
+        .accessibilityIdentifier("audio.trash.\(episode.fileName)")
     }
 
     // MARK: - Actions
@@ -312,17 +356,38 @@ struct AudioLibraryView: View {
         episodes = AudioLibrary.episodes(folder: folder, readingTitles: readingTitles)
     }
 
-    /// "Remove" gives the space back and keeps the episode listed. It is an
-    /// eviction, not a delete: deleting would take the file off every device,
-    /// which is not what clearing space means.
+    /// "Remove download" gives the space back and keeps the episode listed.
+    /// It is an eviction, not a delete. iCloud evicts asynchronously, and a
+    /// file it has not finished uploading cannot be evicted at all, so the
+    /// row is re-read a moment later and a refusal is said out loud.
     private func remove(_ episode: AudioLibrary.Episode) {
         player.stopIfPlaying(fileName: episode.fileName)
         if AudioLibrary.evict(episode.url) {
             notice = "\(episode.title) removed from this device. Still in iCloud."
         } else {
-            notice = "Could not remove \(episode.title)."
+            notice = "Could not remove \(episode.title) yet. If it was just added, iCloud may still be uploading it."
         }
+        reloadSoon()
+    }
+
+    /// Deletes the file from iCloud, so it goes from every device.
+    private func delete(_ episode: AudioLibrary.Episode) {
+        player.stopIfPlaying(fileName: episode.fileName)
+        if AudioLibrary.delete(episode.url) {
+            AudioLibrary.clearPosition(fileName: episode.fileName, defaults: UITestMode.defaults)
+            notice = "\(episode.title) deleted."
+        } else {
+            notice = "Could not delete \(episode.title)."
+        }
+        reloadSoon()
+    }
+
+    private func reloadSoon() {
         reload()
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            reload()
+        }
     }
 
     private func importPicked(_ result: Result<[URL], Error>) {

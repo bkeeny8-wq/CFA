@@ -118,10 +118,15 @@ def learning_modules():
 def title_of(block):
     label = PREFIX.sub("", block["label"])
     label = re.sub(r"^B\d+\s+", "", label)
+    # A listening leg's "Audio 4 (again) - " goes to the badge; keep "again".
+    m = re.match(r"^Audio \d+( \(again\))? - ", label)
+    again = " (again)" if m and m.group(1) else ""
+    if m:
+        label = label[m.end():]
     for long, short in SHORTEN:
         if long in label:
-            return short
-    return label
+            return short + again
+    return label + again
 
 
 def minutes_label(minutes):
@@ -168,7 +173,8 @@ def day_cell(day, date, exam_date, modules):
         for b in day["blocks"]:
             leg = leg_of(b)
             cls = "blk leg" if leg else "blk"
-            bank = BANK_LABEL.get(b.get("question_source"), "")
+            bank = ("Audio" if b["kind"] == "listen"
+                    else BANK_LABEL.get(b.get("question_source"), ""))
             tint = BOOK_TINT.get(b.get("book"), "#6B645C")
             badge = (f'<span class="bank" style="background:{tint}">{bank}</span>'
                      if bank else "")
@@ -227,7 +233,7 @@ def cover_page(data, days, exam_date):
     per_reading = collections.Counter()
     for b in blocks:
         if b.get("reading_id"):
-            per_reading[title_of(b)] += b["minutes"]
+            per_reading[title_of(b).removesuffix(" (again)")] += b["minutes"]
 
     first = min(d["date"] for d in days if d["blocks"])
     rows = "".join(
