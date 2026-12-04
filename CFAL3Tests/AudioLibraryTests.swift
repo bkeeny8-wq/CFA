@@ -276,4 +276,23 @@ final class AudioLibraryTests: XCTestCase {
             "and leaves one episode, not two"
         )
     }
+
+    /// The trash button used to only evict, which on a file iCloud still
+    /// holds changes nothing visible. Delete takes it out of the listing.
+    func testDeletingTakesTheEpisodeOutOfTheListing() throws {
+        let folder = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("audio-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        let keep = folder.appendingPathComponent("01-a.m4a")
+        let gone = folder.appendingPathComponent("02-b.m4a")
+        try Data("x".utf8).write(to: keep)
+        try Data("y".utf8).write(to: gone)
+
+        XCTAssertTrue(AudioLibrary.delete(gone))
+        XCTAssertEqual(AudioLibrary.episodes(folder: folder, readingTitles: []).map(\.fileName),
+                       ["01-a.m4a"])
+        XCTAssertFalse(AudioLibrary.delete(gone), "a second delete reports failure")
+    }
 }

@@ -224,6 +224,21 @@ enum AudioLibrary {
         }
     }
 
+    /// Delete the episode everywhere: off this device, out of iCloud and off
+    /// every other device. Coordinated, because the file lives in a ubiquity
+    /// container and iCloud may be reading it at the same moment.
+    @discardableResult
+    static func delete(_ url: URL, fileManager: FileManager = .default) -> Bool {
+        var coordinationError: NSError?
+        var removed = false
+        NSFileCoordinator(filePresenter: nil).coordinate(
+            writingItemAt: url, options: .forDeleting, error: &coordinationError
+        ) { target in
+            removed = (try? fileManager.removeItem(at: target)) != nil
+        }
+        return coordinationError == nil && removed
+    }
+
     /// Copy a file picked from Files into the library. Returns the new URL.
     ///
     /// Needed because the container may not be visible in Finder on every
