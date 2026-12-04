@@ -17,6 +17,7 @@ struct GradingResultView: View {
     @State private var selectedQuality: Int?
     @State private var showAllRationales = false
     @State private var savedQuality = false
+    @State private var showVignette = false
     @State private var isDiagnosing = false
     @State private var diagnosisError: String?
     @State private var diagnosisTask: Task<Void, Never>?
@@ -39,6 +40,7 @@ struct GradingResultView: View {
         ScrollView {
             VStack(spacing: 10) {
                 verdictCard
+                questionCard
                 partScoresCard
                 graderNotesCard
                 missDiagnosisCard
@@ -182,6 +184,68 @@ struct GradingResultView: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
         .accessibilityLabel(verdictAccessibilityLabel)
+    }
+
+    /// The question as it was asked, on the page that explains the answer.
+    ///
+    /// The result screen showed the verdict, the feedback and the key, and not
+    /// the question. Inside a sitting there is no way back to it — the back
+    /// button is hidden so an answer cannot be resubmitted — so reflecting on
+    /// a miss meant remembering what had been asked. The stem and options are
+    /// always shown; the vignette is one tap away because it is long and most
+    /// reflection starts from the question, not the case.
+    private var questionCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Question")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(question.stem)
+                .font(Theme.serif(.body, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+
+            if question.type == .mc, let options = question.options, !options.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(question.sortedOptionKeys, id: \.self) { key in
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text("\(key).")
+                                .font(.subheadline.weight(.semibold))
+                            Text(options[key] ?? "")
+                                .font(.subheadline)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 0)
+                            if key == question.correct {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(Theme.success)
+                                    .accessibilityLabel("Correct answer")
+                            } else if key == attempt.selectedOption {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(Theme.danger)
+                                    .accessibilityLabel("Your choice")
+                            }
+                        }
+                    }
+                }
+            }
+
+            if let vignette = caseStudy?.vignette,
+               !vignette.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                DisclosureGroup("Case vignette", isExpanded: $showVignette) {
+                    VignetteView(
+                        vignette: vignette,
+                        isExpanded: .constant(true),
+                        showsToggle: false
+                    )
+                    .padding(.top, 6)
+                }
+                .font(.subheadline)
+                .accessibilityIdentifier("result.vignette")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cfaCard()
+        .accessibilityIdentifier("result.question")
     }
 
     @ViewBuilder
