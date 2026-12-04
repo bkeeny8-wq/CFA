@@ -675,7 +675,7 @@ final class StudyScheduleTests: XCTestCase {
 
         XCTAssertEqual(banks.meldrum.byBook.values.reduce(0, +), banks.meldrum.total)
         XCTAssertEqual(banks.meldrum.total, 1577)
-        XCTAssertNil(banks.endOfChapter, "end-of-chapter counts have not been taken from the books yet")
+        XCTAssertEqual(banks.endOfChapter?.total, 626, "end-of-chapter counts from the 2027 volumes")
     }
 
     func testBlockSizingArithmetic() {
