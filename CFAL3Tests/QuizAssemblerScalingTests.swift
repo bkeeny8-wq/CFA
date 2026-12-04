@@ -438,3 +438,126 @@ final class CalculatorFilterTests: XCTestCase {
         XCTAssertFalse(desk.asQuestion.isPhoneFriendly)
     }
 }
+
+// MARK: - Answer-history filter
+
+/// Covers the Practice "Draw from" filter: unseen, unseen or previously wrong,
+/// seen but wrong, and correct only, each judged on a question's latest
+/// scored attempt.
+final class QuestionHistoryFilterTests: XCTestCase {
+
+    private func attempt(
+        _ id: String,
+        minutesAgo: Double,
+        correct: Bool? = nil,
+        grade: Int? = nil
+    ) -> Attempt {
+        Attempt(
+            questionId: id,
+            caseId: "",
+            topicId: "",
+            timestamp: Date(timeIntervalSinceNow: -minutesAgo * 60),
+            durationSeconds: 60,
+            wasCorrect: correct,
+            grade: grade
+        )
+    }
+
+    private func item(_ id: String) -> QuizAssembler.PoolItem {
+        QuizAssembler.PoolItem(
+            id: id, type: .mc, topicIDs: [], readingIDs: [], losIDs: [],
+            gradeable: true, isDrill: true, needsCalculator: false
+        )
+    }
+
+    /// new: never tried. wrong: missed once. fixed: missed, then right.
+    /// relapsed: right, then missed. right: right once. essayLow / essayHigh:
+    /// graded 2 and 4. ungraded: an essay attempt with no score.
+    private var attempts: [Attempt] {
+        [
+            attempt("wrong", minutesAgo: 10, correct: false),
+            attempt("fixed", minutesAgo: 20, correct: false),
+            attempt("fixed", minutesAgo: 5, correct: true),
+            attempt("relapsed", minutesAgo: 20, correct: true),
+            attempt("relapsed", minutesAgo: 5, correct: false),
+            attempt("right", minutesAgo: 10, correct: true),
+            attempt("essayLow", minutesAgo: 10, grade: 2),
+            attempt("essayHigh", minutesAgo: 10, grade: 4),
+            attempt("ungraded", minutesAgo: 10),
+        ]
+    }
+
+    private let ids = ["new", "wrong", "fixed", "relapsed", "right",
+                       "essayLow", "essayHigh", "ungraded"]
+
+    private func picked(_ filter: QuestionHistoryFilter) -> Set<String> {
+        Set(QuizAssembler.filterByHistory(ids.map(item), filter: filter, attempts: attempts).map(\.id))
+    }
+
+    func testAllKeepsEverything() {
+        XCTAssertEqual(picked(.all), Set(ids))
+    }
+
+    func testUnseenKeepsOnlyNeverAttempted() {
+        XCTAssertEqual(picked(.unseen), ["new"])
+    }
+
+    func testUnseenOrWrongUsesLatestScore() {
+        XCTAssertEqual(picked(.unseenOrWrong), ["new", "wrong", "relapsed", "essayLow"])
+    }
+
+    func testSeenWrongExcludesUnseenAndFixed() {
+        XCTAssertEqual(picked(.seenWrong), ["wrong", "relapsed", "essayLow"])
+    }
+
+    func testCorrectOnlyUsesLatestScore() {
+        XCTAssertEqual(picked(.correctOnly), ["fixed", "right", "essayHigh"])
+    }
+
+    func testUngradedAttemptDoesNotHideAnEarlierScore() {
+        let history = [
+            attempt("q", minutesAgo: 20, correct: false),
+            attempt("q", minutesAgo: 5),
+        ]
+        XCTAssertEqual(QuestionHistoryFilter.statuses(from: history)["q"], .wrong)
+    }
+
+    func testPreferenceDefaultsToAllAndPersists() {
+        let name = "QuestionHistoryFilterTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defer { defaults.removePersistentDomain(forName: name) }
+
+        let pref = PracticeBuilderPreference(defaults: defaults)
+        XCTAssertEqual(pref.historyFilter, .all)
+        pref.historyFilter = .seenWrong
+        XCTAssertEqual(PracticeBuilderPreference(defaults: defaults).historyFilter, .seenWrong)
+        pref.reset()
+        XCTAssertEqual(pref.historyFilter, .all)
+    }
+
+    /// Against the real bank: with one question answered wrong, "Seen but
+    /// wrong" returns exactly that question and "Unseen" leaves it out.
+    func testAssembleHonoursHistoryFilter() {
+        let content = ContentLoader()
+        content.load()
+        XCTAssertNil(content.loadError, content.loadError ?? "")
+
+        let name = "QuestionHistoryFilterTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defer { defaults.removePersistentDomain(forName: name) }
+        let pref = PracticeBuilderPreference(defaults: defaults)
+        pref.count = .all
+
+        let everything = QuizAssembler.assemble(pref: pref, content: content, attempts: [])
+        guard let missed = everything.first else { return XCTFail("Empty pool") }
+        let history = [attempt(missed, minutesAgo: 5, correct: false)]
+
+        pref.historyFilter = .seenWrong
+        XCTAssertEqual(QuizAssembler.assemble(pref: pref, content: content, attempts: history), [missed])
+
+        pref.historyFilter = .unseen
+        let unseen = QuizAssembler.assemble(pref: pref, content: content, attempts: history)
+        XCTAssertFalse(unseen.contains(missed))
+        XCTAssertEqual(unseen.count, everything.count - 1)
+    }
+}
