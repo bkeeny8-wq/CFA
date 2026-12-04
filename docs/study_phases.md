@@ -43,3 +43,20 @@ of its 265 essays. The other 26 cases are in the Cases tab for spare time.
   rest.
 - Record each block's result in Plan, so the next export can be read against
   the schedule.
+
+## Audio on the commute
+
+Added 4 December, when Brandon's own episodes arrived (Gemini, one per reading,
+in `~/Desktop/CFA L3 Exam/Podcast Audio`). `scripts/add_listen_legs.py` turns
+31 commute drill legs into listening legs, with no new hours:
+
+- The six weakest readings by his results (Meldrum 21 Nov pooled with the app
+  export of 4 Dec) get two legs each: one before the reading's first case
+  sitting and a re-listen before the next desk block on it. CME 2, Principles
+  of AA, Currency, Performance Evaluation, Active Equity Portfolio
+  Construction, Trade Strategy and Execution. All done by 15 January.
+- Every other episode gets one leg, 8 December to 26 January.
+
+That takes about 18 of the 52 commute hours from drills, which still leaves
+far more drill time than the unseen drills need. Re-check the weak list after
+Practice Exam 1 (28 Dec) and Meldrum Exam 2 (17 Jan).

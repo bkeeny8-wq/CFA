@@ -178,14 +178,15 @@ final class StudyScheduleTests: XCTestCase {
         // into four phases (scripts/reslant_study_schedule.py), then 231 / 64 /
         // 60 until end-of-chapter came in on 4 December and took desk drill
         // and Meldrum time. See testThePlanMovesFromThisAppToTheExternalBanks.
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 199)
+        // 199 until 31 commute drill legs became audio episodes on 4 December
+        // (scripts/add_listen_legs.py).
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 168)
         XCTAssertEqual(sources.filter { $0 == .mm }.count, 51)
         XCTAssertEqual(sources.filter { $0 == .cfai }.count, 75)
         XCTAssertEqual(sources.filter { $0 == .eoc }.count, 30)
 
         // Every commute leg is this app's drills, the only bank that works
-        // on a phone with no calculator — or, on a reading that has no
-        // drills, the reading's audio episode.
+        // on a phone with no calculator — or the reading's audio episode.
         let commute = plan.filter(\.isCommute)
         XCTAssertEqual(commute.count, 128)
         XCTAssertEqual(commute.filter { $0.minutes == 35 }.count, 128)
@@ -198,7 +199,7 @@ final class StudyScheduleTests: XCTestCase {
                 XCTAssertEqual(block.questionSource, .app, block.label)
             }
         }
-        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 3)
+        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 34)
     }
 
     /// From 4 December, a commute leg lands on drills or on audio, never on a
@@ -207,7 +208,11 @@ final class StudyScheduleTests: XCTestCase {
     /// The two case-study readings lost their drills that day, on purpose.
     /// Their case questions include essays, which are not phone work, so a
     /// leg pointed at one of them is a listening leg. One earlier leg, on
-    /// 13 November, predates the change and is left as it was sat.
+    /// 13 November, predates the change and is left as it was sat. The same
+    /// day Brandon's
+    /// own episodes arrived, and 31 drill legs became listening legs: two for
+    /// each of the six weakest readings and one for every other episode
+    /// (scripts/add_listen_legs.py). Those carry `audio_episode`.
     func testCommuteLegsOnReadingsWithoutDrillsAreListeningLegs() throws {
         let content = ContentLoader()
         content.load()
@@ -220,15 +225,13 @@ final class StudyScheduleTests: XCTestCase {
                 let hasDrills = content.drillBundle(forReading: readingID) != nil
                 if leg.kind == .listen {
                     listening += 1
-                    XCTAssertFalse(hasDrills,
-                                   "\(day.date): a reading with drills should be drilled on the train")
                 } else {
                     XCTAssertTrue(hasDrills,
                                   "\(day.date) \(leg.label): a question leg on a reading with no drills")
                 }
             }
         }
-        XCTAssertEqual(listening, 3)
+        XCTAssertEqual(listening, 34, "3 case-study legs plus 31 episode legs")
 
         // And only commute legs listen: nothing at a desk has become audio.
         let desk = schedule.days.flatMap(\.blocks).filter { !$0.isCommute }
