@@ -81,14 +81,34 @@ struct AudioLibraryView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Audio")
-                .font(Theme.serif(.largeTitle, weight: .semibold))
-                .foregroundStyle(Theme.ink)
+            HStack(alignment: .firstTextBaseline) {
+                Text("Audio")
+                    .font(Theme.serif(.largeTitle, weight: .semibold))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                // Always reachable while there is a folder to import into.
+                // It used to live only in the empty state, so the first
+                // import hid the way to do a second one.
+                if folder != nil {
+                    importButton
+                }
+            }
             Text(subtitle)
                 .font(.subheadline)
                 .foregroundStyle(Theme.dust)
         }
         .accessibilityIdentifier("audio.header")
+    }
+
+    private var importButton: some View {
+        Button {
+            showImporter = true
+        } label: {
+            Label("Import audio", systemImage: "square.and.arrow.down")
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(Theme.pine)
+        .accessibilityIdentifier("audio.import")
     }
 
     private var subtitle: String {
@@ -119,17 +139,9 @@ struct AudioLibraryView: View {
             Text("No episodes yet")
                 .font(.headline)
                 .foregroundStyle(Theme.ink)
-            Text("Put .m4a files in the CFA L3 → Audio folder in iCloud Drive, or import them here. Name each one after the .txt it was made from — \"01-…\" — and it will show that reading's title.")
+            Text("Put .m4a files in the CFA L3 → Audio folder in iCloud Drive, or use Import audio above. Name each one after the .txt it was made from — \"01-…\" — and it will show that reading's title.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.dust)
-            Button {
-                showImporter = true
-            } label: {
-                Label("Import audio", systemImage: "square.and.arrow.down")
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.pine)
-            .accessibilityIdentifier("audio.import")
         }
         .cfaCard()
         .accessibilityIdentifier("audio.empty")
