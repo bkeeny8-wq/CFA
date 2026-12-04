@@ -9,6 +9,8 @@ struct PlanView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Query private var completions: [DayCompletion]
     @Query private var blockResults: [ScheduleBlockResult]
+    /// Only for the "unseen" count on a block's exercise line.
+    @Query private var attempts: [Attempt]
 
     @State private var visibleMonth: Date = Calendar.current.startOfDay(for: .now)
     @State private var selectedKey: String = StudySchedule.dateKey(for: .now)
@@ -372,6 +374,8 @@ struct PlanView: View {
     ///
     /// Identifiers carry the dateKey because `block.id` is `start-label`,
     /// which repeats on 42 of the plan's blocks and on one across six days.
+    private var attemptedIDs: Set<String> { Set(attempts.map(\.questionId)) }
+
     private func blockRow(_ block: ScheduleBlock, dateKey: String) -> some View {
         let result = resultByKey[block.resultKey(on: dateKey)]
         let slot = "\(dateKey).\(block.start)"
@@ -396,6 +400,18 @@ struct PlanView: View {
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
+                    // What the block actually is: which bank, how many
+                    // questions fit, and how many there are to draw on.
+                    if let exercise = PlanExercise.describe(
+                        block, content: content, attempted: attemptedIDs
+                    ) {
+                        Text(exercise.line)
+                            .font(.caption)
+                            .foregroundStyle(Theme.dust)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("plan.block.exercise.\(slot)")
+                    }
                     HStack(spacing: 6) {
                         Image(systemName: result?.hasScore == true
                               ? "checkmark.circle.fill" : "square.and.pencil")

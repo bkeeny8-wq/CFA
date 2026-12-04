@@ -71,6 +71,14 @@ def relabel(label, kind):
 raw = open(PATH).read()
 plan = json.loads(raw)
 bank = json.load(open(os.path.join(RES, "question_bank.json")))
+# How many Learning Ecosystem questions each module has. A block must not be
+# sent there for a module that has none (the SWF case study).
+LES = json.load(open(os.path.join(RES, "external_banks.json")))["cfa_institute"]["by_reading"]
+
+
+def empty_on_cfai(block):
+    reading = block.get("reading_id")
+    return reading is not None and LES.get(reading, 1) == 0
 
 # Which reading each case is mainly about, most-tagged first.
 cases_for = collections.defaultdict(list)
@@ -138,6 +146,17 @@ for name, first, last, shares, as_cases in PHASES:
         given[choice] += 1
         assigned[i] = choice
         blocks[i].pop("case_id", None)
+
+    # Swap any CFA Institute block on an empty module with the nearest Meldrum
+    # block whose own module does have questions there. Shares are unchanged.
+    for i in range(n):
+        if assigned[i] == "cfai" and empty_on_cfai(blocks[i]):
+            partner = min((j for j in range(n)
+                           if assigned[j] == "mm" and not empty_on_cfai(blocks[j])),
+                          key=lambda j: (abs(j - i), j), default=None)
+            if partner is None:
+                sys.exit(f"no Meldrum block to swap with on {blocks[i]['label']}")
+            assigned[i], assigned[partner] = "mm", "cfai"
 
     for block, kind in zip(blocks, assigned):
         block["question_source"] = "app" if kind in ("app", "case") else kind

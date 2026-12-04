@@ -635,4 +635,194 @@ final class StudyScheduleTests: XCTestCase {
         )
         XCTAssertEqual(StudyDisplay.stripPlanCode("Foster"), "Foster")
     }
+
+    // MARK: - What a block is
+
+    private func block(_ json: String) throws -> ScheduleBlock {
+        try JSONDecoder().decode(ScheduleBlock.self, from: Data(json.utf8))
+    }
+
+    /// The bank sizes are read off two dashboards by hand, so the file has to
+    /// agree with itself: the modules sum to the totals each dashboard shows.
+    func testExternalBankCountsAddUpToTheDashboards() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+        let banks = try XCTUnwrap(content.externalBanks, "external_banks.json did not load")
+        let master = try XCTUnwrap(content.losMaster)
+
+        let readings = master.areas.flatMap(\.readings).map(\.id)
+        XCTAssertEqual(Set(banks.cfaInstitute.byReading.keys), Set(readings),
+                       "every reading needs a Learning Ecosystem count, even if it is zero")
+
+        // Per book, as the dashboard prints them.
+        let expected = [
+            "asset_allocation": 190,
+            "portfolio_construction": 172,
+            "performance_measurement": 133,
+            "derivatives_and_risk_management": 138,
+            "ethical_and_professional_standards": 187,
+            "portfolio_management_pathway": 306,
+        ]
+        for area in master.areas {
+            let modules = area.readings.reduce(0) { $0 + (banks.cfaInstitute.byReading[$1.id] ?? 0) }
+            let extras = banks.cfaInstitute.extras.filter { $0.areaID == area.id }
+                .reduce(0) { $0 + $1.questions }
+            XCTAssertEqual(modules + extras, expected[area.id], area.id)
+        }
+        XCTAssertEqual(banks.cfaInstitute.total, 1126)
+        XCTAssertEqual(expected.values.reduce(0, +), 1126)
+
+        XCTAssertEqual(banks.meldrum.byBook.values.reduce(0, +), banks.meldrum.total)
+        XCTAssertEqual(banks.meldrum.total, 1577)
+        XCTAssertNil(banks.endOfChapter, "end-of-chapter counts have not been taken from the books yet")
+    }
+
+    func testBlockSizingArithmetic() {
+        XCTAssertEqual(PlanExercise.capacity(minutes: 60, secondsEach: 45), 80)
+        XCTAssertEqual(PlanExercise.capacity(minutes: 35, secondsEach: 45), 46)
+        XCTAssertEqual(PlanExercise.capacity(minutes: 60, secondsEach: 0), 0)
+
+        XCTAssertEqual(PlanExercise.rounded(46), 45, "a pace is not precise to the unit")
+        XCTAssertEqual(PlanExercise.rounded(73), 75)
+        XCTAssertEqual(PlanExercise.rounded(12), 12, "small counts are exact")
+
+        XCTAssertEqual(PlanExercise.paceLabel(45), "45 s each")
+        XCTAssertEqual(PlanExercise.paceLabel(180), "3 min each")
+
+        XCTAssertEqual(PlanExercise.sitting(available: nil, minutes: 60, secondsEach: 49),
+                       "about 75 at 49 s each")
+        XCTAssertEqual(PlanExercise.sitting(available: 200, minutes: 60, secondsEach: 45),
+                       "about 80 at 45 s each")
+        XCTAssertEqual(PlanExercise.sitting(available: 3, minutes: 60, secondsEach: 180), "all 3",
+                       "a block that outlasts the pool says so instead of quoting a rate")
+        XCTAssertEqual(PlanExercise.sitting(available: 1, minutes: 60, secondsEach: 180), "the 1 question")
+    }
+
+    /// Every question block from the start of phase 1 says where it is
+    /// answered and how big it is. A block with a source and nothing else is
+    /// what the plan used to show.
+    func testEveryQuestionBlockSaysWhatItIs() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        var described = 0
+        for day in schedule.days where day.date >= "2026-12-05" {
+            for block in day.blocks {
+                let exercise = PlanExercise.describe(block, content: content, attempted: [])
+                switch block.kind {
+                case .questions, .listen:
+                    let found = try XCTUnwrap(exercise, "\(day.date) \(block.label) has no exercise line")
+                    XCTAssertNotNil(found.howMuch, "\(day.date) \(block.label) names a source and no size")
+                    described += 1
+                default:
+                    XCTAssertNil(exercise, "\(block.label) is not a question sitting")
+                }
+            }
+        }
+        XCTAssertGreaterThan(described, 250)
+    }
+
+    func testAMeldrumBlockGivesItsPaceAndItsBookSize() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        let mm = try block(#"{"start":"08:00","label":"MM Q: B4 Options Strategies","minutes":60,"kind":"questions","book":4,"reading_id":"options_strategies","question_source":"mm"}"#)
+        let exercise = try XCTUnwrap(PlanExercise.describe(mm, content: content, attempted: []))
+        XCTAssertEqual(exercise.line,
+                       "Mark Meldrum question bank · about 75 at 49 s each · Book 4 holds 175")
+    }
+
+    /// A thin module does not fill an hour, and the label has to say so:
+    /// three questions, then where the rest of the hour's questions are.
+    func testACFAInstituteBlockOnAThinModuleSaysSo() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        let thin = try block(#"{"start":"08:00","label":"CFAI Q: B5 Standard VII","minutes":60,"kind":"questions","book":5,"reading_id":"guidance_standard_vii_responsibilities","question_source":"cfai"}"#)
+        XCTAssertEqual(
+            PlanExercise.describe(thin, content: content, attempted: [])?.line,
+            "CFA Institute · Learning Ecosystem · all 3 in this module · then Combined Practice Ethics Item Sets (82)"
+        )
+
+        let full = try block(#"{"start":"08:00","label":"CFAI Q: B4 Options Strategies","minutes":60,"kind":"questions","book":4,"reading_id":"options_strategies","question_source":"cfai"}"#)
+        XCTAssertEqual(
+            PlanExercise.describe(full, content: content, attempted: [])?.line,
+            "CFA Institute · Learning Ecosystem · about 20 at 3 min each · 42 in this module"
+        )
+    }
+
+    /// No block is sent to CFA Institute's bank for a module that has no
+    /// questions there. The SWF case study is the one such module.
+    func testNoCFAInstituteBlockLandsOnAnEmptyModule() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+        let counts = try XCTUnwrap(content.externalBanks).cfaInstitute.byReading
+        XCTAssertEqual(counts["case_study_in_portfolio_management_institutional_swf"], 0)
+
+        for day in schedule.days where day.date >= "2026-12-05" {
+            for block in day.blocks where block.questionSource == .cfai {
+                guard let readingID = block.readingID else { continue }
+                XCTAssertGreaterThan(counts[readingID] ?? 0, 0,
+                                     "\(day.date) \(block.label): nothing on that site to answer")
+            }
+        }
+    }
+
+    /// An app drill block counts what is left, and a commute leg counts only
+    /// what a phone can serve.
+    func testAnAppDrillBlockCountsWhatIsAvailableAndUnseen() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        let readingID = "options_strategies"
+        let all = try XCTUnwrap(content.drillBundle(forReading: readingID)).drills.flatMap(\.questions)
+        let phone = all.filter(\.isPhoneFriendly)
+        XCTAssertLessThan(phone.count, all.count, "this reading should have calculator drills")
+
+        let desk = try block(#"{"start":"08:00","label":"App Q: B4 Options Strategies","minutes":60,"kind":"questions","book":4,"reading_id":"options_strategies","question_source":"app"}"#)
+        let fresh = try XCTUnwrap(PlanExercise.describe(desk, content: content, attempted: [])?.line)
+        XCTAssertTrue(fresh.hasPrefix("This app · drills · "), fresh)
+        XCTAssertTrue(fresh.contains("\(all.count) available (\(all.count - phone.count) need a calculator), \(all.count) unseen"), fresh)
+
+        let one = try XCTUnwrap(all.first?.id)
+        let later = try XCTUnwrap(PlanExercise.describe(desk, content: content, attempted: [one, "not_a_question"])?.line)
+        XCTAssertTrue(later.contains(", \(all.count - 1) unseen"), later)
+
+        let leg = try block(#"{"start":"07:15","label":"Commute out: Options Strategies","minutes":35,"kind":"questions","book":4,"reading_id":"options_strategies","question_source":"app","commute":true}"#)
+        let train = try XCTUnwrap(PlanExercise.describe(leg, content: content, attempted: [])?.line)
+        XCTAssertTrue(train.hasPrefix("This app · phone drills · "), train)
+        XCTAssertTrue(train.contains("\(phone.count) available, \(phone.count) unseen"), train)
+        XCTAssertFalse(train.contains("calculator"), "a leg's pool already excludes them")
+    }
+
+    func testCaseListeningAndWeakBlocksAreDescribed() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        let sitting = try XCTUnwrap(
+            schedule.days.flatMap(\.blocks).first { $0.caseID != nil }
+        )
+        let caseLine = try XCTUnwrap(PlanExercise.describe(sitting, content: content, attempted: [])?.line)
+        XCTAssertTrue(caseLine.hasPrefix("This app · case · "), caseLine)
+        XCTAssertTrue(caseLine.contains("essay"), caseLine)
+        XCTAssertTrue(caseLine.contains("points"), caseLine)
+
+        let listening = try block(#"{"start":"07:15","label":"Commute out: X","minutes":35,"kind":"listen","reading_id":"x","commute":true}"#)
+        XCTAssertEqual(PlanExercise.describe(listening, content: content, attempted: [])?.line,
+                       "Audio episode · 35 min, nothing to answer")
+
+        let weak = try block(#"{"start":"06:00","label":"WEAK: lowest-scoring reading","minutes":60,"kind":"questions","question_source":"app"}"#)
+        XCTAssertEqual(PlanExercise.describe(weak, content: content, attempted: [])?.line,
+                       "This app · drills on your weakest reading · about 80 at 45 s each")
+
+        let mock = try block(#"{"start":"06:00","label":"MOCK: Practice Exam","minutes":360,"kind":"mock"}"#)
+        XCTAssertNil(PlanExercise.describe(mock, content: content, attempted: []))
+    }
 }
