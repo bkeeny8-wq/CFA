@@ -424,20 +424,42 @@ struct PlanView: View {
             // Institute's bank, and the old day-level button sent you to
             // in-app drills for a reading the plan says to answer elsewhere.
             if let readingID = block.readingID,
-               block.questionSource?.isAnsweredInThisApp == true,
-               let bundle = content.drillBundle(forReading: readingID) {
-                Button("Start these drills") {
-                    router.startQuestions(
-                        sessionCoordinator,
-                        ids: bundle.drills.flatMap { $0.questions.map(\.id) }.shuffled(),
-                        mode: .losDrill,
-                        description: StudyDisplay.scheduleBlockTitle(block, content: content)
-                    )
+               block.questionSource?.isAnsweredInThisApp == true {
+                if let bundle = content.drillBundle(forReading: readingID) {
+                    Button("Start these drills") {
+                        router.startQuestions(
+                            sessionCoordinator,
+                            ids: bundle.drills.flatMap { $0.questions.map(\.id) }.shuffled(),
+                            mode: .losDrill,
+                            description: StudyDisplay.scheduleBlockTitle(block, content: content)
+                        )
+                    }
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Theme.pine)
+                    .padding(.leading, 12)
+                    .accessibilityIdentifier("plan.block.drills.\(slot)")
+                } else {
+                    // The case-study readings have no drills by design: they
+                    // are practical application, and the practice for them is
+                    // the vignette cases tagged to the reading. Without this
+                    // branch an "App Q" block on one of them offered nothing
+                    // at all once its drills were removed.
+                    let caseIDs = content.caseQuestionIDs(forReading: readingID)
+                    if !caseIDs.isEmpty {
+                        Button("Start the case questions") {
+                            router.startQuestions(
+                                sessionCoordinator,
+                                ids: caseIDs,
+                                mode: .topicDrill,
+                                description: StudyDisplay.scheduleBlockTitle(block, content: content)
+                            )
+                        }
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.pine)
+                        .padding(.leading, 12)
+                        .accessibilityIdentifier("plan.block.cases.\(slot)")
+                    }
                 }
-                .font(.caption.weight(.medium))
-                .foregroundStyle(Theme.pine)
-                .padding(.leading, 12)
-                .accessibilityIdentifier("plan.block.drills.\(slot)")
             }
         }
     }

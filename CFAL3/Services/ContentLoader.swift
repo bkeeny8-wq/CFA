@@ -381,6 +381,28 @@ final class ContentLoader {
         Array(questionsByID.keys)
     }
 
+    /// The item-set questions for a reading, in the order the bank holds
+    /// them: case by case, question by question.
+    ///
+    /// For a reading with no drills. The two case-study readings are practical
+    /// application and have none on purpose, so the vignette cases tagged to
+    /// them are the practice. Order is kept rather than shuffled because an
+    /// item set is read against one vignette, and a shuffle would send the
+    /// candidate back and forth between scenarios.
+    ///
+    /// Empty when the reading is unknown or has no statements, rather than
+    /// everything: `questions(matchingLOS:)` reads an empty set as "no
+    /// filter", which is right for a scope picker and wrong for a lookup.
+    func caseQuestionIDs(forReading readingID: String) -> [String] {
+        let statements = Set(reading(id: readingID)?.reading.los.map(\.id) ?? [])
+        guard !statements.isEmpty, let bank = questionBank else { return [] }
+        return bank.topics
+            .flatMap(\.cases)
+            .flatMap(\.questions)
+            .filter { !Set($0.candidateLOS).isDisjoint(with: statements) }
+            .map(\.id)
+    }
+
     func questions(matchingLOS losIDs: Set<String>) -> [String] {
         guard !losIDs.isEmpty else { return allQuestionIDs() }
         return questionsByID.values

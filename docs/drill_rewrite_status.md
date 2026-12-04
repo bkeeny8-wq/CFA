@@ -39,6 +39,17 @@ these defects.
 Corpus measurements, all from `scripts/drill_style_lint.py` and
 `scripts/drill_ratchets.py`:
 
+> **4 December 2026:** the 162 drills on the two case-study readings were
+> removed on purpose (`scripts/remove_case_study_drills.py`). Those readings
+> are practical application and are practised through vignette cases. The
+> corpus is now 3,006 drills in 34 bundles; with the bank's 606 that is 3,612
+> questions. Re-measured after the removal: keys 1,002 / 1,002 / 1,002, best
+> knowledge-free strategy 0.4125 (from 0.4192), mixed option types 17 (from
+> 18), answer-position transitions 0.3623 backward / 0.3612 forward / 0.2764
+> same over 2,771 pairs, longest run 3. Computational drills are 559 of 3,006
+> (18.6%), and 782 of 3,347 auto-graded items (23.4%). The figures below are
+> the last full write-up and predate this.
+
 - clean questions 3,103 / 3,168 (97.9%), from 341 of 2,667 (12.8%) before the
   pass — 65 drills carry a defect, 62 one and 3 two
 - boilerplate, dangling references, over-long options and equations all at 0

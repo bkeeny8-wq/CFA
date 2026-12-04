@@ -425,6 +425,38 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertGreaterThan(checked, 100, "the plan barely references any readings")
     }
 
+    /// A block that says "answer in this app" has to have something in this
+    /// app to answer. Drills where the reading has them; for the two
+    /// case-study readings, which have none by design, the vignette cases
+    /// tagged to the reading.
+    ///
+    /// Mutation: remove a reading's drills without giving the plan anything
+    /// else to start, and its blocks become rows with no button.
+    func testEveryAppBlockHasSomethingToStart() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        var viaDrills = 0
+        var viaCases = 0
+        for day in schedule.days {
+            for block in day.blocks where block.questionSource?.isAnsweredInThisApp == true {
+                guard let readingID = block.readingID else { continue }
+                if content.drillBundle(forReading: readingID) != nil {
+                    viaDrills += 1
+                } else {
+                    XCTAssertFalse(
+                        content.caseQuestionIDs(forReading: readingID).isEmpty,
+                        "\(day.date) \(block.label): nothing in the app to answer"
+                    )
+                    viaCases += 1
+                }
+            }
+        }
+        XCTAssertGreaterThan(viaDrills, 100)
+        XCTAssertEqual(viaCases, 8, "the app blocks on the two case-study readings")
+    }
+
     func testScheduleBlockReadingIDDecodes() throws {
         let json = """
         {

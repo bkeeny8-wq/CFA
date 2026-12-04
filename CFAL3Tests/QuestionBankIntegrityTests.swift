@@ -126,6 +126,66 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertTrue(unmapped.isEmpty, "Unmapped drill readings: \(unmapped)")
     }
 
+    /// The two case-study readings are practical application: one institution
+    /// walked through real decisions, practised on a scenario. They are
+    /// covered by vignette cases and deliberately carry no recall drills —
+    /// 162 had been written for them and were removed on 4 December 2026.
+    ///
+    /// This is what stops them coming back. A drill pass that fills "readings
+    /// with no drills" would otherwise see these two as gaps to close.
+    func testCaseStudyReadingsHaveCasesAndNoDrills() throws {
+        let content = ContentLoader()
+        content.load()
+        XCTAssertNil(content.loadError, content.loadError ?? "")
+
+        let caseStudies = [
+            "case_study_in_portfolio_management_institutional_swf",
+            "case_study_in_portfolio_management_institutional_endowment",
+        ]
+        let drills = content.losDrillBundles.values.flatMap(\.drills).flatMap(\.questions)
+
+        for readingID in caseStudies {
+            XCTAssertNotNil(content.reading(id: readingID), "\(readingID) left the curriculum")
+            XCTAssertNil(content.drillBundle(forReading: readingID),
+                         "\(readingID) has a drill bundle again")
+            XCTAssertTrue(drills.allSatisfy { $0.readingID != readingID },
+                          "a drill is filed under \(readingID)")
+
+            let ids = content.caseQuestionIDs(forReading: readingID)
+            XCTAssertGreaterThanOrEqual(ids.count, 6, "\(readingID) has too few case questions to practise on")
+            XCTAssertEqual(Set(ids).count, ids.count)
+            for id in ids {
+                XCTAssertNotNil(content.question(id: id), "\(id) is not a bank question")
+            }
+        }
+
+        // Every other reading that takes drills still has them: 34 bundles,
+        // one per reading that is not a case study.
+        XCTAssertEqual(content.losDrillBundles.count, 34)
+        XCTAssertTrue(content.caseQuestionIDs(forReading: "no_such_reading").isEmpty,
+                      "an unknown reading must not match the whole bank")
+    }
+
+    /// Case questions come out in bank order, so a sitting reads one vignette
+    /// through before moving to the next instead of alternating between them.
+    func testCaseQuestionsStayGroupedByCase() throws {
+        let content = ContentLoader()
+        content.load()
+        XCTAssertNil(content.loadError, content.loadError ?? "")
+
+        let ids = content.caseQuestionIDs(
+            forReading: "case_study_in_portfolio_management_institutional_endowment"
+        )
+        let cases = ids.compactMap { content.context(for: $0)?.caseId }
+        XCTAssertEqual(cases.count, ids.count)
+        var seen: [String] = []
+        for caseID in cases where seen.last != caseID {
+            XCTAssertFalse(seen.contains(caseID), "\(caseID) is split across the sitting")
+            seen.append(caseID)
+        }
+        XCTAssertGreaterThan(seen.count, 1, "this reading is covered by more than one case")
+    }
+
     /// The "Attempted" tile divides distinct attempted questionIds by this
     /// total. Attempts come from the bank AND the drills, so a bank-only
     /// denominator let the fraction exceed 100%. Pin the union.
@@ -135,12 +195,12 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
         XCTAssertEqual(content.totalQuestions, 606)
-        XCTAssertEqual(content.totalDrillQuestions, 3_168)
+        XCTAssertEqual(content.totalDrillQuestions, 3_006)
         XCTAssertEqual(
             content.totalBankAndDrillQuestions,
             content.totalQuestions + content.totalDrillQuestions
         )
-        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_774)
+        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_612)
     }
 
     /// Every attemptable question is seeded a ReviewCard, so the due-count
@@ -406,7 +466,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(total, 3_168)
+        XCTAssertEqual(total, 3_006)
 
         let longest = Double(uniqueLongest) / Double(total)
         let shortest = Double(uniqueShortest) / Double(total)
@@ -456,9 +516,9 @@ final class QuestionBankIntegrityTests: XCTestCase {
             "the key is the only uppercase-initial option on \(loneUppercaseIsKey) drills — "
             + "it can be picked out without reading the stem")
 
-        XCTAssertEqual(keys["A"], 1_056)
-        XCTAssertEqual(keys["B"], 1_056)
-        XCTAssertEqual(keys["C"], 1_056)
+        XCTAssertEqual(keys["A"], 1_002)
+        XCTAssertEqual(keys["B"], 1_002)
+        XCTAssertEqual(keys["C"], 1_002)
     }
 
     // MARK: - House style
@@ -535,7 +595,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
         let items = drillItems(content)
-        XCTAssertEqual(items.count, 3_168)
+        XCTAssertEqual(items.count, 3_006)
 
         let boilerplate = try NSRegularExpression(
             pattern: #"That specification would be used as-is"#
@@ -753,7 +813,9 @@ final class QuestionBankIntegrityTests: XCTestCase {
             "multi_sentence": 1,
             "equation": 0,
             "too_long": 0,
-            "mixed_option_types": 18,
+            // 18 until the case-study drills were removed; one of the 18 was
+            // among them. Tightened, not loosened.
+            "mixed_option_types": 17,
             "dangling_reference": 0,
             "heading_stem": 40,
             "inconsistent_case": 9,

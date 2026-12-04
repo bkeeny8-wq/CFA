@@ -339,9 +339,15 @@ final class CalculatorFilterTests: XCTestCase {
                       "\(unclassified.count) unclassified, e.g. \(unclassified.prefix(3))")
     }
 
-    /// The counts the commute plan is sized against. 2,713 phone-friendly
-    /// questions is roughly 91 hours of material for 82 hours of commuting;
+    /// The counts the commute plan is sized against. 2,565 phone-friendly
+    /// questions is roughly 86 hours of material for 82 hours of commuting;
     /// if this number collapses, the plan's February load changes with it.
+    ///
+    /// The drill figure fell from 2,595 to 2,447 on 4 December, when the 162
+    /// drills on the two case-study readings were removed on purpose: those
+    /// readings are practical application and are practised through vignette
+    /// cases, not recall drills. 148 of the 162 were phone-friendly. The
+    /// margin over the commute hours is now about four hours, down from nine.
     ///
     /// Both pins moved the first time this suite was run end to end, for
     /// different reasons. The drill figure was simply wrong: the corpus
@@ -359,7 +365,7 @@ final class CalculatorFilterTests: XCTestCase {
             .flatMap(\.drills).flatMap(\.questions).filter(\.isPhoneFriendly).count
 
         XCTAssertEqual(bankPhone, 118)
-        XCTAssertEqual(drillPhone, 2595)
+        XCTAssertEqual(drillPhone, 2447)
 
         // No essay is ever phone work: they are written answers carrying
         // 1,242 marks of workings between them. This is the assertion that
