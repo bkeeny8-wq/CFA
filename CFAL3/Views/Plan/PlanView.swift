@@ -461,6 +461,18 @@ struct PlanView: View {
                     }
                 }
             }
+
+            // A listening leg has nothing to answer, so it gets the one thing
+            // it can usefully offer: the way to the episode.
+            if block.kind == .listen {
+                Button("Open Audio") {
+                    router.selected = .audio
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Theme.pine)
+                .padding(.leading, 12)
+                .accessibilityIdentifier("plan.block.audio.\(slot)")
+            }
         }
     }
 

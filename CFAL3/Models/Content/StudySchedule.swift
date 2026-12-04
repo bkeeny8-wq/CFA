@@ -85,8 +85,9 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// while the content covers 36.
     let alsoCovers: [String]?
     /// A leg of the commute rather than time at a desk: 35 minutes on a phone
-    /// with no calculator. Only ever this app's drills, and only ones
-    /// classified `needs_calculator = false`.
+    /// with no calculator. This app's drills, and only ones classified
+    /// `needs_calculator = false` — except on a reading with no drills, where
+    /// the leg is `kind = listen` and plays the reading's audio episode.
     let commute: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -153,6 +154,17 @@ enum ScheduleBlockKind: String, Codable {
     case review
     case mock
     case study
+    /// A commute leg spent on the reading's audio episode instead of drills.
+    ///
+    /// For the two case-study readings, which have no drills on purpose: what
+    /// they have is vignette cases with essays, and those are not phone work.
+    /// A leg is still 35 minutes on a train with no calculator, and an episode
+    /// is the one thing in the app that needs neither hands nor eyes.
+    ///
+    /// Not a question sitting, so it carries no `question_source`. A build
+    /// that predates this case reads it as `.other`, which shows the row and
+    /// simply offers nothing to start.
+    case listen
     case other
 
     init(from decoder: Decoder) throws {

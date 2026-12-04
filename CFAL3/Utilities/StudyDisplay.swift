@@ -145,6 +145,7 @@ enum StudyDisplay {
         // the kind of thing you plan a morning around.
         case .mock: return "Mock"
         case .review: return "Review"
+        case .listen: return "Audio"
         case .deep3, .study, .video: return "Notes"
         default:
             let lower = block.label.lowercased()

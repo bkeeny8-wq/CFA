@@ -174,19 +174,75 @@ final class StudyScheduleTests: XCTestCase {
         // All three banks are in play. A regression that collapsed the plan
         // onto one of them would still satisfy every assertion above.
         let sources = plan.compactMap(\.questionSource)
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 221)
+        // 221 until three commute legs on the Endowment case study became
+        // listening legs, which are not question sittings and carry no source.
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 218)
         XCTAssertEqual(sources.filter { $0 == .mm }.count, 74)
         XCTAssertEqual(sources.filter { $0 == .cfai }.count, 63)
 
-        // Every commute leg is this app's drills: it is the only bank that
-        // works on a phone with no calculator.
+        // Every commute leg is this app's drills, the only bank that works
+        // on a phone with no calculator — or, on a reading that has no
+        // drills, the reading's audio episode.
         let commute = plan.filter(\.isCommute)
         XCTAssertEqual(commute.count, 128)
         XCTAssertEqual(commute.filter { $0.minutes == 35 }.count, 128)
         for block in commute {
-            XCTAssertEqual(block.questionSource, .app, block.label)
             XCTAssertNotNil(block.readingID, block.label)
+            if block.kind == .listen {
+                XCTAssertNil(block.questionSource, block.label)
+            } else {
+                XCTAssertEqual(block.kind, .questions, block.label)
+                XCTAssertEqual(block.questionSource, .app, block.label)
+            }
         }
+        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 3)
+    }
+
+    /// From 4 December, a commute leg lands on drills or on audio, never on a
+    /// reading that has neither to offer a phone.
+    ///
+    /// The two case-study readings lost their drills that day, on purpose.
+    /// Their case questions include essays, which are not phone work, so a
+    /// leg pointed at one of them is a listening leg. One earlier leg, on
+    /// 13 November, predates the change and is left as it was sat.
+    func testCommuteLegsOnReadingsWithoutDrillsAreListeningLegs() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        var listening = 0
+        for day in schedule.days where day.date >= "2026-12-04" {
+            for leg in day.blocks where leg.isCommute {
+                let readingID = try XCTUnwrap(leg.readingID, "\(day.date) leg with no reading")
+                let hasDrills = content.drillBundle(forReading: readingID) != nil
+                if leg.kind == .listen {
+                    listening += 1
+                    XCTAssertFalse(hasDrills,
+                                   "\(day.date): a reading with drills should be drilled on the train")
+                } else {
+                    XCTAssertTrue(hasDrills,
+                                  "\(day.date) \(leg.label): a question leg on a reading with no drills")
+                }
+            }
+        }
+        XCTAssertEqual(listening, 3)
+
+        // And only commute legs listen: nothing at a desk has become audio.
+        let desk = schedule.days.flatMap(\.blocks).filter { !$0.isCommute }
+        XCTAssertFalse(desk.contains { $0.kind == .listen })
+    }
+
+    func testAListeningLegIsLabelledByItsLegAndDecodes() throws {
+        let json = #"{"start":"07:15","label":"Commute out: Example","minutes":35,"kind":"listen","reading_id":"x","commute":true}"#
+        let leg = try JSONDecoder().decode(ScheduleBlock.self, from: Data(json.utf8))
+        XCTAssertEqual(leg.kind, .listen)
+        XCTAssertNil(leg.questionSource)
+        XCTAssertEqual(StudyDisplay.scheduleKindLabel(leg), "Commute out",
+                       "the leg still wins over the kind on Today")
+
+        let desk = #"{"start":"09:00","label":"Episode","minutes":35,"kind":"listen"}"#
+        let block = try JSONDecoder().decode(ScheduleBlock.self, from: Data(desk.utf8))
+        XCTAssertEqual(StudyDisplay.scheduleKindLabel(block), "Audio")
     }
 
     /// Today flags the leg rather than the content type.
@@ -454,7 +510,9 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
         XCTAssertGreaterThan(viaDrills, 100)
-        XCTAssertEqual(viaCases, 8, "the app blocks on the two case-study readings")
+        // Four desk blocks, plus the one commute leg sat on 13 November
+        // before the later legs on these readings became listening legs.
+        XCTAssertEqual(viaCases, 5, "the app blocks on the two case-study readings")
     }
 
     func testScheduleBlockReadingIDDecodes() throws {
