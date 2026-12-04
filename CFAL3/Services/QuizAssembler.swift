@@ -78,7 +78,11 @@ enum QuizAssembler {
         attempts: [Attempt]
     ) -> [String] {
         let pool = buildPool(pref: pref, content: content)
-        let filtered = filterPool(pool, pref: pref)
+        let filtered = filterByHistory(
+            filterPool(pool, pref: pref),
+            filter: pref.historyFilter,
+            attempts: attempts
+        )
 
         let ordered: [PoolItem]
         if pref.weaknessWeighted {
@@ -312,6 +316,17 @@ enum QuizAssembler {
             }
             return true
         }
+    }
+
+    /// Keeps only the questions whose answer history matches `filter`.
+    static func filterByHistory(
+        _ pool: [PoolItem],
+        filter: QuestionHistoryFilter,
+        attempts: [Attempt]
+    ) -> [PoolItem] {
+        guard filter != .all else { return pool }
+        let statuses = QuestionHistoryFilter.statuses(from: attempts)
+        return pool.filter { filter.allows(statuses[$0.id] ?? .unseen) }
     }
 
     // MARK: - Ordering

@@ -62,6 +62,14 @@ struct PracticeBuilderView: View {
                     }
                     .pickerStyle(.menu)
 
+                    Picker("Draw from", selection: Bindable(pref).historyFilter) {
+                        ForEach(QuestionHistoryFilter.allCases) { filter in
+                            Text(filter.displayName).tag(filter)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("practice.historyFilter")
+
                     Picker(perUnitLabel, selection: Bindable(pref).count) {
                         ForEach(PracticeCount.allCases) { count in
                             Text(count.displayName).tag(count)
@@ -133,7 +141,10 @@ struct PracticeBuilderView: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
                 if matching == 0 {
-                    Text("Widen the book, reading, or LOS filters to find matching items.")
+                    Text(pref.historyFilter == .all
+                         ? "Widen the book, reading, or LOS filters to find matching items."
+                         : "Nothing in scope is \(pref.historyFilter.displayName.lowercased()). "
+                           + "Widen the scope or change Draw from.")
                         .font(.footnote)
                         .foregroundStyle(Theme.dust)
                         .multilineTextAlignment(.center)
@@ -163,6 +174,8 @@ struct PracticeBuilderView: View {
         .onChange(of: pref.sourceFilter) { _, _ in refreshPreview() }
         .onChange(of: pref.count) { _, _ in refreshPreview() }
         .onChange(of: pref.weaknessWeighted) { _, _ in refreshPreview() }
+        .onChange(of: pref.calculatorFilter) { _, _ in refreshPreview() }
+        .onChange(of: pref.historyFilter) { _, _ in refreshPreview() }
         .onChange(of: pref.selectedTopics) { _, _ in
             // Narrowing the books narrows what readings/LOS can mean; drop any
             // now-out-of-scope picks so the cascade stays coherent.
@@ -291,6 +304,7 @@ struct PracticeBuilderView: View {
     private func filterLabel() -> String {
         var parts: [String] = [pref.typeFilter.displayName]
         if pref.sourceFilter != .both { parts.append(pref.sourceFilter.displayName) }
+        if pref.historyFilter != .all { parts.append(pref.historyFilter.displayName) }
         if !pref.selectedTopics.isEmpty { parts.append("\(pref.selectedTopics.count) topics") }
         if !pref.selectedReadings.isEmpty { parts.append("\(pref.selectedReadings.count) readings") }
         if !pref.selectedLOS.isEmpty { parts.append("\(pref.selectedLOS.count) LOS") }

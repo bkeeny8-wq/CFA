@@ -65,6 +65,77 @@ enum CalculatorFilter: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+/// Which questions a sitting draws from, by your own answer history.
+///
+/// Judged on each question's most recent scored attempt, so a question you
+/// missed and have since answered correctly counts as correct, not wrong. An
+/// essay is scored by its grade: 4 or 5 is correct (the green band on the
+/// grading screen), anything lower is wrong. An attempt with no score at all
+/// (an essay never graded) makes the question seen, but neither right nor
+/// wrong, so it is drawn only by `.all`.
+enum QuestionHistoryFilter: String, CaseIterable, Identifiable, Codable {
+    case all
+    case unseen
+    case unseenOrWrong
+    case seenWrong
+    case correctOnly
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .all: return "All questions"
+        case .unseen: return "Unseen"
+        case .unseenOrWrong: return "Unseen or previously wrong"
+        case .seenWrong: return "Seen but wrong"
+        case .correctOnly: return "Correct only"
+        }
+    }
+
+    /// Where a question stands, from its latest scored attempt.
+    enum Status: Equatable {
+        case unseen
+        case unscored
+        case wrong
+        case correct
+    }
+
+    /// Essays at or above this grade count as correct.
+    static let essayCorrectGrade = 4
+
+    func allows(_ status: Status) -> Bool {
+        switch self {
+        case .all: return true
+        case .unseen: return status == .unseen
+        case .unseenOrWrong: return status == .unseen || status == .wrong
+        case .seenWrong: return status == .wrong
+        case .correctOnly: return status == .correct
+        }
+    }
+
+    /// Each attempted question's status. A question missing from the result
+    /// is unseen.
+    static func statuses(from attempts: [Attempt]) -> [String: Status] {
+        var result: [String: Status] = [:]
+        for attempt in attempts.sorted(by: { $0.timestamp < $1.timestamp }) {
+            let scored: Status?
+            if let wasCorrect = attempt.wasCorrect {
+                scored = wasCorrect ? .correct : .wrong
+            } else if let grade = attempt.grade {
+                scored = grade >= essayCorrectGrade ? .correct : .wrong
+            } else {
+                scored = nil
+            }
+            if let scored {
+                result[attempt.questionId] = scored
+            } else if result[attempt.questionId] == nil {
+                result[attempt.questionId] = .unscored
+            }
+        }
+        return result
+    }
+}
+
 enum PracticeCount: Int, CaseIterable, Identifiable, Codable {
     case three = 3
     case five = 5
@@ -106,6 +177,7 @@ final class PracticeBuilderPreference {
         static let selectedLOS = "practice.selectedLOS"
         static let weaknessWeighted = "practice.weaknessWeighted"
         static let calculatorFilter = "practice.calculatorFilter"
+        static let historyFilter = "practice.historyFilter"
         static let dailyNewLimit = "review.dailyNewLimit"
         static let dailyNewFlashcardLimit = "review.dailyNewFlashcardLimit"
     }
@@ -140,6 +212,10 @@ final class PracticeBuilderPreference {
 
     var calculatorFilter: CalculatorFilter {
         didSet { defaults.set(calculatorFilter.rawValue, forKey: Keys.calculatorFilter) }
+    }
+
+    var historyFilter: QuestionHistoryFilter {
+        didSet { defaults.set(historyFilter.rawValue, forKey: Keys.historyFilter) }
     }
 
     /// Never-seen questions admitted to a review session per day. Lives here
@@ -189,6 +265,9 @@ final class PracticeBuilderPreference {
         calculatorFilter = CalculatorFilter(
             rawValue: defaults.string(forKey: Keys.calculatorFilter) ?? ""
         ) ?? .any
+        historyFilter = QuestionHistoryFilter(
+            rawValue: defaults.string(forKey: Keys.historyFilter) ?? ""
+        ) ?? .all
 
         // `integer(forKey:)` returns 0 for a missing key, and 0 is a valid
         // choice here ("Off"), so absence has to be tested separately.
@@ -215,6 +294,7 @@ final class PracticeBuilderPreference {
         selectedLOS = []
         weaknessWeighted = false
         calculatorFilter = .any
+        historyFilter = .all
     }
 }
 
