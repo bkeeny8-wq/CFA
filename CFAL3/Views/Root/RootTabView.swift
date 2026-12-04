@@ -288,10 +288,23 @@ private struct RootTabContent: View {
     /// It now sits in `HomeView`'s own header, which is chrome a phone
     /// actually draws. Anything put back here needs a page that shows its
     /// navigation bar, and none of them do.
+    ///
+    /// The `.id(tab)` is what makes the sidebar work after you have opened
+    /// something. At regular width there is one `destination` slot, so without
+    /// it every tab reused the same NavigationStack and only its root was
+    /// swapped: open a reading in Notes, tap Cards, and the reading stayed on
+    /// screen with the Cards row highlighted beside it. The pushed page
+    /// belongs to the stack, not to the root that pushed it. Keyed by tab,
+    /// choosing a destination gives a fresh stack at that destination's root.
+    ///
+    /// Four UI tests failed on exactly this for months, and they were the
+    /// only four that open a detail page and then switch tab; see
+    /// docs/known_failing_ui_tests.md.
     private func stack(for tab: AppTab) -> some View {
         NavigationStack {
             page(for: tab)
         }
+        .id(tab)
     }
 
     private func endQuestionSitting() {

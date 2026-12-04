@@ -1,5 +1,22 @@
 # Four UI tests that fail, and why they went unnoticed
 
+> **4 December: cause found, fix applied, not yet verified on a simulator.**
+>
+> All four open a detail page (a reading or a case) and then pick another
+> destination in the sidebar. No passing test does both; the two other tests
+> that open a reading never switch tab, and they pass. At regular width every
+> destination shared one `NavigationStack`, so the pushed page stayed on
+> screen and the new destination's content never appeared — which is what
+> each of the four was waiting for.
+>
+> The fix is `.id(tab)` on the stack in `RootTabView.stack(for:)`. It was
+> written without a simulator. If a run on an iPad destination shows these
+> four passing, replace this file with a short note; if any still fail, the
+> diagnosis below is still the starting point and this note is wrong.
+>
+> This was a bug in the app, not in the tests: on an iPad, opening a reading
+> and then tapping Cards left the reading where it was.
+
 `CFAL3UITests` holds 26 tests that drive the real app. Four of them fail. They
 were failing before any of the December work and they fail now; this records
 what is known so the next run does not rediscover it from nothing.
