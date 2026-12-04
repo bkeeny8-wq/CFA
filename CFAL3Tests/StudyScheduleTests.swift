@@ -171,15 +171,17 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
 
-        // All three banks are in play. A regression that collapsed the plan
+        // All four banks are in play. A regression that collapsed the plan
         // onto one of them would still satisfy every assertion above.
         let sources = plan.compactMap(\.questionSource)
         // 218 / 74 / 63 until the desk blocks from 5 December were re-slanted
-        // into four phases (scripts/reslant_study_schedule.py): this app first,
-        // the two external banks last. See testThePlanMovesFromThisAppToTheExternalBanks.
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 231)
-        XCTAssertEqual(sources.filter { $0 == .mm }.count, 64)
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 60)
+        // into four phases (scripts/reslant_study_schedule.py), then 231 / 64 /
+        // 60 until end-of-chapter came in on 4 December and took desk drill
+        // and Meldrum time. See testThePlanMovesFromThisAppToTheExternalBanks.
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 199)
+        XCTAssertEqual(sources.filter { $0 == .mm }.count, 51)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 75)
+        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 30)
 
         // Every commute leg is this app's drills, the only bank that works
         // on a phone with no calculator — or, on a reading that has no
@@ -543,25 +545,33 @@ final class StudyScheduleTests: XCTestCase {
             Double(blocks.filter { $0.questionSource == source }.count) / Double(blocks.count)
         }
 
+        // Phase 1 was all app drills until end-of-chapter came in. The
+        // commute legs carry the phone drills; the desk keeps a fifth for the
+        // ones that need a calculator, and the rest goes to the books' own
+        // problems and CFA Institute's bank, which were short of time.
         let foundation = desk("2026-12-05", "2026-12-19")
         XCTAssertEqual(foundation.count, 40)
-        XCTAssertEqual(share(foundation, .app), 1.0, accuracy: 0.001)
+        XCTAssertEqual(share(foundation, .app), 0.20, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .cfai), 0.30, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .eoc), 0.50, accuracy: 0.02)
         XCTAssertTrue(foundation.allSatisfy { $0.caseID == nil }, "phase 1 is drills, not essays")
 
         let essayRamp = desk("2026-12-20", "2027-01-10")
         XCTAssertEqual(share(essayRamp, .app), 0.60, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .mm), 0.20, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 0.10, accuracy: 0.02)
         XCTAssertEqual(share(essayRamp, .cfai), 0.20, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 0.10, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
         XCTAssertEqual(share(examSlant, .app), 0.30, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .mm), 0.30, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 0.20, accuracy: 0.02)
         XCTAssertEqual(share(examSlant, .cfai), 0.40, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 0.10, accuracy: 0.02)
 
         let final = desk("2027-02-01", "2027-02-12")
         XCTAssertEqual(share(final, .app), 0.15, accuracy: 0.02)
-        XCTAssertEqual(share(final, .mm), 0.35, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 0.50, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 0.25, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 0.60, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting.
         for block in essayRamp + examSlant where block.questionSource == .app {
@@ -753,6 +763,21 @@ final class StudyScheduleTests: XCTestCase {
             PlanExercise.describe(full, content: content, attempted: [])?.line,
             "CFA Institute · Learning Ecosystem · about 20 at 3 min each · 42 in this module"
         )
+    }
+
+    /// No block is sent to the books for a module with no practice problems.
+    func testNoEndOfChapterBlockLandsOnAnEmptyModule() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+        let counts = try XCTUnwrap(content.externalBanks?.endOfChapter).byReading
+        for day in schedule.days {
+            for block in day.blocks where block.questionSource == .eoc {
+                let readingID = try XCTUnwrap(block.readingID, block.label)
+                XCTAssertGreaterThan(counts[readingID] ?? 0, 0,
+                                     "\(day.date) \(block.label): no problems in that module")
+            }
+        }
     }
 
     /// No block is sent to CFA Institute's bank for a module that has no

@@ -102,7 +102,7 @@ def fold(line):
 
 def strip_code(label):
     """Drop the bank prefix the plan writes: "MM Q: B6 Liability-Driven…"."""
-    for prefix in ("MM Q:", "App Q:", "CFAI Q:", "MM Video:", "MOCK:", "REVIEW:",
+    for prefix in ("MM Q:", "App Q:", "App Case:", "CFAI Q:", "EOC:", "MM Video:", "MOCK:", "REVIEW:",
                    "WEAK:", "Commute out:", "Commute back:"):
         if label.startswith(prefix):
             rest = label[len(prefix):].strip()

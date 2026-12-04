@@ -37,7 +37,7 @@ RANKING = pathlib.Path(__file__).resolve().parent / "reading_ranking.json"
 
 WINDOW_START = "2026-11-06"
 WEIGHT = {6: 32.5, 1: 17.5, 2: 17.5, 4: 12.5, 5: 12.5, 3: 7.5}
-SRC_LABEL = {"app": "App Q", "mm": "MM Q", "cfai": "CFAI Q"}
+SRC_LABEL = {"app": "App Q", "mm": "MM Q", "cfai": "CFAI Q", "eoc": "EOC"}
 LEG_MINUTES = 35
 
 # A reading may not take more than this share of its minutes from commute legs.

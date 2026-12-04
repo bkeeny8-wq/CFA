@@ -8,11 +8,18 @@ foundation here first, move to written answers as the practice exams start,
 and finish on the two external banks, with CFA Institute's largest at the end
 because its questions are closest to the exam.
 
-    phase            dates               app   mm   cfai   in the app
-    1 foundation     5-19 Dec            100%   0     0    drills
-    2 essay ramp     20 Dec - 10 Jan      60%  20%   20%   cases with essays
-    3 exam slant     11-31 Jan            30%  30%   40%   cases with essays
-    4 final          1-12 Feb             15%  35%   50%   weak-reading drills
+    phase            dates               app   mm   cfai   eoc   in the app
+    1 foundation     5-19 Dec             20%   0    30%   50%   drills
+    2 essay ramp     20 Dec - 10 Jan      60%  10%   20%   10%   cases with essays
+    3 exam slant     11-31 Jan            30%  20%   40%   10%   cases with essays
+    4 final          1-12 Feb             15%  25%   60%    0    weak-reading drills
+
+End-of-chapter (eoc) is the curriculum's own practice problems, worked from
+the books. It came in on 4 December, when the question time was totalled
+against the plan: about 31 hours of EOC and 60 of CFA Institute had 0 and 46
+hours behind them, while app drills had 99 hours for 33 hours of questions and
+Meldrum 37 for 11. Phase 1 keeps eight app blocks for the drills that need a
+calculator; the commute legs carry the rest of the drills.
 
 What this changes is WHERE each block's questions are answered, and for app
 blocks in phases 2 and 3, which case. It does not move a block, change its
@@ -38,12 +45,14 @@ PATH = os.path.join(RES, "study_schedule.json")
 
 PHASES = [
     # name, first day, last day, (app, mm, cfai) shares, app blocks are cases
-    ("1 foundation", "2026-12-05", "2026-12-19", (1.00, 0.00, 0.00), False),
-    ("2 essay ramp", "2026-12-20", "2027-01-10", (0.60, 0.20, 0.20), True),
-    ("3 exam slant", "2027-01-11", "2027-01-31", (0.30, 0.30, 0.40), True),
-    ("4 final",      "2027-02-01", "2027-02-12", (0.15, 0.35, 0.50), False),
+    # name, first day, last day, (app, mm, cfai, eoc) shares, app blocks are cases
+    ("1 foundation", "2026-12-05", "2026-12-19", (0.20, 0.00, 0.30, 0.50), False),
+    ("2 essay ramp", "2026-12-20", "2027-01-10", (0.60, 0.10, 0.20, 0.10), True),
+    ("3 exam slant", "2027-01-11", "2027-01-31", (0.30, 0.20, 0.40, 0.10), True),
+    ("4 final",      "2027-02-01", "2027-02-12", (0.15, 0.25, 0.60, 0.00), False),
 ]
-PREFIX = {"app": "App Q:", "mm": "MM Q:", "cfai": "CFAI Q:", "case": "App Case:"}
+PREFIX = {"app": "App Q:", "mm": "MM Q:", "cfai": "CFAI Q:", "eoc": "EOC:", "case": "App Case:"}
+EXTERNAL = ("cfai", "mm", "eoc")
 
 
 def quotas(n, shares):
@@ -73,12 +82,16 @@ plan = json.loads(raw)
 bank = json.load(open(os.path.join(RES, "question_bank.json")))
 # How many Learning Ecosystem questions each module has. A block must not be
 # sent there for a module that has none (the SWF case study).
-LES = json.load(open(os.path.join(RES, "external_banks.json")))["cfa_institute"]["by_reading"]
+BANKS = json.load(open(os.path.join(RES, "external_banks.json")))
+SIZES = {"cfai": BANKS["cfa_institute"]["by_reading"],
+         "eoc": BANKS["end_of_chapter"]["by_reading"]}
 
 
-def empty_on_cfai(block):
+def empty_on(source, block):
+    """True when this block's module has no questions in that bank."""
     reading = block.get("reading_id")
-    return reading is not None and LES.get(reading, 1) == 0
+    sizes = SIZES.get(source)
+    return sizes is not None and reading is not None and sizes.get(reading, 1) == 0
 
 # Which reading each case is mainly about, most-tagged first.
 cases_for = collections.defaultdict(list)
@@ -104,7 +117,7 @@ for name, first, last, shares, as_cases in PHASES:
               for b in d["blocks"]
               if b["kind"] == "questions" and not b.get("commute")]
     n = len(blocks)
-    n_app, n_mm, n_cfai = quotas(n, shares)
+    n_app, n_mm, n_cfai, n_eoc = quotas(n, shares)
     assigned = [None] * n
 
     def free_case(block):
@@ -134,43 +147,54 @@ for name, first, last, shares, as_cases in PHASES:
             blocks[pick].pop("case_id", None)
             assigned[pick] = "app"
 
-    # The rest alternate between the two external banks by running deficit.
+    # The rest go to the external banks by running deficit, so each is spread
+    # across the phase rather than bunched.
     rest = [i for i in range(n) if assigned[i] is None]
-    given = {"mm": 0, "cfai": 0}
-    target = {"mm": n_mm, "cfai": n_cfai}
+    given = {s: 0 for s in EXTERNAL}
+    target = {"mm": n_mm, "cfai": n_cfai, "eoc": n_eoc}
     for step, i in enumerate(rest, 1):
-        choice = max(("cfai", "mm"),
+        open_banks = [s for s in EXTERNAL if given[s] < target[s]]
+        choice = max(open_banks,
                      key=lambda s: target[s] * step / max(len(rest), 1) - given[s])
-        if given[choice] >= target[choice]:
-            choice = "mm" if choice == "cfai" else "cfai"
         given[choice] += 1
         assigned[i] = choice
         blocks[i].pop("case_id", None)
 
-    # Swap any CFA Institute block on an empty module with the nearest Meldrum
-    # block whose own module does have questions there. Shares are unchanged.
+    # Swap any CFA Institute or EOC block on an empty module (the SWF case
+    # study has neither) with the nearest block from another bank whose module
+    # does have questions there: Meldrum first, then app drills. Shares are
+    # unchanged.
     for i in range(n):
-        if assigned[i] == "cfai" and empty_on_cfai(blocks[i]):
+        source = assigned[i]
+        if source not in SIZES or not empty_on(source, blocks[i]):
+            continue
+        partner = None
+        for other in ("mm", "app"):
             partner = min((j for j in range(n)
-                           if assigned[j] == "mm" and not empty_on_cfai(blocks[j])),
+                           if assigned[j] == other and not empty_on(source, blocks[j])
+                           and not (other == "app" and as_cases)),
                           key=lambda j: (abs(j - i), j), default=None)
-            if partner is None:
-                sys.exit(f"no Meldrum block to swap with on {blocks[i]['label']}")
-            assigned[i], assigned[partner] = "mm", "cfai"
+            if partner is not None:
+                break
+        if partner is None:
+            sys.exit(f"no block to swap with on {blocks[i]['label']}")
+        assigned[i], assigned[partner] = assigned[partner], source
 
     for block, kind in zip(blocks, assigned):
         block["question_source"] = "app" if kind in ("app", "case") else kind
         block["label"] = relabel(block["label"], kind)
-    report.append((name, first, last, n, n_app, case_blocks, given["mm"], given["cfai"]))
+    report.append((name, first, last, n, n_app, case_blocks,
+                   given["mm"], given["cfai"], given["eoc"]))
 
-print(f"{'phase':14} {'dates':24} {'desk':>4} {'app':>4} {'(cases)':>8} {'mm':>4} {'cfai':>5}")
-for name, first, last, n, a, c, m, f in report:
-    print(f"{name:14} {first} - {last}  {n:4} {a:4} {c:8} {m:4} {f:5}")
+print(f"{'phase':14} {'dates':24} {'desk':>4} {'app':>4} {'(cases)':>8} {'mm':>4} {'cfai':>5} {'eoc':>4}")
+for name, first, last, n, a, c, m, f, e in report:
+    print(f"{name:14} {first} - {last}  {n:4} {a:4} {c:8} {m:4} {f:5} {e:4}")
 print(f"cases scheduled: {len(used)}")
 
 plan_blocks = [b for d in plan["days"] if d["date"] >= "2026-11-06" for b in d["blocks"]]
 src = collections.Counter(b.get("question_source") for b in plan_blocks)
-print(f"from 6 Nov: {len(plan_blocks)} blocks, app {src['app']}, mm {src['mm']}, cfai {src['cfai']}")
+print(f"from 6 Nov: {len(plan_blocks)} blocks, app {src['app']}, mm {src['mm']}, "
+      f"cfai {src['cfai']}, eoc {src['eoc']}")
 
 if "--write" not in sys.argv:
     print("\ndry run; pass --write to apply")
