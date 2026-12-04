@@ -423,7 +423,26 @@ struct PlanView: View {
             // blocks in the plan now point at Meldrum's app or CFA
             // Institute's bank, and the old day-level button sent you to
             // in-app drills for a reading the plan says to answer elsewhere.
-            if let readingID = block.readingID,
+            if block.questionSource?.isAnsweredInThisApp == true,
+               let caseID = block.caseID,
+               let study = content.caseStudy(id: caseID) {
+                // An essay sitting: the whole case, in its own order, so the
+                // vignette is read once and every question is answered
+                // against it.
+                Button("Start the case: \(study.title)") {
+                    router.startQuestions(
+                        sessionCoordinator,
+                        ids: study.questions.map(\.id),
+                        mode: .topicDrill,
+                        description: study.title
+                    )
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Theme.pine)
+                .padding(.leading, 12)
+                .multilineTextAlignment(.leading)
+                .accessibilityIdentifier("plan.block.case.\(slot)")
+            } else if let readingID = block.readingID,
                block.questionSource?.isAnsweredInThisApp == true {
                 if let bundle = content.drillBundle(forReading: readingID) {
                     Button("Start these drills") {

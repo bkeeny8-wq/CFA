@@ -174,11 +174,12 @@ final class StudyScheduleTests: XCTestCase {
         // All three banks are in play. A regression that collapsed the plan
         // onto one of them would still satisfy every assertion above.
         let sources = plan.compactMap(\.questionSource)
-        // 221 until three commute legs on the Endowment case study became
-        // listening legs, which are not question sittings and carry no source.
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 218)
-        XCTAssertEqual(sources.filter { $0 == .mm }.count, 74)
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 63)
+        // 218 / 74 / 63 until the desk blocks from 5 December were re-slanted
+        // into four phases (scripts/reslant_study_schedule.py): this app first,
+        // the two external banks last. See testThePlanMovesFromThisAppToTheExternalBanks.
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 231)
+        XCTAssertEqual(sources.filter { $0 == .mm }.count, 64)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 60)
 
         // Every commute leg is this app's drills, the only bank that works
         // on a phone with no calculator — or, on a reading that has no
@@ -494,9 +495,16 @@ final class StudyScheduleTests: XCTestCase {
         try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
 
         var viaDrills = 0
-        var viaCases = 0
+        var viaNamedCase = 0
+        var viaReadingCases = 0
         for day in schedule.days {
             for block in day.blocks where block.questionSource?.isAnsweredInThisApp == true {
+                if let caseID = block.caseID {
+                    XCTAssertNotNil(content.caseStudy(id: caseID),
+                                    "\(day.date) \(block.label): case '\(caseID)' is not in the bank")
+                    viaNamedCase += 1
+                    continue
+                }
                 guard let readingID = block.readingID else { continue }
                 if content.drillBundle(forReading: readingID) != nil {
                     viaDrills += 1
@@ -505,14 +513,95 @@ final class StudyScheduleTests: XCTestCase {
                         content.caseQuestionIDs(forReading: readingID).isEmpty,
                         "\(day.date) \(block.label): nothing in the app to answer"
                     )
-                    viaCases += 1
+                    viaReadingCases += 1
                 }
             }
         }
         XCTAssertGreaterThan(viaDrills, 100)
-        // Four desk blocks, plus the one commute leg sat on 13 November
-        // before the later legs on these readings became listening legs.
-        XCTAssertEqual(viaCases, 5, "the app blocks on the two case-study readings")
+        XCTAssertEqual(viaNamedCase, 45, "the essay sittings of phases 2 and 3")
+        // Drill-phase blocks that land on the two case-study readings, which
+        // have no drills, plus the commute leg sat on 13 November.
+        XCTAssertEqual(viaReadingCases, 4)
+    }
+
+    /// The shape of the last eleven weeks: the foundation is built in this
+    /// app, written answers start a week before the first practice exam, and
+    /// the final fortnight belongs to the two external banks, CFA Institute's
+    /// largest because its questions are closest to the exam.
+    ///
+    /// Pinned as shares rather than counts so the intent survives an edit to
+    /// a single block. Mutation: restore February to all-app, which is what
+    /// the plan did before, and phase 4 fails.
+    func testThePlanMovesFromThisAppToTheExternalBanks() {
+        func desk(_ first: String, _ last: String) -> [ScheduleBlock] {
+            schedule.days
+                .filter { $0.date >= first && $0.date <= last }
+                .flatMap(\.blocks)
+                .filter { $0.kind == .questions && !$0.isCommute }
+        }
+        func share(_ blocks: [ScheduleBlock], _ source: ScheduleBlockSource) -> Double {
+            Double(blocks.filter { $0.questionSource == source }.count) / Double(blocks.count)
+        }
+
+        let foundation = desk("2026-12-05", "2026-12-19")
+        XCTAssertEqual(foundation.count, 40)
+        XCTAssertEqual(share(foundation, .app), 1.0, accuracy: 0.001)
+        XCTAssertTrue(foundation.allSatisfy { $0.caseID == nil }, "phase 1 is drills, not essays")
+
+        let essayRamp = desk("2026-12-20", "2027-01-10")
+        XCTAssertEqual(share(essayRamp, .app), 0.60, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 0.20, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 0.20, accuracy: 0.02)
+
+        let examSlant = desk("2027-01-11", "2027-01-31")
+        XCTAssertEqual(share(examSlant, .app), 0.30, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 0.30, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 0.40, accuracy: 0.02)
+
+        let final = desk("2027-02-01", "2027-02-12")
+        XCTAssertEqual(share(final, .app), 0.15, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 0.35, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 0.50, accuracy: 0.02)
+
+        // In phases 2 and 3, time in this app is an essay sitting.
+        for block in essayRamp + examSlant where block.questionSource == .app {
+            XCTAssertNotNil(block.caseID, "\(block.label) is an app block with no case to sit")
+        }
+        // And the first essay sitting comes before the first practice exam.
+        let firstCase = schedule.days.first { $0.blocks.contains { $0.caseID != nil } }?.date
+        XCTAssertEqual(firstCase, "2026-12-20")
+        XCTAssertLessThan(firstCase ?? "9", "2026-12-27")
+    }
+
+    /// A case is sat once, on a block about the reading the case is mainly
+    /// on, and it has essays in it — otherwise it is not an essay sitting.
+    func testEveryCaseSittingIsARealEssayCaseSatOnce() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        var seen: [String: String] = [:]
+        for day in schedule.days {
+            for block in day.blocks {
+                guard let caseID = block.caseID else { continue }
+                XCTAssertNil(seen[caseID], "\(caseID) is scheduled on \(seen[caseID] ?? "") and \(day.date)")
+                seen[caseID] = day.date
+
+                XCTAssertEqual(block.questionSource, .app, block.label)
+                XCTAssertFalse(block.isCommute, "\(day.date): an essay sitting is not phone work")
+                XCTAssertEqual(block.minutes, 60)
+
+                let study = try XCTUnwrap(content.caseStudy(id: caseID), caseID)
+                XCTAssertTrue(study.questions.contains { $0.type == .essay },
+                              "\(caseID) has no essay in it")
+                let readingID = try XCTUnwrap(block.readingID, block.label)
+                XCTAssertTrue(
+                    study.questions.contains { $0.primaryReadingIDs.first == readingID },
+                    "\(day.date): \(caseID) is not about \(readingID)"
+                )
+            }
+        }
+        XCTAssertEqual(seen.count, 45)
     }
 
     func testScheduleBlockReadingIDDecodes() throws {

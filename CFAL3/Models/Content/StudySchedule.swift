@@ -89,9 +89,16 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// `needs_calculator = false` — except on a reading with no drills, where
     /// the leg is `kind = listen` and plays the reading's audio episode.
     let commute: Bool?
+    /// The bank case an app block sits, when the block is an essay sitting
+    /// rather than drills. From 20 December the plan's time in this app moves
+    /// from recall drills to written answers, and "do some essays on this
+    /// reading" is not a plan: the block names the case, so each case is sat
+    /// once and the row can start it. Nil on every other block.
+    let caseID: String?
 
     enum CodingKeys: String, CodingKey {
         case start, label, minutes, kind, book
+        case caseID = "case_id"
         case readingID = "reading_id"
         case questionSource = "question_source"
         case alsoCovers = "also_covers"
