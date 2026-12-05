@@ -139,7 +139,7 @@ struct ProgressMetricsSection: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             "\(ProgressDisplay.shortName(area.areaID, fallback: area.areaID)), "
-            + (area.rate.map { "\(Formatting.percent($0)) over \(area.mcAttempted) questions" } ?? "no scores yet")
+            + (area.rate.map { "\(Formatting.percent($0)) over \(area.mcAttempted.formatted()) questions" } ?? "no scores yet")
         )
     }
 
