@@ -105,7 +105,7 @@ struct SessionRunnerView: View {
         SessionDebriefList(
             debrief: debrief,
             skippedCount: sessionCoordinator.skippedQuestionIDs.count,
-            skippedLabels: skippedLabels,
+            reviewItems: reviewItems,
             modeLine: sessionCoordinator.filterDescription,
             onRetry: (debrief.canRetry || !sessionCoordinator.skippedQuestionIDs.isEmpty) ? retryMissed : nil,
             doneTitle: "Save & exit",
@@ -122,10 +122,25 @@ struct SessionRunnerView: View {
     }
 
     private var debriefRows: [SessionDebrief.Row] {
+        answeredRows.map(\.row)
+    }
+
+    private var answeredRows: [(attemptID: UUID, row: SessionDebrief.Row)] {
         let byID = Dictionary(uniqueKeysWithValues: attempts.map { ($0.id, $0) })
         return sessionCoordinator.completedAttemptIDs.compactMap { id in
-            byID[id].map { SessionDebrief.row(attempt: $0, content: content) }
+            byID[id].map { (attemptID: id, row: SessionDebrief.row(attempt: $0, content: content)) }
         }
+    }
+
+    private var reviewItems: [SessionReviewItem] {
+        SessionReviewItem.build(
+            questionIDs: sessionCoordinator.questionIDs,
+            answered: answeredRows,
+            skippedIDs: sessionCoordinator.skippedQuestionIDs,
+            skippedLabels: skippedLabels,
+            missedIDs: debrief.missedIDs,
+            flaggedIDs: Set(cards.filter(\.flaggedForReview).map(\.questionId))
+        )
     }
 
     private var skippedLabels: [String] {
@@ -239,11 +254,19 @@ struct SessionRunnerView: View {
 struct SessionDebriefList: View {
     let debrief: SessionDebrief
     var skippedCount: Int = 0
-    var skippedLabels: [String] = []
+    /// Every answered or skipped question in the sitting, in order.
+    var reviewItems: [SessionReviewItem] = []
     let modeLine: String
     var onRetry: (() -> Void)?
     var doneTitle: String
     var onDone: () -> Void
+
+    @State private var filter: SessionReviewFilter = .all
+    @State private var reviewing: SessionReviewSelection?
+
+    private var visibleItems: [SessionReviewItem] {
+        filter.apply(reviewItems)
+    }
 
     var body: some View {
         List {
@@ -258,24 +281,38 @@ struct SessionDebriefList: View {
                 Text("Session debrief")
                     .accessibilityAddTraits(.isHeader)
             }
-            if !debrief.missedLabels.isEmpty {
+            if !reviewItems.isEmpty {
                 Section {
-                    ForEach(Array(debrief.missedLabels.enumerated()), id: \.offset) { _, label in
-                        Text(label)
+                    Picker("Show", selection: $filter) {
+                        ForEach(SessionReviewFilter.allCases) { option in
+                            Text(filterTitle(option)).tag(option)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("debrief.filter")
+
+                    if visibleItems.isEmpty {
+                        Text(emptyText)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(Array(visibleItems.enumerated()), id: \.element.id) { index, item in
+                            Button {
+                                reviewing = SessionReviewSelection(
+                                    questionIDs: visibleItems.map(\.questionID),
+                                    startIndex: index
+                                )
+                            } label: {
+                                SessionReviewRow(item: item)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("debrief.item.\(item.position)")
+                        }
                     }
                 } header: {
-                    Text("Missed")
+                    Text("Questions")
                         .accessibilityAddTraits(.isHeader)
-                }
-            }
-            if !skippedLabels.isEmpty {
-                Section {
-                    ForEach(Array(skippedLabels.enumerated()), id: \.offset) { _, label in
-                        Text(label)
-                    }
-                } header: {
-                    Text("Skipped & flagged")
-                        .accessibilityAddTraits(.isHeader)
+                } footer: {
+                    Text("Tap a question to see your answer, the correct answer and the explanation. Skipped questions open so you can answer them now.")
                 }
             }
             Section {
@@ -290,6 +327,27 @@ struct SessionDebriefList: View {
                     .tint(Theme.accent)
             }
         }
+        .sheet(item: $reviewing) { selection in
+            SessionReviewSheet(
+                questionIDs: selection.questionIDs,
+                index: selection.startIndex
+            )
+        }
+    }
+
+    private func filterTitle(_ option: SessionReviewFilter) -> String {
+        if option == .all { return option.rawValue }
+        let count = option.apply(reviewItems).count
+        return count > 0 ? "\(option.rawValue) \(count)" : option.rawValue
+    }
+
+    private var emptyText: String {
+        switch filter {
+        case .all: return "No questions answered or skipped."
+        case .missed: return "Nothing missed in this sitting."
+        case .skipped: return "Nothing skipped in this sitting."
+        case .flagged: return "Nothing flagged in this sitting."
+        }
     }
 
     private func retryTitle(missed: Int, skipped: Int, total: Int) -> String {
@@ -300,6 +358,171 @@ struct SessionDebriefList: View {
             return "Retry missed & skipped (\(total))"
         }
         return "Retry missed (\(missed))"
+    }
+}
+
+/// Which list the review sheet steps through, and where it starts.
+struct SessionReviewSelection: Identifiable {
+    let id = UUID()
+    let questionIDs: [String]
+    let startIndex: Int
+}
+
+private struct SessionReviewRow: View {
+    let item: SessionReviewItem
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .foregroundStyle(tint)
+                .frame(width: 22)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.label)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(2)
+                Text("#\(item.position) · \(item.statusText)")
+                    .font(.caption)
+                    .foregroundStyle(tint)
+            }
+            Spacer(minLength: 4)
+            if item.isFlagged {
+                Image(systemName: "flag.fill")
+                    .font(.caption)
+                    .foregroundStyle(Theme.warning)
+                    .accessibilityLabel("Flagged")
+            }
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    private var icon: String {
+        switch item.status {
+        case .correct: return "checkmark.circle.fill"
+        case .incorrect: return "xmark.circle.fill"
+        case .essay: return item.isMissed ? "exclamationmark.circle.fill" : "star.circle.fill"
+        case .ungraded: return "circle.dashed"
+        case .skipped: return "arrow.uturn.forward.circle"
+        }
+    }
+
+    private var tint: Color {
+        switch item.status {
+        case .correct: return Theme.success
+        case .incorrect: return Theme.danger
+        case .essay: return item.isMissed ? Theme.danger : Theme.success
+        case .ungraded: return .secondary
+        case .skipped: return Theme.warning
+        }
+    }
+}
+
+/// Look back through a finished sitting one question at a time. An answered
+/// question shows the result read-only; a skipped one opens the question so
+/// it can be answered, and once checked it turns into its review in place.
+struct SessionReviewSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(ContentLoader.self) private var content
+    @Environment(StudySessionCoordinator.self) private var sessionCoordinator
+    @Query private var attempts: [Attempt]
+
+    let questionIDs: [String]
+    @State var index: Int
+
+    private var questionID: String? {
+        questionIDs.indices.contains(index) ? questionIDs[index] : nil
+    }
+
+    /// The answer this sitting recorded for the question, if any. Looked up
+    /// live, so a skipped question answered from here flips to its review.
+    private func sittingAttempt(for questionID: String) -> Attempt? {
+        let ids = Set(sessionCoordinator.completedAttemptIDs)
+        return attempts
+            .filter { ids.contains($0.id) && $0.questionId == questionID }
+            .max { $0.timestamp < $1.timestamp }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let questionID {
+                    page(for: questionID)
+                } else {
+                    ContentUnavailableView("Nothing to review", systemImage: "tray")
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                        .accessibilityIdentifier("review.close")
+                }
+                ToolbarItemGroup(placement: .bottomBar) {
+                    Button {
+                        index -= 1
+                    } label: {
+                        Label("Previous", systemImage: "chevron.left")
+                    }
+                    .disabled(index <= 0)
+                    .accessibilityIdentifier("review.previous")
+                    Spacer()
+                    Text("\(index + 1) of \(questionIDs.count)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button {
+                        index += 1
+                    } label: {
+                        Label("Next", systemImage: "chevron.right")
+                    }
+                    .disabled(index >= questionIDs.count - 1)
+                    .accessibilityIdentifier("review.next")
+                }
+            }
+        }
+        .tint(Theme.pine)
+    }
+
+    @ViewBuilder
+    private func page(for questionID: String) -> some View {
+        let attempt = sittingAttempt(for: questionID)
+        Group {
+            if let attempt, let question = content.question(id: questionID) {
+                GradingResultView(
+                    attempt: attempt,
+                    question: question,
+                    caseStudy: content.context(for: questionID)
+                        .flatMap { content.caseStudy(id: $0.caseId) },
+                    standalone: true,
+                    reviewOnly: true
+                )
+            } else if let attempt, let drill = content.drillQuestion(id: questionID) {
+                GradingResultView(
+                    attempt: attempt,
+                    question: drill.asQuestion,
+                    caseStudy: nil,
+                    standalone: true,
+                    reviewOnly: true
+                )
+            } else if content.question(id: questionID) != nil {
+                QuestionAttemptView(questionID: questionID, standalone: true)
+            } else if let drill = content.drillQuestion(id: questionID) {
+                LOSDrillAttemptView(drill: drill, standalone: true)
+            } else {
+                ContentUnavailableView(
+                    "Question missing",
+                    systemImage: "questionmark.circle",
+                    description: Text("This item isn't in the current build.")
+                )
+            }
+        }
+        // A new page per question, and a fresh one when a skipped question
+        // gets its answer.
+        .id("\(questionID)#\(attempt?.id.uuidString ?? "open")")
     }
 }
 

@@ -199,6 +199,7 @@ struct DrillSessionRunnerView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(StudySessionCoordinator.self) private var sessionCoordinator
     @Query private var attempts: [Attempt]
+    @Query private var cards: [ReviewCard]
 
     @State private var showSummary = false
     @State private var openedSessionID: UUID?
@@ -209,10 +210,7 @@ struct DrillSessionRunnerView: View {
                 SessionDebriefList(
                     debrief: debrief,
                     skippedCount: sessionCoordinator.skippedQuestionIDs.count,
-                    skippedLabels: SessionDebrief.skippedLabels(
-                        ids: sessionCoordinator.skippedQuestionIDs,
-                        content: content
-                    ),
+                    reviewItems: reviewItems,
                     modeLine: sessionCoordinator.filterDescription,
                     onRetry: (debrief.canRetry || !sessionCoordinator.skippedQuestionIDs.isEmpty) ? retryMissed : nil,
                     doneTitle: "Done",
@@ -271,12 +269,29 @@ struct DrillSessionRunnerView: View {
         }
     }
 
-    private var debrief: SessionDebrief {
+    private var answeredRows: [(attemptID: UUID, row: SessionDebrief.Row)] {
         let byID = Dictionary(uniqueKeysWithValues: attempts.map { ($0.id, $0) })
-        let rows = sessionCoordinator.completedAttemptIDs.compactMap { id in
-            byID[id].map { SessionDebrief.row(attempt: $0, content: content) }
+        return sessionCoordinator.completedAttemptIDs.compactMap { id in
+            byID[id].map { (attemptID: id, row: SessionDebrief.row(attempt: $0, content: content)) }
         }
-        return SessionDebrief.snapshot(rows: rows)
+    }
+
+    private var debrief: SessionDebrief {
+        SessionDebrief.snapshot(rows: answeredRows.map(\.row))
+    }
+
+    private var reviewItems: [SessionReviewItem] {
+        SessionReviewItem.build(
+            questionIDs: sessionCoordinator.questionIDs,
+            answered: answeredRows,
+            skippedIDs: sessionCoordinator.skippedQuestionIDs,
+            skippedLabels: SessionDebrief.skippedLabels(
+                ids: sessionCoordinator.skippedQuestionIDs,
+                content: content
+            ),
+            missedIDs: debrief.missedIDs,
+            flaggedIDs: Set(cards.filter(\.flaggedForReview).map(\.questionId))
+        )
     }
 
     private func retryMissed() {

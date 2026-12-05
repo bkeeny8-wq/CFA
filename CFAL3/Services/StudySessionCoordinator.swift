@@ -109,8 +109,14 @@ final class StudySessionCoordinator {
         try? context.save()
     }
 
-    func recordAttempt(_ attemptID: UUID) {
+    func recordAttempt(_ attemptID: UUID, questionID: String? = nil) {
         completedAttemptIDs.append(attemptID)
+        // Answering a skipped item from the debrief turns it into an answered
+        // one: it leaves the skipped list so the counts and "Retry skipped"
+        // stop offering a question that now has an answer.
+        if let questionID {
+            skippedQuestionIDs.removeAll { $0 == questionID }
+        }
     }
 
     /// Flag-and-move: leave this item unanswered, keep the sitting going.
@@ -324,5 +330,140 @@ struct SessionDebrief: Equatable {
             }
             return id
         }
+    }
+}
+
+/// One question in a finished sitting, as the debrief lists it. Every item is
+/// tappable: an answered one opens a read-only review of the answer, a skipped
+/// one opens the question so it can still be answered.
+struct SessionReviewItem: Identifiable, Equatable {
+    enum Status: Equatable {
+        case correct
+        case incorrect
+        /// Essay points (or a 1–5 grade when points are missing).
+        case essay(earned: Int?, possible: Int?, grade: Int?)
+        case ungraded
+        case skipped
+    }
+
+    var questionID: String
+    /// 1-based position in the sitting.
+    var position: Int
+    var label: String
+    var attemptID: UUID?
+    var status: Status
+    var isMissed: Bool
+    var isFlagged: Bool
+
+    var id: String { questionID }
+    var isSkipped: Bool { status == .skipped }
+
+    var statusText: String {
+        switch status {
+        case .correct: return "Correct"
+        case .incorrect: return "Incorrect"
+        case let .essay(earned, possible, grade):
+            if let earned, let possible, possible > 0 { return "\(earned)/\(possible) pts" }
+            if let grade { return "Grade \(grade)/5" }
+            return "Ungraded"
+        case .ungraded: return "Ungraded"
+        case .skipped: return "Skipped"
+        }
+    }
+
+    /// Sitting order. Questions that were neither answered nor skipped (the
+    /// candidate left early) are not listed: there is nothing to review.
+    /// Answered wins over skipped, so a skipped item answered later from the
+    /// debrief shows its answer.
+    static func build(
+        questionIDs: [String],
+        answered: [(attemptID: UUID, row: SessionDebrief.Row)],
+        skippedIDs: [String],
+        skippedLabels: [String],
+        missedIDs: [String],
+        flaggedIDs: Set<String>
+    ) -> [SessionReviewItem] {
+        var answeredByID: [String: (attemptID: UUID, row: SessionDebrief.Row)] = [:]
+        for entry in answered {
+            // Last answer wins if a question was somehow answered twice.
+            answeredByID[entry.row.questionID] = entry
+        }
+        var skippedLabelByID: [String: String] = [:]
+        for (index, id) in skippedIDs.enumerated() where index < skippedLabels.count {
+            skippedLabelByID[id] = skippedLabels[index]
+        }
+        let missed = Set(missedIDs)
+        let skipped = Set(skippedIDs)
+
+        // Anything answered or skipped that is not in the sitting's list
+        // still belongs in the review, after the rest.
+        var order: [String] = []
+        var seen = Set<String>()
+        for id in questionIDs + answered.map(\.row.questionID) + skippedIDs where !seen.contains(id) {
+            seen.insert(id)
+            order.append(id)
+        }
+
+        var items: [SessionReviewItem] = []
+        for (index, id) in order.enumerated() {
+            if let entry = answeredByID[id] {
+                let row = entry.row
+                let status: Status
+                if row.isEssay {
+                    if row.pointsEarned == nil && row.grade == nil {
+                        status = .ungraded
+                    } else {
+                        status = .essay(earned: row.pointsEarned, possible: row.pointsPossible, grade: row.grade)
+                    }
+                } else if let correct = row.wasCorrect {
+                    status = correct ? .correct : .incorrect
+                } else {
+                    status = .ungraded
+                }
+                items.append(SessionReviewItem(
+                    questionID: id,
+                    position: index + 1,
+                    label: row.label,
+                    attemptID: entry.attemptID,
+                    status: status,
+                    isMissed: missed.contains(id),
+                    isFlagged: flaggedIDs.contains(id)
+                ))
+            } else if skipped.contains(id) {
+                items.append(SessionReviewItem(
+                    questionID: id,
+                    position: index + 1,
+                    label: skippedLabelByID[id] ?? id,
+                    attemptID: nil,
+                    status: .skipped,
+                    isMissed: false,
+                    isFlagged: flaggedIDs.contains(id)
+                ))
+            }
+        }
+        return items
+    }
+}
+
+/// The filter above the debrief's question list.
+enum SessionReviewFilter: String, CaseIterable, Identifiable {
+    case all = "All"
+    case missed = "Missed"
+    case skipped = "Skipped"
+    case flagged = "Flagged"
+
+    var id: String { rawValue }
+
+    func includes(_ item: SessionReviewItem) -> Bool {
+        switch self {
+        case .all: return true
+        case .missed: return item.isMissed
+        case .skipped: return item.isSkipped
+        case .flagged: return item.isFlagged || item.isSkipped
+        }
+    }
+
+    func apply(_ items: [SessionReviewItem]) -> [SessionReviewItem] {
+        items.filter(includes)
     }
 }

@@ -13,9 +13,14 @@ struct GradingResultView: View {
     let question: Question
     let caseStudy: CaseStudy?
     let standalone: Bool
+    /// Opened from a finished sitting's debrief to look back at an answer.
+    /// The answer was rated when it was submitted, so there is no rating row
+    /// and no "Next": the sheet around it owns navigation.
+    var reviewOnly: Bool = false
 
     @State private var selectedQuality: Int?
     @State private var showAllRationales = false
+    @State private var showYourAnswer = false
     @State private var savedQuality = false
     @State private var showVignette = false
     @State private var isDiagnosing = false
@@ -46,7 +51,9 @@ struct GradingResultView: View {
                 missDiagnosisCard
                 guidelineAnswerCard
                 yourAnswerCard
-                footerRow
+                if !reviewOnly {
+                    footerRow
+                }
             }
             .padding()
             // The CONTENT is capped, not the scroll view. Capping the
@@ -56,10 +63,12 @@ struct GradingResultView: View {
             .readableContentWidth(700)
         }
         .frame(maxWidth: .infinity)
-        .navigationTitle("Result")
-        .navigationBarBackButtonHidden(!standalone && sessionCoordinator.isActive)
+        .navigationTitle(reviewOnly ? "Review" : "Result")
+        .navigationBarBackButtonHidden(!reviewOnly && !standalone && sessionCoordinator.isActive)
         .onAppear {
             selectedQuality = ReviewRating.nearest(defaultQuality).rawValue
+            // Looking back at an answer is the point of the review screen.
+            if reviewOnly { showYourAnswer = true }
         }
         .onDisappear {
             diagnosisTask?.cancel()
@@ -335,7 +344,7 @@ struct GradingResultView: View {
     }
 
     private var yourAnswerCard: some View {
-        DisclosureGroup("Your answer") {
+        DisclosureGroup("Your answer", isExpanded: $showYourAnswer) {
             VStack(alignment: .leading, spacing: 8) {
                 if question.type == .mc, let selected = attempt.selectedOption {
                     Text("**\(selected).** \(question.options?[selected] ?? "")")
@@ -542,7 +551,7 @@ struct GradingResultView: View {
             ReviewScheduler.update(card: card, quality: quality)
         }
 
-        sessionCoordinator.recordAttempt(attempt.id)
+        sessionCoordinator.recordAttempt(attempt.id, questionID: attempt.questionId)
         try? modelContext.save()
         savedQuality = true
 
