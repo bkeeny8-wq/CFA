@@ -11,6 +11,7 @@ struct ProgressDashboardView: View {
     @Query(sort: \Attempt.timestamp, order: .reverse) private var attempts: [Attempt]
     @Query private var cards: [ReviewCard]
     @Query private var dayCompletions: [DayCompletion]
+    @Query private var blockResults: [ScheduleBlockResult]
 
     @State private var selectedReadingID: String?
     @State private var selectedAreaID: String?
@@ -29,6 +30,7 @@ struct ProgressDashboardView: View {
             VStack(alignment: .leading, spacing: 20) {
                 header
                 statTiles(overall: overall)
+                ProgressMetricsSection(attempts: attempts, blockResults: blockResults)
                 // Two column pairs at regular width, stacked on a phone. Side
                 // by side on a 393pt screen the LOS list and its inspector get
                 // about 180pt each, which truncated every LOS name to "I.
@@ -145,7 +147,7 @@ struct ProgressDashboardView: View {
             )
             progressTile(
                 "Accuracy",
-                ProgressStats.accuracyDisplay(attempts: attempts),
+                ProgressStats.latestAccuracyDisplay(attempts: attempts),
                 systemImage: "target"
             )
             progressTile(

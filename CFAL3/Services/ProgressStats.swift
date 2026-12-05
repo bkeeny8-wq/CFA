@@ -198,6 +198,20 @@ enum ProgressStats {
         return Formatting.percent(Double(correct) / Double(graded.count))
     }
 
+    /// `accuracyDisplay` over the newest attempt at each question only.
+    ///
+    /// The Progress tile used every attempt, so drilling the same missed
+    /// question until it came right added a run of "correct" rows and pushed
+    /// the figure up without any new question being answered.
+    static func latestAccuracyDisplay(attempts: [Attempt]) -> String {
+        var latest: [String: Attempt] = [:]
+        for attempt in attempts {
+            if let seen = latest[attempt.questionId], seen.timestamp >= attempt.timestamp { continue }
+            latest[attempt.questionId] = attempt
+        }
+        return accuracyDisplay(attempts: Array(latest.values))
+    }
+
     /// `unique` counts distinct questionIds across ALL attempts — bank and
     /// drill alike — so `total` has to span the same union. It is returned
     /// rather than left to the caller: when each view supplied its own
