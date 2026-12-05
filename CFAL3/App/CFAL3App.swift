@@ -152,6 +152,13 @@ struct CFAL3App: App {
                     // no-ops while the last one is still fresh. Content is
                     // loaded by this point, which the import needs to resolve
                     // a card's reading and LOS.
+                    //
+                    // Never under UI tests. The store is in memory so every
+                    // run starts fresh, but the iCloud folder is the real one:
+                    // on a Mac signed in to iCloud the import pulled the real
+                    // progress in (a "fresh install" showing 245 due), and the
+                    // export would have mirrored a test run's state back out.
+                    guard !UITestMode.isActive else { return }
                     ProgressSync.applyPeersIfNewer(
                         context: sharedModelContainer.mainContext,
                         content: contentLoader,
