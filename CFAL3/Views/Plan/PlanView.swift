@@ -304,6 +304,26 @@ struct PlanView: View {
                 }
             }
 
+            // From 6 December every study day opens with 20 minutes of due
+            // reviews, inside the first question block. The note says so and
+            // the button goes where the review queue starts.
+            if !day.isRestDay, let note = day.note {
+                HStack(spacing: 10) {
+                    Text(note)
+                        .font(.caption)
+                        .foregroundStyle(Theme.copper)
+                        .accessibilityIdentifier("plan.day.note.\(day.date)")
+                    if note.localizedCaseInsensitiveContains("due reviews") {
+                        Button("Open due reviews") {
+                            router.selected = .today
+                        }
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.pine)
+                        .accessibilityIdentifier("plan.day.reviews.\(day.date)")
+                    }
+                }
+            }
+
             ForEach(day.blocks) { block in
                 blockRow(block, dateKey: day.date)
             }

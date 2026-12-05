@@ -523,7 +523,7 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
         XCTAssertGreaterThan(viaDrills, 100)
-        XCTAssertEqual(viaNamedCase, 45, "the essay sittings of phases 2 and 3")
+        XCTAssertEqual(viaNamedCase, 49, "four early sittings in phase 1, then every app block of phases 2 and 3")
         // Drill-phase blocks that land on the two case-study readings, which
         // have no drills, plus the commute leg sat on 13 November.
         XCTAssertEqual(viaReadingCases, 4)
@@ -557,7 +557,12 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(share(foundation, .app), 0.20, accuracy: 0.02)
         XCTAssertEqual(share(foundation, .cfai), 0.30, accuracy: 0.02)
         XCTAssertEqual(share(foundation, .eoc), 0.50, accuracy: 0.02)
-        XCTAssertTrue(foundation.allSatisfy { $0.caseID == nil }, "phase 1 is drills, not essays")
+        // Phase 1 is drills, except two essay sittings a week from 6 December
+        // (added 5 December: 857 drill answers, not one essay).
+        let early = schedule.days
+            .filter { $0.date >= "2026-12-05" && $0.date <= "2026-12-19" }
+            .flatMap { day in day.blocks.filter { $0.caseID != nil }.map { _ in day.date } }
+        XCTAssertEqual(early, ["2026-12-06", "2026-12-12", "2026-12-13", "2026-12-17"])
 
         let essayRamp = desk("2026-12-20", "2027-01-10")
         XCTAssertEqual(share(essayRamp, .app), 0.60, accuracy: 0.02)
@@ -582,7 +587,7 @@ final class StudyScheduleTests: XCTestCase {
         }
         // And the first essay sitting comes before the first practice exam.
         let firstCase = schedule.days.first { $0.blocks.contains { $0.caseID != nil } }?.date
-        XCTAssertEqual(firstCase, "2026-12-20")
+        XCTAssertEqual(firstCase, "2026-12-06")
         XCTAssertLessThan(firstCase ?? "9", "2026-12-27")
     }
 
@@ -614,7 +619,21 @@ final class StudyScheduleTests: XCTestCase {
                 )
             }
         }
-        XCTAssertEqual(seen.count, 45)
+        XCTAssertEqual(seen.count, 49)
+    }
+
+    /// Every study day from 6 December to the end of the final phase opens
+    /// with due reviews. On 5 December 464 of 830 review cards were due and 29
+    /// of 241 misses had been retried. Mutation: drop the note from one day.
+    func testEveryStudyDayStartsWithDueReviews() {
+        let days = schedule.days.filter {
+            $0.date >= "2026-12-06" && $0.date <= "2027-02-12"
+                && $0.blocks.contains { $0.kind == .questions }
+        }
+        XCTAssertGreaterThan(days.count, 50)
+        for day in days {
+            XCTAssertEqual(day.note, "First 20 min: due reviews (Today tab)", day.date)
+        }
     }
 
     func testScheduleBlockReadingIDDecodes() throws {
