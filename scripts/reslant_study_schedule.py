@@ -37,20 +37,40 @@ from the sources already in the file.
 
     python3 -I scripts/reslant_study_schedule.py [--write]
 """
-import collections, json, os, sys
+import collections, datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "CFAL3", "Resources")
 PATH = os.path.join(RES, "study_schedule.json")
 
 PHASES = [
-    # name, first day, last day, (app, mm, cfai) shares, app blocks are cases
-    # name, first day, last day, (app, mm, cfai, eoc) shares, app blocks are cases
-    ("1 foundation", "2026-12-05", "2026-12-19", (0.20, 0.00, 0.30, 0.50), False),
+    # name, first day, last day, (app, mm, cfai, eoc) shares, app blocks are
+    # cases: True = every app block, an int = that many, False = none
+    ("1 foundation", "2026-12-05", "2026-12-19", (0.20, 0.00, 0.30, 0.50), 4),
     ("2 essay ramp", "2026-12-20", "2027-01-10", (0.60, 0.10, 0.20, 0.10), True),
     ("3 exam slant", "2027-01-11", "2027-01-31", (0.30, 0.20, 0.40, 0.10), True),
     ("4 final",      "2027-02-01", "2027-02-12", (0.15, 0.25, 0.60, 0.00), False),
 ]
+# Phase 1's essay sittings, added 5 December 2026 after the app export showed
+# 857 drill answers and not one essay: two a week from the day after, on the
+# phase's existing app blocks, so nothing moves. Cases for them come from what
+# phases 2 and 3 leave, so those phases keep the cases they already had.
+EARLY_CASES_FROM = "2026-12-06"
+# Phase 1 gives a case first to the reading he scored worst on (app export of
+# 5 December, latest answer per question): Performance Evaluation 50%, GIPS
+# 67%, CME 2 59%, Alternatives 63%, Principles of AA 71%.
+EARLY_CASE_PRIORITY = [
+    "portfolio_performance_evaluation",
+    "overview_of_the_global_investment_performance_standards",
+    "capital_market_expectations_part_2_forecasting_asset_class_returns",
+    "asset_allocation_to_alternative_investments",
+    "principles_of_asset_allocation",
+]
+# Every study day from here carries this note: the first 20 minutes of the
+# day's first question block go to the Today tab's due reviews. On 5 December
+# 464 of 830 review cards were due and 29 of 241 misses had been retried.
+REVIEW_NOTE = "First 20 min: due reviews (Today tab)"
+REVIEW_FROM, REVIEW_TO = "2026-12-06", "2027-02-12"
 PREFIX = {"app": "App Q:", "mm": "MM Q:", "cfai": "CFAI Q:", "eoc": "EOC:", "case": "App Case:"}
 EXTERNAL = ("cfai", "mm", "eoc")
 
@@ -111,8 +131,11 @@ for reading in cases_for:
     cases_for[reading].sort()             # most essays first, then by id
 
 used = set()
-report = []
-for name, first, last, shares, as_cases in PHASES:
+report = {}
+# Phases that sit every app block as a case go first, so that phase 1's few
+# early sittings take only what they leave.
+order = sorted(PHASES, key=lambda ph: ph[4] is not True)
+for name, first, last, shares, as_cases in order:
     blocks = [b for d in plan["days"] if first <= d["date"] <= last
               for b in d["blocks"]
               if b["kind"] == "questions" and not b.get("commute")]
@@ -127,6 +150,10 @@ for name, first, last, shares, as_cases in PHASES:
         return None
 
     case_blocks = 0
+    if as_cases is True or as_cases is False:
+        early = 0
+    else:
+        early, as_cases = as_cases, False
     for want in spread(n, n_app):
         # Nearest free block to the ideal position; in a case phase, nearest
         # one whose reading still has an unscheduled case.
@@ -146,6 +173,36 @@ for name, first, last, shares, as_cases in PHASES:
         else:
             blocks[pick].pop("case_id", None)
             assigned[pick] = "app"
+
+    # A drill phase with early sittings: the app blocks it already has that
+    # can sit a case, weakest reading first, at most `early` of them and no
+    # more than two in any week.
+    if early:
+        def rank(i):
+            r = blocks[i].get("reading_id")
+            weak = EARLY_CASE_PRIORITY.index(r) if r in EARLY_CASE_PRIORITY else len(EARLY_CASE_PRIORITY)
+            return (weak, dates[i], i)
+        dates = [d["date"] for d in plan["days"] if first <= d["date"] <= last
+                 for b in d["blocks"]
+                 if b["kind"] == "questions" and not b.get("commute")]
+        week = lambda i: (dt.date.fromisoformat(dates[i]) - dt.date.fromisoformat(EARLY_CASES_FROM)).days // 7
+        per_week, taken_days = collections.Counter(), set()
+        for i in sorted((i for i in range(n) if assigned[i] == "app"
+                         and dates[i] >= EARLY_CASES_FROM), key=rank):
+            if case_blocks == early:
+                break
+            if per_week[week(i)] == early // 2 or dates[i] in taken_days:
+                continue
+            case_id = free_case(blocks[i])
+            if case_id:
+                used.add(case_id)
+                blocks[i]["case_id"] = case_id
+                assigned[i] = "case"
+                case_blocks += 1
+                per_week[week(i)] += 1
+                taken_days.add(dates[i])
+        if case_blocks < early:
+            sys.exit(f"phase {name}: only {case_blocks} of {early} early essay sittings found")
 
     # The rest go to the external banks by running deficit, so each is spread
     # across the phase rather than bunched.
@@ -183,8 +240,15 @@ for name, first, last, shares, as_cases in PHASES:
     for block, kind in zip(blocks, assigned):
         block["question_source"] = "app" if kind in ("app", "case") else kind
         block["label"] = relabel(block["label"], kind)
-    report.append((name, first, last, n, n_app, case_blocks,
-                   given["mm"], given["cfai"], given["eoc"]))
+    report[name] = (name, first, last, n, n_app, case_blocks,
+                    given["mm"], given["cfai"], given["eoc"])
+report = [report[ph[0]] for ph in PHASES]
+
+for day in plan["days"]:
+    if REVIEW_FROM <= day["date"] <= REVIEW_TO and any(
+            b["kind"] == "questions" for b in day["blocks"]):
+        if day.get("note") in (None, REVIEW_NOTE):
+            day["note"] = REVIEW_NOTE
 
 print(f"{'phase':14} {'dates':24} {'desk':>4} {'app':>4} {'(cases)':>8} {'mm':>4} {'cfai':>5} {'eoc':>4}")
 for name, first, last, n, a, c, m, f, e in report:

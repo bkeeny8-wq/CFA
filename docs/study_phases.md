@@ -34,6 +34,22 @@ starts it. A case goes to a block only when it is mainly about that block's
 reading, and none is scheduled twice: 45 of the bank's 71 cases, holding 179
 of its 265 essays. The other 26 cases are in the Cases tab for spare time.
 
+## Reslant of 5 December
+
+The app export of 5 December had 857 answers, every one a multiple-choice
+drill (median 20 seconds), one case question and no essays; 464 of 830 review
+cards were due and 29 of 241 misses had been retried. Exam-weighted accuracy
+was 73%, but on recall drills only. Same hours, same blocks, two changes:
+
+- **Essays start now, not on 20 December.** Four of phase 1's eight app
+  blocks become essay sittings, two a week, weakest reading first:
+  Performance Evaluation (6 Dec, his worst at 50%), Principles of AA (12 Dec),
+  Alternatives (13 Dec), CME 1 (17 Dec). The cases come from those phases 2
+  and 3 leave, so their 45 sittings are unchanged; 49 in all.
+- **Due reviews first, every study day.** From 6 December to 12 February each
+  study day carries the note "First 20 min: due reviews (Today tab)", taken
+  from the first question block. Plan shows it with a button to Today.
+
 ## Within a session
 
 - Due reviews before new drills. On 4 December 246 of 368 review cards were
