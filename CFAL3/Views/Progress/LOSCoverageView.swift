@@ -29,7 +29,7 @@ struct LOSCoverageView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(reading.readingName)
                     .font(.subheadline)
-                Text("\(reading.attempted)/\(reading.questionCount) attempted")
+                Text("\(reading.attempted.formatted())/\(reading.questionCount.formatted()) attempted")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

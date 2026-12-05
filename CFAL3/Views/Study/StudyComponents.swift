@@ -172,7 +172,7 @@ struct StudyReadingPillHeader: View {
         HStack(spacing: 8) {
             CapsuleBadge(text: "\(mastered)/\(total) LOS")
             if dueCount > 0 {
-                Text("\(dueCount) questions due")
+                Text("\(dueCount.formatted()) questions due")
                     .font(.caption2.weight(.medium))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)

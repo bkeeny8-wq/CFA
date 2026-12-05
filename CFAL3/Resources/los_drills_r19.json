@@ -349,8 +349,8 @@
           "correct": "C",
           "rationales": {
             "A": "6.67 percentage points is the stock's cap weight itself, not the change in its weight. The effect of the weighting scheme is the difference between the two schemes' weights, so the 20.00% equal weight must be netted against it.",
-            "B": "12.86 percentage points divides the stock's capitalization by the 1120 million of the other four names, giving 7.14% rather than 6.67%. An index weight is a share of the whole index's capitalization, so the stock's own market value belongs in the denominator.",
-            "C": "The five capitalizations total 1200 million, so the smallest name's cap weight is 80/1200, or 6.67%, against an equal weight of 100/5, or 20.00%, an increase of 13.33 percentage points. Equal weighting breaks the link between weight and market price, which is why it tilts a portfolio toward the smallest names and must be rebalanced as prices move."
+            "B": "12.86 percentage points divides the stock's capitalization by the 1,120 million of the other four names, giving 7.14% rather than 6.67%. An index weight is a share of the whole index's capitalization, so the stock's own market value belongs in the denominator.",
+            "C": "The five capitalizations total 1,200 million, so the smallest name's cap weight is 80/1,200, or 6.67%, against an equal weight of 100/5, or 20.00%, an increase of 13.33 percentage points. Equal weighting breaks the link between weight and market price, which is why it tilts a portfolio toward the smallest names and must be rebalanced as prices move."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.a",
@@ -365,7 +365,7 @@
         {
           "id": "r15_index_calc_q6",
           "number": 15,
-          "stem": "A fundamentally weighted index weights constituents by trailing annual sales. Stock Q has trailing sales of 150 million out of an index sales total of 1200 million, and a market capitalization of 90 million out of an index capitalization of 900 million. The amount by which sales weighting overweights Stock Q relative to cap weighting is closest to:",
+          "stem": "A fundamentally weighted index weights constituents by trailing annual sales. Stock Q has trailing sales of 150 million out of an index sales total of 1,200 million, and a market capitalization of 90 million out of an index capitalization of 900 million. The amount by which sales weighting overweights Stock Q relative to cap weighting is closest to:",
           "options": {
             "A": "6.67 percentage points.",
             "B": "2.50 percentage points.",
@@ -374,7 +374,7 @@
           "correct": "B",
           "rationales": {
             "A": "6.67 percentage points divides the stock's sales by the index's market capitalization, 150/900, mixing the two bases. A weight must be the constituent's share of the same aggregate used for every other constituent, so sales go over total sales.",
-            "B": "The sales weight is 150/1200, or 12.50%, and the cap weight is 90/900, or 10.00%, an overweight of 2.50 percentage points. Fundamental weighting breaks the link to market price, so a name that is cheap relative to its sales is held more heavily than the market holds it, which is the source of the value tilt.",
+            "B": "The sales weight is 150/1,200, or 12.50%, and the cap weight is 90/900, or 10.00%, an overweight of 2.50 percentage points. Fundamental weighting breaks the link to market price, so a name that is cheap relative to its sales is held more heavily than the market holds it, which is the source of the value tilt.",
             "C": "12.50 percentage points reports the fundamental weight itself as though it were the tilt. The active weight of a weighting scheme is measured against the cap-weighted market portfolio, so the 10.00% cap weight must be subtracted."
           },
           "type": "mc",
@@ -1395,7 +1395,7 @@
         {
           "id": "r15_index_calc_q7",
           "number": 14,
-          "stem": "An index of 2400 constituents can be tracked two ways. Full replication would cost 0.30% a year in trading and market impact and carry no sampling tracking error, while a 600-name optimized portfolio would cost 0.08% a year in trading and carry tracking error of 0.20%. Either portfolio pays a management fee of 0.05%. The total annual cost of owning the optimized portfolio is closest to:",
+          "stem": "An index of 2,400 constituents can be tracked two ways. Full replication would cost 0.30% a year in trading and market impact and carry no sampling tracking error, while a 600-name optimized portfolio would cost 0.08% a year in trading and carry tracking error of 0.20%. Either portfolio pays a management fee of 0.05%. The total annual cost of owning the optimized portfolio is closest to:",
           "options": {
             "A": "0.35%.",
             "B": "0.13%.",
@@ -1403,7 +1403,7 @@
           },
           "correct": "B",
           "rationales": {
-            "A": "0.35% is the fully replicated portfolio's total cost, 0.30% of trading plus the 0.05% fee, so it prices the wrong alternative. Replication buys the lowest tracking error by trading all 2400 names, and that trading is exactly the cost the optimizer avoids.",
+            "A": "0.35% is the fully replicated portfolio's total cost, 0.30% of trading plus the 0.05% fee, so it prices the wrong alternative. Replication buys the lowest tracking error by trading all 2,400 names, and that trading is exactly the cost the optimizer avoids.",
             "B": "Cost is the trading and market impact plus the fee, 0.08% plus 0.05%, for 0.13% a year. Optimization accepts a small modeled tracking error in exchange for holding a fraction of the names, and the manager chooses the cheapest point that still meets the tracking-error tolerance.",
             "C": "0.28% adds the 0.20% tracking error to the 0.08% of trading cost. Tracking error is the volatility of the portfolio's return relative to the index, not a sum paid out, so it never enters a cost total."
           },
@@ -1420,7 +1420,7 @@
         {
           "id": "r15_index_calc_q8",
           "number": 15,
-          "stem": "A manager is building a USD 400 million portfolio against an index of 1600 constituents and estimates establishment trading costs of USD 90 for each name held. Rather than replicate the index fully, the manager is considering a 400-name optimized portfolio. The reduction in establishment cost from holding the optimized portfolio is closest to:",
+          "stem": "A manager is building a USD 400 million portfolio against an index of 1,600 constituents and estimates establishment trading costs of USD 90 for each name held. Rather than replicate the index fully, the manager is considering a 400-name optimized portfolio. The reduction in establishment cost from holding the optimized portfolio is closest to:",
           "options": {
             "A": "0.9 bps.",
             "B": "3.6 bps.",
@@ -1428,9 +1428,9 @@
           },
           "correct": "C",
           "rationales": {
-            "A": "0.9 bps is the optimized portfolio's own cost, 400 names times USD 90, rather than the amount saved. It is the cost that remains after switching methods, so it understates the benefit of dropping 1200 names.",
-            "B": "3.6 bps is full replication's own establishment cost, 1600 names times USD 90 on USD 400 million, and ignores that the optimized portfolio still pays to trade the 400 names it does hold. A saving is the difference between the two methods' costs, not one method's cost.",
-            "C": "The optimized portfolio trades 1200 fewer names, so it saves 1200 times USD 90, or USD 108000, which is 2.7 bps of USD 400 million. More holdings cut tracking error but raise trading cost, and this is the cost side of that trade-off."
+            "A": "0.9 bps is the optimized portfolio's own cost, 400 names times USD 90, rather than the amount saved. It is the cost that remains after switching methods, so it understates the benefit of dropping 1,200 names.",
+            "B": "3.6 bps is full replication's own establishment cost, 1,600 names times USD 90 on USD 400 million, and ignores that the optimized portfolio still pays to trade the 400 names it does hold. A saving is the difference between the two methods' costs, not one method's cost.",
+            "C": "The optimized portfolio trades 1,200 fewer names, so it saves 1,200 times USD 90, or USD 108,000, which is 2.7 bps of USD 400 million. More holdings cut tracking error but raise trading cost, and this is the cost side of that trade-off."
           },
           "type": "mc",
           "primary_los": "index_based_equity_strategies.d",

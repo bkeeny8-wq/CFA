@@ -16,7 +16,7 @@ struct TopicProgressRow: View {
                         .background(Capsule().fill(Color(.systemGray5)))
                 }
                 Spacer()
-                Text("\(progress.attempted)/\(progress.total)")
+                Text("\(progress.attempted.formatted())/\(progress.total.formatted())")
                     .foregroundStyle(.secondary)
             }
             HStack {

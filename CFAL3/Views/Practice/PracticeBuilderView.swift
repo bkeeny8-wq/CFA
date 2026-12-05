@@ -218,7 +218,7 @@ struct PracticeBuilderView: View {
     /// Footer that spells out the scaling: how many per unit, and how many
     /// questions that works out to for the current scope.
     private var scopeSummary: String {
-        let tail = "\(matching) questions · \(unseen) unseen · est. \(estimatedMinutes) min"
+        let tail = "\(matching.formatted()) questions · \(unseen.formatted()) unseen · est. \(estimatedMinutes.formatted()) min"
         guard pref.count != .all else { return "All in scope → " + tail }
         return "\(pref.count.displayName) per \(perUnitNoun) in scope → \(tail)"
     }

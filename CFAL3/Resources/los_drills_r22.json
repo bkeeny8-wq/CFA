@@ -684,15 +684,15 @@
           "number": 14,
           "stem": "A manager duration-matches an asset portfolio to a liability stream with a present value of 60,000,000 and a modified duration of 12.5. The bonds assembled so far have a market value of 56,000,000 and a modified duration of 9.0. Basis point value is modified duration times present value times 0.0001, and all amounts are in USD. The additional asset basis point value needed to satisfy the BPV condition is closest to:",
           "options": {
-            "A": "19600.",
-            "B": "24600.",
-            "C": "21000."
+            "A": "19,600.",
+            "B": "24,600.",
+            "C": "21,000."
           },
           "correct": "B",
           "rationales": {
-            "A": "19600 applies the liability's modified duration of 12.5 to the asset portfolio's own market value of 56,000,000, giving a liability BPV of 70,000. Each side's BPV must be computed on its own present value, because the plan is short both duration and assets; using one market value for both understates the true gap.",
+            "A": "19,600 applies the liability's modified duration of 12.5 to the asset portfolio's own market value of 56,000,000, giving a liability BPV of 70,000. Each side's BPV must be computed on its own present value, because the plan is short both duration and assets; using one market value for both understates the true gap.",
             "B": "Liability BPV is 12.5 x 60,000,000 x 0.0001, or 75,000, while asset BPV is 9.0 x 56,000,000 x 0.0001, or 50,400, leaving a shortfall of 24,600. The duration-matching condition requires BPV(assets) to equal BPV(liabilities) so that both sides change by the same amount for a one-basis-point parallel shift. The shortfall is what a longer-bond purchase or a receive-fixed overlay must supply.",
-            "C": "21000 computes the asset BPV on the liability present value of 60,000,000 rather than the 56,000,000 of bonds actually held, giving 54,000. Money duration depends on the size of the position, so substituting the liability's PV credits the portfolio with assets it does not own and understates the BPV that still has to be added."
+            "C": "21,000 computes the asset BPV on the liability present value of 60,000,000 rather than the 56,000,000 of bonds actually held, giving 54,000. Money duration depends on the size of the position, so substituting the liability's PV credits the portfolio with assets it does not own and understates the BPV that still has to be added."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.b",
@@ -709,15 +709,15 @@
           "number": 15,
           "stem": "A pension's liabilities have a basis point value of 260,000 and its physical bond portfolio has a basis point value of 150,000. Rather than buy longer bonds, the manager will close the gap with a futures overlay in which each contract has a basis point value of 100.00. The number of contracts that would equate the asset and liability basis point values is closest to:",
           "options": {
-            "A": "1100 contracts.",
-            "B": "-1100 contracts.",
-            "C": "2600 contracts."
+            "A": "1,100 contracts.",
+            "B": "-1,100 contracts.",
+            "C": "2,600 contracts."
           },
           "correct": "A",
           "rationales": {
-            "A": "The overlay must supply the BPV gap of 260,000 minus 150,000, or 110,000, and at 100.00 of BPV per contract that is 1100 long contracts. Matching BPV makes the asset and liability values move alike for a parallel shift, and futures deliver that duration with very little capital.",
-            "B": "-1100 contracts reverses the subtraction, taking asset BPV minus liability BPV and implying a short futures position. A short position removes duration from an asset portfolio that is already short duration relative to the liabilities, widening the gap instead of closing it.",
-            "C": "2600 contracts hedges the entire liability BPV of 260,000 and ignores the 150,000 of BPV the physical bonds already provide. That would roughly double the plan's rate exposure rather than match it; only the residual gap between the two BPVs needs an overlay."
+            "A": "The overlay must supply the BPV gap of 260,000 minus 150,000, or 110,000, and at 100.00 of BPV per contract that is 1,100 long contracts. Matching BPV makes the asset and liability values move alike for a parallel shift, and futures deliver that duration with very little capital.",
+            "B": "-1,100 contracts reverses the subtraction, taking asset BPV minus liability BPV and implying a short futures position. A short position removes duration from an asset portfolio that is already short duration relative to the liabilities, widening the gap instead of closing it.",
+            "C": "2,600 contracts hedges the entire liability BPV of 260,000 and ignores the 150,000 of BPV the physical bonds already provide. That would roughly double the plan's rate exposure rather than match it; only the residual gap between the two BPVs needs an overlay."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.b",
@@ -1354,15 +1354,15 @@
           "number": 12,
           "stem": "A plan holds assets with a market value of 400,000,000 and a modified duration of 7.0 against liabilities with a present value of 380,000,000 and a modified duration of 11.0. Basis point value is modified duration times present value times 0.0001, and all amounts are in USD. If yields across the curve fall by 25 basis points, the change in the plan's surplus is closest to:",
           "options": {
-            "A": "3450000.",
-            "B": "-3450000.",
-            "C": "-4000000."
+            "A": "3,450,000.",
+            "B": "-3,450,000.",
+            "C": "-4,000,000."
           },
           "correct": "B",
           "rationales": {
-            "A": "3450000 has the right magnitude but the wrong sign, treating a yield fall as if it helped the plan. Because liability BPV of 418,000 exceeds asset BPV of 280,000, falling yields raise liabilities by more than assets, so the surplus shrinks rather than grows.",
+            "A": "3,450,000 has the right magnitude but the wrong sign, treating a yield fall as if it helped the plan. Because liability BPV of 418,000 exceeds asset BPV of 280,000, falling yields raise liabilities by more than assets, so the surplus shrinks rather than grows.",
             "B": "Asset BPV is 280,000 and liability BPV is 418,000, so a 25 bp fall raises liabilities by 10,450,000 and assets by only 7,000,000, cutting the surplus by 3,450,000. An unhedged BPV gap is the main source of surplus volatility, which is why liability-relative mandates target BPV equality.",
-            "C": "-4000000 applies the duration difference of 4.0 to the asset market value of 400,000,000, which assumes both sides have the same present value. The liabilities are only 380,000,000, so their BPV is 418,000 rather than 440,000, and the true surplus loss is smaller."
+            "C": "-4,000,000 applies the duration difference of 4.0 to the asset market value of 400,000,000, which assumes both sides have the same present value. The liabilities are only 380,000,000, so their BPV is 418,000 rather than 440,000, and the true surplus loss is smaller."
           },
           "type": "mc",
           "primary_los": "liability_driven_and_index_based_strategies.d",

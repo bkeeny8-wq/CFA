@@ -79,7 +79,7 @@ struct ProgressDashboardView: View {
                     Text("Where points go")
                         .font(.headline)
                         .foregroundStyle(Theme.ink)
-                    Text("\(total) graded \(total == 1 ? "miss" : "misses"), by the main cause the grader gave.")
+                    Text("\(total.formatted()) graded \(total == 1 ? "miss" : "misses"), by the main cause the grader gave.")
                         .font(.subheadline)
                         .foregroundStyle(Theme.dust)
                 }
@@ -90,7 +90,7 @@ struct ProgressDashboardView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(Theme.ink)
                             Spacer()
-                            Text("\(row.count)")
+                            Text(row.count.formatted())
                                 .font(.subheadline.monospacedDigit())
                                 .foregroundStyle(Theme.dust)
                         }
@@ -435,7 +435,7 @@ struct ProgressDashboardView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("This week")
                     .font(.subheadline.weight(.medium))
-                Text("\(current) attempts · \(delta)")
+                Text("\(current.formatted()) attempts · \(delta)")
                     .font(.caption)
                     .foregroundStyle(Theme.dust)
             }
@@ -454,7 +454,7 @@ struct ProgressDashboardView: View {
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 16).fill(Theme.cardFill))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("This week, \(current) attempts, \(delta)")
+        .accessibilityLabel("This week, \(current.formatted()) attempts, \(delta)")
     }
 
     private func seedSelection(_ coverage: [LOSAreaCoverage]) {

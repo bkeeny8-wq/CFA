@@ -34,6 +34,35 @@ final class QuestionBankIntegrityTests: XCTestCase {
         }
     }
 
+    /// Amounts read as "1,500,000", not "1500000". Five or more digits is
+    /// never a year, so any unbroken run of them in a stem, option or
+    /// rationale is an amount missing its separators. Regenerated content
+    /// goes through `scripts/add_thousands_separators.py` to fix this.
+    func testLargeNumbersHaveThousandsSeparators() throws {
+        let content = ContentLoader()
+        content.load()
+        XCTAssertNil(content.loadError, content.loadError ?? "")
+        func texts(_ stem: String, _ options: [String: String]?, _ rationales: [String: String]?) -> [String] {
+            [stem] + Array((options ?? [:]).values) + Array((rationales ?? [:]).values)
+        }
+        let bank = allQuestions(try loadBank()).map { ($0.id, texts($0.stem, $0.options, $0.rationales)) }
+        let drills = content.losDrillBundles.values
+            .flatMap { $0.drills.flatMap(\.questions) }
+            .map { ($0.id, texts($0.stem, $0.options, $0.rationales)) }
+        let run = try NSRegularExpression(pattern: #"(?<![\d.,])\d{5,}"#)
+        var offenders: [String] = []
+        for (id, strings) in bank + drills {
+            for text in strings {
+                let range = NSRange(text.startIndex..., in: text)
+                if let m = run.firstMatch(in: text, range: range), let r = Range(m.range, in: text) {
+                    offenders.append("\(id): \(text[r])")
+                    break
+                }
+            }
+        }
+        XCTAssertTrue(offenders.isEmpty, "numbers without commas: \(offenders.prefix(10))")
+    }
+
     func testPinnedBankCounts() throws {
         // v3 bank plus original SWF/Endowment cases: 497 (270 MC + 227 essay).
         // If the content pipeline changes these, update the pins deliberately.

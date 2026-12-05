@@ -1177,17 +1177,17 @@
         {
           "id": "r16_opt_calc_q21",
           "number": 6,
-          "stem": "A manager owns 2500 shares, each with a delta of 1.0, and writes calls covering all 2500 shares, each call having a delta of 0.45. What is the net delta of the resulting covered call position, closest to:",
+          "stem": "A manager owns 2,500 shares, each with a delta of 1.0, and writes calls covering all 2,500 shares, each call having a delta of 0.45. What is the net delta of the resulting covered call position, closest to:",
           "options": {
-            "A": "1375.",
-            "B": "1125.",
-            "C": "3625."
+            "A": "1,375.",
+            "B": "1,125.",
+            "C": "3,625."
           },
           "correct": "A",
           "rationales": {
-            "A": "Net delta is the sum across legs: 2500 - 2500 times 0.45, which is 1375. The short call subtracts delta, so the covered call is a dampened long position, less exposed to a move in the underlying than the shares alone.",
-            "B": "1125 is 2500 times 0.45, the call leg's delta contribution on its own. That figure is only one of the two legs and ignores the +2500 delta of the shares actually owned.",
-            "C": "3625 adds 2500 times 0.45 to the share delta. The calls are WRITTEN, so their positive delta enters with a negative sign; a covered call must have a delta below the +2500 of the shares alone."
+            "A": "Net delta is the sum across legs: 2,500 - 2,500 times 0.45, which is 1,375. The short call subtracts delta, so the covered call is a dampened long position, less exposed to a move in the underlying than the shares alone.",
+            "B": "1,125 is 2,500 times 0.45, the call leg's delta contribution on its own. That figure is only one of the two legs and ignores the +2,500 delta of the shares actually owned.",
+            "C": "3,625 adds 2,500 times 0.45 to the share delta. The calls are WRITTEN, so their positive delta enters with a negative sign; a covered call must have a delta below the +2,500 of the shares alone."
           },
           "type": "mc",
           "primary_los": "options_strategies.d",
@@ -1202,17 +1202,17 @@
         {
           "id": "r16_opt_calc_q22",
           "number": 7,
-          "stem": "A manager owns 4000 shares, each with a delta of 1.0, and buys puts covering all 4000 shares, each put having a delta of -0.35. What is the net delta of the resulting protective put position, closest to:",
+          "stem": "A manager owns 4,000 shares, each with a delta of 1.0, and buys puts covering all 4,000 shares, each put having a delta of -0.35. What is the net delta of the resulting protective put position, closest to:",
           "options": {
-            "A": "5400.",
-            "B": "2600.",
-            "C": "1400."
+            "A": "5,400.",
+            "B": "2,600.",
+            "C": "1,400."
           },
           "correct": "B",
           "rationales": {
-            "A": "5400 adds 1400 to the share delta, dropping the minus sign on the put's delta. A long put gains when the underlying falls, so its delta is negative and must reduce, not increase, the position delta.",
-            "B": "Net delta is 4000 plus 4000 times -0.35, which is 2600. The long put carries negative delta, so it reduces the +4000 of the shares, leaving a position that is still net long but less exposed than the shares alone.",
-            "C": "1400 is 4000 times 0.35, the put leg's delta magnitude by itself. It omits the +4000 delta of the shares held, which is the dominant leg of a protective put."
+            "A": "5,400 adds 1,400 to the share delta, dropping the minus sign on the put's delta. A long put gains when the underlying falls, so its delta is negative and must reduce, not increase, the position delta.",
+            "B": "Net delta is 4,000 plus 4,000 times -0.35, which is 2,600. The long put carries negative delta, so it reduces the +4,000 of the shares, leaving a position that is still net long but less exposed than the shares alone.",
+            "C": "1,400 is 4,000 times 0.35, the put leg's delta magnitude by itself. It omits the +4,000 delta of the shares held, which is the dominant leg of a protective put."
           },
           "type": "mc",
           "primary_los": "options_strategies.d",
@@ -1227,17 +1227,17 @@
         {
           "id": "r16_opt_calc_q32",
           "number": 8,
-          "stem": "A manager holds 8000 shares of a stock, each share carrying a delta of 1.0, and wants to reduce the position delta of the holding to 5000 by writing calls on that same stock, each call covering one share and carrying a delta of 0.60. The number of calls she must write is closest to:",
+          "stem": "A manager holds 8,000 shares of a stock, each share carrying a delta of 1.0, and wants to reduce the position delta of the holding to 5,000 by writing calls on that same stock, each call covering one share and carrying a delta of 0.60. The number of calls she must write is closest to:",
           "options": {
-            "A": "3000 calls.",
-            "B": "5000 calls.",
-            "C": "1800 calls."
+            "A": "3,000 calls.",
+            "B": "5,000 calls.",
+            "C": "1,800 calls."
           },
           "correct": "B",
           "rationales": {
-            "A": "3000 calls is the required delta reduction of 8000 less 5000 treated as if each short call removed a full unit of delta. A call's delta is below 1.0, so each short call offsets only 0.60 of share delta and more calls than that are needed.",
-            "B": "The delta to be removed is 8000 - 5000, or 3000, and each short call supplies -0.60 of delta, so 3000 / 0.60 gives 5000 calls. Writing calls lowers a long position's delta toward zero, which is the covered call's defining trade-off: less upside participation in exchange for premium.",
-            "C": "1800 calls multiplies the 3000 delta reduction by 0.60 instead of dividing by it. Multiplying shrinks the hedge when the hedge instrument has a delta below one, so this understates the short call position and leaves the position delta well above the 5000 target."
+            "A": "3,000 calls is the required delta reduction of 8,000 less 5,000 treated as if each short call removed a full unit of delta. A call's delta is below 1.0, so each short call offsets only 0.60 of share delta and more calls than that are needed.",
+            "B": "The delta to be removed is 8,000 - 5,000, or 3,000, and each short call supplies -0.60 of delta, so 3,000 / 0.60 gives 5,000 calls. Writing calls lowers a long position's delta toward zero, which is the covered call's defining trade-off: less upside participation in exchange for premium.",
+            "C": "1,800 calls multiplies the 3,000 delta reduction by 0.60 instead of dividing by it. Multiplying shrinks the hedge when the hedge instrument has a delta below one, so this understates the short call position and leaves the position delta well above the 5,000 target."
           },
           "type": "mc",
           "primary_los": "options_strategies.d",
@@ -2787,7 +2787,7 @@
         {
           "id": "r16_opt_calc_q30",
           "number": 8,
-          "stem": "A manager must hedge a 24000000 equity portfolio with a beta of 1.25 against an index trading at 3200, using index put options with a contract multiplier of 100. The number of put contracts required for a full hedge is closest to:",
+          "stem": "A manager must hedge a 24,000,000 equity portfolio with a beta of 1.25 against an index trading at 3,200, using index put options with a contract multiplier of 100. The number of put contracts required for a full hedge is closest to:",
           "options": {
             "A": "93.75.",
             "B": "60.00.",
@@ -2795,9 +2795,9 @@
           },
           "correct": "A",
           "rationales": {
-            "A": "Contracts are (portfolio value times beta) divided by (index level times multiplier): (24000000 * 1.25) / (3200 * 100), which is 93.75. Each contract covers 320000 of index notional, and scaling by beta matches the hedge to the portfolio's actual sensitivity to the index.",
+            "A": "Contracts are (portfolio value times beta) divided by (index level times multiplier): (24,000,000 * 1.25) / (3,200 * 100), which is 93.75. Each contract covers 320,000 of index notional, and scaling by beta matches the hedge to the portfolio's actual sensitivity to the index.",
             "B": "60.00 divides by beta instead of multiplying, 75 divided by 1.25. Dividing would be right for a LOW-beta portfolio relative to the index; a higher-beta portfolio needs MORE protection, not less.",
-            "C": "75.00 is the unadjusted count, 24000000 divided by (3200 times 100), with beta ignored. A portfolio with a beta of 1.25 moves 25% more than the index, so it needs proportionally more contracts."
+            "C": "75.00 is the unadjusted count, 24,000,000 divided by (3,200 times 100), with beta ignored. A portfolio with a beta of 1.25 moves 25% more than the index, so it needs proportionally more contracts."
           },
           "type": "mc",
           "primary_los": "options_strategies.j",
