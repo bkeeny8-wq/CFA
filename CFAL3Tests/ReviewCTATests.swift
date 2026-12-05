@@ -465,3 +465,105 @@ final class ProgressBackupTests: XCTestCase {
         XCTAssertEqual(row.recordedAt, recorded)
     }
 }
+
+/// The debrief's question list: every answered or skipped question is listed
+/// in sitting order so it can be opened and looked at again.
+final class SessionReviewItemTests: XCTestCase {
+    private func mc(_ id: String, correct: Bool) -> SessionDebrief.Row {
+        SessionDebrief.Row(
+            questionID: id, label: "L-\(id)", durationSeconds: 30,
+            wasCorrect: correct, pointsEarned: nil, pointsPossible: nil,
+            grade: nil, examPoints: nil, isEssay: false
+        )
+    }
+
+    private func essay(_ id: String, earned: Int?, possible: Int?) -> SessionDebrief.Row {
+        SessionDebrief.Row(
+            questionID: id, label: "L-\(id)", durationSeconds: 300,
+            wasCorrect: nil, pointsEarned: earned, pointsPossible: possible,
+            grade: earned == nil ? nil : 3, examPoints: possible, isEssay: true
+        )
+    }
+
+    func testListsAnsweredAndSkippedInSittingOrder() {
+        let a = UUID(), c = UUID(), e = UUID()
+        let rows = [
+            (attemptID: a, row: mc("a", correct: true)),
+            (attemptID: c, row: mc("c", correct: false)),
+            (attemptID: e, row: essay("e", earned: 2, possible: 6)),
+        ]
+        let items = SessionReviewItem.build(
+            questionIDs: ["a", "b", "c", "d", "e"],
+            answered: rows,
+            skippedIDs: ["b"],
+            skippedLabels: ["L-b"],
+            missedIDs: ["c", "e"],
+            flaggedIDs: ["b", "a"]
+        )
+        // "d" was never reached (left early), so there is nothing to review.
+        XCTAssertEqual(items.map(\.questionID), ["a", "b", "c", "e"])
+        XCTAssertEqual(items.map(\.position), [1, 2, 3, 5])
+        XCTAssertEqual(items[0].status, .correct)
+        XCTAssertEqual(items[0].attemptID, a)
+        XCTAssertTrue(items[0].isFlagged)
+        XCTAssertEqual(items[1].status, .skipped)
+        XCTAssertNil(items[1].attemptID)
+        XCTAssertEqual(items[1].label, "L-b")
+        XCTAssertEqual(items[2].status, .incorrect)
+        XCTAssertTrue(items[2].isMissed)
+        XCTAssertEqual(items[3].statusText, "2/6 pts")
+        XCTAssertTrue(items[3].isMissed)
+    }
+
+    func testFiltersPickMissedSkippedAndFlagged() {
+        let items = SessionReviewItem.build(
+            questionIDs: ["a", "b", "c"],
+            answered: [
+                (attemptID: UUID(), row: mc("a", correct: true)),
+                (attemptID: UUID(), row: mc("c", correct: false)),
+            ],
+            skippedIDs: ["b"],
+            skippedLabels: ["L-b"],
+            missedIDs: ["c"],
+            flaggedIDs: ["a"]
+        )
+        XCTAssertEqual(SessionReviewFilter.all.apply(items).map(\.questionID), ["a", "b", "c"])
+        XCTAssertEqual(SessionReviewFilter.missed.apply(items).map(\.questionID), ["c"])
+        XCTAssertEqual(SessionReviewFilter.skipped.apply(items).map(\.questionID), ["b"])
+        // Skipping flags the question, so skipped ones count as flagged too.
+        XCTAssertEqual(SessionReviewFilter.flagged.apply(items).map(\.questionID), ["a", "b"])
+    }
+
+    func testAnsweringASkippedQuestionLaterShowsTheAnswer() {
+        let coordinator = StudySessionCoordinator()
+        coordinator.start(questionIDs: ["a", "b"], mode: .random, filterDescription: "Case")
+        coordinator.skipCurrent()
+        coordinator.skipCurrent()
+        XCTAssertEqual(coordinator.skippedQuestionIDs, ["a", "b"])
+
+        // Answered from the debrief.
+        let id = UUID()
+        coordinator.recordAttempt(id, questionID: "a")
+        XCTAssertEqual(coordinator.skippedQuestionIDs, ["b"])
+        XCTAssertEqual(coordinator.completedAttemptIDs, [id])
+
+        let items = SessionReviewItem.build(
+            questionIDs: coordinator.questionIDs,
+            answered: [(attemptID: id, row: mc("a", correct: true))],
+            skippedIDs: coordinator.skippedQuestionIDs,
+            skippedLabels: ["L-b"],
+            missedIDs: [],
+            flaggedIDs: ["a", "b"]
+        )
+        XCTAssertEqual(items.map(\.status), [.correct, .skipped])
+        XCTAssertEqual(items[1].label, "L-b")
+    }
+
+    func testRecordAttemptWithoutQuestionIDLeavesSkippedAlone() {
+        let coordinator = StudySessionCoordinator()
+        coordinator.start(questionIDs: ["a"], mode: .random, filterDescription: "Case")
+        coordinator.skipCurrent()
+        coordinator.recordAttempt(UUID())
+        XCTAssertEqual(coordinator.skippedQuestionIDs, ["a"])
+    }
+}
