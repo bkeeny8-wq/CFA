@@ -174,7 +174,7 @@ struct HomeView: View {
             mc: plan.sessionIDs.count - inputs.essaysInSession,
             essays: inputs.essaysInSession
         ))
-        var parts = ["About \(minutes) minutes"]
+        var parts = ["About \(minutes.formatted()) minutes"]
         if inputs.essaysInSession > 0 {
             parts.append("includes \(inputs.essaysInSession) essay\(inputs.essaysInSession == 1 ? "" : "s")")
         }

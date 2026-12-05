@@ -426,7 +426,7 @@ struct CycleMapView: View {
         .buttonStyle(PrimaryCTA())
         .disabled(ids.isEmpty)
         .accessibilityIdentifier("cyclemap.practice")
-        .accessibilityHint(ids.isEmpty ? "" : "\(ids.count) questions")
+        .accessibilityHint(ids.isEmpty ? "" : "\(ids.count.formatted()) questions")
     }
 
     private func layerCaption(_ text: String) -> some View {

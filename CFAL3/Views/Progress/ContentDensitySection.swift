@@ -30,10 +30,10 @@ struct ContentDensitySection: View {
                     }
                     MasteryBar(value: row.totalProgress)
                     HStack {
-                        Text("\(row.haveTotal) / \(row.targetTotal)")
+                        Text("\(row.haveTotal.formatted()) / \(row.targetTotal.formatted())")
                             .font(.caption.monospacedDigit())
                         Spacer()
-                        Text("MC \(row.haveMC)/\(row.targetMC) · Essay \(row.haveEssay)/\(row.targetEssay)")
+                        Text("MC \(row.haveMC.formatted())/\(row.targetMC.formatted()) · Essay \(row.haveEssay.formatted())/\(row.targetEssay.formatted())")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
