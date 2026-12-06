@@ -95,10 +95,16 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// reading" is not a plan: the block names the case, so each case is sat
     /// once and the row can start it. Nil on every other block.
     let caseID: String?
+    /// Further bank cases to sit in the minutes this block's own work leaves.
+    /// Added 6 December so every case in the bank gets a slot: the 22 cases no
+    /// block names are spread over this app's desk blocks by estimated time.
+    /// Unlike `caseID`, these need not be about the block's reading.
+    let alsoCaseIDs: [String]?
 
     enum CodingKeys: String, CodingKey {
         case start, label, minutes, kind, book
         case caseID = "case_id"
+        case alsoCaseIDs = "also_case_ids"
         case readingID = "reading_id"
         case questionSource = "question_source"
         case alsoCovers = "also_covers"

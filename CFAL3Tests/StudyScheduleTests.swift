@@ -572,14 +572,17 @@ final class StudyScheduleTests: XCTestCase {
 
         let examSlant = desk("2027-01-11", "2027-01-31")
         XCTAssertEqual(share(examSlant, .app), 0.30, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .mm), 0.20, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 0.40, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .eoc), 0.10, accuracy: 0.02)
+        // 6 December: 2 Meldrum blocks each to CFA Institute and the books
+        // here and in phase 4, which were short of time.
+        XCTAssertEqual(share(examSlant, .mm), 5.0 / 46, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 20.0 / 46, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 7.0 / 46, accuracy: 0.02)
 
         let final = desk("2027-02-01", "2027-02-12")
         XCTAssertEqual(share(final, .app), 0.15, accuracy: 0.02)
-        XCTAssertEqual(share(final, .mm), 0.25, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 0.60, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 4.0 / 32, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 21.0 / 32, accuracy: 0.02)
+        XCTAssertEqual(share(final, .eoc), 2.0 / 32, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting.
         for block in essayRamp + examSlant where block.questionSource == .app {
@@ -632,8 +635,53 @@ final class StudyScheduleTests: XCTestCase {
         }
         XCTAssertGreaterThan(days.count, 50)
         for day in days {
-            XCTAssertEqual(day.note, "First 20 min: due reviews (Today tab)", day.date)
+            // On a day with a commute drill leg the reviews ride the train,
+            // so they stop eating CFA Institute and end-of-chapter desk time.
+            let onTrain = day.blocks.contains {
+                $0.isCommute && $0.kind == .questions && $0.questionSource == .app
+            }
+            XCTAssertEqual(day.note, onTrain
+                           ? "First 20 min of the commute drills: due reviews (Today tab)"
+                           : "First 20 min: due reviews (Today tab)", day.date)
         }
+    }
+
+    /// Every case in the bank has a slot (6 December: the whole app bank).
+    /// The cases no block names ride along on this app's desk blocks, never
+    /// twice, and never past the block's hour at 3 minutes a multiple-choice
+    /// question and 6 an essay. Mutation: list one case on two blocks.
+    func testEveryBankCaseIsScheduledOnceWithinTheHour() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        func minutes(_ id: String) throws -> Int {
+            let study = try XCTUnwrap(content.caseStudy(id: id), id)
+            return study.questions.reduce(0) { $0 + ($1.type == .essay ? 6 : 3) }
+        }
+        var seen: [String: String] = [:]
+        for day in schedule.days {
+            for block in day.blocks {
+                let ids = (block.caseID.map { [$0] } ?? []) + (block.alsoCaseIDs ?? [])
+                if !(block.alsoCaseIDs ?? []).isEmpty {
+                    XCTAssertEqual(block.questionSource, .app, block.label)
+                    XCTAssertFalse(block.isCommute, block.label)
+                }
+                var used = 0
+                for id in ids {
+                    XCTAssertNil(seen[id], "\(id) on \(seen[id] ?? "") and \(day.date)")
+                    seen[id] = day.date
+                    used += try minutes(id)
+                }
+                if !(block.alsoCaseIDs ?? []).isEmpty {
+                    XCTAssertLessThanOrEqual(used, block.minutes, "\(day.date) \(block.label)")
+                }
+            }
+        }
+        let bank = content.questionBank?.topics.flatMap(\.cases).map(\.id) ?? []
+        let missing = bank.filter { seen[$0] == nil }
+        XCTAssertLessThanOrEqual(missing.count, 1, "unscheduled: \(missing)")
+        XCTAssertEqual(seen.count, 70)
     }
 
     func testScheduleBlockReadingIDDecodes() throws {

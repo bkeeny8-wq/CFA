@@ -517,6 +517,27 @@ struct PlanView: View {
                 }
             }
 
+            // The extra cases this block also carries, after its own work.
+            if block.questionSource?.isAnsweredInThisApp == true {
+                ForEach(block.alsoCaseIDs ?? [], id: \.self) { caseID in
+                    if let study = content.caseStudy(id: caseID) {
+                        Button("Then the case: \(study.title)") {
+                            router.startQuestions(
+                                sessionCoordinator,
+                                ids: study.questions.map(\.id),
+                                mode: .topicDrill,
+                                description: study.title
+                            )
+                        }
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.pine)
+                        .padding(.leading, 12)
+                        .multilineTextAlignment(.leading)
+                        .accessibilityIdentifier("plan.block.alsoCase.\(slot).\(caseID)")
+                    }
+                }
+            }
+
             // A listening leg has nothing to answer, so it gets the one thing
             // it can usefully offer: the way to the episode.
             if block.kind == .listen {

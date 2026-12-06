@@ -184,9 +184,11 @@ def day_cell(day, date, exam_date, modules):
             lm = modules.get(b.get("reading_id"))
             tag = f'<span class="lm">LM{lm}</span>' if lm else ""
             arrow = {"out": "&#8594;&#8201;", "back": "&#8592;&#8201;"}.get(leg, "")
+            more = len(b.get("also_case_ids") or [])
+            plus = f" +{more} case{'s' if more > 1 else ''}" if more else ""
             bits.append(
                 f'<div class="{cls}"><span class="t">{b["start"]}</span>'
-                f'{badge}{tag}<span class="n">{arrow}{esc(title_of(b))}</span></div>')
+                f'{badge}{tag}<span class="n">{arrow}{esc(title_of(b))}{plus}</span></div>')
         if day.get("note"):
             bits.append(f'<div class="note">{esc(day["note"])}</div>')
 

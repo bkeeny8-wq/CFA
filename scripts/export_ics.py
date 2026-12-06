@@ -185,6 +185,10 @@ def describe(block, day, modules):
                      f"underlying Standards this reading applies.")
     if block.get("question_source"):
         lines.append(f"Answer in: {BANK.get(block['question_source'], block['question_source'])}")
+    extra = block.get("also_case_ids") or []
+    if extra:
+        lines.append("Then sit " + ("this extra case" if len(extra) == 1 else "these extra cases")
+                     + " in the Plan tab: " + ", ".join(extra))
     if block["kind"] == "listen":
         ep = block.get("audio_episode")
         lines.append("Listen: your audio episode for this reading"

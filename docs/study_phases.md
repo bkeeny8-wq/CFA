@@ -50,6 +50,27 @@ was 73%, but on recall drills only. Same hours, same blocks, two changes:
   study day carries the note "First 20 min: due reviews (Today tab)", taken
   from the first question block. Plan shows it with a button to Today.
 
+## Rebalance of 6 December: the whole app bank
+
+Brandon asked to get through every app question. From 6 December the plan
+had about 197 hours of question time against about 180 needed, but CFA
+Institute was 10 hours short, end-of-chapter 8, while drills, cases and
+Meldrum had spare. Same hours, three changes:
+
+- **Reviews on the train.** On a day with a commute drill leg, the 20 minutes
+  of due reviews come from that leg, not the first desk block.
+- **8 Meldrum blocks move:** 2 to CFA Institute and 2 to end-of-chapter in each
+  of phases 3 and 4. Meldrum keeps about 14 hours for 832 questions.
+- **Every case gets a slot.** The 22 cases no block named are listed as extra
+  cases (`also_case_ids`) on this app's desk blocks, in the minutes left after
+  the block's own case at 3 minutes a multiple-choice question and 6 an essay.
+  15 land by 31 January, 6 in the February weak-reading blocks; one (Jacaranda,
+  about 30 minutes) fits nowhere and stays in the Cases tab.
+
+Drills: 2,180 unseen at 42 s is about 26 hours. The commute legs leave about
+21 after the reviews; the rest is the spare minutes in case blocks (about 14
+hours in all), so a block that finishes early goes to drills on its reading.
+
 ## Within a session
 
 - Due reviews before new drills. On 4 December 246 of 368 review cards were
