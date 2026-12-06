@@ -21,7 +21,7 @@ days; the book sweep and the taper.
   been seen. The unseen 2,640 are roughly 40 hours at the measured pace, and
   phase 1 holds about 45 hours of desk and commute time in the app.
 - **Essays a week before the first practice exam.** That exam is on
-  27 December and has written questions; the first essay sitting is on the
+  28 December and has written questions; the first essay sitting is on the
   20th so it is not the first attempt at one.
 - **CFA Institute largest at the end,** because its questions are closest to
   the real exam. The plan previously spent the first fortnight of February
@@ -70,6 +70,14 @@ Meldrum had spare. Same hours, three changes:
 Drills: 2,180 unseen at 42 s is about 26 hours. The commute legs leave about
 21 after the reviews; the rest is the spare minutes in case blocks (about 14
 hours in all), so a block that finishes early goes to drills on its reading.
+
+## Christmas week (6 December)
+
+26 and 27 December are rest days. Practice Exam 1 moves from the 27th to
+Monday 28 December, and 29-31 December, a week off work, become 9-hour days
+(review of the paper first on the 29th). The three extra desk hours go to CFA
+Institute (2) and end-of-chapter (1), which closes both gaps. The plan is
+583.67 hours.
 
 ## Within a session
 
