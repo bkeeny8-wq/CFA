@@ -48,8 +48,12 @@ PHASES = [
     # cases: True = every app block, an int = that many, False = none
     ("1 foundation", "2026-12-05", "2026-12-19", (0.20, 0.00, 0.30, 0.50), 4),
     ("2 essay ramp", "2026-12-20", "2027-01-10", (0.60, 0.10, 0.20, 0.10), True),
-    ("3 exam slant", "2027-01-11", "2027-01-31", (0.30, 0.20, 0.40, 0.10), True),
-    ("4 final",      "2027-02-01", "2027-02-12", (0.15, 0.25, 0.60, 0.00), False),
+    # Phases 3 and 4 gave 4 Meldrum blocks each to CFA Institute and the
+    # books on 6 December (2 + 2 per phase): with the daily reviews counted,
+    # CFA Institute was 10 hours short and end-of-chapter 8, while Meldrum had
+    # 20 hours for 11 hours of questions. Shares are those block counts.
+    ("3 exam slant", "2027-01-11", "2027-01-31", (14/46, 5/46, 20/46, 7/46), True),
+    ("4 final",      "2027-02-01", "2027-02-12", (5/32, 4/32, 21/32, 2/32), False),
 ]
 # Phase 1's essay sittings, added 5 December 2026 after the app export showed
 # 857 drill answers and not one essay: two a week from the day after, on the
@@ -70,6 +74,18 @@ EARLY_CASE_PRIORITY = [
 # day's first question block go to the Today tab's due reviews. On 5 December
 # 464 of 830 review cards were due and 29 of 241 misses had been retried.
 REVIEW_NOTE = "First 20 min: due reviews (Today tab)"
+# On a day with a commute drill leg the reviews ride the train instead (moved
+# 6 December): app drills had hours to spare, CFA Institute and the books did
+# not, and the desk note took most of its 20 minutes from those two.
+COMMUTE_REVIEW_NOTE = "First 20 min of the commute drills: due reviews (Today tab)"
+
+# Every case in the bank gets sat (6 December: Brandon wants the whole app
+# bank done). The 22 cases no block names go as extra cases on this app's
+# desk blocks, in the minutes the block's own work leaves, by estimate:
+# 3 minutes a multiple-choice question and 6 an essay. Before 1 February
+# first; a case that fits nowhere stays in the Cases tab.
+MC_MIN, ESSAY_MIN = 3, 6
+EXTRA_LAST = "2027-01-31"
 REVIEW_FROM, REVIEW_TO = "2026-12-06", "2027-02-12"
 PREFIX = {"app": "App Q:", "mm": "MM Q:", "cfai": "CFAI Q:", "eoc": "EOC:", "case": "App Case:"}
 EXTERNAL = ("cfai", "mm", "eoc")
@@ -247,8 +263,46 @@ report = [report[ph[0]] for ph in PHASES]
 for day in plan["days"]:
     if REVIEW_FROM <= day["date"] <= REVIEW_TO and any(
             b["kind"] == "questions" for b in day["blocks"]):
-        if day.get("note") in (None, REVIEW_NOTE):
-            day["note"] = REVIEW_NOTE
+        if day.get("note") in (None, REVIEW_NOTE, COMMUTE_REVIEW_NOTE):
+            on_train = any(b.get("commute") and b["kind"] == "questions"
+                           and b.get("question_source") == "app" for b in day["blocks"])
+            day["note"] = COMMUTE_REVIEW_NOTE if on_train else REVIEW_NOTE
+
+# Extra cases.
+all_cases = {c["id"]: c for topic in bank["topics"] for c in topic["cases"]}
+def case_minutes(case_id):
+    return sum(ESSAY_MIN if q["type"] == "essay" else MC_MIN
+               for q in all_cases[case_id]["questions"])
+hosts = [(d["date"], b) for d in plan["days"] if d["date"] >= REVIEW_FROM
+         for b in d["blocks"]
+         if b["kind"] == "questions" and not b.get("commute")
+         and b.get("question_source") == "app"]
+for _, b in hosts:
+    b.pop("also_case_ids", None)
+named = {b["case_id"] for d in plan["days"] for b in d["blocks"] if b.get("case_id")}
+room = {id(b): b["minutes"] - (case_minutes(b["case_id"]) if b.get("case_id") else 0)
+        for _, b in hosts}
+extras = sorted((c for c in all_cases if c not in named),
+                key=lambda c: (-case_minutes(c), c))
+unplaced = []
+for late in (False, True):
+    still = []
+    for case_id in (extras if not late else unplaced):
+        fits = [(d, b) for d, b in hosts if room[id(b)] >= case_minutes(case_id)
+                and (late or d <= EXTRA_LAST)]
+        if not fits:
+            still.append(case_id)
+            continue
+        # Tightest fit, so the big gaps stay for the big cases.
+        d, b = min(fits, key=lambda x: (room[id(x[1])], x[0]))
+        b.setdefault("also_case_ids", []).append(case_id)
+        room[id(b)] -= case_minutes(case_id)
+    unplaced = still
+placed = [(d, c) for d, b in hosts for c in b.get("also_case_ids", [])]
+print(f"extra cases: {len(placed)} placed "
+      f"({sum(d <= EXTRA_LAST for d, _ in placed)} by {EXTRA_LAST}), "
+      f"{len(unplaced)} left in the Cases tab: {', '.join(unplaced) or '-'}")
+print(f"minutes left over in app desk blocks: {sum(room.values())}")
 
 print(f"{'phase':14} {'dates':24} {'desk':>4} {'app':>4} {'(cases)':>8} {'mm':>4} {'cfai':>5} {'eoc':>4}")
 for name, first, last, n, a, c, m, f, e in report:
