@@ -28,9 +28,11 @@ final class StudyScheduleTests: XCTestCase {
     func testSchedulePins() {
         XCTAssertEqual(schedule.version, 1)
         XCTAssertEqual(schedule.days.count, 230)
-        XCTAssertEqual(schedule.totalPlannedHours, 580.67, accuracy: 0.01)
+        // 583.67 since 6 December: Christmas took 27 December's 6 hours and
+        // 29-31 December became 9-hour days.
+        XCTAssertEqual(schedule.totalPlannedHours, 583.67, accuracy: 0.01)
         let summed = schedule.days.reduce(0.0) { $0 + $1.hours }
-        XCTAssertEqual(summed, 580.67, accuracy: 0.01)
+        XCTAssertEqual(summed, 583.67, accuracy: 0.01)
         XCTAssertEqual(schedule.examDate, "2027-02-20")
     }
 
@@ -425,6 +427,20 @@ final class StudyScheduleTests: XCTestCase {
         }
     }
 
+    /// Christmas, then the week off: 26 and 27 December are rest days,
+    /// Practice Exam 1 is sat on the 28th and 29-31 December are full days.
+    func testChristmasWeek() throws {
+        for date in ["2026-12-26", "2026-12-27"] {
+            let day = try XCTUnwrap(schedule.day(forKey: date))
+            XCTAssertTrue(day.isRestDay, date)
+        }
+        let exam = try XCTUnwrap(schedule.day(forKey: "2026-12-28"))
+        XCTAssertEqual(exam.blocks.map(\.kind), [.mock])
+        for date in ["2026-12-29", "2026-12-30", "2026-12-31"] {
+            XCTAssertEqual(schedule.day(forKey: date)?.hours, 9, date)
+        }
+    }
+
     /// `ScheduleBlock.id` is start-label, which repeats across days, so
     /// anything persisted has to key on the date too. This pins the property
     /// the storage key depends on.
@@ -565,10 +581,11 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(early, ["2026-12-06", "2026-12-12", "2026-12-13", "2026-12-17"])
 
         let essayRamp = desk("2026-12-20", "2027-01-10")
-        XCTAssertEqual(share(essayRamp, .app), 0.60, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .mm), 0.10, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 0.20, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 0.10, accuracy: 0.02)
+        XCTAssertEqual(essayRamp.count, 54)
+        XCTAssertEqual(share(essayRamp, .app), 31.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 5.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 12.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 6.0 / 54, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
         XCTAssertEqual(share(examSlant, .app), 0.30, accuracy: 0.02)
@@ -680,8 +697,8 @@ final class StudyScheduleTests: XCTestCase {
         }
         let bank = content.questionBank?.topics.flatMap(\.cases).map(\.id) ?? []
         let missing = bank.filter { seen[$0] == nil }
-        XCTAssertLessThanOrEqual(missing.count, 1, "unscheduled: \(missing)")
-        XCTAssertEqual(seen.count, 70)
+        XCTAssertEqual(missing, [], "unscheduled cases")
+        XCTAssertEqual(seen.count, 71)
     }
 
     func testScheduleBlockReadingIDDecodes() throws {

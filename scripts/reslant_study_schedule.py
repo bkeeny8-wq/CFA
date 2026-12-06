@@ -47,7 +47,10 @@ PHASES = [
     # name, first day, last day, (app, mm, cfai, eoc) shares, app blocks are
     # cases: True = every app block, an int = that many, False = none
     ("1 foundation", "2026-12-05", "2026-12-19", (0.20, 0.00, 0.30, 0.50), 4),
-    ("2 essay ramp", "2026-12-20", "2027-01-10", (0.60, 0.10, 0.20, 0.10), True),
+    # 6 December: Christmas moved Practice Exam 1 to 28 December and made
+    # 29-31 December nine-hour days, adding three desk blocks to this phase;
+    # all three go to the two banks that were still short (2 CFAI, 1 EOC).
+    ("2 essay ramp", "2026-12-20", "2027-01-10", (31/54, 5/54, 12/54, 6/54), True),
     # Phases 3 and 4 gave 4 Meldrum blocks each to CFA Institute and the
     # books on 6 December (2 + 2 per phase): with the daily reviews counted,
     # CFA Institute was 10 hours short and end-of-chapter 8, while Meldrum had
