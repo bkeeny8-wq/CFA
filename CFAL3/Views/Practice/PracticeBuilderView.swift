@@ -176,6 +176,14 @@ struct PracticeBuilderView: View {
         .onChange(of: pref.weaknessWeighted) { _, _ in refreshPreview() }
         .onChange(of: pref.calculatorFilter) { _, _ in refreshPreview() }
         .onChange(of: pref.historyFilter) { _, _ in refreshPreview() }
+        // The sitting runs in a full-screen cover over this view, so
+        // `onAppear` does not fire again when it closes. Redraw when answers
+        // land and when the sitting closes, so the next "Start sitting" leaves
+        // out what was just answered and is a fresh shuffle.
+        .onChange(of: QuizAssembler.historySignature(attempts)) { _, _ in refreshPreview() }
+        .onChange(of: router.questionSitting) { _, isOpen in
+            if !isOpen { refreshPreview() }
+        }
         .onChange(of: pref.selectedTopics) { _, _ in
             // Narrowing the books narrows what readings/LOS can mean; drop any
             // now-out-of-scope picks so the cascade stays coherent.

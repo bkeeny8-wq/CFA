@@ -329,6 +329,22 @@ enum QuizAssembler {
         return pool.filter { filter.allows(statuses[$0.id] ?? .unseen) }
     }
 
+    /// A fingerprint of the answer history that the "Draw from" filter reads.
+    /// It changes when an attempt is saved or an essay gets its grade, so the
+    /// Practice builder can redraw its previewed set. Without it the builder
+    /// kept the set it drew before a sitting and "Start sitting" ran the same
+    /// questions again, even on "Unseen".
+    static func historySignature(_ attempts: [Attempt]) -> Int {
+        var hasher = Hasher()
+        hasher.combine(attempts.count)
+        for attempt in attempts {
+            hasher.combine(attempt.questionId)
+            hasher.combine(attempt.wasCorrect)
+            hasher.combine(attempt.grade)
+        }
+        return hasher.finalize()
+    }
+
     // MARK: - Ordering
 
     private static func orderByWeakness(
