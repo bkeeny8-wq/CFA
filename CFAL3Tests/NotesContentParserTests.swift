@@ -269,7 +269,8 @@ final class NotesLOSLetteringTests: XCTestCase {
             )
             checked += 1
         }
-        XCTAssertEqual(checked, 27, "the set of readings with headings moved")
+        // 27 until the two institutional case studies left on 8 December 2026.
+        XCTAssertEqual(checked, 25, "the set of readings with headings moved")
     }
 
     /// A combined heading is ONE section covering several statements, so after
@@ -295,9 +296,10 @@ final class NotesLOSLetteringTests: XCTestCase {
 
     /// Every letter a notes heading shows must name a LOS the curriculum
     /// actually has under that reading — otherwise the notes and the LOS
-    /// checklist disagree about what "g" means. Two readings are known to
-    /// overflow their master list; they are named here so the exception stays
-    /// visible instead of being absorbed by a loose assertion.
+    /// checklist disagree about what "g" means. One reading is known to
+    /// overflow its master list; it is named here so the exception stays
+    /// visible instead of being absorbed by a loose assertion. (The endowment
+    /// case study was the other, until it left the app on 8 December 2026.)
     func testLettersNameRealLOSInTheirReading() throws {
         let content = ContentLoader()
         content.load()
@@ -306,7 +308,6 @@ final class NotesLOSLetteringTests: XCTestCase {
 
         let knownOverflow: Set<String> = [
             "active_equity_investing_portfolio_construction",
-            "case_study_in_portfolio_management_institutional_endowment"
         ]
         var checked = 0
 
@@ -333,10 +334,10 @@ final class NotesLOSLetteringTests: XCTestCase {
             checked += 1
         }
 
-        // Exactly 25: 36 readings carry notes, nine of them are ethics
-        // readings whose notes have no LOS headings at all, and two overflow
-        // and are skipped above. A floor rather than an equality would let the
+        // Exactly 24: 34 readings carry notes, nine of them are ethics
+        // readings whose notes have no LOS headings at all, and one overflows
+        // and is skipped above. A floor rather than an equality would let the
         // scan quietly shrink to one reading and still pass.
-        XCTAssertEqual(checked, 25, "the set of readings being scanned moved")
+        XCTAssertEqual(checked, 24, "the set of readings being scanned moved")
     }
 }

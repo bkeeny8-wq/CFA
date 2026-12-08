@@ -53,6 +53,28 @@ enum ReadinessSamples {
         return map
     }
 
+    /// Every reading `los_master` lists.
+    static func knownReadings(content: ContentLoader) -> Set<String> {
+        Set((content.losMaster?.areas ?? []).flatMap(\.readings).map(\.id))
+    }
+
+    /// Attempts on questions the app still has. An answer to a question that
+    /// has since been removed (the two institutional case studies' drills and
+    /// cases) stays stored, so nothing is lost, but it no longer counts toward
+    /// accuracy, the trend, pace or coverage.
+    static func current(_ attempts: [Attempt], readingByQuestion: [String: String]) -> [Attempt] {
+        attempts.filter { readingByQuestion[$0.questionId] != nil }
+    }
+
+    /// Recorded sittings on a reading the app still has. A sitting with no
+    /// reading (a mock, a review) is kept; one on a removed reading is not.
+    static func current(_ samples: [ScoredSample], knownReadings: Set<String>) -> [ScoredSample] {
+        samples.filter { sample in
+            guard let id = sample.readingID else { return true }
+            return knownReadings.contains(id)
+        }
+    }
+
     /// One sample per attempt. With `latestOnly`, only the newest attempt at
     /// each question: what you can do now, not every try on the way there.
     static func fromAttempts(

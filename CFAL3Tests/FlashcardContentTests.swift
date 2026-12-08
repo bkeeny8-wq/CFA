@@ -16,7 +16,9 @@ final class FlashcardContentTests: XCTestCase {
     func testDeckLoadsAndIsNonTrivial() {
         let content = loadedContent()
         XCTAssertNil(content.loadError, content.loadError ?? "")
-        XCTAssertEqual(content.totalFlashcards, 449, "collapsed deck size")
+        // 449 until the 21 cards on the two institutional case studies went
+        // with those readings on 8 December 2026.
+        XCTAssertEqual(content.totalFlashcards, 428, "collapsed deck size")
         XCTAssertEqual(content.allFlashcards.count, content.totalFlashcards)
     }
 

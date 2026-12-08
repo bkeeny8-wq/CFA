@@ -39,9 +39,13 @@ enum QuizAssembler {
     /// fires; it exists so a future content drop that adds drills before the
     /// master is updated still reaches the Books filter. Entries must agree
     /// with los_master — the endowment case study used to be listed under
-    /// portfolio_construction here while los_master files it under the PM
+    /// portfolio_construction here while los_master filed it under the PM
     /// pathway, and back when this table was consulted unconditionally that
     /// single disagreement was enough to strand all 75 of its questions.
+    ///
+    /// The two institutional case studies left the app on 8 December 2026 and
+    /// are deliberately NOT listed: a reading here is credited to a book, and
+    /// scores still stored against them must stop counting.
     private static let supplementalReadingTopics: [String: String] = [
         "guidance_standard_i_professionalism": "ethical_and_professional_standards",
         "guidance_standard_ii_integrity_capital_markets": "ethical_and_professional_standards",
@@ -50,8 +54,6 @@ enum QuizAssembler {
         "guidance_standard_v_investment_analysis": "ethical_and_professional_standards",
         "guidance_standard_vi_conflicts_of_interest": "ethical_and_professional_standards",
         "guidance_standard_vii_responsibilities": "ethical_and_professional_standards",
-        "case_study_in_portfolio_management_institutional_endowment": "portfolio_management_pathway",
-        "case_study_in_portfolio_management_institutional_swf": "portfolio_construction",
     ]
 
     /// The granularity a session is "broken down" by. The finest active scope

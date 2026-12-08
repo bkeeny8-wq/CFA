@@ -288,8 +288,9 @@ final class ContentLoader {
     /// This is the practice hand-off that actually works, and it exists
     /// because matching on the stem does not. The outline commands with
     /// seventeen verbs; only thirteen of them ever command a bank essay stem,
-    /// and the tail of those thirteen is thin — ANALYZE once, COMPARE and
-    /// INTERPRET twice each, DESCRIBE three times — which is why a top-N
+    /// and the tail of those thirteen is thin — ANALYZE once (and not at all
+    /// since its one stem left with the SWF case study on 8 December 2026),
+    /// COMPARE and INTERPRET twice each, DESCRIBE three times — which is why a top-N
     /// frequency count makes it look like eight. So four verbs — demonstrate,
     /// distinguish, formulate, select — match no essay at all by stem, while
     /// the statements they lead are covered perfectly well by essays that ask

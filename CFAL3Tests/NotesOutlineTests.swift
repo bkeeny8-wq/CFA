@@ -42,7 +42,9 @@ final class NotesOutlineTests: XCTestCase {
                 checked += 1
             }
         }
-        XCTAssertEqual(checked, 218, "the set of LOS sections in the corpus moved")
+        // 218 until the two institutional case studies (5 + 8 sections) left
+        // on 8 December 2026.
+        XCTAssertEqual(checked, 205, "the set of LOS sections in the corpus moved")
     }
 
     /// The ranges must tile the array: preamble, then every section end-to-end,
@@ -176,7 +178,7 @@ final class NotesOutlineTests: XCTestCase {
                 "\(entry.readingID): two sections claim the same scroll anchor"
             )
         }
-        XCTAssertEqual(readingsWithSections, 27, "the set of readings with sections moved")
+        XCTAssertEqual(readingsWithSections, 25, "the set of readings with sections moved")
     }
 
     func testAnchorLookupRoundTrips() throws {

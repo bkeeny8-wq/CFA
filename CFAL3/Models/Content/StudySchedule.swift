@@ -136,11 +136,11 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
 enum ScheduleBlockSource: String, Codable {
     case app
     case mm
-    /// CFA Institute's own online question bank, 1,126 questions. Added when
+    /// CFA Institute's own online question bank, 1,115 questions (1,126 before the two institutional case studies left the app). Added when
     /// the plan was rebuilt around all three banks rather than two.
     case cfai
     /// The curriculum's own end-of-chapter practice problems, worked from the
-    /// books. About 626 across the six volumes.
+    /// books. About 615 across the six volumes, case studies excluded.
     case eoc
     case other
 

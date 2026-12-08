@@ -24,6 +24,13 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+# Episode numbers are curriculum positions, and Brandon's audio files carry
+# them. The two institutional case studies left the app on 8 December 2026;
+# their positions stay reserved so every later reading keeps its number.
+RETIRED_SLOTS = {12: "case_study_in_portfolio_management_institutional_swf",
+                 36: "case_study_in_portfolio_management_institutional_endowment"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "audio-sources"),
@@ -46,10 +53,14 @@ def main():
                 seen.add(rid)
     leftovers = [r for r in notes if r not in seen]
     ordered += leftovers
+    for slot, rid in sorted(RETIRED_SLOTS.items()):
+        ordered.insert(slot - 1, rid)
 
     os.makedirs(args.out, exist_ok=True)
     total_words = 0
     for i, rid in enumerate(ordered, 1):
+        if rid not in notes:
+            continue                      # a retired slot
         r = notes[rid]
         title = r.get("title", rid)
         header = [title]

@@ -88,7 +88,8 @@ final class AudioLibraryTests: XCTestCase {
     /// matching; change the slug rule and the punctuated ones do.
     func testEveryRealReadingTitleSurvivesTheRoundTrip() throws {
         let titles = try readingTitles(loadedContent())
-        XCTAssertEqual(titles.count, 36)
+        // 36 until the two institutional case studies left on 8 December 2026.
+        XCTAssertEqual(titles.count, 34)
 
         for (offset, title) in titles.enumerated() {
             let slug = String(AudioLibrary.slug(title).prefix(AudioLibrary.slugLimit))

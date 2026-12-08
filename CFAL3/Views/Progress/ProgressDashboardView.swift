@@ -148,16 +148,23 @@ struct ProgressDashboardModel {
         reviewPlan: ReviewQueue.Plan
     ) -> ProgressDashboardModel {
         let readingMap = ReadinessSamples.readingByQuestion(content: content)
-        let external = ReadinessSamples.fromBlockResults(blockResults)
-        let appLatest = ReadinessSamples.fromAttempts(attempts, readingByQuestion: readingMap, latestOnly: true)
-        let appAll = ReadinessSamples.fromAttempts(attempts, readingByQuestion: readingMap, latestOnly: false)
+        // History on content that has left the app (the two institutional case
+        // studies, 8 December 2026) stays stored but stops counting anywhere
+        // on this tab.
+        let live = ReadinessSamples.current(attempts, readingByQuestion: readingMap)
+        let external = ReadinessSamples.current(
+            ReadinessSamples.fromBlockResults(blockResults),
+            knownReadings: ReadinessSamples.knownReadings(content: content)
+        )
+        let appLatest = ReadinessSamples.fromAttempts(live, readingByQuestion: readingMap, latestOnly: true)
+        let appAll = ReadinessSamples.fromAttempts(live, readingByQuestion: readingMap, latestOnly: false)
         let current = appLatest + external
         let scores = ReadinessStats.readingScores(current)
         let weeks = ReadinessStats.weeklyAccuracy(appAll + external)
         let readiness = ReadinessStats.readiness(
             scores, areaForReading: ReadinessSamples.areaByReading(content: content)
         )
-        let coverage = ProgressStats.losCoverage(content: content, attempts: attempts)
+        let coverage = ProgressStats.losCoverage(content: content, attempts: live)
 
         var names: [String: String] = [:]
         for area in coverage {
@@ -172,7 +179,7 @@ struct ProgressDashboardModel {
         }
 
         var bookCoverage: [String: (covered: Int, total: Int)] = [:]
-        for topic in ProgressStats.topicProgress(content: content, attempts: attempts, cards: cards) {
+        for topic in ProgressStats.topicProgress(content: content, attempts: live, cards: cards) {
             let id = ProgressStats.canonicalTopicID(topic.topicID)
             let running = bookCoverage[id] ?? (covered: 0, total: 0)
             bookCoverage[id] = (covered: running.covered + topic.attempted, total: running.total + topic.total)
@@ -193,7 +200,7 @@ struct ProgressDashboardModel {
             essay: ReadinessStats.essayRate(current),
             mix: ReadinessStats.sourceMix(current, appAvailable: content.totalBankAndDrillQuestions),
             pace: ProgressOverview.bankPace(
-                firstSeen: ProgressOverview.firstSeen(attempts.map { (questionID: $0.questionId, date: $0.timestamp) }),
+                firstSeen: ProgressOverview.firstSeen(live.map { (questionID: $0.questionId, date: $0.timestamp) }),
                 totalQuestions: content.totalBankAndDrillQuestions
             ),
             nextMock: ProgressOverview.nextMilestone(mocks),
@@ -209,7 +216,7 @@ struct ProgressDashboardModel {
                 readingName: { names[$0.readingID] ?? $0.readingName }
             ),
             readingNames: names,
-            attemptedIDs: Set(attempts.map(\.questionId))
+            attemptedIDs: Set(live.map(\.questionId))
         )
     }
 
