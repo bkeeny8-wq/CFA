@@ -560,4 +560,20 @@ final class QuestionHistoryFilterTests: XCTestCase {
         XCTAssertFalse(unseen.contains(missed))
         XCTAssertEqual(unseen.count, everything.count - 1)
     }
+
+    /// The builder redraws when this changes. Answering a question, or grading
+    /// an essay already answered, must change it; otherwise "Start sitting"
+    /// reruns the set drawn before the last sitting.
+    func testHistorySignatureChangesWhenAnswersLand() {
+        let before = [attempt("a", minutesAgo: 10, correct: true)]
+        let essay = attempt("b", minutesAgo: 1)
+        let after = before + [essay]
+
+        XCTAssertEqual(QuizAssembler.historySignature(before), QuizAssembler.historySignature(before))
+        XCTAssertNotEqual(QuizAssembler.historySignature(before), QuizAssembler.historySignature(after))
+
+        let ungraded = QuizAssembler.historySignature(after)
+        essay.grade = 5
+        XCTAssertNotEqual(ungraded, QuizAssembler.historySignature(after))
+    }
 }
