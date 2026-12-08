@@ -10,12 +10,6 @@ struct TopicProgress {
     let averageSeconds: Double
 }
 
-struct WeeklyAttemptVolume: Identifiable {
-    let id: String
-    let weekStart: Date
-    let count: Int
-}
-
 struct LOSItemCoverage: Identifiable, Hashable {
     let losID: String
     let letter: String
@@ -227,20 +221,6 @@ enum ProgressStats {
         return (attempts.count, unique, totalQuestions, rate, avg)
     }
 
-    static func weeklyVolumes(attempts: [Attempt], weeks: Int = 8, now: Date = .now) -> [WeeklyAttemptVolume] {
-        let calendar = Calendar.current
-        guard let startOfWeek = calendar.dateInterval(of: .weekOfYear, for: now)?.start else { return [] }
-
-        return (0..<weeks).reversed().map { offset in
-            let weekStart = calendar.date(byAdding: .weekOfYear, value: -offset, to: startOfWeek) ?? startOfWeek
-            let weekEnd = calendar.date(byAdding: .day, value: 7, to: weekStart) ?? weekStart
-            let count = attempts.filter { $0.timestamp >= weekStart && $0.timestamp < weekEnd }.count
-            let formatter = DateFormatter()
-            formatter.dateFormat = "MMM d"
-            return WeeklyAttemptVolume(id: formatter.string(from: weekStart), weekStart: weekStart, count: count)
-        }
-    }
-
     static func losCoverage(content: ContentLoader, attempts: [Attempt]) -> [LOSAreaCoverage] {
         guard let master = content.losMaster, let bank = content.questionBank else { return [] }
 
@@ -373,57 +353,5 @@ enum ProgressStats {
             last,
             best.map { (earned: $0.0, possible: $0.1) }
         )
-    }
-
-    static func contentDensity(content: ContentLoader) -> [ContentDensityProgress] {
-        guard let targets = content.contentTargets, let bank = content.questionBank else { return [] }
-
-        var haveByArea: [String: (mc: Int, essay: Int, drill: Int)] = [:]
-        for area in targets.areas {
-            haveByArea[area.id] = (0, 0, 0)
-        }
-
-        for topic in bank.topics {
-            let areaID = canonicalTopicID(topic.id)
-            var counts = haveByArea[areaID] ?? (0, 0, 0)
-            for caseStudy in topic.cases {
-                for question in caseStudy.questions {
-                    if question.type == .essay {
-                        counts.essay += 1
-                    } else {
-                        counts.mc += 1
-                    }
-                }
-            }
-            haveByArea[areaID] = counts
-        }
-
-        if let master = content.losMaster {
-            for area in master.areas {
-                for reading in area.readings {
-                    let drillCount = content.drillBundle(forReading: reading.id)?.drills
-                        .flatMap(\.questions).count ?? 0
-                    var counts = haveByArea[area.id] ?? (0, 0, 0)
-                    counts.drill += drillCount
-                    haveByArea[area.id] = counts
-                }
-            }
-        }
-
-        return targets.areas.map { area in
-            let have = haveByArea[area.id] ?? (0, 0, 0)
-            let total = have.mc + have.essay + have.drill
-            return ContentDensityProgress(
-                areaID: area.id,
-                areaName: area.name,
-                examWeight: area.examWeight,
-                haveTotal: total,
-                haveMC: have.mc + have.drill,
-                haveEssay: have.essay,
-                targetTotal: area.total,
-                targetMC: area.mc,
-                targetEssay: area.essay
-            )
-        }
     }
 }

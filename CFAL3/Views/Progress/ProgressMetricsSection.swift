@@ -1,109 +1,34 @@
 import SwiftUI
 import Charts
 
-/// Exam-facing metrics for the Progress tab: readiness, weakest readings,
-/// accuracy trend and where the questions came from.
-///
-/// Pools in-app answers with the Meldrum, CFAI and EOC scores recorded on plan
-/// blocks. See `ReadinessSamples` for how double counting is avoided.
-struct ProgressMetricsSection: View {
-    let attempts: [Attempt]
-    let blockResults: [ScheduleBlockResult]
+// The Progress tab's "Am I ready?", "Study next" and "History" sections. The
+// per-book table is in ProgressBooksSection.swift.
+//
+// Accuracy pools in-app answers with the Meldrum, CFAI and EOC scores recorded
+// on plan blocks. See `ReadinessSamples` for how double counting is avoided.
 
-    @Environment(ContentLoader.self) private var content
-    @Environment(StudySessionCoordinator.self) private var sessionCoordinator
+// MARK: - Am I ready?
+
+struct ProgressReadySection: View {
+    let model: ProgressDashboardModel
+
     @Environment(TabRouter.self) private var router
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    private struct Model {
-        let readiness: Readiness
-        let essay: (earned: Int, possible: Int, rate: Double?)
-        let weakest: [ReadingScore]
-        let weeks: [WeeklyAccuracy]
-        let trend: Double?
-        let mix: [SourceVolume]
-    }
-
-    private func makeModel() -> Model {
-        let readingMap = ReadinessSamples.readingByQuestion(content: content)
-        let external = ReadinessSamples.fromBlockResults(blockResults)
-        let appLatest = ReadinessSamples.fromAttempts(attempts, readingByQuestion: readingMap, latestOnly: true)
-        let appAll = ReadinessSamples.fromAttempts(attempts, readingByQuestion: readingMap, latestOnly: false)
-        let current = appLatest + external
-        let scores = ReadinessStats.readingScores(current)
-        let weeks = ReadinessStats.weeklyAccuracy(appAll + external)
-        return Model(
-            readiness: ReadinessStats.readiness(
-                scores, areaForReading: ReadinessSamples.areaByReading(content: content)
-            ),
-            essay: ReadinessStats.essayRate(current),
-            weakest: ReadinessStats.weakest(scores),
-            weeks: weeks,
-            trend: ReadinessStats.trendDelta(weeks),
-            mix: ReadinessStats.sourceMix(current, appAvailable: content.totalBankAndDrillQuestions)
-        )
-    }
-
     var body: some View {
-        let model = makeModel()
         Group {
             if horizontalSizeClass == .regular {
-                HStack(alignment: .top, spacing: 16) {
-                    readinessCard(model)
-                    weakestCard(model.weakest)
-                }
-                HStack(alignment: .top, spacing: 16) {
-                    trendCard(model.weeks, delta: model.trend)
-                    sourceMixCard(model.mix)
+                HStack(alignment: .top, spacing: 20) {
+                    readinessBlock
+                        .frame(maxWidth: 340, alignment: .leading)
+                    Divider()
+                    factGrid(columns: 2)
                 }
             } else {
-                readinessCard(model)
-                weakestCard(model.weakest)
-                trendCard(model.weeks, delta: model.trend)
-                sourceMixCard(model.mix)
-            }
-        }
-    }
-
-    // MARK: - Readiness
-
-    private func readinessCard(_ model: Model) -> some View {
-        let readiness = model.readiness
-        return VStack(alignment: .leading, spacing: 12) {
-            cardHeader(
-                "Exam readiness",
-                "MC accuracy by book, weighted by exam weight. All four sources, latest try per app question."
-            )
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(readiness.weightedRate.map(Formatting.percent) ?? "—")
-                    .font(Theme.serif(.largeTitle, weight: .semibold))
-                    .foregroundStyle(color(for: readiness.weightedRate))
-                Text("target \(Formatting.percent(ReadinessStats.target))")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.dust)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("progress.readiness.score")
-            if readiness.weightedRate != nil, readiness.measuredWeight < 0.999 {
-                Text("Built on \(Formatting.percent(readiness.measuredWeight)) of the exam's weight. Books with no scores are left out.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.copper)
-            }
-            ForEach(readiness.areas.sorted { $0.weight > $1.weight }) { area in
-                areaRow(area)
-            }
-            if let rate = model.essay.rate {
-                Divider()
-                HStack {
-                    Text("Essay points")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.ink)
-                    Spacer()
-                    Text("\(model.essay.earned.formatted()) of \(model.essay.possible.formatted()) · \(Formatting.percent(rate))")
-                        .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(color(for: rate))
+                VStack(alignment: .leading, spacing: 16) {
+                    readinessBlock
+                    factGrid(columns: 2)
                 }
-                .accessibilityElement(children: .combine)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -111,50 +36,191 @@ struct ProgressMetricsSection: View {
         .accessibilityIdentifier("progress.readiness")
     }
 
-    private func areaRow(_ area: AreaReadiness) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(ProgressDisplay.shortName(area.areaID, fallback: area.areaID))
+    private var readinessBlock: some View {
+        let readiness = model.readiness
+        return VStack(alignment: .leading, spacing: 8) {
+            ProgressStyle.cardHeader(
+                "Am I ready?",
+                "Exam-weighted MC accuracy, all sources, latest try per app question."
+            )
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(readiness.weightedRate.map(Formatting.percent) ?? "—")
+                    .font(Theme.serif(.largeTitle, weight: .semibold))
+                    .foregroundStyle(ProgressStyle.color(for: readiness.weightedRate))
+                Text("target \(Formatting.percent(ReadinessStats.target))")
                     .font(.subheadline)
-                    .foregroundStyle(Theme.ink)
-                Text(ProgressDisplay.examWeights[area.areaID] ?? "")
-                    .font(.caption2)
                     .foregroundStyle(Theme.dust)
-                Spacer()
-                if area.rate != nil, area.isLowSample {
-                    Text("low sample")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.copper)
-                }
-                Text(area.rate.map(Formatting.percent) ?? "—")
-                    .font(.subheadline.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(color(for: area.rate))
-                Text("n=\(area.mcAttempted.formatted())")
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(Theme.dust)
-                    .frame(minWidth: 44, alignment: .trailing)
             }
-            accuracyBar(area.rate)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("progress.readiness.score")
+            if let delta = model.trend {
+                Label(trendText(delta), systemImage: delta >= 0 ? "arrow.up.right" : "arrow.down.right")
+                    .font(.subheadline)
+                    .foregroundStyle(delta >= 0 ? Theme.pine : Theme.copper)
+            }
+            if readiness.weightedRate != nil, readiness.measuredWeight < 0.999 {
+                Text("Built on \(Formatting.percent(readiness.measuredWeight)) of the exam's weight. Books with no scores are left out.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.copper)
+            }
+            if let rate = model.essay.rate {
+                Text("Essays: \(model.essay.earned.formatted()) of \(model.essay.possible.formatted()) points · \(Formatting.percent(rate))")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(ProgressStyle.color(for: rate))
+            }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            "\(ProgressDisplay.shortName(area.areaID, fallback: area.areaID)), "
-            + (area.rate.map { "\(Formatting.percent($0)) over \(area.mcAttempted.formatted()) questions" } ?? "no scores yet")
-        )
     }
 
-    // MARK: - Weakest readings
+    private func trendText(_ delta: Double) -> String {
+        let points = Int(abs(delta).rounded())
+        if points == 0 { return "Level over the last 8 weeks" }
+        return "\(delta > 0 ? "Up" : "Down") \(points) pts, last 4 weeks vs the 4 before"
+    }
 
-    private func weakestCard(_ rows: [ReadingScore]) -> some View {
+    private func factGrid(columns: Int) -> some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .topLeading), count: columns),
+            alignment: .leading,
+            spacing: 12
+        ) {
+            if let mock = model.nextMock {
+                fact(
+                    "Next mock",
+                    systemImage: "flag.checkered",
+                    value: countdown(mock.daysAway),
+                    detail: "\(mock.label) · \(mock.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))"
+                )
+            }
+            fact(
+                "Exam",
+                systemImage: "calendar",
+                value: countdown(model.daysToExam),
+                detail: Formatting.examDate.formatted(.dateTime.month(.abbreviated).day().year())
+            )
+            paceFact
+            reviewsFact
+        }
+    }
+
+    private var paceFact: some View {
+        let pace = model.pace
+        let recent = Int(pace.recentPerDay.rounded())
+        let detail: String
+        if pace.unseen == 0 {
+            detail = "Every question in the app has been tried."
+        } else if let needed = pace.neededPerDay {
+            detail = "Need \(Int(needed.rounded(.up)))/day to finish \(pace.unseen.formatted()) unseen by \(pace.deadline.formatted(.dateTime.month(.abbreviated).day()))."
+        } else {
+            detail = "\(pace.unseen.formatted()) unseen, past the \(pace.deadline.formatted(.dateTime.month(.abbreviated).day())) target."
+        }
+        return fact(
+            "New questions, last \(pace.windowDays) days",
+            systemImage: "speedometer",
+            value: "\(recent)/day",
+            detail: detail,
+            tint: pace.isOnTrack ? Theme.ink : Theme.copper
+        )
+        .accessibilityIdentifier("progress.pace")
+    }
+
+    private var reviewsFact: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            fact(
+                "Reviews due",
+                systemImage: "arrow.triangle.2.circlepath",
+                value: model.dueReviews.formatted(),
+                detail: model.dueReviews == 0 ? "All caught up." : "Spaced repetition, from Today.",
+                tint: model.dueReviews > 100 ? Theme.copper : Theme.ink,
+                boxed: false
+            )
+            if model.dueReviews > 0 {
+                Button("Open Today") { router.selected = .today }
+                    .buttonStyle(.bordered)
+                    .tint(Theme.pine)
+                    .controlSize(.small)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.paper.opacity(0.6)))
+    }
+
+    private func countdown(_ days: Int) -> String {
+        switch days {
+        case ..<0: return "Passed"
+        case 0: return "Today"
+        case 1: return "Tomorrow"
+        default: return "\(days) days"
+        }
+    }
+
+    @ViewBuilder
+    private func fact(
+        _ title: String,
+        systemImage: String,
+        value: String,
+        detail: String,
+        tint: Color = Theme.ink,
+        boxed: Bool = true
+    ) -> some View {
+        let content = VStack(alignment: .leading, spacing: 4) {
+            Label(title, systemImage: systemImage)
+                .font(.caption)
+                .foregroundStyle(Theme.dust)
+            Text(value)
+                .font(Theme.serif(.title3, weight: .semibold))
+                .foregroundStyle(tint)
+                .minimumScaleFactor(0.7)
+                .lineLimit(1)
+            Text(detail)
+                .font(.caption)
+                .foregroundStyle(Theme.dust)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        if boxed {
+            content
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.paper.opacity(0.6)))
+        } else {
+            content
+        }
+    }
+}
+
+// MARK: - Study next
+
+struct ProgressStudyNextSection: View {
+    let model: ProgressDashboardModel
+
+    @Environment(ContentLoader.self) private var content
+    @Environment(StudySessionCoordinator.self) private var sessionCoordinator
+    @Environment(TabRouter.self) private var router
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            cardHeader("Weakest readings", "Lowest MC accuracy, readings with 10 or more questions.")
-            if rows.isEmpty {
-                Text("Nothing yet. Answer questions or record a sitting on a plan block.")
+            ProgressStyle.cardHeader(
+                "Study next",
+                "Weakest readings under the \(Formatting.percent(ReadinessStats.target)) target first (10+ questions), then readings not started, heaviest book first."
+            )
+            if model.studyNext.isEmpty {
+                Text("Nothing under target and nothing untouched. Keep doing mixed sets.")
                     .font(.caption)
                     .foregroundStyle(Theme.dust)
             }
-            ForEach(rows) { row in
-                weakRow(row)
+            ForEach(model.studyNext) { row in
+                nextRow(row)
+            }
+            let shownNotStarted = model.studyNext.filter {
+                if case .notStarted = $0.reason { return true }
+                return false
+            }.count
+            let more = model.notStartedReadings - shownNotStarted
+            if more > 0 {
+                Text("\(more) more \(more == 1 ? "reading" : "readings") not started. See By book below.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.dust)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -162,151 +228,187 @@ struct ProgressMetricsSection: View {
         .accessibilityIdentifier("progress.weakest")
     }
 
-    private func weakRow(_ row: ReadingScore) -> some View {
-        let name = readingName(row.readingID)
+    private func nextRow(_ row: StudyNextRow) -> some View {
+        let name = model.name(row.readingID)
+        let ids = ProgressDrill.readingIDs(row.readingID, content: content)
         return HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(name)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
-                Text(row.sources.map(shortSource).joined(separator: " · ")
-                     + " · \(row.mcCorrect.formatted())/\(row.mcAttempted.formatted())")
+                Text(detail(row))
                     .font(.caption2)
                     .foregroundStyle(Theme.dust)
+                    .lineLimit(1)
             }
             Spacer(minLength: 8)
-            Text(row.rate.map(Formatting.percent) ?? "—")
-                .font(.subheadline.monospacedDigit().weight(.semibold))
-                .foregroundStyle(color(for: row.rate))
+            switch row.reason {
+            case .weak(let rate, _):
+                Text(Formatting.percent(rate))
+                    .font(.subheadline.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(ProgressStyle.color(for: rate))
+            case .notStarted:
+                Text("new")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.dust)
+            }
             Button {
-                drill(row.readingID, name: name)
+                router.startQuestions(
+                    sessionCoordinator,
+                    ids: ProgressDrill.session(ids, attempted: model.attemptedIDs),
+                    mode: .losDrill,
+                    description: "Study next · \(name)"
+                )
             } label: {
                 Image(systemName: "hammer")
             }
             .buttonStyle(.bordered)
             .tint(Theme.pine)
-            .disabled(drillIDs(row.readingID).isEmpty)
+            .disabled(ids.isEmpty)
             .accessibilityLabel("Drill \(name)")
         }
         .accessibilityIdentifier("progress.weakest.row.\(row.readingID)")
     }
 
-    private func shortSource(_ source: QuestionSource) -> String {
-        switch source {
-        case .app: return "App"
-        case .mm: return "MM"
-        case .cfai: return "CFAI"
-        case .eoc: return "EOC"
+    private func detail(_ row: StudyNextRow) -> String {
+        var parts: [String] = []
+        if let area = row.areaID {
+            parts.append(ProgressDisplay.shortName(area, fallback: area))
         }
+        switch row.reason {
+        case .weak(_, let attempted):
+            parts.append("\(attempted.formatted()) Q")
+        case .notStarted(let questions):
+            parts.append("\(questions.formatted()) Q in app")
+        }
+        if row.untouchedLOS > 0 {
+            parts.append("\(row.untouchedLOS) LOS untouched")
+        }
+        return parts.joined(separator: " · ")
     }
+}
 
-    private func readingName(_ id: String) -> String {
-        guard let match = content.reading(id: id) else { return id }
-        return StudyDisplay.readingShortTitle(match.reading, content: content)
-    }
+// MARK: - History
 
-    private func drillIDs(_ readingID: String) -> [String] {
-        let drills = content.drillBundle(forReading: readingID)?.drills.flatMap(\.questions).map(\.id) ?? []
-        return drills.isEmpty ? content.caseQuestionIDs(forReading: readingID) : drills
-    }
+struct ProgressHistorySection: View {
+    let model: ProgressDashboardModel
 
-    private func drill(_ readingID: String, name: String) {
-        router.startQuestions(
-            sessionCoordinator,
-            ids: Array(drillIDs(readingID).shuffled().prefix(20)),
-            mode: .losDrill,
-            description: "Weak reading · \(name)"
-        )
-    }
-
-    // MARK: - Trend
-
-    private func trendCard(_ weeks: [WeeklyAccuracy], delta: Double?) -> some View {
-        let scored = weeks.filter { $0.rate != nil }
-        return VStack(alignment: .leading, spacing: 12) {
-            cardHeader("Accuracy trend", trendCaption(delta))
+    var body: some View {
+        let scored = model.weeks.filter { $0.rate != nil }
+        VStack(alignment: .leading, spacing: 12) {
+            ProgressStyle.cardHeader(
+                "History",
+                "Last 8 weeks, every try, all sources. Bars are questions; the line is accuracy."
+            )
             if scored.isEmpty {
                 Text("No scored questions in the last 8 weeks.")
                     .font(.caption)
                     .foregroundStyle(Theme.dust)
             } else {
-                Chart {
-                    RuleMark(y: .value("Target", ReadinessStats.target * 100))
-                        .foregroundStyle(Theme.dust.opacity(0.5))
-                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                    ForEach(scored) { week in
-                        LineMark(
-                            x: .value("Week", week.weekStart, unit: .weekOfYear),
-                            y: .value("Accuracy", (week.rate ?? 0) * 100)
-                        )
-                        .foregroundStyle(Theme.pine)
-                        PointMark(
-                            x: .value("Week", week.weekStart, unit: .weekOfYear),
-                            y: .value("Accuracy", (week.rate ?? 0) * 100)
-                        )
-                        .foregroundStyle(color(for: week.rate))
-                    }
-                }
-                .chartYScale(domain: 0...100)
-                .chartYAxis {
-                    AxisMarks(values: [0, 50, 70, 100]) { value in
-                        AxisGridLine()
-                        AxisValueLabel { Text("\(value.as(Int.self) ?? 0)%") }
-                    }
-                }
-                .chartXAxis {
-                    AxisMarks(values: .stride(by: .weekOfYear, count: 2)) { _ in
-                        AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                    }
-                }
-                .frame(height: 140)
-                .accessibilityLabel("Weekly accuracy over 8 weeks. \(trendCaption(delta))")
+                volumeChart
+                accuracyChart(scored)
             }
+            Divider()
+            sources
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cfaCard()
         .accessibilityIdentifier("progress.trend")
     }
 
-    private func trendCaption(_ delta: Double?) -> String {
-        guard let delta else { return "Weekly MC accuracy, all sources, every try." }
-        let points = Int(abs(delta).rounded())
-        if points == 0 { return "Level over the last 8 weeks." }
-        return "\(delta > 0 ? "Up" : "Down") \(points) pts, last 4 weeks vs the 4 before."
+    private var volumeChart: some View {
+        let thisWeek = model.weeks.last?.attempted ?? 0
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("Questions per week · \(thisWeek.formatted()) so far this week")
+                .font(.caption)
+                .foregroundStyle(Theme.dust)
+            Chart(model.weeks) { week in
+                BarMark(
+                    x: .value("Week", week.weekStart, unit: .weekOfYear),
+                    y: .value("Questions", week.attempted)
+                )
+                .foregroundStyle(Theme.pine.opacity(0.55))
+            }
+            .chartXAxis(.hidden)
+            .chartYAxis {
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 2))
+            }
+            .frame(height: 56)
+            .accessibilityLabel("Questions per week. \(thisWeek) so far this week.")
+        }
     }
 
-    // MARK: - Source mix
+    private func accuracyChart(_ scored: [WeeklyAccuracy]) -> some View {
+        Chart {
+            RuleMark(y: .value("Target", ReadinessStats.target * 100))
+                .foregroundStyle(Theme.dust.opacity(0.5))
+                .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+            ForEach(scored) { week in
+                LineMark(
+                    x: .value("Week", week.weekStart, unit: .weekOfYear),
+                    y: .value("Accuracy", (week.rate ?? 0) * 100)
+                )
+                .foregroundStyle(Theme.pine)
+                PointMark(
+                    x: .value("Week", week.weekStart, unit: .weekOfYear),
+                    y: .value("Accuracy", (week.rate ?? 0) * 100)
+                )
+                .foregroundStyle(ProgressStyle.color(for: week.rate))
+            }
+        }
+        .chartYScale(domain: 0...100)
+        .chartYAxis {
+            AxisMarks(position: .leading, values: [0, 50, 70, 100]) { value in
+                AxisGridLine()
+                AxisValueLabel { Text("\(value.as(Int.self) ?? 0)%") }
+            }
+        }
+        .chartXAxis {
+            AxisMarks(values: .stride(by: .weekOfYear, count: 2)) { _ in
+                AxisValueLabel(format: .dateTime.month(.abbreviated).day())
+            }
+        }
+        .frame(height: 130)
+        .accessibilityLabel("Weekly accuracy over 8 weeks against the 70% target.")
+    }
 
-    private func sourceMixCard(_ rows: [SourceVolume]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            cardHeader("Questions by source", "Distinct questions in this app; recorded sittings elsewhere.")
-            ForEach(rows) { row in
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text(row.source.label)
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.ink)
-                        Spacer()
-                        Text(row.available.map { "\(row.done.formatted()) of \($0.formatted())" } ?? row.done.formatted())
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(Theme.dust)
-                    }
+    private var sources: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Questions by source")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Theme.ink)
+            ForEach(model.mix) { row in
+                HStack(spacing: 10) {
+                    Text(row.source.label)
+                        .font(.caption)
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: 150, alignment: .leading)
+                        .lineLimit(1)
                     if let available = row.available, available > 0 {
-                        MasteryBar(value: min(1, Double(row.done) / Double(available)))
+                        MasteryBar(value: min(1, Double(row.done) / Double(available)), height: 5)
+                    } else {
+                        Spacer()
                     }
+                    Text(row.available.map { "\(row.done.formatted()) of \($0.formatted())" } ?? row.done.formatted())
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(Theme.dust)
+                        .frame(minWidth: 96, alignment: .trailing)
                 }
                 .accessibilityElement(children: .combine)
             }
+            Text("App counts distinct questions; the others are sittings you recorded on plan blocks.")
+                .font(.caption2)
+                .foregroundStyle(Theme.dust)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cfaCard()
         .accessibilityIdentifier("progress.sourceMix")
     }
+}
 
-    // MARK: - Shared
+// MARK: - Shared
 
-    private func cardHeader(_ title: String, _ subtitle: String) -> some View {
+enum ProgressStyle {
+    static func cardHeader(_ title: String, _ subtitle: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.headline)
@@ -315,10 +417,12 @@ struct ProgressMetricsSection: View {
             Text(subtitle)
                 .font(.caption)
                 .foregroundStyle(Theme.dust)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    private func accuracyBar(_ rate: Double?) -> some View {
+    /// Accuracy against the target: a filled bar with a tick at the target.
+    static func accuracyBar(_ rate: Double?) -> some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 RoundedRectangle(cornerRadius: 3)
@@ -336,7 +440,7 @@ struct ProgressMetricsSection: View {
     }
 
     /// Copper under target, pine at or above, dust when there is no score.
-    private func color(for rate: Double?) -> Color {
+    static func color(for rate: Double?) -> Color {
         guard let rate else { return Theme.dust }
         return rate < ReadinessStats.target ? Theme.copper : Theme.pine
     }
