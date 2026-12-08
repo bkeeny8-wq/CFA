@@ -44,6 +44,13 @@ HARD = [  # reading position, pooled score on 4 Dec
 HARD_LEGS = 2
 
 
+# Episode numbers are curriculum positions, and Brandon's audio files carry
+# them. The two institutional case studies left the app on 8 December 2026;
+# their positions stay reserved so every later reading keeps its number.
+RETIRED_SLOTS = {12: "case_study_in_portfolio_management_institutional_swf",
+                 36: "case_study_in_portfolio_management_institutional_endowment"}
+
+
 def curriculum_order():
     notes = {r["reading_id"]: r for r in json.load(open(os.path.join(RES, "reading_notes.json")))["readings"]}
     master = json.load(open(os.path.join(RES, "los_master.json")))
@@ -54,6 +61,8 @@ def curriculum_order():
             if rid in notes and rid not in order:
                 order.append(rid)
     order += [r for r in notes if r not in order]
+    for slot, rid in sorted(RETIRED_SLOTS.items()):
+        order.insert(slot - 1, rid)
     return order, notes
 
 

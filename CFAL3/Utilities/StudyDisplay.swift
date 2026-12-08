@@ -219,7 +219,6 @@ enum StudyDisplay {
         "an_overview_of_private_wealth_management": "Private wealth",
         "portfolio_management_for_institutional_investors": "Institutional investors",
         "trading_costs_and_electronic_markets": "Trading costs",
-        "case_study_in_portfolio_management_institutional_swf": "SWF case study",
         // Book 3
         "portfolio_performance_evaluation": "Performance evaluation",
         "investment_manager_selection": "Manager selection",
@@ -247,7 +246,6 @@ enum StudyDisplay {
         "yield_curve_strategies": "Yield curve strategies",
         "fixed_income_active_management_credit_strategies": "Credit strategies",
         "trade_strategy_and_execution": "Trade execution",
-        "case_study_in_portfolio_management_institutional_endowment": "Endowment case study",
     ]
 
     static func stripPlanCode(_ label: String) -> String {

@@ -153,7 +153,8 @@ final class StudyScheduleTests: XCTestCase {
     func testEveryReadingGetsABlockBeforeTheExam() {
         let plan = schedule.days.filter { $0.date >= "2026-11-06" }
         let covered = Set(plan.flatMap(\.blocks).flatMap(\.readingIDs))
-        XCTAssertEqual(covered.count, 36, "readings with no block: see los_master")
+        // 36 until the two institutional case studies left on 8 December 2026.
+        XCTAssertEqual(covered.count, 34, "readings with no block: see los_master")
     }
 
     /// Scoped to the rebuilt window on purpose. The invariant does NOT hold
@@ -211,14 +212,14 @@ final class StudyScheduleTests: XCTestCase {
     /// From 4 December, a commute leg lands on drills or on audio, never on a
     /// reading that has neither to offer a phone.
     ///
-    /// The two case-study readings lost their drills that day, on purpose.
-    /// Their case questions include essays, which are not phone work, so a
-    /// leg pointed at one of them is a listening leg. One earlier leg, on
-    /// 13 November, predates the change and is left as it was sat. The same
-    /// day Brandon's
-    /// own episodes arrived, and 31 drill legs became listening legs: two for
-    /// each of the six weakest readings and one for every other episode
-    /// (scripts/add_listen_legs.py). Those carry `audio_episode`.
+    /// The two case-study readings lost their drills that day, on purpose,
+    /// and their three commute legs became listening legs. The same day
+    /// Brandon's own episodes arrived, and 31 drill legs became listening
+    /// legs: two for each of the six weakest readings and one for every other
+    /// episode (scripts/add_listen_legs.py). Those carry `audio_episode`.
+    /// On 8 December 2026 the case studies left the app, and their three legs
+    /// became episodes too: two of Audio 8 (Alternative Investments, where
+    /// their LOS are taught) and one of Audio 7 (fixed income).
     func testCommuteLegsOnReadingsWithoutDrillsAreListeningLegs() throws {
         let content = ContentLoader()
         content.load()
@@ -237,7 +238,7 @@ final class StudyScheduleTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(listening, 34, "3 case-study legs plus 31 episode legs")
+        XCTAssertEqual(listening, 34, "31 episode legs plus the 3 former case-study legs")
 
         // And only commute legs listen: nothing at a desk has become audio.
         let desk = schedule.days.flatMap(\.blocks).filter { !$0.isCommute }
@@ -388,7 +389,7 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
 
-        XCTAssertEqual(total.count, 36, "every reading should appear in the plan")
+        XCTAssertEqual(total.count, 34, "every reading should appear in the plan")
 
         for (id, minutes) in total {
             let share = Double(travel[id] ?? 0) / Double(minutes)
@@ -544,9 +545,10 @@ final class StudyScheduleTests: XCTestCase {
         }
         XCTAssertGreaterThan(viaDrills, 100)
         XCTAssertEqual(viaNamedCase, 49, "four early sittings in phase 1, then every app block of phases 2 and 3")
-        // Drill-phase blocks that land on the two case-study readings, which
-        // have no drills, plus the commute leg sat on 13 November.
-        XCTAssertEqual(viaReadingCases, 4)
+        // Was 4 (drill-phase blocks and one commute leg on the two case-study
+        // readings, which had no drills) until those readings left the app on
+        // 8 December 2026. Every reading left has drills.
+        XCTAssertEqual(viaReadingCases, 0)
     }
 
     /// The shape of the last eleven weeks: the foundation is built in this
@@ -702,7 +704,8 @@ final class StudyScheduleTests: XCTestCase {
         let bank = content.questionBank?.topics.flatMap(\.cases).map(\.id) ?? []
         let missing = bank.filter { seen[$0] == nil }
         XCTAssertEqual(missing, [], "unscheduled cases")
-        XCTAssertEqual(seen.count, 71)
+        // 71 until the Karelia and Ridgewood cases left on 8 December 2026.
+        XCTAssertEqual(seen.count, 69)
     }
 
     func testScheduleBlockReadingIDDecodes() throws {
@@ -763,7 +766,7 @@ final class StudyScheduleTests: XCTestCase {
             "performance_measurement": 133,
             "derivatives_and_risk_management": 138,
             "ethical_and_professional_standards": 187,
-            "portfolio_management_pathway": 306,
+            "portfolio_management_pathway": 295,  // 306 less the endowment module's 11
         ]
         for area in master.areas {
             let modules = area.readings.reduce(0) { $0 + (banks.cfaInstitute.byReading[$1.id] ?? 0) }
@@ -771,12 +774,14 @@ final class StudyScheduleTests: XCTestCase {
                 .reduce(0) { $0 + $1.questions }
             XCTAssertEqual(modules + extras, expected[area.id], area.id)
         }
-        XCTAssertEqual(banks.cfaInstitute.total, 1126)
-        XCTAssertEqual(expected.values.reduce(0, +), 1126)
+        // 1,126 and 626 on the dashboards; the endowment case study's 11 and
+        // 11 left the app with it on 8 December 2026 (the SWF module has none).
+        XCTAssertEqual(banks.cfaInstitute.total, 1115)
+        XCTAssertEqual(expected.values.reduce(0, +), 1115)
 
         XCTAssertEqual(banks.meldrum.byBook.values.reduce(0, +), banks.meldrum.total)
         XCTAssertEqual(banks.meldrum.total, 1577)
-        XCTAssertEqual(banks.endOfChapter?.total, 626, "end-of-chapter counts from the 2027 volumes")
+        XCTAssertEqual(banks.endOfChapter?.total, 615, "end-of-chapter counts from the 2027 volumes")
     }
 
     func testBlockSizingArithmetic() {
@@ -879,13 +884,13 @@ final class StudyScheduleTests: XCTestCase {
     }
 
     /// No block is sent to CFA Institute's bank for a module that has no
-    /// questions there. The SWF case study is the one such module.
+    /// questions there. The SWF case study was the one such module until it
+    /// left the app on 8 December 2026.
     func testNoCFAInstituteBlockLandsOnAnEmptyModule() throws {
         let content = ContentLoader()
         content.load()
         try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
         let counts = try XCTUnwrap(content.externalBanks).cfaInstitute.byReading
-        XCTAssertEqual(counts["case_study_in_portfolio_management_institutional_swf"], 0)
 
         for day in schedule.days where day.date >= "2026-12-05" {
             for block in day.blocks where block.questionSource == .cfai {
@@ -1014,8 +1019,7 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(Set(eoc.byReading.keys), Set(banks.cfaInstitute.byReading.keys),
                        "one count per module, keyed like the CFA Institute bank")
         XCTAssertEqual(eoc.byReading.values.reduce(0, +), eoc.total)
-        XCTAssertEqual(eoc.total, 626)
-        XCTAssertEqual(eoc.byReading["case_study_in_portfolio_management_institutional_swf"], 0)
+        XCTAssertEqual(eoc.total, 615)
     }
 
     func testAnEndOfChapterBlockSaysHowManyAreInTheModule() throws {

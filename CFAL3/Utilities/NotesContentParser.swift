@@ -30,10 +30,10 @@ enum NotesCalloutKind: String, CaseIterable {
 ///
 /// Derived arithmetically rather than by indexing `los_master`, because two
 /// readings' notes carry a number past the end of their master list
-/// (`active_equity_investing_portfolio_construction` has a 9 against 8 LOS,
-/// and the endowment case study an 8 against 7). Indexing would render those
-/// headings blank; this still labels them, and for the other 34 readings it is
-/// the same letter the master list holds.
+/// (`active_equity_investing_portfolio_construction` has a 9 against 8 LOS;
+/// the endowment case study, removed on 8 December 2026, had an 8 against 7).
+/// Indexing would render those headings blank; this still labels them, and
+/// for the other readings it is the same letter the master list holds.
 func losLetter(for number: Int) -> String {
     guard number >= 1, number <= 26 else { return String(number) }
     return String(UnicodeScalar(UInt8(96 + number)))

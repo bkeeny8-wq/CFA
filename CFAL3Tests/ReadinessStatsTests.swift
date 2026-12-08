@@ -113,7 +113,7 @@ final class ReadinessStatsTests: XCTestCase {
         XCTAssertEqual(mix.first { $0.source == .app }?.done, 2)
         XCTAssertEqual(mix.first { $0.source == .app }?.available, 5_000)
         XCTAssertEqual(mix.first { $0.source == .cfai }?.done, 40)
-        XCTAssertEqual(mix.first { $0.source == .cfai }?.available, 1_126)
+        XCTAssertEqual(mix.first { $0.source == .cfai }?.available, 1_115)
         XCTAssertNil(mix.first { $0.source == .mm }?.available)
     }
 

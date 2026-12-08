@@ -3,7 +3,7 @@
   "words": [
     {
       "word": "discuss",
-      "losCount": 76,
+      "losCount": 70,
       "asking": "Discuss asks for several distinct considerations, each named and then carried one step further to its consequence for the people in the vignette. It is the outline's most common verb and it nearly always arrives with a number attached — two liquidity considerations, two governance concerns — so the marks sit on how many separate points you raise, not on how deeply you develop any one of them. A discuss answer is a short list of independent claims, each with a because.",
       "highlight": [
         "Name the consideration in the first few words of each point, then spend one sentence on its consequence here; a bank grading key accepts a point only when the reasoning is attached.",
@@ -126,7 +126,7 @@
     },
     {
       "word": "evaluate",
-      "losCount": 23,
+      "losCount": 21,
       "asking": "Evaluate hands you somebody else's claim, recommendation, or system and asks you to judge it. Every item named in the stem gets a verdict — correct, incorrect, does not comply, a strength, a weakness — and one reason that makes the verdict stick. The verdict is what gets marked and the reason is what protects it. Where the stem says three claims, the grader is counting three verdicts, and a claim you never assess scores nothing however good the prose around it is.",
       "highlight": [
         "A one-word verdict on each item before any reasoning, so a grader can find all of them without reading for them.",
@@ -167,7 +167,7 @@
     },
     {
       "word": "recommend",
-      "losCount": 20,
+      "losCount": 18,
       "asking": "Recommend asks for an action specific enough to hand to someone to carry out, plus the line that ties it to this client's situation. It almost never travels alone: the outline bolts it to a second verb (recommend and justify an asset allocation, identify the biases and recommend methods to overcome them), and no stem in the bank opens with it. So the action is one half of the marks and the setup verb is the other, and the half you skip is simply lost.",
       "highlight": [
         "Enough specificity to act on — which instrument, how much, over what horizon, at what participation rate.",
@@ -211,8 +211,49 @@
       ]
     },
     {
+      "word": "compare",
+      "losCount": 16,
+      "asking": "Compare sets two or more items against each other on the same dimensions, with both the common ground and the divergence visible. The keys reward taking each item through the same short list of properties and then stating the difference outright. An answer that describes the first item fully, then the second fully, and never puts them side by side leaves the comparison marks unclaimed even when every fact in it is right.",
+      "highlight": [
+        "Choose the two or three dimensions before you start writing — cost, downside, upside cap — and take every item through all of them.",
+        "State the difference in its own sentence: the put costs premium and creates a floor, the call collects premium and creates a ceiling.",
+        "Where the stem names a client objective, finish by saying which item fits it. On these items a mark usually rides on that sentence."
+      ],
+      "leaveOut": [
+        "A third strategy the stem did not name, however relevant it feels.",
+        "Full pricing mechanics of each instrument; compare is about relative behaviour, not valuation.",
+        "Any dimension you can only fill in for one of the items, since a one-sided row proves nothing about either."
+      ],
+      "shape": {
+        "length": "Two short blocks, one per item, then a differences block — around eight lines for a four-point item.",
+        "structure": "Item A on the chosen dimensions, item B on exactly those dimensions, then the explicit contrast and the fit to the stated objective.",
+        "requiresCalculation": false,
+        "requiresJustification": true
+      },
+      "workedExample": {
+        "kind": "essay",
+        "id": "bristol_advisors_options_pathway_essay_q2",
+        "note": "The key runs the protective put and the covered call through identical dimensions — premium direction, maximum loss, upside treatment — and only then adds a key-differences block: one protects and costs, the other pays and does not protect. The closing mark goes to picking the put for a client whose stated focus is downside."
+      },
+      "pointLosers": [
+        "Two sequential descriptions with no shared dimension, leaving the grader to do the comparing.",
+        "Comparing on a dimension the vignette gives no data for, which reads as padding.",
+        "Skipping the recommendation when the stem handed you a client objective to decide against."
+      ],
+      "confusedWith": [
+        {
+          "word": "contrast",
+          "difference": "Compare keeps the similarities in; under contrast they earn nothing, so the same material written for compare wastes half its lines."
+        },
+        {
+          "word": "discuss",
+          "difference": "Discuss lets each point stand alone; compare requires every point to be a shared dimension that both items are measured on."
+        }
+      ]
+    },
+    {
       "word": "demonstrate",
-      "losCount": 17,
+      "losCount": 15,
       "asking": "Demonstrate asks you to show a tool doing its job rather than talk about the tool. Nine of the seventeen statements that use it point at derivatives and options and ask you to move a portfolio to a targeted exposure; seven are the ethics template repeated across the Standards, where demonstrating means applying the rules to conduct instead of reciting them. Either way the answer is a worked application: the positions and directions and the exposure they produce, or the rule run against the facts in front of you.",
       "highlight": [
         "The mechanism actually operating — the position, its size, and the exposure you end at, such as a beta brought down to the target from 1.15.",
@@ -252,47 +293,6 @@
         {
           "word": "calculate",
           "difference": "Calculate is marked on the figure and its working; demonstrate needs the figure plus the position and direction that produce the targeted exposure."
-        }
-      ]
-    },
-    {
-      "word": "compare",
-      "losCount": 16,
-      "asking": "Compare sets two or more items against each other on the same dimensions, with both the common ground and the divergence visible. The keys reward taking each item through the same short list of properties and then stating the difference outright. An answer that describes the first item fully, then the second fully, and never puts them side by side leaves the comparison marks unclaimed even when every fact in it is right.",
-      "highlight": [
-        "Choose the two or three dimensions before you start writing — cost, downside, upside cap — and take every item through all of them.",
-        "State the difference in its own sentence: the put costs premium and creates a floor, the call collects premium and creates a ceiling.",
-        "Where the stem names a client objective, finish by saying which item fits it. On these items a mark usually rides on that sentence."
-      ],
-      "leaveOut": [
-        "A third strategy the stem did not name, however relevant it feels.",
-        "Full pricing mechanics of each instrument; compare is about relative behaviour, not valuation.",
-        "Any dimension you can only fill in for one of the items, since a one-sided row proves nothing about either."
-      ],
-      "shape": {
-        "length": "Two short blocks, one per item, then a differences block — around eight lines for a four-point item.",
-        "structure": "Item A on the chosen dimensions, item B on exactly those dimensions, then the explicit contrast and the fit to the stated objective.",
-        "requiresCalculation": false,
-        "requiresJustification": true
-      },
-      "workedExample": {
-        "kind": "essay",
-        "id": "bristol_advisors_options_pathway_essay_q2",
-        "note": "The key runs the protective put and the covered call through identical dimensions — premium direction, maximum loss, upside treatment — and only then adds a key-differences block: one protects and costs, the other pays and does not protect. The closing mark goes to picking the put for a client whose stated focus is downside."
-      },
-      "pointLosers": [
-        "Two sequential descriptions with no shared dimension, leaving the grader to do the comparing.",
-        "Comparing on a dimension the vignette gives no data for, which reads as padding.",
-        "Skipping the recommendation when the stem handed you a client objective to decide against."
-      ],
-      "confusedWith": [
-        {
-          "word": "contrast",
-          "difference": "Compare keeps the similarities in; under contrast they earn nothing, so the same material written for compare wastes half its lines."
-        },
-        {
-          "word": "discuss",
-          "difference": "Discuss lets each point stand alone; compare requires every point to be a shared dimension that both items are measured on."
         }
       ]
     },
@@ -384,7 +384,7 @@
     },
     {
       "word": "analyze",
-      "losCount": 9,
+      "losCount": 6,
       "asking": "Analyze asks you to take something apart and carry each piece through to what it implies. The outline's uses are consistent about this: break a strategy, an exposure, or a fee schedule into components, then follow each component to a consequence. It sits a level above discuss, because the components have to be the right ones for this portfolio and each one has to end somewhere that matters — usually with the size or the materiality of the effect stated.",
       "highlight": [
         "The decomposition first: which exposures, which components, which drivers, named rather than implied.",
@@ -404,8 +404,8 @@
       },
       "workedExample": {
         "kind": "essay",
-        "id": "karelia_heritage_fund_swf_essay_q4",
-        "note": "The key takes one financial and one non-financial exposure and demands materiality tied to this mandate: correlated holdings matter because a demand shock cuts the royalties at the same moment the stabilisation sleeve is drawn, and the terminal matters because a concentrated unlisted position is invisible to a listed-only risk measure. It says outright that generic long-horizon reasoning earns nothing."
+        "id": "teversall_capital_nadia_ferreira_essay_q8",
+        "note": "No item left in the bank says ANALYZE outright, so this is the closest in shape. The key takes the sleeve's return apart into its five components (yield income, rolldown, the price effect of the yield view, expected credit losses, currency) and carries each one to a signed number, then asks what that decomposition misses. That is the analyze move: the right components for this portfolio, each ending in a consequence, and the trap the vignette planted, a currency drift of -3.0% that hides a carry-unwind crash."
       },
       "pointLosers": [
         "Listing exposures without sizing or judging a single one.",

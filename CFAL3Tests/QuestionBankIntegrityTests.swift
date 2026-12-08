@@ -66,10 +66,13 @@ final class QuestionBankIntegrityTests: XCTestCase {
     func testPinnedBankCounts() throws {
         // v3 bank plus original SWF/Endowment cases: 497 (270 MC + 227 essay).
         // If the content pipeline changes these, update the pins deliberately.
+        // 606 / 341 / 265 until 8 December 2026, when the Karelia Heritage
+        // Fund (SWF) and Ridgewood College Endowment cases left with the two
+        // institutional case studies: 8 questions, 4 MC and 4 essays.
         let qs = allQuestions(try loadBank())
-        XCTAssertEqual(qs.count, 606)
-        XCTAssertEqual(qs.filter { $0.type == .mc }.count, 341)
-        XCTAssertEqual(qs.filter { $0.type == .essay }.count, 265)
+        XCTAssertEqual(qs.count, 598)
+        XCTAssertEqual(qs.filter { $0.type == .mc }.count, 337)
+        XCTAssertEqual(qs.filter { $0.type == .essay }.count, 261)
     }
 
     /// LOS-scoped essays come from the existing bank. Do not invent items.
@@ -106,7 +109,11 @@ final class QuestionBankIntegrityTests: XCTestCase {
         // above hold on every one of them, so each rise is coverage widening.
         // The 152 was first measured on a simulator at d255605, where the
         // stale 149 failed.
-        XCTAssertEqual(tagged.count, 192)
+        //
+        //   183  from 192 on 8 December 2026, the one fall: the 12 LOS of the
+        //        two institutional case studies left the outline, 9 of them
+        //        with essays. No remaining LOS lost one.
+        XCTAssertEqual(tagged.count, 183)
         XCTAssertGreaterThan(total, 225, "essays can tag more than one LOS")
         XCTAssertEqual(content.essays(forLOS: "no.such.los").count, 0)
     }
@@ -155,41 +162,40 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertTrue(unmapped.isEmpty, "Unmapped drill readings: \(unmapped)")
     }
 
-    /// The two case-study readings are practical application: one institution
-    /// walked through real decisions, practised on a scenario. They are
-    /// covered by vignette cases and deliberately carry no recall drills —
-    /// 162 had been written for them and were removed on 4 December 2026.
-    ///
-    /// This is what stops them coming back. A drill pass that fills "readings
-    /// with no drills" would otherwise see these two as gaps to close.
-    func testCaseStudyReadingsHaveCasesAndNoDrills() throws {
+    /// The two institutional case studies (SWF and Endowment) left the app on
+    /// 8 December 2026. Their LOS are taught in other readings (Alternative
+    /// Investments, Institutional Investors, Swaps), so they were duplicate
+    /// material. This is what stops them coming back: a content pass that
+    /// fills "readings with no drills" or re-imports the outline would
+    /// otherwise restore them.
+    func testInstitutionalCaseStudiesAreGone() throws {
         let content = ContentLoader()
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
-        let caseStudies = [
+        let removed = [
             "case_study_in_portfolio_management_institutional_swf",
             "case_study_in_portfolio_management_institutional_endowment",
         ]
+        let bank = allQuestions(try loadBank())
         let drills = content.losDrillBundles.values.flatMap(\.drills).flatMap(\.questions)
 
-        for readingID in caseStudies {
-            XCTAssertNotNil(content.reading(id: readingID), "\(readingID) left the curriculum")
-            XCTAssertNil(content.drillBundle(forReading: readingID),
-                         "\(readingID) has a drill bundle again")
-            XCTAssertTrue(drills.allSatisfy { $0.readingID != readingID },
-                          "a drill is filed under \(readingID)")
-
-            let ids = content.caseQuestionIDs(forReading: readingID)
-            XCTAssertGreaterThanOrEqual(ids.count, 6, "\(readingID) has too few case questions to practise on")
-            XCTAssertEqual(Set(ids).count, ids.count)
-            for id in ids {
-                XCTAssertNotNil(content.question(id: id), "\(id) is not a bank question")
+        for readingID in removed {
+            XCTAssertNil(content.reading(id: readingID), "\(readingID) is back in los_master")
+            XCTAssertNil(content.drillBundle(forReading: readingID))
+            XCTAssertTrue(drills.allSatisfy { $0.readingID != readingID })
+            XCTAssertTrue(content.flashcards(forReading: readingID).isEmpty, "\(readingID) has flashcards")
+            XCTAssertNil(content.readingNotes(id: readingID), "\(readingID) has notes")
+            for question in bank {
+                XCTAssertFalse(question.primaryReadingIDs.contains(readingID), question.id)
+                XCTAssertFalse(question.candidateLOS.contains { $0.hasPrefix(readingID + ".") }, question.id)
             }
         }
+        for caseID in ["karelia_heritage_fund_swf", "ridgewood_college_endowment"] {
+            XCTAssertNil(content.caseStudy(id: caseID), "\(caseID) is back in the bank")
+        }
 
-        // Every other reading that takes drills still has them: 34 bundles,
-        // one per reading that is not a case study.
+        // Every reading still in the outline takes drills: 34 bundles.
         XCTAssertEqual(content.losDrillBundles.count, 34)
         XCTAssertTrue(content.caseQuestionIDs(forReading: "no_such_reading").isEmpty,
                       "an unknown reading must not match the whole bank")
@@ -203,7 +209,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
         let ids = content.caseQuestionIDs(
-            forReading: "case_study_in_portfolio_management_institutional_endowment"
+            forReading: "asset_allocation_to_alternative_investments"
         )
         let cases = ids.compactMap { content.context(for: $0)?.caseId }
         XCTAssertEqual(cases.count, ids.count)
@@ -223,7 +229,7 @@ final class QuestionBankIntegrityTests: XCTestCase {
         content.load()
         XCTAssertNil(content.loadError, content.loadError ?? "")
 
-        XCTAssertEqual(content.totalQuestions, 606)
+        XCTAssertEqual(content.totalQuestions, 598)
         XCTAssertEqual(content.totalDrillQuestions, 3_006)
         XCTAssertEqual(
             content.totalBankAndDrillQuestions,
@@ -1037,7 +1043,6 @@ final class QuestionBankIntegrityTests: XCTestCase {
         XCTAssertEqual(
             try los("ava_chan_ava_chan_essay_q5"),
             [
-                "case_study_in_portfolio_management_institutional_endowment.b",
                 "asset_allocation_to_alternative_investments.g",
                 "asset_allocation_to_alternative_investments.e",
             ]
@@ -1148,40 +1153,30 @@ final class QuestionBankIntegrityTests: XCTestCase {
         )
         XCTAssertGreaterThan(try item(gips, letter: "k").questionCount, 0)
 
-        let swf = try reading(
+        // The case-study LOS went on 8 December 2026; the questions that also
+        // tagged Alternative Investments still count there.
+        let alternatives = try reading(
             "portfolio_construction",
-            "case_study_in_portfolio_management_institutional_swf"
+            "asset_allocation_to_alternative_investments"
         )
-        XCTAssertGreaterThan(swf.questionCount, 0)
-        XCTAssertGreaterThan(try item(swf, letter: "c").questionCount, 0)
-
-        let endowment = try reading(
-            "portfolio_management_pathway",
-            "case_study_in_portfolio_management_institutional_endowment"
-        )
-        XCTAssertGreaterThan(endowment.questionCount, 0)
-        XCTAssertGreaterThan(try item(endowment, letter: "a").questionCount, 0)
+        XCTAssertGreaterThan(try item(alternatives, letter: "g").questionCount, 0)
+        XCTAssertFalse(coverage.flatMap(\.readings).contains { $0.readingID.hasPrefix("case_study_in_portfolio_management") })
     }
 
-    func testSWFAndEndowmentCaseStudyStemsAreTagged() throws {
+    /// Questions in other cases that were also tagged to the institutional
+    /// case studies keep their other tags when those readings go
+    /// (8 December 2026), so none is left pointing at nothing.
+    func testInstitutionalCaseStemsKeepTheirOtherTags() throws {
         let byID = Dictionary(uniqueKeysWithValues: allQuestions(try loadBank()).map { ($0.id, $0) })
         func los(_ id: String) throws -> [String] {
             try XCTUnwrap(byID[id], "missing \(id)").candidateLOS
         }
-        XCTAssertEqual(
-            try los("elbe_society_the_elbe_society_q4"),
-            [
-                "case_study_in_portfolio_management_institutional_endowment.a",
-                "asset_allocation_to_alternative_investments.g",
-            ]
-        )
-        XCTAssertEqual(
-            try los("elbe_society_the_elbe_society_essay_q7"),
-            [
-                "case_study_in_portfolio_management_institutional_endowment.c",
-                "asset_allocation_to_alternative_investments.g",
-            ]
-        )
+        XCTAssertEqual(try los("elbe_society_the_elbe_society_q4"), [
+            "asset_allocation_to_alternative_investments.g",
+        ])
+        XCTAssertEqual(try los("elbe_society_the_elbe_society_essay_q7"), [
+            "asset_allocation_to_alternative_investments.g",
+        ])
         XCTAssertEqual(
             try los("elbe_society_the_elbe_society_essay_q8"),
             [
@@ -1195,41 +1190,14 @@ final class QuestionBankIntegrityTests: XCTestCase {
                 "asset_allocation_to_alternative_investments.d",
             ]
         )
-        XCTAssertEqual(try los("karelia_heritage_fund_swf_q1"), [
-            "case_study_in_portfolio_management_institutional_swf.a",
+        XCTAssertEqual(try los("rothhaven_foundation_alt_pathway_essay_q4"), [
+            "asset_allocation_to_alternative_investments.d",
         ])
-        XCTAssertEqual(try los("karelia_heritage_fund_swf_q2"), [
-            "case_study_in_portfolio_management_institutional_swf.b",
+        XCTAssertEqual(try los("aventine_pension_swaps_pathway_essay_q3"), [
+            "swaps_forwards_and_futures_strategies.a",
         ])
-        XCTAssertEqual(try los("karelia_heritage_fund_swf_essay_q3"), [
-            "case_study_in_portfolio_management_institutional_swf.e",
-        ])
-        XCTAssertEqual(try los("karelia_heritage_fund_swf_essay_q4"), [
-            "case_study_in_portfolio_management_institutional_swf.c",
-        ])
-        XCTAssertEqual(try los("karelia_heritage_fund_swf_essay_q5"), [
-            "case_study_in_portfolio_management_institutional_swf.d",
-        ])
-        XCTAssertEqual(try los("ridgewood_college_endowment_essay_q1"), [
-            "case_study_in_portfolio_management_institutional_endowment.d",
-        ])
-        XCTAssertEqual(try los("ridgewood_college_endowment_q2"), [
-            "case_study_in_portfolio_management_institutional_endowment.e",
-        ])
-        XCTAssertEqual(
-            try los("rothhaven_foundation_alt_pathway_essay_q4"),
-            [
-                "case_study_in_portfolio_management_institutional_endowment.g",
-                "asset_allocation_to_alternative_investments.d",
-            ]
-        )
-        XCTAssertEqual(
-            try los("aventine_pension_swaps_pathway_essay_q3"),
-            [
-                "swaps_forwards_and_futures_strategies.a",
-                "case_study_in_portfolio_management_institutional_endowment.f",
-            ]
-        )
+        XCTAssertNil(byID["karelia_heritage_fund_swf_q1"], "the SWF case left with its reading")
+        XCTAssertNil(byID["ridgewood_college_endowment_q2"], "the endowment case left with its reading")
     }
 
     /// Index-Based `.b` vs `.c` are the outline's two compare-statements.

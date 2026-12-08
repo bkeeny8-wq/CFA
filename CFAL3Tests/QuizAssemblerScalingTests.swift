@@ -364,7 +364,9 @@ final class CalculatorFilterTests: XCTestCase {
         let drillPhone = content.losDrillBundles.values
             .flatMap(\.drills).flatMap(\.questions).filter(\.isPhoneFriendly).count
 
-        XCTAssertEqual(bankPhone, 118)
+        // 118 until the Karelia and Ridgewood cases left with the institutional
+        // case studies on 8 December 2026 (3 phone-friendly MC).
+        XCTAssertEqual(bankPhone, 115)
         XCTAssertEqual(drillPhone, 2447)
 
         // No essay is ever phone work: they are written answers carrying

@@ -49,8 +49,6 @@ SHORTEN = [
     ("Guidance for Standard I: Professionalism", "Std I: Professionalism"),
     ("Capital Market Expectations, Part 1: Framework and Macro Considerations", "CME 1: Framework"),
     ("Capital Market Expectations, Part 2: Forecasting Asset Class Returns", "CME 2: Forecasting"),
-    ("Case Study in Portfolio Management: Institutional (Endowment)", "Case: Endowment"),
-    ("Case Study in Portfolio Management: Institutional (SWF)", "Case: SWF"),
     ("Code of Ethics and Standards of Professional Conduct", "Code & Standards"),
     ("Application of the Code and Standards: Level III", "Applying the Code"),
     ("Asset Manager Code of Professional Conduct", "Asset Manager Code"),

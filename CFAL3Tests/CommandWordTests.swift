@@ -137,7 +137,9 @@ final class CommandWordContentTests: XCTestCase {
         let words = try words(content)
         let master = try XCTUnwrap(content.losMaster)
         let statements = master.areas.flatMap(\.readings).flatMap(\.los)
-        XCTAssertEqual(statements.count, 247, "the LOS outline moved")
+        // 247 until the 12 LOS of the two institutional case studies left on
+        // 8 December 2026.
+        XCTAssertEqual(statements.count, 235, "the LOS outline moved")
 
         for word in words {
             let measured = statements.filter { los in
@@ -186,6 +188,10 @@ final class CommandWordContentTests: XCTestCase {
     /// closed part of the gap. Shrinking this set does not weaken the suite —
     /// the invariant that every verb has something to practise is asserted
     /// separately, in testEveryWordHasPracticeThroughTheStatementsItLeads.
+    ///
+    /// It grew back to five on 8 December 2026: the only stem that said
+    /// ANALYZE was a Karelia Heritage Fund essay, and that case left with the
+    /// SWF case study. Analyze still has practice through its statements.
     func testTheStemGapIsKnownAndDeclared() throws {
         let content = try loadedContent()
         let words = try words(content)
@@ -197,7 +203,7 @@ final class CommandWordContentTests: XCTestCase {
 
         XCTAssertEqual(
             withoutStemEssays,
-            ["demonstrate", "distinguish", "formulate", "select"],
+            ["analyze", "demonstrate", "distinguish", "formulate", "select"],
             "the set of command words with no essay stem changed"
         )
     }
@@ -260,7 +266,9 @@ final class CommandWordContentTests: XCTestCase {
     /// that remain: demonstrate 0 → 17 by stem → LOS, formulate 0 → 11.
     func testTheStatementRouteRescuesTheStemGapWords() throws {
         let content = try loadedContent()
-        let rescued = ["demonstrate": 17, "distinguish": 3, "formulate": 11, "select": 2]
+        // demonstrate 17 -> 16 and analyze joined on 8 December 2026, when the
+        // institutional case studies and their two cases left the app.
+        let rescued = ["analyze": 10, "demonstrate": 16, "distinguish": 3, "formulate": 11, "select": 2]
 
         for (word, expected) in rescued {
             XCTAssertTrue(

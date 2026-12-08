@@ -32,8 +32,8 @@ enum QuestionSource: String, CaseIterable, Identifiable {
     /// not recorded anywhere in the app.
     var knownTotal: Int? {
         switch self {
-        case .cfai: return 1_126
-        case .eoc: return 626
+        case .cfai: return 1_115
+        case .eoc: return 615
         case .app, .mm: return nil
         }
     }

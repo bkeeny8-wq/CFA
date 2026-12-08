@@ -153,7 +153,8 @@ final class PracticeScopeTests: XCTestCase {
 
         let slots = areas.reduce(0) { $0 + $1.readings.count }
         XCTAssertEqual(owner.count, slots, "a reading is listed under more than one book")
-        XCTAssertEqual(slots, 36, "the curriculum's reading count moved")
+        // 36 until the two institutional case studies left on 8 December 2026.
+        XCTAssertEqual(slots, 34, "the curriculum's reading count moved")
     }
 
     func testBookIDsMatchTopicIDs() {
