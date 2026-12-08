@@ -235,7 +235,9 @@ final class QuestionBankIntegrityTests: XCTestCase {
             content.totalBankAndDrillQuestions,
             content.totalQuestions + content.totalDrillQuestions
         )
-        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_612)
+        // 3,612 until the 8 bank questions on the two institutional case studies
+        // left on 8 December 2026.
+        XCTAssertEqual(content.totalBankAndDrillQuestions, 3_604)
     }
 
     /// Every attemptable question is seeded a ReviewCard, so the due-count
