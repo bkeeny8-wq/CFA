@@ -280,8 +280,12 @@ hosts = [(d["date"], b) for d in plan["days"] if d["date"] >= REVIEW_FROM
          for b in d["blocks"]
          if b["kind"] == "questions" and not b.get("commute")
          and b.get("question_source") == "app"]
-for _, b in hosts:
-    b.pop("also_case_ids", None)
+# Clear extras from every block, not just this run's app hosts: a block that
+# was an app block on an earlier run and has since gone to another bank would
+# otherwise keep its cases and sit them twice.
+for d in plan["days"]:
+    for b in d["blocks"]:
+        b.pop("also_case_ids", None)
 named = {b["case_id"] for d in plan["days"] for b in d["blocks"] if b.get("case_id")}
 room = {id(b): b["minutes"] - (case_minutes(b["case_id"]) if b.get("case_id") else 0)
         for _, b in hosts}

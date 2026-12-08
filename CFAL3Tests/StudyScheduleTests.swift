@@ -161,7 +161,8 @@ final class StudyScheduleTests: XCTestCase {
     /// no source at all.
     func testEveryQuestionBlockDeclaresABank() {
         let plan = schedule.days.filter { $0.date >= "2026-11-06" }.flatMap(\.blocks)
-        XCTAssertEqual(plan.count, 389, "261 planned blocks plus 128 commute legs")
+        // 389 until 6 December, when 29-31 December became nine-hour days.
+        XCTAssertEqual(plan.count, 392, "264 planned blocks plus 128 commute legs")
 
         for block in plan {
             if block.kind == .questions {
@@ -183,9 +184,12 @@ final class StudyScheduleTests: XCTestCase {
         // 199 until 31 commute drill legs became audio episodes on 4 December
         // (scripts/add_listen_legs.py).
         XCTAssertEqual(sources.filter { $0 == .app }.count, 168)
-        XCTAssertEqual(sources.filter { $0 == .mm }.count, 51)
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 75)
-        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 30)
+        // Meldrum 51, CFAI 75, EOC 30 until 6 December: phases 3 and 4 gave
+        // 8 Meldrum blocks to CFAI and EOC (4 each), then the three added
+        // Christmas-week hours went 2 to CFAI and 1 to EOC.
+        XCTAssertEqual(sources.filter { $0 == .mm }.count, 43)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 81)
+        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 35)
 
         // Every commute leg is this app's drills, the only bank that works
         // on a phone with no calculator — or the reading's audio episode.
@@ -860,7 +864,14 @@ final class StudyScheduleTests: XCTestCase {
         let counts = try XCTUnwrap(content.externalBanks?.endOfChapter).byReading
         for day in schedule.days {
             for block in day.blocks where block.questionSource == .eoc {
-                let readingID = try XCTUnwrap(block.readingID, block.label)
+                // "WEAK: lowest-scoring reading" names no module in advance:
+                // you work the books' problems for whichever reading is
+                // weakest on the day. Phase 4 is all WEAK blocks, and 2 of
+                // them are end-of-chapter since 6 December.
+                guard let readingID = block.readingID else {
+                    XCTAssertTrue(block.label.hasPrefix("WEAK"), "\(day.date) \(block.label): no module")
+                    continue
+                }
                 XCTAssertGreaterThan(counts[readingID] ?? 0, 0,
                                      "\(day.date) \(block.label): no problems in that module")
             }
