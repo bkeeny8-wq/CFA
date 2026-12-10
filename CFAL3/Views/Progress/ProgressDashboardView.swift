@@ -1,14 +1,15 @@
 import SwiftUI
 import SwiftData
 
-/// The Progress tab, in the order the questions come up:
+/// The Progress tab, top to bottom:
 ///
-/// 1. Am I ready? Readiness against the target, the trend, the next mock, the
-///    exam, and whether the new-question pace finishes the bank in time.
-/// 2. Study next. The weakest readings and untouched ones, one tap to drill.
-/// 3. By book. One table joining accuracy, coverage and LOS dots, where the
-///    old screen showed the same data three times in three places.
-/// 4. History. Weekly volume and accuracy, and where the questions came from.
+/// 1. Readiness hero: the exam-weighted number, how it moved week by week,
+///    and the countdowns.
+/// 2. Questions left in each bank, and whether the pace finishes the app's.
+/// 3. Weekly trend: accuracy and volume, as two charts on one time axis.
+/// 4. Quiz history: every sitting, in-app and recorded, with its misses.
+/// 5. By book: one aligned table of accuracy, its 4-week change, what is left
+///    and the LOS, with a drill on every reading.
 struct ProgressDashboardView: View {
     @Environment(ContentLoader.self) private var content
     @Environment(PracticeBuilderPreference.self) private var practicePref
@@ -16,6 +17,10 @@ struct ProgressDashboardView: View {
     @Query(sort: \Attempt.timestamp, order: .reverse) private var attempts: [Attempt]
     @Query private var cards: [ReviewCard]
     @Query private var blockResults: [ScheduleBlockResult]
+    @Query(sort: \Session.startedAt, order: .reverse) private var sessions: [Session]
+
+    @State private var appOnly = false
+    @State private var range: TrendRange = .eightWeeks
 
     var body: some View {
         let model = ProgressDashboardModel.make(
@@ -23,6 +28,9 @@ struct ProgressDashboardView: View {
             attempts: attempts,
             cards: cards,
             blockResults: blockResults,
+            sessions: sessions,
+            appOnly: appOnly,
+            range: range,
             reviewPlan: ReviewQueue.plan(
                 cards: cards,
                 attempts: attempts,
@@ -34,20 +42,19 @@ struct ProgressDashboardView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                header
+                header(regular: regular)
                 ProgressReadySection(model: model)
                 if regular {
                     HStack(alignment: .top, spacing: 16) {
-                        ProgressStudyNextSection(model: model)
-                        ProgressHistorySection(model: model)
+                        ProgressQuestionsLeftSection(model: model)
+                        ProgressTrendSection(model: model)
                     }
                 } else {
-                    ProgressStudyNextSection(model: model)
+                    ProgressQuestionsLeftSection(model: model)
+                    ProgressTrendSection(model: model)
                 }
+                ProgressQuizHistorySection(sittings: model.sittings)
                 ProgressBooksSection(books: model.books, attemptedIDs: model.attemptedIDs)
-                if !regular {
-                    ProgressHistorySection(model: model)
-                }
                 errorBreakdownCard
             }
             .padding(regular ? 24 : 16)
@@ -57,14 +64,39 @@ struct ProgressDashboardView: View {
         .accessibilityIdentifier("progress.dashboard")
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Progress")
-                .font(Theme.serif(.largeTitle, weight: .semibold))
-                .foregroundStyle(Theme.ink)
-            Text("Accuracy pools this app with the Meldrum, CFAI and EOC scores you record on plan blocks.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.dust)
+    @ViewBuilder
+    private func header(regular: Bool) -> some View {
+        let pickers = HStack(spacing: 12) {
+            Picker("Sources", selection: $appOnly) {
+                Text("All sources").tag(false)
+                Text("App only").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+            .accessibilityIdentifier("progress.sourceFilter")
+            Picker("Time range", selection: $range) {
+                ForEach(TrendRange.allCases) { option in
+                    Text(option.label).tag(option)
+                }
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+            .accessibilityIdentifier("progress.range")
+        }
+        let title = Text("Progress")
+            .font(Theme.serif(.largeTitle, weight: .semibold))
+            .foregroundStyle(Theme.ink)
+        if regular {
+            HStack(alignment: .center) {
+                title
+                Spacer()
+                pickers
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                title
+                pickers
+            }
         }
     }
 
@@ -116,7 +148,7 @@ struct ProgressDashboardView: View {
     }
 }
 
-/// Everything the four sections show, computed once per render.
+/// Everything the sections show, computed once per render.
 struct ProgressDashboardModel {
     static let errorBreakdownMinimum = 20
 
@@ -135,6 +167,10 @@ struct ProgressDashboardModel {
     let readingNames: [String: String]
     /// Questions answered at least once, so drills can lead with unseen ones.
     let attemptedIDs: Set<String>
+    let readinessTrend: [ReadinessPoint]
+    let sittings: [QuizSitting]
+    let sourcesLeft: [SourceLeft]
+    let appOnly: Bool
 
     func name(_ readingID: String) -> String {
         readingNames[readingID] ?? readingID
@@ -145,25 +181,92 @@ struct ProgressDashboardModel {
         attempts: [Attempt],
         cards: [ReviewCard],
         blockResults: [ScheduleBlockResult],
-        reviewPlan: ReviewQueue.Plan
+        sessions: [Session] = [],
+        appOnly: Bool = false,
+        range: TrendRange = .eightWeeks,
+        reviewPlan: ReviewQueue.Plan,
+        now: Date = .now
     ) -> ProgressDashboardModel {
         let readingMap = ReadinessSamples.readingByQuestion(content: content)
         // History on content that has left the app (the two institutional case
         // studies, 8 December 2026) stays stored but stops counting anywhere
         // on this tab.
         let live = ReadinessSamples.current(attempts, readingByQuestion: readingMap)
+        // "App only" drops the recorded Meldrum, CFAI and EOC sittings from
+        // every number on the tab.
+        let recordedRows = appOnly ? [] : blockResults
         let external = ReadinessSamples.current(
-            ReadinessSamples.fromBlockResults(blockResults),
+            ReadinessSamples.fromBlockResults(recordedRows),
             knownReadings: ReadinessSamples.knownReadings(content: content)
         )
         let appLatest = ReadinessSamples.fromAttempts(live, readingByQuestion: readingMap, latestOnly: true)
         let appAll = ReadinessSamples.fromAttempts(live, readingByQuestion: readingMap, latestOnly: false)
         let current = appLatest + external
         let scores = ReadinessStats.readingScores(current)
-        let weeks = ReadinessStats.weeklyAccuracy(appAll + external)
-        let readiness = ReadinessStats.readiness(
-            scores, areaForReading: ReadinessSamples.areaByReading(content: content)
+        let weekCount = range.weeks(firstAnswer: live.map(\.timestamp).min(), now: now)
+        let weeks = ReadinessStats.weeklyAccuracy(appAll + external, weeks: weekCount, now: now)
+        let areaByReading = ReadinessSamples.areaByReading(content: content)
+        let readiness = ReadinessStats.readiness(scores, areaForReading: areaByReading)
+
+        // The headline number as it stood at a past moment: latest try per
+        // app question before the cutoff, plus sittings recorded before it.
+        let samplesAsOf: (Date) -> [ScoredSample] = { cutoff in
+            ReadinessSamples.fromAttempts(
+                live.filter { $0.timestamp < cutoff }, readingByQuestion: readingMap, latestOnly: true
+            ) + external.filter { $0.date < cutoff }
+        }
+        let readinessTrend = ProgressHistory.readinessTrend(
+            weekStarts: ProgressHistory.weekStarts(weeks: weekCount, now: now),
+            areaForReading: areaByReading,
+            now: now,
+            samplesAsOf: samplesAsOf
         )
+        let changeCutoff = Calendar.current.date(byAdding: .day, value: -ProgressHistory.changeWindowDays, to: now) ?? now
+        let previousScores = ReadinessStats.readingScores(samplesAsOf(changeCutoff))
+        let previousReadiness = ReadinessStats.readiness(previousScores, areaForReading: areaByReading)
+        var previousAreaRates: [String: Double] = [:]
+        for area in previousReadiness.areas {
+            if let rate = area.rate { previousAreaRates[area.areaID] = rate }
+        }
+        var previousReadingRates: [String: Double] = [:]
+        for score in previousScores {
+            if let rate = score.rate { previousReadingRates[score.readingID] = rate }
+        }
+
+        // Quiz history: in-app sessions joined to their answers, then the
+        // recorded sittings from the other banks.
+        let attemptByID = Dictionary(live.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let appSessions: [ProgressHistory.AppSession] = sessions.map { session in
+            ProgressHistory.AppSession(
+                id: session.id.uuidString,
+                date: session.endedAt ?? session.startedAt,
+                title: session.filterDescription.isEmpty ? "Practice" : session.filterDescription,
+                answers: session.attemptIds.compactMap { attemptByID[$0] }.map {
+                    ProgressHistory.SessionAnswer(questionID: $0.questionId, correct: $0.wasCorrect, seconds: $0.durationSeconds)
+                }
+            )
+        }
+        let known = ReadinessSamples.knownReadings(content: content)
+        let recorded: [ProgressHistory.RecordedSitting] = recordedRows.compactMap { row in
+            guard let source = ReadinessStats.externalSource(raw: row.source, label: row.blockLabel) else { return nil }
+            if let reading = row.readingID, !known.contains(reading) { return nil }
+            return ProgressHistory.RecordedSitting(
+                id: row.key,
+                date: ReadinessStats.date(fromKey: row.dateKey) ?? row.recordedAt,
+                title: row.blockLabel,
+                source: source,
+                attempted: row.questionsAttempted,
+                correct: row.questionsCorrect,
+                ranOutOfTime: row.ranOutOfTime
+            )
+        }
+
+        // Typical time per app question over the last four weeks of MC answers.
+        let recentDurations = live
+            .filter { $0.wasCorrect != nil && $0.timestamp >= changeCutoff }
+            .map(\.durationSeconds)
+        let firstSeen = ProgressOverview.firstSeen(live.map { (questionID: $0.questionId, date: $0.timestamp) })
+        let mix = ReadinessStats.sourceMix(current, appAvailable: content.totalBankAndDrillQuestions)
         let coverage = ProgressStats.losCoverage(content: content, attempts: live)
 
         var names: [String: String] = [:]
@@ -198,25 +301,39 @@ struct ProgressDashboardModel {
             trend: ReadinessStats.trendDelta(weeks),
             weeks: weeks,
             essay: ReadinessStats.essayRate(current),
-            mix: ReadinessStats.sourceMix(current, appAvailable: content.totalBankAndDrillQuestions),
+            mix: mix,
             pace: ProgressOverview.bankPace(
-                firstSeen: ProgressOverview.firstSeen(live.map { (questionID: $0.questionId, date: $0.timestamp) }),
-                totalQuestions: content.totalBankAndDrillQuestions
+                firstSeen: firstSeen,
+                totalQuestions: content.totalBankAndDrillQuestions,
+                now: now
             ),
             nextMock: ProgressOverview.nextMilestone(mocks),
             daysToExam: Formatting.daysUntilExam(),
             dueReviews: reviewPlan.dueCount,
             studyNext: ProgressOverview.studyNext(scores: scores, coverage: coverage),
             notStartedReadings: ProgressOverview.notStartedCount(scores: scores, coverage: coverage),
-            books: ProgressOverview.bookRows(
-                readiness: readiness,
-                scores: scores,
-                coverage: coverage,
-                bookCoverage: bookCoverage,
-                readingName: { names[$0.readingID] ?? $0.readingName }
+            books: ProgressHistory.withPrevious(
+                ProgressOverview.bookRows(
+                    readiness: readiness,
+                    scores: scores,
+                    coverage: coverage,
+                    bookCoverage: bookCoverage,
+                    readingName: { names[$0.readingID] ?? $0.readingName }
+                ),
+                areaRates: previousAreaRates,
+                readingRates: previousReadingRates
             ),
             readingNames: names,
-            attemptedIDs: Set(live.map(\.questionId))
+            attemptedIDs: Set(live.map(\.questionId)),
+            readinessTrend: readinessTrend,
+            sittings: ProgressHistory.sittings(app: appSessions, recorded: recorded),
+            sourcesLeft: ProgressHistory.sourcesLeft(
+                mix: mix,
+                appDone: firstSeen.count,
+                appTotal: content.totalBankAndDrillQuestions,
+                appSecondsPerQuestion: ProgressHistory.medianSeconds(recentDurations)
+            ),
+            appOnly: appOnly
         )
     }
 
