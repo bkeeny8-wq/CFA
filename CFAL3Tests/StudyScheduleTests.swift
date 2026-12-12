@@ -187,13 +187,16 @@ final class StudyScheduleTests: XCTestCase {
         // 168 / 81 / 35 until 12 December 2026, when Brandon set out to finish
         // every app drill by 18 December: that week's 13 CFA Institute and
         // end-of-chapter desk blocks became drill blocks (5 CFAI, 8 EOC).
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 181)
+        // Then 190 / 40 / 73 / 24 when he pulled every January and February
+        // case's multiple choice into nine late-December hours (3 each from
+        // Meldrum, CFA Institute and end-of-chapter).
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 190)
         // Meldrum 51, CFAI 75, EOC 30 until 6 December: phases 3 and 4 gave
         // 8 Meldrum blocks to CFAI and EOC (4 each), then the three added
         // Christmas-week hours went 2 to CFAI and 1 to EOC.
-        XCTAssertEqual(sources.filter { $0 == .mm }.count, 43)
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 76)
-        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 27)
+        XCTAssertEqual(sources.filter { $0 == .mm }.count, 40)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 73)
+        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 24)
 
         // Every commute leg is this app's drills, the only bank that works
         // on a phone with no calculator — or the reading's audio episode.
@@ -581,11 +584,12 @@ final class StudyScheduleTests: XCTestCase {
         // 12 December 2026: 8 / 12 / 20 until Brandon set out to finish every
         // drill in the app by 18 December, and 12-18 December's CFA Institute
         // and end-of-chapter blocks became drill blocks, weakest readings first.
+        // 19 December then gave one of each to case multiple choice.
         let foundation = desk("2026-12-05", "2026-12-19")
         XCTAssertEqual(foundation.count, 40)
-        XCTAssertEqual(share(foundation, .app), 21.0 / 40, accuracy: 0.02)
-        XCTAssertEqual(share(foundation, .cfai), 7.0 / 40, accuracy: 0.02)
-        XCTAssertEqual(share(foundation, .eoc), 12.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .app), 23.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .cfai), 6.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .eoc), 11.0 / 40, accuracy: 0.02)
         // Phase 1 is drills, except two essay sittings a week from 6 December
         // (added 5 December: 857 drill answers, not one essay).
         let early = schedule.days
@@ -593,12 +597,15 @@ final class StudyScheduleTests: XCTestCase {
             .flatMap { day in day.blocks.filter { $0.caseID != nil }.map { _ in day.date } }
         XCTAssertEqual(early, ["2026-12-06", "2026-12-12", "2026-12-13", "2026-12-17"])
 
+        // 31 / 5 / 12 / 6 until 12 December 2026, when seven of these hours
+        // (3 Meldrum, 2 CFA Institute, 2 end-of-chapter) became case
+        // multiple choice so every case MC question is answered by 31 December.
         let essayRamp = desk("2026-12-20", "2027-01-10")
         XCTAssertEqual(essayRamp.count, 54)
-        XCTAssertEqual(share(essayRamp, .app), 31.0 / 54, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .mm), 5.0 / 54, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 12.0 / 54, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 6.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .app), 38.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 2.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 10.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 4.0 / 54, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
         XCTAssertEqual(share(examSlant, .app), 0.30, accuracy: 0.02)
@@ -614,9 +621,11 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(share(final, .cfai), 21.0 / 32, accuracy: 0.02)
         XCTAssertEqual(share(final, .eoc), 2.0 / 32, accuracy: 0.02)
 
-        // In phases 2 and 3, time in this app is an essay sitting.
+        // In phases 2 and 3, time in this app is an essay sitting, or (late
+        // December) the multiple choice of a case sat later.
         for block in essayRamp + examSlant where block.questionSource == .app {
-            XCTAssertNotNil(block.caseID, "\(block.label) is an app block with no case to sit")
+            XCTAssertTrue(block.caseID != nil || !(block.caseMCIDs ?? []).isEmpty,
+                          "\(block.label) is an app block with no case to sit")
         }
         // And the first essay sitting comes before the first practice exam.
         let firstCase = schedule.days.first { $0.blocks.contains { $0.caseID != nil } }?.date
@@ -713,6 +722,52 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(missing, [], "unscheduled cases")
         // 71 until the Karelia and Ridgewood cases left on 8 December 2026.
         XCTAssertEqual(seen.count, 69)
+    }
+
+    /// 12 December 2026: every case multiple-choice question is answered by
+    /// 31 December. The cases sat in January and February have their MC
+    /// pulled into late-December case-MC blocks, each case once, never one
+    /// sat by then, and no block past its hour at 3 minutes a question.
+    /// Mutation: drop one case from its case-MC block.
+    func testEveryCaseMultipleChoiceIsDueByNewYear() throws {
+        let content = ContentLoader()
+        content.load()
+        try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
+
+        var pulled: [String: String] = [:]
+        var sitting: [String: String] = [:]
+        for day in schedule.days {
+            for block in day.blocks {
+                for id in (block.caseID.map { [$0] } ?? []) + (block.alsoCaseIDs ?? []) {
+                    sitting[id] = day.date
+                }
+                guard let ids = block.caseMCIDs, !ids.isEmpty else { continue }
+                XCTAssertEqual(block.questionSource, .app, block.label)
+                XCTAssertFalse(block.isCommute, block.label)
+                XCTAssertNil(block.caseID, block.label)
+                XCTAssertEqual(block.minutes, 60, block.label)
+                XCTAssertLessThanOrEqual(day.date, "2026-12-31", block.label)
+                var choice = 0
+                for id in ids {
+                    XCTAssertNil(pulled[id], "\(id) pulled on \(pulled[id] ?? "") and \(day.date)")
+                    pulled[id] = day.date
+                    let study = try XCTUnwrap(content.caseStudy(id: id), id)
+                    choice += study.questions.filter { $0.type == .mc }.count
+                }
+                XCTAssertGreaterThan(choice, 0, block.label)
+                XCTAssertLessThanOrEqual(choice * 3, 63, "\(day.date) \(block.label)")
+            }
+        }
+        let bank = content.questionBank?.topics.flatMap(\.cases) ?? []
+        for study in bank where study.questions.contains(where: { $0.type == .mc }) {
+            let sat = try XCTUnwrap(sitting[study.id], study.id)
+            if sat > "2026-12-31" {
+                XCTAssertNotNil(pulled[study.id], "\(study.id) sat \(sat) with its MC not pulled forward")
+            } else {
+                XCTAssertNil(pulled[study.id], "\(study.id) is already sat by \(sat)")
+            }
+        }
+        XCTAssertEqual(pulled.count, 33)
     }
 
     func testScheduleBlockReadingIDDecodes() throws {
