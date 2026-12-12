@@ -184,13 +184,16 @@ final class StudyScheduleTests: XCTestCase {
         // and Meldrum time. See testThePlanMovesFromThisAppToTheExternalBanks.
         // 199 until 31 commute drill legs became audio episodes on 4 December
         // (scripts/add_listen_legs.py).
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 168)
+        // 168 / 81 / 35 until 12 December 2026, when Brandon set out to finish
+        // every app drill by 18 December: that week's 13 CFA Institute and
+        // end-of-chapter desk blocks became drill blocks (5 CFAI, 8 EOC).
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 181)
         // Meldrum 51, CFAI 75, EOC 30 until 6 December: phases 3 and 4 gave
         // 8 Meldrum blocks to CFAI and EOC (4 each), then the three added
         // Christmas-week hours went 2 to CFAI and 1 to EOC.
         XCTAssertEqual(sources.filter { $0 == .mm }.count, 43)
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 81)
-        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 35)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 76)
+        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 27)
 
         // Every commute leg is this app's drills, the only bank that works
         // on a phone with no calculator — or the reading's audio episode.
@@ -574,11 +577,15 @@ final class StudyScheduleTests: XCTestCase {
         // commute legs carry the phone drills; the desk keeps a fifth for the
         // ones that need a calculator, and the rest goes to the books' own
         // problems and CFA Institute's bank, which were short of time.
+        //
+        // 12 December 2026: 8 / 12 / 20 until Brandon set out to finish every
+        // drill in the app by 18 December, and 12-18 December's CFA Institute
+        // and end-of-chapter blocks became drill blocks, weakest readings first.
         let foundation = desk("2026-12-05", "2026-12-19")
         XCTAssertEqual(foundation.count, 40)
-        XCTAssertEqual(share(foundation, .app), 0.20, accuracy: 0.02)
-        XCTAssertEqual(share(foundation, .cfai), 0.30, accuracy: 0.02)
-        XCTAssertEqual(share(foundation, .eoc), 0.50, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .app), 21.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .cfai), 7.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(foundation, .eoc), 12.0 / 40, accuracy: 0.02)
         // Phase 1 is drills, except two essay sittings a week from 6 December
         // (added 5 December: 857 drill answers, not one essay).
         let early = schedule.days
