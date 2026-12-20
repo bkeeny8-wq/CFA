@@ -60,11 +60,10 @@ MOCKS = {
     "2027-01-30": "CFAI Practice Exam 2",
 }
 
-# Meldrum's papers (Deep 3 and his own) come back graded about a week after
-# they are sat (Brandon, 20 December 2026), so their review sits on the first
-# free 10-hour day at least a week later. CFA Institute's papers score at once
-# and are reviewed the same afternoon.
-GRADED_LATER = {d for d, name in MOCKS.items() if not name.startswith("CFAI")}
+# Mark Meldrum's papers come back graded about a week after they are sat
+# (Brandon, 20 December 2026), so their review sits on the first free 10-hour
+# day at least a week later. The others are marked the same afternoon.
+GRADED_LATER = {d for d, name in MOCKS.items() if name.startswith("Mark Meldrum")}
 REVIEW_AFTER_DAYS = 7
 
 # Minutes per question, for sizing written sessions. An essay is written,
