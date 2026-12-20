@@ -567,6 +567,18 @@ struct PlanView: View {
                 .padding(.leading, 12)
                 .accessibilityIdentifier("plan.block.audio.\(slot)")
             }
+
+            // A flashcard leg (from 21 December 2026 the ride home is review
+            // only, never questions) goes to the deck.
+            if block.isCommute && block.kind == .review {
+                Button("Open Cards") {
+                    router.selected = .cards
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Theme.pine)
+                .padding(.leading, 12)
+                .accessibilityIdentifier("plan.block.cards.\(slot)")
+            }
         }
     }
 

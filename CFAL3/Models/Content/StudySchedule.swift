@@ -88,6 +88,9 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// with no calculator. This app's drills, and only ones classified
     /// `needs_calculator = false` — except on a reading with no drills, where
     /// the leg is `kind = listen` and plays the reading's audio episode.
+    /// From 21 December 2026 the commute is review only, 30 minutes each way:
+    /// an episode out (`listen`) and flashcards back (`review`), never
+    /// questions.
     let commute: Bool?
     /// The bank case an app block sits, when the block is an essay sitting
     /// rather than drills. From 20 December the plan's time in this app moves

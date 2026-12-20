@@ -1,0 +1,598 @@
+#!/usr/bin/env python3
+"""Rebuild the plan from 21 December 2026 around written work.
+
+    python3 scripts/rebuild_written_plan.py            # dry run: print totals
+    python3 scripts/rebuild_written_plan.py --write    # rewrite study_schedule.json
+
+Brandon, 20 December 2026: the plan moves from recall questions to the
+written portion. Every app case (261 essays, 337 multiple choice) is still to
+sit, so is most of CFA Institute's bank, 478 end-of-chapter problems and the
+rest of Meldrum. He gave a new availability grid the same day:
+
+- Workdays: one desk hour, 06:00-07:00, plus two 30-minute commute legs
+  (out about 07:30, back about 18:30).
+- Weekends, holidays and days off work: 10 hours, 06:00-12:00 and
+  13:00-17:00.
+- Off: 25-27 December, 1 January, 5-6 February. 4 February 06:00-08:30,
+  7 February 09:00-11:30.
+- Four extra days off work in January and February, dates not fixed yet:
+  EXTRA_DAYS_OFF below. To move one, edit the list and rerun with --write.
+
+His rules: the commute is review only (audio episodes and flashcards), and
+every question is answered at the desk, as written or calculation work. The
+practice exam dates stay where they were.
+
+Days before 21 December are never touched. Whatever the script produces is
+deterministic, so rerunning it on an unchanged file changes nothing.
+"""
+
+import collections
+import datetime as dt
+import json
+import math
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, "CFAL3", "Resources")
+PATH = os.path.join(RES, "study_schedule.json")
+
+START = "2026-12-21"
+EXAM = "2027-02-20"
+
+# Placeholders until his team calendar and travel settle (20 December 2026):
+# Fridays, two of them in front of the long weekends (MLK, Presidents' Day).
+EXTRA_DAYS_OFF = ["2027-01-15", "2027-01-29", "2027-02-12", "2027-02-19"]
+OFF = {"2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"}
+HOLIDAYS = {"2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
+            "2027-01-18", "2027-02-15"}
+SHORT_DAYS = {"2027-02-04": ("06:00", 150), "2027-02-07": ("09:00", 150)}
+# The day before the exam: a morning of light review, then rest.
+EVE = "2027-02-19"
+
+# Kept on the dates they already had.
+MOCKS = {
+    "2026-12-28": "Deep 3 Practice Exam 1",
+    "2027-01-02": "Mark Meldrum Practice Exam 1",
+    "2027-01-09": "Deep 3 Practice Exam 2",
+    "2027-01-16": "Mark Meldrum Practice Exam 2",
+    "2027-01-23": "CFAI Practice Exam 1",
+    "2027-01-30": "CFAI Practice Exam 2",
+}
+
+# Minutes per question, for sizing written sessions. An essay is written,
+# then graded against the answer; a case MC includes its share of the vignette.
+ESSAY_MIN = 12
+CASE_MC_MIN = 2.5
+EOC_MIN = 2.6      # per problem, measured on 20 December (137 in a day)
+CFAI_PER_HOUR = 20
+
+# Weakest first: Dec 19 app export plus the Dec 20 end-of-chapter day.
+PRIORITY = [
+    "capital_market_expectations_part_2_forecasting_asset_class_returns",
+    "liability_driven_and_index_based_strategies",
+    "investment_manager_selection",
+    "overview_of_the_global_investment_performance_standards",
+    "portfolio_performance_evaluation",
+    "principles_of_asset_allocation",
+    "currency_management_an_introduction",
+    "active_equity_investing_portfolio_construction",
+    "trade_strategy_and_execution",
+    "application_of_code_and_standards_l3",
+    "index_based_equity_strategies",
+    "asset_allocation_to_alternative_investments",
+    "capital_market_expectations_part_1_framework_and_macro_considerations",
+    "portfolio_management_for_institutional_investors",
+    "options_strategies",
+]
+
+# End-of-chapter already worked on 20 December.
+EOC_DONE = {
+    "capital_market_expectations_part_2_forecasting_asset_class_returns",
+    "portfolio_performance_evaluation",
+    "overview_of_the_global_investment_performance_standards",
+    "liability_driven_and_index_based_strategies",
+    "investment_manager_selection",
+}
+# Small modules share an hour.
+EOC_BUNDLES = [
+    ["capital_market_expectations_part_1_framework_and_macro_considerations", "overview_of_asset_allocation"],
+    ["overview_of_fixed_income_portfolio_management", "overview_of_equity_portfolio_management"],
+    ["code_and_standards", "guidance_standard_i_professionalism", "guidance_standard_ii_integrity_capital_markets"],
+    ["guidance_standard_iii_duties_to_clients", "guidance_standard_iv_duties_to_employers",
+     "guidance_standard_v_investment_analysis", "guidance_standard_vi_conflicts_of_interest"],
+    ["asset_manager_code_of_professional_conduct", "guidance_standard_vii_responsibilities"],
+]
+CFAI_BUNDLES = [
+    ["guidance_standard_i_professionalism", "guidance_standard_ii_integrity_capital_markets",
+     "guidance_standard_iii_duties_to_clients"],
+    ["asset_manager_code_of_professional_conduct", "guidance_standard_iv_duties_to_employers",
+     "guidance_standard_v_investment_analysis", "guidance_standard_vi_conflicts_of_interest",
+     "guidance_standard_vii_responsibilities"],
+]
+# Code & Standards carries the 82 Combined Practice Ethics Item Sets.
+CFAI_EXTRA = {"code_and_standards": 82}
+
+# Meldrum: about 830 questions left at 49 s, eleven hours, weakest reading
+# of each book first.
+MELDRUM = [
+    "capital_market_expectations_part_2_forecasting_asset_class_returns",
+    "liability_driven_and_index_based_strategies",
+    "overview_of_the_global_investment_performance_standards",
+    "portfolio_performance_evaluation",
+    "principles_of_asset_allocation",
+    "currency_management_an_introduction",
+    "portfolio_management_for_institutional_investors",
+    "active_equity_investing_portfolio_construction",
+    "application_of_code_and_standards_l3",
+    "asset_allocation_to_alternative_investments",
+    "trade_strategy_and_execution",
+]
+
+# Review hours on the misses flagged so far (eoc-misses, 20 December), then
+# the weak readings whose misses are not flagged yet. Each says what to
+# rework and asks the one question Brandon wants answered for every miss:
+# did I not know it, or did the question's format trip me?
+FIX = [
+    ("portfolio_performance_evaluation",
+     "FIX: Performance evaluation - attribution math, BHB vs Brinson-Fachler (EOC 10, 11)"),
+    ("overview_of_the_global_investment_performance_standards",
+     "FIX: GIPS - TWR, MWR, Modified Dietz, large cash flows (EOC 8, 9, 10)"),
+    ("liability_driven_and_index_based_strategies",
+     "FIX: LDI - immunization rules, single vs multiple liabilities (EOC 13, 18, 24)"),
+    ("capital_market_expectations_part_2_forecasting_asset_class_returns",
+     "FIX: CME pt 2 - Singer-Terhaar partial vs full integration, Grinold-Kroner (EOC 12-14, 19)"),
+    ("investment_manager_selection",
+     "FIX: Manager selection - fee structures and style analysis, as written answers (EOC 32-36)"),
+    ("capital_market_expectations_part_2_forecasting_asset_class_returns",
+     "FIX: CME pt 2 - EM country risk, real estate, FX and flows (EOC 4-5, 9-11, 21-27)"),
+    ("liability_driven_and_index_based_strategies",
+     "FIX: LDI - structural risk, convexity, barbell vs bullet (EOC 2, 14, 20)"),
+    ("investment_manager_selection",
+     "FIX: Manager selection - due diligence, SMA vs pooled, as written answers (EOC 2, 6, 7, 25, 30)"),
+]
+FIX_LATER = [r for r in PRIORITY[5:]]
+
+# Audio: Brandon's own episodes, numbered by curriculum position (see
+# add_listen_legs.py). The hardest six play twice.
+EPISODES = {
+    1: "capital_market_expectations_part_1_framework_and_macro_considerations",
+    2: "capital_market_expectations_part_2_forecasting_asset_class_returns",
+    3: "overview_of_asset_allocation",
+    4: "principles_of_asset_allocation",
+    5: "asset_allocation_with_real_world_constraints",
+    6: "overview_of_equity_portfolio_management",
+    7: "overview_of_fixed_income_portfolio_management",
+    8: "asset_allocation_to_alternative_investments",
+    9: "an_overview_of_private_wealth_management",
+    10: "portfolio_management_for_institutional_investors",
+    11: "trading_costs_and_electronic_markets",
+    13: "portfolio_performance_evaluation",
+    14: "investment_manager_selection",
+    15: "overview_of_the_global_investment_performance_standards",
+    16: "options_strategies",
+    17: "swaps_forwards_and_futures_strategies",
+    18: "currency_management_an_introduction",
+    19: "code_and_standards",
+    29: "index_based_equity_strategies",
+    30: "active_equity_investing_strategies",
+    31: "active_equity_investing_portfolio_construction",
+    32: "liability_driven_and_index_based_strategies",
+    33: "yield_curve_strategies",
+    34: "fixed_income_active_management_credit_strategies",
+    35: "trade_strategy_and_execution",
+}
+AUDIO_ORDER = [2, 32, 14, 15, 13, 4, 18, 31, 35, 19, 1, 3, 5, 6, 7, 8, 9, 10, 11, 16, 17, 29, 30, 33, 34]
+AUDIO_AGAIN = [2, 32, 14, 15, 13, 4]
+
+# Desk-day shapes. CASE is a two-hour written session (one hour on a
+# workday); BOOK is a two-hour review sweep. Written work first until the
+# cases run out, CFA Institute's bank heaviest in the run-in.
+def phase(date):
+    if date <= "2027-01-10":
+        return "A"
+    if date <= "2027-01-31":
+        return "B"
+    return "C"
+
+
+BIG = {
+    "A": (["CASE", "EOC", "FIX", "CASE"], ["CFAI", "CASE", "CFAI"]),
+    "B": (["CASE", "EOC", "CASE", "CFAI"], ["CASE", "CFAI", "FIX"]),
+    "C": (["CFAI", "CASE", "CFAI", "MM", "CFAI"], ["BOOK", "CFAI", "EOC"]),
+}
+WEEKDAY = {
+    "A": ["EOC", "FIX", "CFAI", "EOC", "CFAI"],
+    "B": ["CFAI", "EOC", "CFAI", "MM", "EOC"],
+    "C": ["CFAI", "MM", "CFAI", "EOC", "CFAI"],
+}
+FALLBACK = ["CASE", "CFAI", "EOC", "MM", "FIX", "BOOK"]
+
+NOTE_WORKDAY = "Train: audio out, flashcards back, no questions. Desk hour: written or calculation work."
+NOTE_BIG = "Grade every written answer against the key, and tag each miss: knowledge gap or format trap."
+NOTE_MOCK = "Sit it under exam timing. After lunch, mark it and tag each miss: knowledge gap or format trap."
+NOTE_EXTRA = "Placeholder day off work (move it if your dates change). " + NOTE_BIG
+NOTE_EVE = "Light review in the morning, then rest. Exam tomorrow."
+
+
+def load():
+    sched = json.load(open(PATH))
+    master = json.load(open(os.path.join(RES, "los_master.json")))
+    banks = json.load(open(os.path.join(RES, "external_banks.json")))
+    bank = json.load(open(os.path.join(RES, "question_bank.json")))
+    return sched, master, banks, bank
+
+
+def hhmm(minutes):
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def mins(text):
+    h, m = text.split(":")
+    return int(h) * 60 + int(m)
+
+
+def main():
+    write = "--write" in sys.argv
+    sched, master, banks, bank = load()
+
+    names, book_of, order = {}, {}, []
+    area_book = {}
+    for i, area in enumerate(master["areas"]):
+        for r in area["readings"]:
+            names[r["id"]] = r["name"]
+            order.append(r["id"])
+    for d in sched["days"]:
+        for b in d["blocks"]:
+            if b.get("reading_id") and b.get("book"):
+                book_of[b["reading_id"]] = b["book"]
+    short = short_names()
+    rank = {rid: i for i, rid in enumerate(PRIORITY + [r for r in order if r not in PRIORITY])}
+
+    # ---- cases --------------------------------------------------------------
+    cases = {}
+    for topic in bank["topics"]:
+        for c in topic["cases"]:
+            mc = sum(q["type"] == "mc" for q in c["questions"])
+            es = sum(q["type"] == "essay" for q in c["questions"])
+            prim = collections.Counter(q["primary_reading_ids"][0] for q in c["questions"]
+                                       if q.get("primary_reading_ids"))
+            cases[c["id"]] = {"id": c["id"], "title": c["title"], "mc": mc, "essays": es,
+                              "minutes": mc * CASE_MC_MIN + es * ESSAY_MIN,
+                              "reading": prim.most_common(1)[0][0]}
+    # Only days before START: a rerun must not read its own output.
+    old_first = {}
+    missed = []
+    for d in (d for d in sched["days"] if d["date"] < START):
+        for b in d["blocks"]:
+            ids = ([b["case_id"]] if b.get("case_id") else []) + b.get("also_case_ids", [])
+            for cid in ids:
+                old_first.setdefault(cid, d["date"])
+                if START > d["date"] >= "2026-12-06" and cid not in missed:
+                    missed.append(cid)
+    rest = sorted((c for c in cases if c not in missed),
+                  key=lambda c: (rank[cases[c]["reading"]], list(cases).index(c)))
+    case_queue = missed + rest
+    sessions = pack_sessions(case_queue, cases)
+
+    # ---- question-bank hours ------------------------------------------------
+    eoc_counts = banks["end_of_chapter"]["by_reading"]
+    bundled = {r for group in EOC_BUNDLES for r in group}
+    eoc_units = []
+    for rid in order:
+        if rid in EOC_DONE or rid in bundled or not eoc_counts.get(rid):
+            continue
+        hours = max(1, round(eoc_counts[rid] * EOC_MIN / 60))
+        eoc_units.append(([rid], hours))
+    eoc_units += [(group, 1) for group in EOC_BUNDLES]
+    eoc_queue = round_robin(eoc_units, rank)
+
+    cfai_counts = dict(banks["cfa_institute"]["by_reading"])
+    for rid, extra in CFAI_EXTRA.items():
+        cfai_counts[rid] = cfai_counts.get(rid, 0) + extra
+    cbundled = {r for group in CFAI_BUNDLES for r in group}
+    cfai_units = []
+    for rid in order:
+        if rid in cbundled or not cfai_counts.get(rid):
+            continue
+        cfai_units.append(([rid], max(1, round(cfai_counts[rid] / CFAI_PER_HOUR))))
+    cfai_units += [(group, 1) for group in CFAI_BUNDLES]
+    cfai_queue = round_robin(cfai_units, rank)
+
+    fix_queue = list(FIX) + [
+        (rid, f"FIX: {short[rid]} - rework this reading's misses, tag knowledge gap or format trap")
+        for rid in FIX_LATER]
+    mm_queue = list(MELDRUM)
+    book_queue = [1, 6, 3, 4, 2, 5, 1, 6, 3, 2, 4, 5]
+    audio_queue = AUDIO_ORDER + AUDIO_AGAIN
+
+    def label_for(prefix, rids):
+        b = book_of.get(rids[0])
+        if len(rids) == 1:
+            return f"{prefix}: B{b} {names[rids[0]]}"
+        if len({book_of.get(r) for r in rids}) > 1:
+            return f"{prefix}: " + " + ".join(short[r] for r in rids)
+        return f"{prefix}: B{b} " + " + ".join(short[r] for r in rids)
+
+    def q_block(source, prefix, rids):
+        blk = {"label": label_for(prefix, rids), "minutes": 60, "kind": "questions",
+               "book": book_of.get(rids[0]), "reading_id": rids[0], "question_source": source}
+        if len(rids) > 1:
+            blk["also_covers"] = rids[1:]
+        if len({book_of.get(r) for r in rids}) > 1:
+            blk.pop("book")
+        return blk
+
+    def take(queue, used, key=lambda x: x):
+        for i, item in enumerate(queue):
+            if key(item) not in used:
+                return queue.pop(i)
+        return None
+
+    def make(kind, used, size=120, date=""):
+        """One block of `kind`, or None when its queue is empty."""
+        if kind == "CASE":
+            pick = [x for x in sessions if sum(cases[c]["minutes"] for c in x) <= size]
+            pick = sorted(pick, key=lambda x: cases[x[0]]["reading"] in used)
+            if not pick:
+                return None
+            chosen = pick[0]
+            sessions.remove(chosen)
+            rids = []
+            for c in chosen:
+                if cases[c]["reading"] not in rids:
+                    rids.append(cases[c]["reading"])
+            blk = {"label": label_for("App Case", rids), "minutes": size, "kind": "questions",
+                   "book": book_of.get(rids[0]), "reading_id": rids[0], "question_source": "app",
+                   "case_id": chosen[0]}
+            if len(rids) > 1:
+                blk["also_covers"] = rids[1:]
+                if len({book_of.get(r) for r in rids}) > 1:
+                    blk.pop("book")
+            if len(chosen) > 1:
+                blk["also_case_ids"] = list(chosen[1:])
+            return blk
+        if kind == "EOC":
+            unit = take(eoc_queue, used, key=lambda u: u[0])
+            return unit and q_block("eoc", "EOC", unit)
+        if kind == "CFAI":
+            unit = take(cfai_queue, used, key=lambda u: u[0])
+            return unit and q_block("cfai", "CFAI Q", unit)
+        if kind == "MM":
+            rid = take(mm_queue, used)
+            return rid and q_block("mm", "MM Q", [rid])
+        if kind == "FIX":
+            item = take(fix_queue, used, key=lambda f: f[0])
+            if not item:
+                return None
+            rid, label = item
+            return {"label": label, "minutes": 60, "kind": "review",
+                    "book": book_of.get(rid), "reading_id": rid}
+        if kind == "BOOK":
+            if not book_queue:
+                return None
+            b = book_queue.pop(0)
+            return {"label": f"REVIEW: Book {b} sweep - formulas, your misses, written-answer templates",
+                    "minutes": 120, "kind": "review", "book": b}
+        raise ValueError(kind)
+
+    def fill(kind, used, size, date):
+        tries = [kind] + [k for k in FALLBACK if k != kind]
+        for k in tries:
+            blk = make(k, used, size if k in ("CASE", "BOOK") else 60, date)
+            if blk:
+                if k not in ("CASE", "BOOK") and size > 60:
+                    # A two-hour slot that fell back: two one-hour blocks.
+                    second = make(k, used | {blk.get("reading_id")}, 60, date) or \
+                        make("FIX", used | {blk.get("reading_id")}, 60, date)
+                    return [blk] + ([second] if second else [])
+                return [blk]
+        return [{"label": "REVIEW: weakest reading - rework misses as written answers",
+                 "minutes": size, "kind": "review"}]
+
+    def desk_day(date, slots_am, slots_pm, size_case=120):
+        blocks, used = [], set()
+        for part, start in ((slots_am, 6 * 60), (slots_pm, 13 * 60)):
+            clock = start
+            for kind in part:
+                size = size_case if kind in ("CASE", "BOOK") else 60
+                for blk in fill(kind, used, size, date):
+                    extra = None
+                    if blk.get("case_id") and size == 120:
+                        need = sum(cases[c]["minutes"] for c in
+                                   [blk["case_id"]] + blk.get("also_case_ids", []))
+                        if need <= 90:
+                            # One long case: 90 minutes, then half an hour
+                            # reworking its misses while the vignette is fresh.
+                            blk["minutes"] = 90
+                            extra = {"label": "REVIEW: rework this case's misses as written answers",
+                                     "minutes": 30, "kind": "review"}
+                    for b in [blk] + ([extra] if extra else []):
+                        b["start"] = hhmm(clock)
+                        clock += b["minutes"]
+                        used.add(b.get("reading_id"))
+                        blocks.append(b)
+        return blocks
+
+    # ---- build the days -----------------------------------------------------
+    keep = [d for d in sched["days"] if d["date"] < START]
+    exam_day = next(d for d in sched["days"] if d["date"] == EXAM)
+    new_days = []
+    day = dt.date.fromisoformat(START)
+    end = dt.date.fromisoformat(EXAM)
+    while day < end:
+        key = day.isoformat()
+        weekend = day.weekday() >= 5
+        big = (weekend or key in HOLIDAYS or key in EXTRA_DAYS_OFF) and key not in SHORT_DAYS
+        p = phase(key)
+        note = None
+        if key in OFF:
+            blocks = []
+        elif key in MOCKS:
+            name = MOCKS[key]
+            blocks = [
+                {"start": "06:00", "label": f"MOCK: {name}", "minutes": 360, "kind": "mock"},
+                {"start": "13:00", "label": f"REVIEW: {name} - mark it, tag each miss knowledge gap or format trap",
+                 "minutes": 240, "kind": "review"},
+            ]
+            note = NOTE_MOCK
+        elif key == EVE:
+            blocks = [
+                {"start": "06:00", "label": "REVIEW: Book 2 sweep, then the formula sheet",
+                 "minutes": 120, "kind": "review", "book": 2},
+                {"start": "08:00", "label": "REVIEW: Ethics - Standards and the Asset Manager Code",
+                 "minutes": 120, "kind": "review", "book": 5},
+                {"start": "10:00", "label": "REVIEW: your miss log - knowledge gaps only",
+                 "minutes": 120, "kind": "review"},
+            ]
+            note = NOTE_EVE
+        elif key in SHORT_DAYS:
+            start, length = SHORT_DAYS[key]
+            used = set()
+            blocks = []
+            clock = mins(start)
+            for kind in ("CASE", "CFAI"):
+                for blk in fill(kind, used, 90 if kind == "CASE" else 60, key):
+                    blk["start"] = hhmm(clock)
+                    clock += blk["minutes"]
+                    used.add(blk.get("reading_id"))
+                    blocks.append(blk)
+            note = NOTE_BIG
+        elif big:
+            am, pm = BIG[p]
+            blocks = desk_day(key, am, pm)
+            note = NOTE_EXTRA if key in EXTRA_DAYS_OFF else NOTE_BIG
+        else:
+            kind = WEEKDAY[p][day.weekday()]
+            blocks = desk_day(key, [kind], [], size_case=60)
+            desk_reading = blocks[0].get("reading_id") or PRIORITY[0]
+            ep = audio_queue.pop(0) if audio_queue else AUDIO_ORDER[0]
+            again = " (again)" if ep in played else ""
+            played.append(ep)
+            blocks.append({"start": "07:30",
+                           "label": f"Commute out: Audio {ep}{again} - {names[EPISODES[ep]]}",
+                           "minutes": 30, "kind": "listen", "book": book_of.get(EPISODES[ep]),
+                           "reading_id": EPISODES[ep], "commute": True, "audio_episode": ep})
+            blocks.append({"start": "18:30",
+                           "label": f"Commute back: Flashcards - {short[desk_reading]}",
+                           "minutes": 30, "kind": "review", "book": book_of.get(desk_reading),
+                           "reading_id": desk_reading, "commute": True})
+            note = NOTE_WORKDAY
+        for b in blocks:
+            if b.get("book") is None:
+                b.pop("book", None)
+        blocks = [order_keys(b) for b in blocks]
+        hours = round(sum(b["minutes"] for b in blocks) / 60, 4)
+        new_days.append({"date": key, "hours": hours, "note": note, "blocks": blocks})
+        day += dt.timedelta(days=1)
+
+    days = keep + new_days + [exam_day]
+    total = round(sum(d["hours"] for d in days), 2)
+    sched["days"] = days
+    sched["total_planned_hours"] = total
+
+    report(new_days, cases, [c for x in sessions for c in x], eoc_queue, cfai_queue, mm_queue, fix_queue, total)
+    if write:
+        with open(PATH, "w") as f:
+            json.dump(sched, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print("wrote", PATH)
+
+
+played = []
+
+
+def pack_sessions(queue, cases, size=120):
+    """Two-hour written sessions: each long case (over an hour) with the
+    longest short case that still fits, then the short ones in pairs.
+    Sessions keep the queue's order (missed cases first, weakest next)."""
+    pos = {c: i for i, c in enumerate(queue)}
+    m = lambda c: cases[c]["minutes"]
+    long_ = [c for c in queue if m(c) > 60]
+    short = [c for c in queue if m(c) <= 60]
+    out = []
+    for c in long_:
+        fits = [s for s in short if m(c) + m(s) <= size]
+        if fits:
+            s = max(fits, key=lambda s: (m(s), -pos[s]))
+            short.remove(s)
+            out.append((c, s) if pos[c] < pos[s] else (s, c))
+        else:
+            out.append((c,))
+    while short:
+        c = short.pop(0)
+        fits = [s for s in short if m(c) + m(s) <= size]
+        if fits:
+            s = max(fits, key=lambda s: (m(s), -pos[s]))
+            short.remove(s)
+            out.append((c, s))
+        else:
+            out.append((c,))
+    # The block is named for its first case, which has to be an essay case
+    # (one case in the bank is multiple choice only).
+    out = [tuple(sorted(x, key=lambda c: (cases[c]["essays"] == 0, pos[c]))) for x in out]
+    return sorted(out, key=lambda x: min(pos[c] for c in x))
+
+
+def round_robin(units, rank):
+    """Spread a reading's hours evenly through the run: its k-th of n hours
+    sits at (k + 0.5) / n of the way along, weakest reading first on ties."""
+    slots = [((k + 0.5) / n, rank[rids[0]], rids) for rids, n in units for k in range(n)]
+    return [rids for _, _, rids in sorted(slots, key=lambda x: (x[0], x[1]))]
+
+
+KEY_ORDER = ["start", "label", "minutes", "kind", "book", "reading_id", "also_covers",
+             "question_source", "case_id", "also_case_ids", "case_mc_ids", "commute", "audio_episode"]
+
+
+def order_keys(b):
+    return {k: b[k] for k in KEY_ORDER if k in b}
+
+
+def short_names():
+    """The app's own short reading names (StudyDisplay.readingTitleNames)."""
+    import re
+    src = open(os.path.join(ROOT, "CFAL3", "Utilities", "StudyDisplay.swift")).read()
+    body = src.split("static let readingTitleNames", 1)[1].split("= [", 1)[1].split("\n    ]", 1)[0]
+    return dict(re.findall(r'"([a-z0-9_]+)": "([^"]+)"', body))
+
+
+def report(days, cases, case_queue, eoc_queue, cfai_queue, mm_queue, fix_queue, total):
+    cat = collections.Counter()
+    for d in days:
+        for b in d["blocks"]:
+            h = b["minutes"] / 60
+            if b.get("commute"):
+                cat["commute " + b["kind"]] += h
+            elif b["kind"] == "mock":
+                cat["mock"] += h
+            elif b["kind"] == "review" and b["label"].startswith("REVIEW: ") and "Practice Exam" in b["label"]:
+                cat["mock review"] += h
+            elif b["kind"] == "review":
+                cat["review " + b["label"].split(":")[0]] += h
+            else:
+                cat[b["question_source"]] += h
+    for k, v in sorted(cat.items()):
+        print(f"{k:22s} {v:6.1f} h")
+    desk = sum(v for k, v in cat.items() if not k.startswith("commute"))
+    print(f"desk {desk:.1f} h, commute {sum(v for k, v in cat.items() if k.startswith('commute')):.1f} h, plan total {total}")
+    sat = [c for d in days for b in d["blocks"]
+           for c in ([b["case_id"]] if b.get("case_id") else []) + b.get("also_case_ids", [])]
+    print("cases sat", len(sat), "unique", len(set(sat)), "left", case_queue)
+    print("left: eoc", eoc_queue, "cfai", cfai_queue, "mm", mm_queue, "fix", len(fix_queue))
+    last = {}
+    for d in days:
+        for b in d["blocks"]:
+            if b.get("case_id"):
+                last["case"] = d["date"]
+    print("last case", last)
+    if "-v" in sys.argv:
+        for d in days:
+            for b in d["blocks"]:
+                if b.get("case_id"):
+                    ids = [b["case_id"]] + b.get("also_case_ids", [])
+                    print(" ", d["date"], b["minutes"], [cases[i]["minutes"] for i in ids])
+
+
+if __name__ == "__main__":
+    main()

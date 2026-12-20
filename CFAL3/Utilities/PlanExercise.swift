@@ -170,12 +170,17 @@ struct PlanExercise: Equatable {
         pace: Int
     ) -> PlanExercise {
         if let caseID = block.caseID, let study = content.caseStudy(id: caseID) {
-            let essays = study.questions.filter { $0.type == .essay }
-            let choice = study.questions.count - essays.count
+            // A two-hour written session sits a second case after the first;
+            // count both, or the line undersells the block by half.
+            let studies = [study] + (block.alsoCaseIDs ?? []).compactMap { content.caseStudy(id: $0) }
+            let questions = studies.flatMap(\.questions)
+            let essays = questions.filter { $0.type == .essay }
+            let choice = questions.count - essays.count
             let points = essays.compactMap(\.points).reduce(0, +)
             var parts = ["\(essays.count) \(essays.count == 1 ? "essay" : "essays")"]
             if choice > 0 { parts.append("\(choice) multiple choice") }
             var how = parts.joined(separator: ", ")
+            if studies.count > 1 { how = "\(studies.count) cases: " + how }
             if points > 0 { how += " · \(points) points" }
             return PlanExercise(what: "This app · case", howMuch: how)
         }
