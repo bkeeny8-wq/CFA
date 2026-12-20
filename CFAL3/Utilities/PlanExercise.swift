@@ -180,6 +180,14 @@ struct PlanExercise: Equatable {
             return PlanExercise(what: "This app · case", howMuch: how)
         }
 
+        if let caseIDs = block.caseMCIDs, !caseIDs.isEmpty {
+            let studies = caseIDs.compactMap { content.caseStudy(id: $0) }
+            let choice = studies.reduce(0) { sum, study in sum + study.questions.filter { $0.type == .mc }.count }
+            let cases = studies.count == 1 ? "1 case" : "\(studies.count) cases"
+            return PlanExercise(what: "This app · case multiple choice",
+                                howMuch: "\(choice) questions from \(cases), essays later")
+        }
+
         guard let readingID = block.readingID else {
             return PlanExercise(
                 what: "This app · drills on your weakest reading",

@@ -478,6 +478,24 @@ struct PlanView: View {
                 .padding(.leading, 12)
                 .multilineTextAlignment(.leading)
                 .accessibilityIdentifier("plan.block.case.\(slot)")
+            } else if block.questionSource?.isAnsweredInThisApp == true,
+                      let caseIDs = block.caseMCIDs, !caseIDs.isEmpty {
+                // Case multiple choice only, case by case so each vignette is
+                // read once. The essays wait for the case's own sitting.
+                let ids = caseIDs.compactMap { content.caseStudy(id: $0) }
+                    .flatMap { study in study.questions.filter { $0.type == .mc }.map(\.id) }
+                Button("Start the case multiple choice (\(ids.count))") {
+                    router.startQuestions(
+                        sessionCoordinator,
+                        ids: ids,
+                        mode: .topicDrill,
+                        description: StudyDisplay.scheduleBlockTitle(block, content: content)
+                    )
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Theme.pine)
+                .padding(.leading, 12)
+                .accessibilityIdentifier("plan.block.caseMC.\(slot)")
             } else if let readingID = block.readingID,
                block.questionSource?.isAnsweredInThisApp == true {
                 if let bundle = content.drillBundle(forReading: readingID) {

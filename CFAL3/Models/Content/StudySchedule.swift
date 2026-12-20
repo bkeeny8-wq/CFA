@@ -100,11 +100,18 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// block names are spread over this app's desk blocks by estimated time.
     /// Unlike `caseID`, these need not be about the block's reading.
     let alsoCaseIDs: [String]?
+    /// Bank cases whose multiple-choice questions this block answers, ahead
+    /// of the case's own sitting. Added 12 December 2026: Brandon set out to
+    /// answer every case MC question by 31 December, so the MC of the cases
+    /// sat in January and February is pulled into nine late-December hours.
+    /// The essays stay with each case's own sitting. Nil on every other block.
+    let caseMCIDs: [String]?
 
     enum CodingKeys: String, CodingKey {
         case start, label, minutes, kind, book
         case caseID = "case_id"
         case alsoCaseIDs = "also_case_ids"
+        case caseMCIDs = "case_mc_ids"
         case readingID = "reading_id"
         case questionSource = "question_source"
         case alsoCovers = "also_covers"
