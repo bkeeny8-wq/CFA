@@ -61,8 +61,12 @@ struct ReadingProgressRow: Identifiable, Equatable {
     /// LOS with in-app questions that have never been tried.
     let untouchedLOS: Int
     let items: [LOSItemCoverage]
+    /// Pooled accuracy as it stood four weeks ago, for the change column.
+    var previousRate: Double? = nil
 
     var id: String { readingID }
+    /// Change against four weeks ago, in percentage points.
+    var change: Double? { ProgressHistory.change(rate, from: previousRate) }
     var isLowSample: Bool { mcAttempted < ProgressOverview.readingLowSample }
 }
 
@@ -76,9 +80,13 @@ struct BookProgressRow: Identifiable, Equatable {
     /// Distinct in-app questions answered in the book, and the book's total.
     let covered: Int
     let total: Int
-    let readings: [ReadingProgressRow]
+    var readings: [ReadingProgressRow]
+    /// Pooled accuracy as it stood four weeks ago, for the change column.
+    var previousRate: Double? = nil
 
     var id: String { areaID }
+    /// Change against four weeks ago, in percentage points.
+    var change: Double? { ProgressHistory.change(rate, from: previousRate) }
     var isLowSample: Bool { mcAttempted < ReadinessStats.lowSampleThreshold }
     var coverage: Double { total > 0 ? Double(covered) / Double(total) : 0 }
 }
@@ -297,5 +305,247 @@ enum ProgressOverview {
         return coverage.flatMap(\.readings)
             .filter { $0.questionCount > 0 && $0.attempted == 0 && !scored.contains($0.readingID) }
             .count
+    }
+}
+
+// MARK: - Trends, sittings and questions left
+
+/// Exam readiness as it stood at the end of one week.
+struct ReadinessPoint: Identifiable, Equatable {
+    let weekStart: Date
+    let rate: Double?
+
+    var id: Date { weekStart }
+}
+
+/// One sitting for the quiz history: an in-app session, or a Meldrum, CFAI
+/// or EOC score recorded on a plan block.
+struct QuizSitting: Identifiable, Equatable {
+    let id: String
+    let date: Date
+    let source: QuestionSource
+    let title: String
+    let attempted: Int
+    let correct: Int
+    /// Measured for in-app sessions only. Recorded sittings store no time.
+    let secondsPerQuestion: Int?
+    /// In-app questions answered wrong, in the order they came up.
+    let missedQuestionIDs: [String]
+    let ranOutOfTime: Bool
+
+    var rate: Double? { attempted > 0 ? Double(correct) / Double(attempted) : nil }
+    var missed: Int { max(0, attempted - correct) }
+}
+
+/// What is left in one question bank.
+struct SourceLeft: Identifiable, Equatable {
+    let source: QuestionSource
+    /// The app counts distinct questions; the other banks count questions in
+    /// recorded sittings, which is the only count there is.
+    let done: Int
+    /// Nil where the bank's size is not recorded (Meldrum).
+    let total: Int?
+    /// Typical time per question, measured. Only the app has one.
+    let secondsPerQuestion: Int?
+
+    var id: String { source.rawValue }
+
+    var left: Int? { total.map { max(0, $0 - done) } }
+
+    var fraction: Double? {
+        guard let total, total > 0 else { return nil }
+        return min(1, Double(done) / Double(total))
+    }
+
+    var hoursLeft: Double? {
+        guard let left, let seconds = secondsPerQuestion, seconds > 0 else { return nil }
+        return Double(left * seconds) / 3600
+    }
+}
+
+/// The time span the trend charts cover.
+enum TrendRange: String, CaseIterable, Identifiable {
+    case fourWeeks, eightWeeks, all
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .fourWeeks: return "4 wk"
+        case .eightWeeks: return "8 wk"
+        case .all: return "All"
+        }
+    }
+
+    /// Weeks to chart. "All" runs back to the first answer, at least 8 weeks
+    /// and at most a year.
+    func weeks(firstAnswer: Date?, now: Date = .now, calendar: Calendar = .current) -> Int {
+        switch self {
+        case .fourWeeks: return 4
+        case .eightWeeks: return 8
+        case .all:
+            guard let firstAnswer else { return 8 }
+            let days = calendar.dateComponents([.day], from: firstAnswer, to: now).day ?? 0
+            return min(52, max(8, days / 7 + 1))
+        }
+    }
+}
+
+enum ProgressHistory {
+    /// How far back the change column in By book looks.
+    static let changeWindowDays = 28
+
+    /// Percentage points between two rates. Nil unless both exist.
+    static func change(_ rate: Double?, from previous: Double?) -> Double? {
+        guard let rate, let previous else { return nil }
+        return (rate - previous) * 100
+    }
+
+    /// Starts of the last `weeks` calendar weeks, oldest first, ending with
+    /// the current week. Same weeks as `ReadinessStats.weeklyAccuracy`.
+    static func weekStarts(weeks: Int, now: Date = .now, calendar: Calendar = .current) -> [Date] {
+        guard weeks > 0, let thisWeek = calendar.dateInterval(of: .weekOfYear, for: now)?.start else { return [] }
+        return (0..<weeks).reversed().compactMap {
+            calendar.date(byAdding: .weekOfYear, value: -$0, to: thisWeek)
+        }
+    }
+
+    /// Exam readiness at the end of each week: the headline number recomputed
+    /// with only what had been answered by then. `samplesAsOf` returns the
+    /// samples the headline would have used at a cutoff (latest try per app
+    /// question before it, plus recorded sittings before it).
+    static func readinessTrend(
+        weekStarts: [Date],
+        areaForReading: [String: String],
+        now: Date = .now,
+        calendar: Calendar = .current,
+        samplesAsOf: (Date) -> [ScoredSample]
+    ) -> [ReadinessPoint] {
+        weekStarts.map { start in
+            let end = calendar.date(byAdding: .weekOfYear, value: 1, to: start) ?? now
+            let cutoff = min(end, now)
+            let scores = ReadinessStats.readingScores(samplesAsOf(cutoff))
+            let rate = ReadinessStats.readiness(scores, areaForReading: areaForReading).weightedRate
+            return ReadinessPoint(weekStart: start, rate: rate)
+        }
+    }
+
+    /// One answer inside an in-app session.
+    struct SessionAnswer: Equatable {
+        let questionID: String
+        let correct: Bool?
+        let seconds: Int
+    }
+
+    /// One in-app session, already joined to its answers.
+    struct AppSession: Equatable {
+        let id: String
+        let date: Date
+        let title: String
+        let answers: [SessionAnswer]
+    }
+
+    /// One recorded sitting from another bank.
+    struct RecordedSitting: Equatable {
+        let id: String
+        let date: Date
+        let title: String
+        let source: QuestionSource
+        let attempted: Int
+        let correct: Int
+        let ranOutOfTime: Bool
+    }
+
+    /// Every sitting with multiple-choice answers, newest first. Essay-only
+    /// sessions are left out: they have points, not a right/wrong count.
+    static func sittings(app: [AppSession], recorded: [RecordedSitting]) -> [QuizSitting] {
+        var rows: [QuizSitting] = []
+        for session in app {
+            let mc = session.answers.filter { $0.correct != nil }
+            guard !mc.isEmpty else { continue }
+            let seconds = session.answers.map(\.seconds).reduce(0, +)
+            var missed: [String] = []
+            for answer in mc where answer.correct == false && !missed.contains(answer.questionID) {
+                missed.append(answer.questionID)
+            }
+            rows.append(QuizSitting(
+                id: session.id,
+                date: session.date,
+                source: .app,
+                title: session.title,
+                attempted: mc.count,
+                correct: mc.filter { $0.correct == true }.count,
+                secondsPerQuestion: seconds > 0 ? Int((Double(seconds) / Double(session.answers.count)).rounded()) : nil,
+                missedQuestionIDs: missed,
+                ranOutOfTime: false
+            ))
+        }
+        for sitting in recorded where sitting.attempted > 0 {
+            rows.append(QuizSitting(
+                id: sitting.id,
+                date: sitting.date,
+                source: sitting.source,
+                title: sitting.title,
+                attempted: sitting.attempted,
+                correct: min(sitting.correct, sitting.attempted),
+                secondsPerQuestion: nil,
+                missedQuestionIDs: [],
+                ranOutOfTime: sitting.ranOutOfTime
+            ))
+        }
+        return rows.sorted { lhs, rhs in
+            if lhs.date != rhs.date { return lhs.date > rhs.date }
+            return lhs.id < rhs.id
+        }
+    }
+
+    /// Typical seconds per question: the median of the given times, ignoring
+    /// zeros and anything over half an hour (an answer left open).
+    static func medianSeconds(_ durations: [Int]) -> Int? {
+        let kept = durations.filter { $0 > 0 && $0 <= 1_800 }.sorted()
+        guard !kept.isEmpty else { return nil }
+        let mid = kept.count / 2
+        if kept.count % 2 == 1 { return kept[mid] }
+        return Int((Double(kept[mid - 1] + kept[mid]) / 2).rounded())
+    }
+
+    /// Questions left per bank, in `QuestionSource` order. The app's done
+    /// count is distinct questions answered; the rest come from `mix`.
+    static func sourcesLeft(
+        mix: [SourceVolume],
+        appDone: Int,
+        appTotal: Int,
+        appSecondsPerQuestion: Int?
+    ) -> [SourceLeft] {
+        QuestionSource.allCases.map { source in
+            if source == .app {
+                return SourceLeft(source: .app, done: appDone, total: appTotal, secondsPerQuestion: appSecondsPerQuestion)
+            }
+            let row = mix.first { $0.source == source }
+            return SourceLeft(
+                source: source,
+                done: row?.done ?? 0,
+                total: row?.available ?? source.knownTotal,
+                secondsPerQuestion: nil
+            )
+        }
+    }
+
+    /// Copies the four-weeks-ago rates onto the By book rows.
+    static func withPrevious(
+        _ books: [BookProgressRow],
+        areaRates: [String: Double],
+        readingRates: [String: Double]
+    ) -> [BookProgressRow] {
+        books.map { book in
+            var row = book
+            row.previousRate = areaRates[book.areaID]
+            row.readings = book.readings.map { reading in
+                var copy = reading
+                copy.previousRate = readingRates[reading.readingID]
+                return copy
+            }
+            return row
+        }
     }
 }

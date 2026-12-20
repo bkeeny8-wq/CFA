@@ -218,4 +218,128 @@ final class ProgressOverviewTests: XCTestCase {
         XCTAssertEqual(session.count, 10)
         XCTAssertEqual(Set(session.prefix(5)), Set((25..<30).map { "q\($0)" }))
     }
+
+    // MARK: Trends and history
+
+    private func sample(_ reading: String, _ day: Date, attempted: Int, correct: Int, source: QuestionSource = .app) -> ScoredSample {
+        ScoredSample(
+            source: source, readingID: reading, date: day,
+            mcAttempted: attempted, mcCorrect: correct, pointsEarned: 0, pointsPossible: 0
+        )
+    }
+
+    func testChangeNeedsBothRates() {
+        XCTAssertEqual(ProgressHistory.change(0.75, from: 0.70) ?? 0, 5, accuracy: 0.001)
+        XCTAssertNil(ProgressHistory.change(0.75, from: nil))
+        XCTAssertNil(ProgressHistory.change(nil, from: 0.7))
+    }
+
+    func testWeekStartsEndWithThisWeek() {
+        let now = date(2026, 12, 9)
+        let starts = ProgressHistory.weekStarts(weeks: 4, now: now, calendar: calendar)
+        XCTAssertEqual(starts.count, 4)
+        XCTAssertEqual(starts.last, calendar.dateInterval(of: .weekOfYear, for: now)?.start)
+        XCTAssertEqual(starts, starts.sorted())
+    }
+
+    func testReadinessTrendUsesOnlyWhatWasAnsweredByEachWeek() {
+        let now = date(2026, 12, 9)
+        let starts = ProgressHistory.weekStarts(weeks: 3, now: now, calendar: calendar)
+        let all = [
+            sample("pc1", calendar.date(byAdding: .day, value: 1, to: starts[1])!, attempted: 10, correct: 6),
+            sample("pc1", calendar.date(byAdding: .day, value: 1, to: starts[2])!, attempted: 10, correct: 10),
+        ]
+        let trend = ProgressHistory.readinessTrend(
+            weekStarts: starts,
+            areaForReading: ["pc1": "portfolio_construction"],
+            now: now,
+            calendar: calendar,
+            samplesAsOf: { cutoff in all.filter { $0.date < cutoff } }
+        )
+        XCTAssertEqual(trend.count, 3)
+        XCTAssertNil(trend[0].rate, "nothing answered yet in the first week")
+        XCTAssertEqual(trend[1].rate ?? 0, 0.6, accuracy: 0.001)
+        XCTAssertEqual(trend[2].rate ?? 0, 0.8, accuracy: 0.001)
+    }
+
+    func testSittingsJoinAppSessionsAndRecordedOnesNewestFirst() {
+        let app = ProgressHistory.AppSession(
+            id: "s1", date: date(2026, 12, 8), title: "Reading · Yield Curve",
+            answers: [
+                .init(questionID: "q1", correct: true, seconds: 40),
+                .init(questionID: "q2", correct: false, seconds: 50),
+                .init(questionID: "q3", correct: false, seconds: 60),
+                .init(questionID: "e1", correct: nil, seconds: 0),
+            ]
+        )
+        let essayOnly = ProgressHistory.AppSession(
+            id: "s2", date: date(2026, 12, 9), title: "Essay",
+            answers: [.init(questionID: "e2", correct: nil, seconds: 600)]
+        )
+        let recorded = ProgressHistory.RecordedSitting(
+            id: "2026-12-09|09:00", date: date(2026, 12, 9), title: "MM Q: Performance Evaluation",
+            source: .mm, attempted: 20, correct: 12, ranOutOfTime: true
+        )
+        let empty = ProgressHistory.RecordedSitting(
+            id: "2026-12-07|09:00", date: date(2026, 12, 7), title: "CFAI Q",
+            source: .cfai, attempted: 0, correct: 0, ranOutOfTime: false
+        )
+        let rows = ProgressHistory.sittings(app: [app, essayOnly], recorded: [recorded, empty])
+        XCTAssertEqual(rows.map(\.id), ["2026-12-09|09:00", "s1"])
+        let session = rows[1]
+        XCTAssertEqual(session.attempted, 3)
+        XCTAssertEqual(session.correct, 1)
+        XCTAssertEqual(session.missedQuestionIDs, ["q2", "q3"])
+        XCTAssertEqual(session.secondsPerQuestion, 38, "150 s over 4 answers")
+        XCTAssertEqual(rows[0].rate ?? 0, 0.6, accuracy: 0.001)
+        XCTAssertNil(rows[0].secondsPerQuestion)
+        XCTAssertTrue(rows[0].ranOutOfTime)
+    }
+
+    func testMedianSecondsIgnoresZerosAndAbandonedAnswers() {
+        XCTAssertEqual(ProgressHistory.medianSeconds([0, 30, 40, 50, 4_000]), 40)
+        XCTAssertEqual(ProgressHistory.medianSeconds([30, 41]), 36)
+        XCTAssertNil(ProgressHistory.medianSeconds([0, 5_000]))
+    }
+
+    func testSourcesLeft() {
+        let mix = [
+            SourceVolume(source: .app, done: 999, available: 3_006),
+            SourceVolume(source: .mm, done: 745, available: nil),
+            SourceVolume(source: .cfai, done: 115, available: 1_115),
+        ]
+        let rows = ProgressHistory.sourcesLeft(mix: mix, appDone: 828, appTotal: 3_006, appSecondsPerQuestion: 42)
+        XCTAssertEqual(rows.map(\.source), QuestionSource.allCases)
+        XCTAssertEqual(rows[0].left, 2_178, "app done comes from distinct questions, not the mix")
+        XCTAssertEqual(rows[0].hoursLeft ?? 0, 2_178.0 * 42 / 3_600, accuracy: 0.001)
+        XCTAssertNil(rows[1].left, "Meldrum's bank size is not recorded")
+        XCTAssertEqual(rows[2].left, 1_000)
+        XCTAssertNil(rows[2].hoursLeft)
+        XCTAssertEqual(rows[3].done, 0)
+        XCTAssertEqual(rows[3].left, 615)
+    }
+
+    func testAllRangeRunsBackToTheFirstAnswer() {
+        let now = date(2026, 12, 9)
+        XCTAssertEqual(TrendRange.fourWeeks.weeks(firstAnswer: nil, now: now, calendar: calendar), 4)
+        XCTAssertEqual(TrendRange.all.weeks(firstAnswer: nil, now: now, calendar: calendar), 8)
+        XCTAssertEqual(TrendRange.all.weeks(firstAnswer: date(2026, 9, 1), now: now, calendar: calendar), 15)
+        XCTAssertEqual(TrendRange.all.weeks(firstAnswer: date(2024, 1, 1), now: now, calendar: calendar), 52)
+    }
+
+    func testWithPreviousSetsTheChangeColumn() {
+        let reading = ReadingProgressRow(
+            readingID: "pc1", name: "PC1", rate: 0.65, mcAttempted: 26, sources: [.app],
+            covered: 26, total: 109, untouchedLOS: 1, items: []
+        )
+        let book = BookProgressRow(
+            areaID: "portfolio_construction", name: "PC", weight: 17.5, rate: 0.73,
+            mcAttempted: 184, covered: 184, total: 811, readings: [reading]
+        )
+        let rows = ProgressHistory.withPrevious(
+            [book], areaRates: ["portfolio_construction": 0.69], readingRates: [:]
+        )
+        XCTAssertEqual(rows[0].change ?? 0, 4, accuracy: 0.001)
+        XCTAssertNil(rows[0].readings[0].change)
+    }
 }
