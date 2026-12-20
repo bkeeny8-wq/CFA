@@ -29,10 +29,13 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(schedule.version, 1)
         XCTAssertEqual(schedule.days.count, 230)
         // 583.67 since 6 December: Christmas took 27 December's 6 hours and
-        // 29-31 December became 9-hour days.
-        XCTAssertEqual(schedule.totalPlannedHours, 583.67, accuracy: 0.01)
+        // 29-31 December became 9-hour days. 624.67 since 20 December 2026,
+        // when Brandon's new availability grid rebuilt everything from the
+        // 21st (scripts/rebuild_written_plan.py): 10-hour weekends, holidays
+        // and four days off, one desk hour plus an hour of commute on workdays.
+        XCTAssertEqual(schedule.totalPlannedHours, 624.67, accuracy: 0.01)
         let summed = schedule.days.reduce(0.0) { $0 + $1.hours }
-        XCTAssertEqual(summed, 583.67, accuracy: 0.01)
+        XCTAssertEqual(summed, 624.67, accuracy: 0.01)
         XCTAssertEqual(schedule.examDate, "2027-02-20")
     }
 
@@ -163,7 +166,8 @@ final class StudyScheduleTests: XCTestCase {
     func testEveryQuestionBlockDeclaresABank() {
         let plan = schedule.days.filter { $0.date >= "2026-11-06" }.flatMap(\.blocks)
         // 389 until 6 December, when 29-31 December became nine-hour days.
-        XCTAssertEqual(plan.count, 392, "264 planned blocks plus 128 commute legs")
+        // 392 until the 21 December rebuild around written work.
+        XCTAssertEqual(plan.count, 396, "278 planned blocks plus 118 commute legs")
 
         for block in plan {
             if block.kind == .questions {
@@ -190,29 +194,38 @@ final class StudyScheduleTests: XCTestCase {
         // Then 190 / 40 / 73 / 24 when he pulled every January and February
         // case's multiple choice into nine late-December hours (3 each from
         // Meldrum, CFA Institute and end-of-chapter).
-        XCTAssertEqual(sources.filter { $0 == .app }.count, 190)
+        // 20 December 2026: rebuilt from the 21st around written work. Every
+        // app block from then is a written case session (two hours on a long
+        // day, holding two cases), and no commute leg answers questions.
+        XCTAssertEqual(sources.filter { $0 == .app }.count, 128)
         // Meldrum 51, CFAI 75, EOC 30 until 6 December: phases 3 and 4 gave
         // 8 Meldrum blocks to CFAI and EOC (4 each), then the three added
         // Christmas-week hours went 2 to CFAI and 1 to EOC.
         XCTAssertEqual(sources.filter { $0 == .mm }.count, 40)
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 73)
-        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 24)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 77)
+        XCTAssertEqual(sources.filter { $0 == .eoc }.count, 35)
 
-        // Every commute leg is this app's drills, the only bank that works
-        // on a phone with no calculator — or the reading's audio episode.
+        // Until 20 December a commute leg was this app's drills, the only
+        // bank that works on a phone with no calculator, or the reading's
+        // audio episode, 35 minutes each way. From the 21st a leg is 30
+        // minutes of review: an episode out, flashcards back.
         let commute = plan.filter(\.isCommute)
-        XCTAssertEqual(commute.count, 128)
-        XCTAssertEqual(commute.filter { $0.minutes == 35 }.count, 128)
+        XCTAssertEqual(commute.count, 118)
+        XCTAssertEqual(commute.filter { $0.minutes == 35 }.count, 56)
+        XCTAssertEqual(commute.filter { $0.minutes == 30 }.count, 62)
         for block in commute {
             XCTAssertNotNil(block.readingID, block.label)
-            if block.kind == .listen {
+            switch block.kind {
+            case .listen, .review:
                 XCTAssertNil(block.questionSource, block.label)
-            } else {
+            default:
                 XCTAssertEqual(block.kind, .questions, block.label)
                 XCTAssertEqual(block.questionSource, .app, block.label)
+                XCTAssertEqual(block.minutes, 35, "\(block.label): question legs ended on 20 December")
             }
         }
-        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 34)
+        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 41)
+        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 31)
     }
 
     /// From 4 December, a commute leg lands on drills or on audio, never on a
@@ -244,7 +257,10 @@ final class StudyScheduleTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(listening, 34, "31 episode legs plus the 3 former case-study legs")
+        // 34 (31 episode legs plus the 3 former case-study legs) until the
+        // 21 December rebuild: 10 of those were still to come and every
+        // workday since has one episode leg out, 31 of them.
+        XCTAssertEqual(listening, 41, "10 legs 4-20 December plus 31 from the 21st")
 
         // And only commute legs listen: nothing at a desk has become audio.
         let desk = schedule.days.flatMap(\.blocks).filter { !$0.isCommute }
@@ -278,8 +294,8 @@ final class StudyScheduleTests: XCTestCase {
         let labelled = commute.map(StudyDisplay.scheduleKindLabel)
 
         XCTAssertEqual(Set(labelled), ["Commute out", "Commute back"])
-        XCTAssertEqual(labelled.filter { $0 == "Commute out" }.count, 64)
-        XCTAssertEqual(labelled.filter { $0 == "Commute back" }.count, 64)
+        XCTAssertEqual(labelled.filter { $0 == "Commute out" }.count, 59)
+        XCTAssertEqual(labelled.filter { $0 == "Commute back" }.count, 59)
 
         // And nothing at a desk may pick it up. 44 desk blocks also carry
         // `kind = .questions`; if the commute branch leaked into them the
@@ -300,16 +316,28 @@ final class StudyScheduleTests: XCTestCase {
     /// is now exactly an hour, so the same weekend touches six. Mock sittings,
     /// paper reviews, taper hours and the Meldrum video days are deliberately
     /// exempt — a 6h paper is 6h whatever the grid says.
+    ///
+    /// 20 December 2026: the one exception is a written case session from the
+    /// 21st. Two cases with their essays written and graded take two hours,
+    /// and splitting them at the hour would cut a vignette in half. A session
+    /// is 90 or 120 minutes; everything else at the desk is still an hour.
     func testEveryDeskQuestionBlockIsOneHour() {
         let plan = schedule.days.filter { $0.date >= "2026-11-06" }.flatMap(\.blocks)
         let desk = plan.filter { $0.kind == .questions && !$0.isCommute }
-        XCTAssertEqual(desk.filter { $0.minutes == 60 }.count, desk.count,
+        let sessions = schedule.days.filter { $0.date >= "2026-12-21" }
+            .flatMap(\.blocks).filter { $0.caseID != nil && $0.minutes != 60 }
+        XCTAssertEqual(desk.filter { $0.minutes == 60 }.count + sessions.count, desk.count,
                        "a desk question block is an hour: " +
-                       desk.filter { $0.minutes != 60 }.map(\.label).joined(separator: ", "))
+                       desk.filter { $0.minutes != 60 && $0.caseID == nil }.map(\.label).joined(separator: ", "))
         XCTAssertGreaterThan(desk.count, 200)
+        XCTAssertEqual(sessions.count, 38)
+        for block in sessions {
+            XCTAssertTrue([90, 120].contains(block.minutes), block.label)
+        }
 
-        // Nothing longer than an hour survives except the four exempt kinds.
-        for block in plan where block.minutes > 60 {
+        // Nothing longer than an hour survives except the four exempt kinds
+        // and the written sessions.
+        for block in plan where block.minutes > 60 && block.caseID == nil {
             XCTAssertNotEqual(block.kind, .questions, block.label)
         }
     }
@@ -327,6 +355,15 @@ final class StudyScheduleTests: XCTestCase {
                            "\(day.date) studies the same reading twice at the desk")
 
             let deskSet = Set(desk)
+            // From 21 December the ride home is flashcards on the morning's
+            // desk reading, and the ride out an audio episode on any reading.
+            if day.date >= "2026-12-21" {
+                for leg in day.blocks where leg.isCommute && leg.kind == .review {
+                    XCTAssertEqual(leg.readingID, desk.first,
+                                   "\(day.date) flashcards are not on the morning's reading")
+                }
+                continue
+            }
             for leg in day.blocks where leg.isCommute {
                 let id = try XCTUnwrap(leg.readingID, "\(day.date) leg with no reading")
                 if leg.label.lowercased().contains("back") {
@@ -346,10 +383,11 @@ final class StudyScheduleTests: XCTestCase {
     /// only part of it that is negotiable in the evening.
     func testCommuteDaysSplitDeskHoursFromTravel() {
         let commuteDays = schedule.days.filter(\.hasCommute)
-        XCTAssertEqual(commuteDays.count, 64)
+        XCTAssertEqual(commuteDays.count, 59)
 
         for day in commuteDays {
-            XCTAssertEqual(day.commuteMinutes, 70, day.date)
+            // Two 35-minute legs until 20 December, two 30-minute ones since.
+            XCTAssertEqual(day.commuteMinutes, day.date >= "2026-12-21" ? 60 : 70, day.date)
             XCTAssertEqual(
                 day.deskHours + Double(day.commuteMinutes) / 60,
                 day.hours,
@@ -414,8 +452,12 @@ final class StudyScheduleTests: XCTestCase {
 
     /// The six papers are the scarcest resource on the plan and the whole
     /// point of the December-January shape. Each is sat on its own day and
-    /// reviewed the next, and all of them land before February, which is when
-    /// the plan switches to weak topics only.
+    /// reviewed, and all of them land before February, which is when the plan
+    /// switches to weak topics only. Since 21 December every paper sits on a
+    /// 10-hour day and is marked that afternoon, except Mark Meldrum's two,
+    /// which come back graded about a week later: their review is on the
+    /// first free 10-hour day at least seven days on.
+    /// Each miss is tagged knowledge gap or format trap.
     func testSixPracticeExamsAreSatAndReviewedBeforeFebruary() throws {
         let mocks = schedule.days
             .filter { $0.date >= "2026-11-06" }
@@ -427,14 +469,25 @@ final class StudyScheduleTests: XCTestCase {
             XCTAssertEqual(block.minutes, 360, "\(date) is not a full sitting")
             XCTAssertLessThan(date, "2027-02-01", "\(date) leaves no time to act on it")
 
-            let next = try XCTUnwrap(
-                schedule.days.first { $0.date > date && !$0.isRestDay },
-                "nothing follows \(date)"
-            )
-            XCTAssertTrue(
-                next.blocks.contains { $0.kind == .review && $0.label.contains("REVIEW") },
-                "\(date) is sat but never reviewed; next study day is \(next.date)"
-            )
+            let sameDay = try XCTUnwrap(schedule.day(forKey: date))
+            XCTAssertEqual(sameDay.hours, 10, date)
+            let name = block.label.replacingOccurrences(of: "MOCK: ", with: "")
+            let reviewed = schedule.days.filter { day in
+                day.date >= date && day.blocks.contains {
+                    $0.kind == .review && $0.label.hasPrefix("REVIEW: \(name)") && $0.label.contains("format trap")
+                }
+            }.map(\.date)
+            XCTAssertEqual(reviewed.count, 1, "\(date) \(name) reviewed on \(reviewed)")
+            let on = try XCTUnwrap(reviewed.first)
+            if !name.hasPrefix("Mark Meldrum") {
+                XCTAssertEqual(on, date, name)
+            } else {
+                let sat = try XCTUnwrap(ScheduleDates.parse(date))
+                let back = try XCTUnwrap(ScheduleDates.parse(on))
+                let days = Calendar.current.dateComponents([.day], from: sat, to: back).day ?? 0
+                XCTAssertTrue((7...14).contains(days), "\(name) reviewed \(days) days after it is sat")
+                XCTAssertEqual(schedule.day(forKey: on)?.hours, 10, on)
+            }
         }
     }
 
@@ -446,9 +499,9 @@ final class StudyScheduleTests: XCTestCase {
             XCTAssertTrue(day.isRestDay, date)
         }
         let exam = try XCTUnwrap(schedule.day(forKey: "2026-12-28"))
-        XCTAssertEqual(exam.blocks.map(\.kind), [.mock])
-        for date in ["2026-12-29", "2026-12-30", "2026-12-31"] {
-            XCTAssertEqual(schedule.day(forKey: date)?.hours, 9, date)
+        XCTAssertEqual(exam.blocks.map(\.kind), [.mock, .review])
+        for date in ["2026-12-25", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"] {
+            XCTAssertEqual(schedule.day(forKey: date)?.hours, date == "2026-12-25" ? 0 : 10, date)
         }
     }
 
@@ -549,8 +602,12 @@ final class StudyScheduleTests: XCTestCase {
                 }
             }
         }
-        XCTAssertGreaterThan(viaDrills, 100)
-        XCTAssertEqual(viaNamedCase, 49, "four early sittings in phase 1, then every app block of phases 2 and 3")
+        // Over 100 until 21 December 2026, when the commute stopped
+        // answering questions: only the drill blocks through the 20th remain.
+        XCTAssertEqual(viaDrills, 83)
+        // 49 until the 21 December rebuild: 7 named sittings 6-20 December,
+        // then 38 written sessions from the 21st, each named for its first case.
+        XCTAssertEqual(viaNamedCase, 45, "7 sittings through 20 December, then every app block from the 21st")
         // Was 4 (drill-phase blocks and one commute leg on the two case-study
         // readings, which had no drills) until those readings left the app on
         // 8 December 2026. Every reading left has drills.
@@ -597,29 +654,32 @@ final class StudyScheduleTests: XCTestCase {
             .flatMap { day in day.blocks.filter { $0.caseID != nil }.map { _ in day.date } }
         XCTAssertEqual(early, ["2026-12-06", "2026-12-12", "2026-12-13", "2026-12-17"])
 
-        // 31 / 5 / 12 / 6 until 12 December 2026, when seven of these hours
-        // (3 Meldrum, 2 CFA Institute, 2 end-of-chapter) became case
-        // multiple choice so every case MC question is answered by 31 December.
+        // 20 December 2026: everything from the 21st was rebuilt around
+        // written work. Counted in blocks, and a written session is one block
+        // of two hours, so the app's share of the TIME is larger than this:
+        // 35 of the 58 question hours, 20 December to 10 January, are case
+        // writing.
         let essayRamp = desk("2026-12-20", "2027-01-10")
-        XCTAssertEqual(essayRamp.count, 54)
-        XCTAssertEqual(share(essayRamp, .app), 38.0 / 54, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .mm), 2.0 / 54, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 10.0 / 54, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 4.0 / 54, accuracy: 0.02)
+        XCTAssertEqual(essayRamp.count, 43)
+        XCTAssertEqual(share(essayRamp, .app), 20.0 / 43, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 0, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 14.0 / 43, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 9.0 / 43, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
-        XCTAssertEqual(share(examSlant, .app), 0.30, accuracy: 0.02)
-        // 6 December: 2 Meldrum blocks each to CFA Institute and the books
-        // here and in phase 4, which were short of time.
-        XCTAssertEqual(share(examSlant, .mm), 5.0 / 46, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 20.0 / 46, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .eoc), 7.0 / 46, accuracy: 0.02)
+        XCTAssertEqual(examSlant.count, 48)
+        XCTAssertEqual(share(examSlant, .app), 18.0 / 48, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 3.0 / 48, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 17.0 / 48, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 48, accuracy: 0.02)
 
-        let final = desk("2027-02-01", "2027-02-12")
-        XCTAssertEqual(share(final, .app), 0.15, accuracy: 0.02)
-        XCTAssertEqual(share(final, .mm), 4.0 / 32, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 21.0 / 32, accuracy: 0.02)
-        XCTAssertEqual(share(final, .eoc), 2.0 / 32, accuracy: 0.02)
+        // February is CFA Institute's: its questions are closest to the exam.
+        let final = desk("2027-02-01", "2027-02-19")
+        XCTAssertEqual(final.count, 42)
+        XCTAssertEqual(share(final, .app), 5.0 / 42, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 8.0 / 42, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 24.0 / 42, accuracy: 0.02)
+        XCTAssertEqual(share(final, .eoc), 5.0 / 42, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting, or (late
         // December) the multiple choice of a case sat later.
@@ -635,21 +695,28 @@ final class StudyScheduleTests: XCTestCase {
 
     /// A case is sat once, on a block about the reading the case is mainly
     /// on, and it has essays in it — otherwise it is not an essay sitting.
+    ///
+    /// Counted separately before and from 21 December 2026. None of the
+    /// sittings named 6-20 December was sat, so the rebuild names every case
+    /// again from the 21st; the old days are history and stay as they were.
     func testEveryCaseSittingIsARealEssayCaseSatOnce() throws {
         let content = ContentLoader()
         content.load()
         try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
 
-        var seen: [String: String] = [:]
+        var before: [String: String] = [:]
+        var since: [String: String] = [:]
         for day in schedule.days {
             for block in day.blocks {
                 guard let caseID = block.caseID else { continue }
+                let rebuilt = day.date >= "2026-12-21"
+                let seen = rebuilt ? since : before
                 XCTAssertNil(seen[caseID], "\(caseID) is scheduled on \(seen[caseID] ?? "") and \(day.date)")
-                seen[caseID] = day.date
+                if rebuilt { since[caseID] = day.date } else { before[caseID] = day.date }
 
                 XCTAssertEqual(block.questionSource, .app, block.label)
                 XCTAssertFalse(block.isCommute, "\(day.date): an essay sitting is not phone work")
-                XCTAssertEqual(block.minutes, 60)
+                XCTAssertTrue(rebuilt ? [60, 90, 120].contains(block.minutes) : block.minutes == 60, block.label)
 
                 let study = try XCTUnwrap(content.caseStudy(id: caseID), caseID)
                 XCTAssertTrue(study.questions.contains { $0.type == .essay },
@@ -661,18 +728,23 @@ final class StudyScheduleTests: XCTestCase {
                 )
             }
         }
-        XCTAssertEqual(seen.count, 49)
+        XCTAssertEqual(before.count, 7)
+        XCTAssertEqual(since.count, 38)
     }
 
     /// Every study day from 6 December to the end of the final phase opens
     /// with due reviews. On 5 December 464 of 830 review cards were due and 29
     /// of 241 misses had been retried. Mutation: drop the note from one day.
+    ///
+    /// Ends on 20 December 2026. From the 21st the commute is review only
+    /// and every desk minute is written or calculation work, so the days say
+    /// that instead: see testFromDecember21TheCommuteIsReviewOnly.
     func testEveryStudyDayStartsWithDueReviews() {
         let days = schedule.days.filter {
-            $0.date >= "2026-12-06" && $0.date <= "2027-02-12"
+            $0.date >= "2026-12-06" && $0.date <= "2026-12-20"
                 && $0.blocks.contains { $0.kind == .questions }
         }
-        XCTAssertGreaterThan(days.count, 50)
+        XCTAssertEqual(days.count, 15)
         for day in days {
             // On a day with a commute drill leg the reviews ride the train,
             // so they stop eating CFA Institute and end-of-chapter desk time.
@@ -686,35 +758,44 @@ final class StudyScheduleTests: XCTestCase {
     }
 
     /// Every case in the bank has a slot (6 December: the whole app bank).
-    /// The cases no block names ride along on this app's desk blocks, never
-    /// twice, and never past the block's hour at 3 minutes a multiple-choice
-    /// question and 6 an essay. Mutation: list one case on two blocks.
+    ///
+    /// 20 December 2026: none of the cases was sat yet, so from the 21st
+    /// every case is named again, in two-hour written sessions on long days.
+    /// Sized at 12 minutes an essay (written, then graded against the answer)
+    /// and 2.5 a multiple-choice question; a session never runs past its
+    /// block. The 13 cases named 6-20 December come first, all by 3 January.
+    /// Mutation: list one case on two blocks.
     func testEveryBankCaseIsScheduledOnceWithinTheHour() throws {
         let content = ContentLoader()
         content.load()
         try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
 
-        func minutes(_ id: String) throws -> Int {
+        func minutes(_ id: String) throws -> Double {
             let study = try XCTUnwrap(content.caseStudy(id: id), id)
-            return study.questions.reduce(0) { $0 + ($1.type == .essay ? 6 : 3) }
+            return study.questions.reduce(0) { $0 + ($1.type == .essay ? 12 : 2.5) }
         }
+        var missed: Set<String> = []
         var seen: [String: String] = [:]
-        for day in schedule.days {
+        for day in schedule.days where day.date < "2026-12-21" {
+            for block in day.blocks where day.date >= "2026-12-06" {
+                missed.formUnion((block.caseID.map { [$0] } ?? []) + (block.alsoCaseIDs ?? []))
+            }
+        }
+        XCTAssertEqual(missed.count, 13)
+        for day in schedule.days where day.date >= "2026-12-21" {
             for block in day.blocks {
                 let ids = (block.caseID.map { [$0] } ?? []) + (block.alsoCaseIDs ?? [])
                 if !(block.alsoCaseIDs ?? []).isEmpty {
                     XCTAssertEqual(block.questionSource, .app, block.label)
                     XCTAssertFalse(block.isCommute, block.label)
                 }
-                var used = 0
+                var used = 0.0
                 for id in ids {
                     XCTAssertNil(seen[id], "\(id) on \(seen[id] ?? "") and \(day.date)")
                     seen[id] = day.date
                     used += try minutes(id)
                 }
-                if !(block.alsoCaseIDs ?? []).isEmpty {
-                    XCTAssertLessThanOrEqual(used, block.minutes, "\(day.date) \(block.label)")
-                }
+                XCTAssertLessThanOrEqual(used, Double(block.minutes), "\(day.date) \(block.label)")
             }
         }
         let bank = content.questionBank?.topics.flatMap(\.cases).map(\.id) ?? []
@@ -722,14 +803,17 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(missing, [], "unscheduled cases")
         // 71 until the Karelia and Ridgewood cases left on 8 December 2026.
         XCTAssertEqual(seen.count, 69)
+        for id in missed {
+            XCTAssertLessThanOrEqual(seen[id] ?? "9", "2027-01-03", "\(id) was missed and is still late")
+        }
     }
 
-    /// 12 December 2026: every case multiple-choice question is answered by
-    /// 31 December. The cases sat in January and February have their MC
-    /// pulled into late-December case-MC blocks, each case once, never one
-    /// sat by then, and no block past its hour at 3 minutes a question.
-    /// Mutation: drop one case from its case-MC block.
-    func testEveryCaseMultipleChoiceIsDueByNewYear() throws {
+    /// 12 December 2026: every case multiple-choice question was to be
+    /// answered by 31 December, in case-MC blocks pulled forward of each
+    /// case's own sitting. The four such blocks of 19-20 December went
+    /// unsat, and from the 21st each case is sat whole (MC and essays
+    /// together), so case-MC blocks are history: none after 20 December.
+    func testCaseMultipleChoiceBlocksEndedOnDecember20() throws {
         let content = ContentLoader()
         content.load()
         try XCTSkipIf(content.loadError != nil, content.loadError ?? "")
@@ -746,7 +830,7 @@ final class StudyScheduleTests: XCTestCase {
                 XCTAssertFalse(block.isCommute, block.label)
                 XCTAssertNil(block.caseID, block.label)
                 XCTAssertEqual(block.minutes, 60, block.label)
-                XCTAssertLessThanOrEqual(day.date, "2026-12-31", block.label)
+                XCTAssertLessThanOrEqual(day.date, "2026-12-20", block.label)
                 var choice = 0
                 for id in ids {
                     XCTAssertNil(pulled[id], "\(id) pulled on \(pulled[id] ?? "") and \(day.date)")
@@ -758,16 +842,12 @@ final class StudyScheduleTests: XCTestCase {
                 XCTAssertLessThanOrEqual(choice * 3, 63, "\(day.date) \(block.label)")
             }
         }
+        // Every case's multiple choice now comes with its own sitting.
         let bank = content.questionBank?.topics.flatMap(\.cases) ?? []
-        for study in bank where study.questions.contains(where: { $0.type == .mc }) {
-            let sat = try XCTUnwrap(sitting[study.id], study.id)
-            if sat > "2026-12-31" {
-                XCTAssertNotNil(pulled[study.id], "\(study.id) sat \(sat) with its MC not pulled forward")
-            } else {
-                XCTAssertNil(pulled[study.id], "\(study.id) is already sat by \(sat)")
-            }
+        for study in bank {
+            XCTAssertNotNil(sitting[study.id], "\(study.id) is never sat")
         }
-        XCTAssertEqual(pulled.count, 33)
+        XCTAssertEqual(pulled.count, 16)
     }
 
     func testScheduleBlockReadingIDDecodes() throws {
@@ -889,7 +969,7 @@ final class StudyScheduleTests: XCTestCase {
                 }
             }
         }
-        XCTAssertGreaterThan(described, 250)
+        XCTAssertGreaterThan(described, 200)
     }
 
     func testAMeldrumBlockGivesItsPaceAndItsBookSize() throws {
@@ -1100,5 +1180,142 @@ final class StudyScheduleTests: XCTestCase {
 
         XCTAssertEqual(BlockSourceBadge.text(for: .eoc), "EOC")
         XCTAssertFalse(ScheduleBlockSource.eoc.isAnsweredInThisApp)
+    }
+
+    // MARK: - 21 December 2026: written work, review-only commute
+
+    private var rebuilt: [ScheduleDay] {
+        schedule.days.filter { $0.date >= "2026-12-21" && $0.date < "2027-02-20" }
+    }
+
+    /// Brandon, 20 December 2026: the commute is for review (audio episodes,
+    /// flashcards), never questions. Every workday is one desk hour at 06:00,
+    /// an episode on the 30-minute ride out and flashcards on the ride back,
+    /// on the reading the desk hour worked. Mutation: make a leg drills.
+    func testFromDecember21TheCommuteIsReviewOnly() throws {
+        var workdays = 0
+        for day in rebuilt {
+            let legs = day.blocks.filter(\.isCommute)
+            for leg in legs {
+                XCTAssertNil(leg.questionSource, "\(day.date) \(leg.label) answers questions on the train")
+                XCTAssertEqual(leg.minutes, 30, leg.label)
+            }
+            guard !legs.isEmpty else { continue }
+            workdays += 1
+            let desk = day.blocks.filter { !$0.isCommute }
+            XCTAssertEqual(desk.count, 1, day.date)
+            XCTAssertEqual(desk.first?.start, "06:00", day.date)
+            XCTAssertEqual(desk.first?.minutes, 60, day.date)
+
+            let out = try XCTUnwrap(legs.first { $0.kind == .listen }, "\(day.date) has no audio leg")
+            XCTAssertEqual(out.start, "07:30")
+            XCTAssertEqual(StudyDisplay.scheduleKindLabel(out), "Commute out")
+            let back = try XCTUnwrap(legs.first { $0.kind == .review }, "\(day.date) has no flashcard leg")
+            XCTAssertEqual(back.start, "18:30")
+            XCTAssertEqual(StudyDisplay.scheduleKindLabel(back), "Commute back")
+            XCTAssertTrue(back.label.contains("Flashcards"), back.label)
+            XCTAssertNotNil(back.readingID)
+            XCTAssertEqual(back.readingID, desk.first?.readingID, day.date)
+            XCTAssertEqual(legs.count, 2, day.date)
+            XCTAssertNil(PlanExercise.describe(back, content: ContentLoader(), attempted: []),
+                         "a flashcard leg is not a question sitting")
+        }
+        XCTAssertEqual(workdays, 31)
+    }
+
+    /// His availability grid, day by day: 10 hours (06:00-12:00, 13:00-17:00)
+    /// on weekends, holidays and days off work; off on 25-27 December,
+    /// 1 January and 5-6 February; 2.5 hours on 4 and 7 February. The four
+    /// extra days off are placeholders (scripts/rebuild_written_plan.py,
+    /// EXTRA_DAYS_OFF) and the last one, the eve of the exam, stops at noon.
+    func testFromDecember21TheGridIsFollowed() throws {
+        let off = ["2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"]
+        for date in off {
+            XCTAssertTrue(try XCTUnwrap(schedule.day(forKey: date)).isRestDay, date)
+        }
+        XCTAssertEqual(schedule.day(forKey: "2027-02-04")?.hours, 2.5)
+        XCTAssertEqual(schedule.day(forKey: "2027-02-04")?.blocks.first?.start, "06:00")
+        XCTAssertEqual(schedule.day(forKey: "2027-02-07")?.hours, 2.5)
+        XCTAssertEqual(schedule.day(forKey: "2027-02-07")?.blocks.first?.start, "09:00")
+        XCTAssertEqual(schedule.day(forKey: "2027-02-19")?.hours, 6)
+
+        for date in ["2027-01-15", "2027-01-29", "2027-02-12"] {
+            let day = try XCTUnwrap(schedule.day(forKey: date))
+            XCTAssertEqual(day.hours, 10, date)
+            XCTAssertTrue(day.note?.hasPrefix("Placeholder day off") == true, date)
+        }
+
+        var long = 0
+        for day in rebuilt where day.hours == 10 {
+            long += 1
+            XCTAssertFalse(day.hasCommute, day.date)
+            XCTAssertEqual(day.blocks.first?.start, "06:00", day.date)
+            for block in day.blocks {
+                let parts = block.start.split(separator: ":").compactMap { Int($0) }
+                let start = parts[0] * 60 + parts[1]
+                XCTAssertFalse(start < 12 * 60 && start + block.minutes > 12 * 60,
+                               "\(day.date) \(block.label) runs through lunch")
+                XCTAssertLessThanOrEqual(start + block.minutes, 17 * 60, "\(day.date) \(block.label)")
+            }
+        }
+        // 12 weekend days, 28-31 December, 18 January, 15 February and the
+        // three placeholder Fridays.
+        XCTAssertEqual(long, 21)
+        let workdays = rebuilt.filter(\.hasCommute)
+        XCTAssertEqual(workdays.count, 31)
+        XCTAssertTrue(workdays.allSatisfy { abs($0.hours - 2) < 0.001 })
+
+        let desk = rebuilt.reduce(0.0) { $0 + $1.deskHours }
+        let travel = rebuilt.reduce(0) { $0 + $1.commuteMinutes }
+        XCTAssertEqual(desk, 252, accuracy: 0.01)
+        XCTAssertEqual(travel, 31 * 60)
+    }
+
+    /// Written work first: every case's essays are written by mid-February
+    /// and most of them by the end of January, the 13 cases missed in
+    /// December by 3 January. The question banks get the hours what is left
+    /// in them needs: CFA Institute's 1,115 at three minutes, the 478
+    /// end-of-chapter problems not yet worked at about 2.6, eleven hours of
+    /// Meldrum. Mutation: move a written session into late February.
+    func testWrittenWorkComesFirstAndEveryBankGetsItsHours() throws {
+        var hours: [ScheduleBlockSource: Double] = [:]
+        var sessionsByJanuary = 0
+        var sessions = 0
+        var last = ""
+        for day in rebuilt {
+            for block in day.blocks where block.kind == .questions {
+                XCTAssertFalse(block.isCommute, "\(day.date) \(block.label)")
+                let source = try XCTUnwrap(block.questionSource)
+                hours[source, default: 0] += Double(block.minutes) / 60
+                if source == .app {
+                    XCTAssertNotNil(block.caseID, "\(day.date) \(block.label): app time is case writing")
+                    sessions += 1
+                    if day.date <= "2027-01-31" { sessionsByJanuary += 1 }
+                    last = max(last, day.date)
+                }
+            }
+        }
+        XCTAssertEqual(sessions, 38)
+        XCTAssertEqual(sessionsByJanuary, 33)
+        XCTAssertLessThanOrEqual(last, "2027-02-14")
+        XCTAssertEqual(hours[.app] ?? 0, 72.5, accuracy: 0.01)
+        XCTAssertEqual(hours[.cfai] ?? 0, 54, accuracy: 0.01)
+        XCTAssertEqual(hours[.eoc] ?? 0, 24, accuracy: 0.01)
+        XCTAssertGreaterThanOrEqual((hours[.eoc] ?? 0) * 60, 478 * 2.6)
+        XCTAssertEqual(hours[.mm] ?? 0, 11, accuracy: 0.01)
+
+        // The review hours name what to rework, and ask the one question of
+        // every miss: was it knowledge, or the way the question was asked?
+        let fixes = rebuilt.flatMap(\.blocks).filter { $0.label.hasPrefix("FIX:") }
+        XCTAssertEqual(fixes.count, 14)
+        for block in fixes {
+            XCTAssertEqual(block.kind, .review, block.label)
+            XCTAssertNotNil(block.readingID, block.label)
+            XCTAssertFalse(block.isCommute, block.label)
+        }
+        XCTAssertTrue(fixes.contains { $0.label.contains("Brinson-Fachler") })
+        XCTAssertTrue(fixes.contains { $0.label.contains("Modified Dietz") })
+        XCTAssertTrue(fixes.contains { $0.label.contains("immunization") })
+        XCTAssertTrue(fixes.contains { $0.label.contains("Singer-Terhaar") })
     }
 }
