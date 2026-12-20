@@ -60,6 +60,13 @@ MOCKS = {
     "2027-01-30": "CFAI Practice Exam 2",
 }
 
+# Meldrum's papers (Deep 3 and his own) come back graded about a week after
+# they are sat (Brandon, 20 December 2026), so their review sits on the first
+# free 10-hour day at least a week later. CFA Institute's papers score at once
+# and are reviewed the same afternoon.
+GRADED_LATER = {d for d, name in MOCKS.items() if not name.startswith("CFAI")}
+REVIEW_AFTER_DAYS = 7
+
 # Minutes per question, for sizing written sessions. An essay is written,
 # then graded against the answer; a case MC includes its share of the vignette.
 ESSAY_MIN = 12
@@ -211,6 +218,8 @@ FALLBACK = ["CASE", "CFAI", "EOC", "MM", "FIX", "BOOK"]
 NOTE_WORKDAY = "Train: audio out, flashcards back, no questions. Desk hour: written or calculation work."
 NOTE_BIG = "Grade every written answer against the key, and tag each miss: knowledge gap or format trap."
 NOTE_MOCK = "Sit it under exam timing. After lunch, mark it and tag each miss: knowledge gap or format trap."
+NOTE_MOCK_LATER = "Sit it under exam timing. Meldrum grades it within about a week; the review is on the plan then."
+NOTE_REVIEW = "This afternoon: the graded practice exam. " + NOTE_BIG
 NOTE_EXTRA = "Placeholder day off work (move it if your dates change). " + NOTE_BIG
 NOTE_EVE = "Light review in the morning, then rest. Exam tomorrow."
 
@@ -417,6 +426,19 @@ def main():
     # ---- build the days -----------------------------------------------------
     keep = [d for d in sched["days"] if d["date"] < START]
     exam_day = next(d for d in sched["days"] if d["date"] == EXAM)
+    def is_long(key):
+        d = dt.date.fromisoformat(key)
+        return ((d.weekday() >= 5 or key in HOLIDAYS or key in EXTRA_DAYS_OFF)
+                and key not in SHORT_DAYS and key not in OFF and key != EVE)
+
+    reviews = {}
+    for date in sorted(GRADED_LATER):
+        d = dt.date.fromisoformat(date) + dt.timedelta(days=REVIEW_AFTER_DAYS)
+        while not (is_long(d.isoformat()) and d.isoformat() not in MOCKS
+                   and d.isoformat() not in reviews):
+            d += dt.timedelta(days=1)
+        reviews[d.isoformat()] = MOCKS[date]
+
     new_days = []
     day = dt.date.fromisoformat(START)
     end = dt.date.fromisoformat(EXAM)
@@ -430,12 +452,20 @@ def main():
             blocks = []
         elif key in MOCKS:
             name = MOCKS[key]
-            blocks = [
-                {"start": "06:00", "label": f"MOCK: {name}", "minutes": 360, "kind": "mock"},
-                {"start": "13:00", "label": f"REVIEW: {name} - mark it, tag each miss knowledge gap or format trap",
-                 "minutes": 240, "kind": "review"},
-            ]
-            note = NOTE_MOCK
+            blocks = [{"start": "06:00", "label": f"MOCK: {name}", "minutes": 360, "kind": "mock"}]
+            if key in GRADED_LATER:
+                blocks += desk_day(key, [], BIG[p][1])
+                note = NOTE_MOCK_LATER
+            else:
+                blocks.append({"start": "13:00", "label": f"REVIEW: {name} - mark it, tag each miss knowledge gap or format trap",
+                               "minutes": 240, "kind": "review"})
+                note = NOTE_MOCK
+        elif key in reviews:
+            name = reviews[key]
+            blocks = desk_day(key, BIG[p][0], [])
+            blocks.append({"start": "13:00", "label": f"REVIEW: {name} (graded) - tag each miss knowledge gap or format trap",
+                           "minutes": 240, "kind": "review"})
+            note = NOTE_REVIEW
         elif key == EVE:
             blocks = [
                 {"start": "06:00", "label": "REVIEW: Book 2 sweep, then the formula sheet",

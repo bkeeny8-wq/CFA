@@ -454,8 +454,10 @@ final class StudyScheduleTests: XCTestCase {
     /// point of the December-January shape. Each is sat on its own day and
     /// reviewed, and all of them land before February, which is when the plan
     /// switches to weak topics only. Since 21 December every paper sits on a
-    /// 10-hour day and is marked that afternoon, each miss tagged knowledge
-    /// gap or format trap.
+    /// 10-hour day. CFA Institute's two are marked that afternoon; Meldrum's
+    /// four come back graded about a week later, so their review is on the
+    /// first free 10-hour day at least seven days on (never two on one day).
+    /// Each miss is tagged knowledge gap or format trap.
     func testSixPracticeExamsAreSatAndReviewedBeforeFebruary() throws {
         let mocks = schedule.days
             .filter { $0.date >= "2026-11-06" }
@@ -469,12 +471,23 @@ final class StudyScheduleTests: XCTestCase {
 
             let sameDay = try XCTUnwrap(schedule.day(forKey: date))
             XCTAssertEqual(sameDay.hours, 10, date)
-            XCTAssertTrue(
-                sameDay.blocks.contains {
-                    $0.kind == .review && $0.label.contains("REVIEW") && $0.label.contains("format trap")
-                },
-                "\(date) is sat but never marked"
-            )
+            let name = block.label.replacingOccurrences(of: "MOCK: ", with: "")
+            let reviewed = schedule.days.filter { day in
+                day.date >= date && day.blocks.contains {
+                    $0.kind == .review && $0.label.hasPrefix("REVIEW: \(name)") && $0.label.contains("format trap")
+                }
+            }.map(\.date)
+            XCTAssertEqual(reviewed.count, 1, "\(date) \(name) reviewed on \(reviewed)")
+            let on = try XCTUnwrap(reviewed.first)
+            if name.hasPrefix("CFAI") {
+                XCTAssertEqual(on, date, name)
+            } else {
+                let sat = try XCTUnwrap(ScheduleDates.parse(date))
+                let back = try XCTUnwrap(ScheduleDates.parse(on))
+                let days = Calendar.current.dateComponents([.day], from: sat, to: back).day ?? 0
+                XCTAssertTrue((7...14).contains(days), "\(name) reviewed \(days) days after it is sat")
+                XCTAssertEqual(schedule.day(forKey: on)?.hours, 10, on)
+            }
         }
     }
 
@@ -486,7 +499,9 @@ final class StudyScheduleTests: XCTestCase {
             XCTAssertTrue(day.isRestDay, date)
         }
         let exam = try XCTUnwrap(schedule.day(forKey: "2026-12-28"))
-        XCTAssertEqual(exam.blocks.map(\.kind), [.mock, .review])
+        XCTAssertEqual(exam.blocks.first?.kind, .mock)
+        XCTAssertFalse(exam.blocks.contains { $0.kind == .review },
+                       "Meldrum grades the paper; it is reviewed when it comes back")
         for date in ["2026-12-25", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"] {
             XCTAssertEqual(schedule.day(forKey: date)?.hours, date == "2026-12-25" ? 0 : 10, date)
         }
@@ -642,29 +657,29 @@ final class StudyScheduleTests: XCTestCase {
         // 20 December 2026: everything from the 21st was rebuilt around
         // written work. Counted in blocks, and a written session is one block
         // of two hours, so the app's share of the TIME is larger than this:
-        // 35 of the 58 question hours, 20 December to 10 January, are case
+        // 39 of the 66 question hours, 20 December to 10 January, are case
         // writing.
         let essayRamp = desk("2026-12-20", "2027-01-10")
-        XCTAssertEqual(essayRamp.count, 43)
-        XCTAssertEqual(share(essayRamp, .app), 20.0 / 43, accuracy: 0.02)
+        XCTAssertEqual(essayRamp.count, 49)
+        XCTAssertEqual(share(essayRamp, .app), 22.0 / 49, accuracy: 0.02)
         XCTAssertEqual(share(essayRamp, .mm), 0, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 14.0 / 43, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 9.0 / 43, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 18.0 / 49, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 9.0 / 49, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
-        XCTAssertEqual(examSlant.count, 48)
-        XCTAssertEqual(share(examSlant, .app), 18.0 / 48, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .mm), 3.0 / 48, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 17.0 / 48, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 48, accuracy: 0.02)
+        XCTAssertEqual(examSlant.count, 44)
+        XCTAssertEqual(share(examSlant, .app), 16.0 / 44, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 3.0 / 44, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 15.0 / 44, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 44, accuracy: 0.02)
 
         // February is CFA Institute's: its questions are closest to the exam.
         let final = desk("2027-02-01", "2027-02-19")
-        XCTAssertEqual(final.count, 42)
-        XCTAssertEqual(share(final, .app), 5.0 / 42, accuracy: 0.02)
-        XCTAssertEqual(share(final, .mm), 8.0 / 42, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 24.0 / 42, accuracy: 0.02)
-        XCTAssertEqual(share(final, .eoc), 5.0 / 42, accuracy: 0.02)
+        XCTAssertEqual(final.count, 40)
+        XCTAssertEqual(share(final, .app), 5.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 8.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 22.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(final, .eoc), 5.0 / 40, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting, or (late
         // December) the multiple choice of a case sat later.
