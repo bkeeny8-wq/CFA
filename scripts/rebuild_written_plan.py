@@ -503,7 +503,7 @@ def main():
                            "minutes": 30, "kind": "listen", "book": book_of.get(EPISODES[ep]),
                            "reading_id": EPISODES[ep], "commute": True, "audio_episode": ep})
             blocks.append({"start": "18:30",
-                           "label": f"Commute back: Flashcards - {short[desk_reading]}",
+                           "label": f"Commute back: App flashcards - {short[desk_reading]}",
                            "minutes": 30, "kind": "review", "book": book_of.get(desk_reading),
                            "reading_id": desk_reading, "commute": True})
             note = NOTE_WORKDAY

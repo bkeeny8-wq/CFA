@@ -1213,7 +1213,7 @@ final class StudyScheduleTests: XCTestCase {
             let back = try XCTUnwrap(legs.first { $0.kind == .review }, "\(day.date) has no flashcard leg")
             XCTAssertEqual(back.start, "18:30")
             XCTAssertEqual(StudyDisplay.scheduleKindLabel(back), "Commute back")
-            XCTAssertTrue(back.label.contains("Flashcards"), back.label)
+            XCTAssertTrue(back.label.contains("App flashcards"), back.label)
             XCTAssertNotNil(back.readingID)
             XCTAssertEqual(back.readingID, desk.first?.readingID, day.date)
             XCTAssertEqual(legs.count, 2, day.date)
