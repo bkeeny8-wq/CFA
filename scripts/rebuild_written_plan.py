@@ -214,7 +214,7 @@ WEEKDAY = {
 }
 FALLBACK = ["CASE", "CFAI", "EOC", "MM", "FIX", "BOOK"]
 
-NOTE_WORKDAY = "Train: audio out, flashcards back, no questions. Desk hour: written or calculation work."
+NOTE_WORKDAY = "Train: audio out, Meldrum video back (flashcards on Ethics days), no questions. Desk hour: written or calculation work."
 NOTE_BIG = "Grade every written answer against the key, and tag each miss: knowledge gap or format trap."
 NOTE_MOCK = "Sit it under exam timing. After lunch, mark it and tag each miss: knowledge gap or format trap."
 NOTE_MOCK_LATER = "Sit it under exam timing. Meldrum grades it within about a week; the review is on the plan then."
@@ -311,7 +311,8 @@ def main():
         (rid, f"FIX: {short[rid]} - rework this reading's misses, tag knowledge gap or format trap")
         for rid in FIX_LATER]
     mm_queue = list(MELDRUM)
-    book_queue = [1, 6, 3, 4, 2, 5, 1, 6, 3, 2, 4, 5]
+    # Books 2 and 5 are swept on the eve of the exam.
+    book_queue = [1, 6, 3, 4]
     audio_queue = AUDIO_ORDER + AUDIO_AGAIN
 
     def label_for(prefix, rids):
@@ -453,7 +454,9 @@ def main():
             name = MOCKS[key]
             blocks = [{"start": "06:00", "label": f"MOCK: {name}", "minutes": 360, "kind": "mock"}]
             if key in GRADED_LATER:
-                blocks += desk_day(key, [], BIG[p][1])
+                # Nothing heavy after six hours of paper: a formula sweep and
+                # an hour on known misses, no fresh writing.
+                blocks += desk_day(key, [], ["BOOK", "CFAI", "FIX"])
                 note = NOTE_MOCK_LATER
             else:
                 blocks.append({"start": "13:00", "label": f"REVIEW: {name} - mark it, tag each miss knowledge gap or format trap",
@@ -502,10 +505,21 @@ def main():
                            "label": f"Commute out: Audio {ep}{again} - {names[EPISODES[ep]]}",
                            "minutes": 30, "kind": "listen", "book": book_of.get(EPISODES[ep]),
                            "reading_id": EPISODES[ep], "commute": True, "audio_episode": ep})
-            blocks.append({"start": "18:30",
-                           "label": f"Commute back: Flashcards - {short[desk_reading]}",
-                           "minutes": 30, "kind": "review", "book": book_of.get(desk_reading),
-                           "reading_id": desk_reading, "commute": True})
+            # The ride home (21 December 2026, Brandon: nothing that is not
+            # worth the slot). Every deck outside Ethics is a third formula
+            # and worked-number cards, which is mental arithmetic on a train,
+            # so the leg is Meldrum's video on what the desk hour just worked.
+            # Ethics is recall, and its cards are the right tool.
+            if book_of.get(desk_reading) == 5:
+                blocks.append({"start": "18:30",
+                               "label": f"Commute back: App flashcards - {short[desk_reading]}",
+                               "minutes": 30, "kind": "review", "book": 5,
+                               "reading_id": desk_reading, "commute": True})
+            else:
+                blocks.append({"start": "18:30",
+                               "label": f"Commute back: Meldrum video - {short[desk_reading]}, the parts you just missed",
+                               "minutes": 30, "kind": "video", "book": book_of.get(desk_reading),
+                               "reading_id": desk_reading, "commute": True})
             note = NOTE_WORKDAY
         for b in blocks:
             if b.get("book") is None:
