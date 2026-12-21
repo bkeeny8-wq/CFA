@@ -208,7 +208,7 @@ final class StudyScheduleTests: XCTestCase {
         // Until 20 December a commute leg was this app's drills, the only
         // bank that works on a phone with no calculator, or the reading's
         // audio episode, 35 minutes each way. From the 21st a leg is 30
-        // minutes of review: an episode out, flashcards back.
+        // minutes of review: an episode out, a video or flashcards back.
         let commute = plan.filter(\.isCommute)
         XCTAssertEqual(commute.count, 118)
         XCTAssertEqual(commute.filter { $0.minutes == 35 }.count, 56)
@@ -216,7 +216,7 @@ final class StudyScheduleTests: XCTestCase {
         for block in commute {
             XCTAssertNotNil(block.readingID, block.label)
             switch block.kind {
-            case .listen, .review:
+            case .listen, .review, .video:
                 XCTAssertNil(block.questionSource, block.label)
             default:
                 XCTAssertEqual(block.kind, .questions, block.label)
@@ -225,7 +225,10 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
         XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 41)
-        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 31)
+        // 21 December 2026: the ride home is Meldrum's video on the desk
+        // reading, except on Ethics days, when it is the app's flashcards.
+        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 6)
+        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 25)
     }
 
     /// From 4 December, a commute leg lands on drills or on audio, never on a
@@ -657,29 +660,29 @@ final class StudyScheduleTests: XCTestCase {
         // 20 December 2026: everything from the 21st was rebuilt around
         // written work. Counted in blocks, and a written session is one block
         // of two hours, so the app's share of the TIME is larger than this:
-        // 35 of the 58 question hours, 20 December to 10 January, are case
+        // 33 of the 55 question hours, 20 December to 10 January, are case
         // writing.
         let essayRamp = desk("2026-12-20", "2027-01-10")
-        XCTAssertEqual(essayRamp.count, 43)
-        XCTAssertEqual(share(essayRamp, .app), 20.0 / 43, accuracy: 0.02)
+        XCTAssertEqual(essayRamp.count, 41)
+        XCTAssertEqual(share(essayRamp, .app), 19.0 / 41, accuracy: 0.02)
         XCTAssertEqual(share(essayRamp, .mm), 0, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 14.0 / 43, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 9.0 / 43, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 13.0 / 41, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 9.0 / 41, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
-        XCTAssertEqual(examSlant.count, 48)
-        XCTAssertEqual(share(examSlant, .app), 18.0 / 48, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .mm), 3.0 / 48, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 17.0 / 48, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 48, accuracy: 0.02)
+        XCTAssertEqual(examSlant.count, 47)
+        XCTAssertEqual(share(examSlant, .app), 17.0 / 47, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 3.0 / 47, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 17.0 / 47, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 47, accuracy: 0.02)
 
         // February is CFA Institute's: its questions are closest to the exam.
         let final = desk("2027-02-01", "2027-02-19")
-        XCTAssertEqual(final.count, 42)
-        XCTAssertEqual(share(final, .app), 5.0 / 42, accuracy: 0.02)
-        XCTAssertEqual(share(final, .mm), 8.0 / 42, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 24.0 / 42, accuracy: 0.02)
-        XCTAssertEqual(share(final, .eoc), 5.0 / 42, accuracy: 0.02)
+        XCTAssertEqual(final.count, 45)
+        XCTAssertEqual(share(final, .app), 7.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 8.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 25.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .eoc), 5.0 / 45, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting, or (late
         // December) the multiple choice of a case sat later.
@@ -1210,15 +1213,25 @@ final class StudyScheduleTests: XCTestCase {
             let out = try XCTUnwrap(legs.first { $0.kind == .listen }, "\(day.date) has no audio leg")
             XCTAssertEqual(out.start, "07:30")
             XCTAssertEqual(StudyDisplay.scheduleKindLabel(out), "Commute out")
-            let back = try XCTUnwrap(legs.first { $0.kind == .review }, "\(day.date) has no flashcard leg")
+            // Home: Meldrum's video on the desk reading. Every deck outside
+            // Ethics is a third formula cards, mental arithmetic on a train,
+            // so flashcards ride home only on Ethics days.
+            let back = try XCTUnwrap(legs.first { $0.kind == .review || $0.kind == .video },
+                                     "\(day.date) has no ride-home leg")
             XCTAssertEqual(back.start, "18:30")
             XCTAssertEqual(StudyDisplay.scheduleKindLabel(back), "Commute back")
-            XCTAssertTrue(back.label.contains("App flashcards"), back.label)
+            if desk.first?.book == 5 {
+                XCTAssertEqual(back.kind, .review, day.date)
+                XCTAssertTrue(back.label.contains("App flashcards"), back.label)
+            } else {
+                XCTAssertEqual(back.kind, .video, day.date)
+                XCTAssertTrue(back.label.contains("Meldrum video"), back.label)
+            }
             XCTAssertNotNil(back.readingID)
             XCTAssertEqual(back.readingID, desk.first?.readingID, day.date)
             XCTAssertEqual(legs.count, 2, day.date)
             XCTAssertNil(PlanExercise.describe(back, content: ContentLoader(), attempted: []),
-                         "a flashcard leg is not a question sitting")
+                         "a ride-home leg is not a question sitting")
         }
         XCTAssertEqual(workdays, 31)
     }
@@ -1296,8 +1309,8 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
         XCTAssertEqual(sessions, 38)
-        XCTAssertEqual(sessionsByJanuary, 33)
-        XCTAssertLessThanOrEqual(last, "2027-02-14")
+        XCTAssertEqual(sessionsByJanuary, 31)
+        XCTAssertLessThanOrEqual(last, "2027-02-15")
         XCTAssertEqual(hours[.app] ?? 0, 72.5, accuracy: 0.01)
         XCTAssertEqual(hours[.cfai] ?? 0, 54, accuracy: 0.01)
         XCTAssertEqual(hours[.eoc] ?? 0, 24, accuracy: 0.01)

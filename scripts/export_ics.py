@@ -152,6 +152,8 @@ def summarise(block, modules):
         return f"🚆← {title}"
     if kind == "review":
         return f"Review · {title}"
+    if kind == "video" and leg:
+        return f"🚆← {title}"
     if kind == "video":
         return f"Meldrum video · {title}"
     if not block.get("reading_id"):
@@ -197,6 +199,9 @@ def describe(block, day, modules):
         lines.append("Listen: your audio episode for this reading"
                      + (f" (Podcast Audio, episode {ep})" if ep else "")
                      + ". Nothing to answer.")
+    elif block["kind"] == "video" and leg_of(block):
+        lines.append("Watch Meldrum's video on this reading, starting with "
+                     "whatever the morning's desk hour got wrong. Nothing to answer.")
     elif block["kind"] == "review" and leg_of(block):
         lines.append("Flashcards in this app: open the Cards tab (or Plan, "
                      "Open Cards on this leg). Nothing to answer.")
