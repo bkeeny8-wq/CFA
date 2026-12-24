@@ -33,9 +33,10 @@ final class StudyScheduleTests: XCTestCase {
         // when Brandon's new availability grid rebuilt everything from the
         // 21st (scripts/rebuild_written_plan.py): 10-hour weekends, holidays
         // and four days off, one desk hour plus an hour of commute on workdays.
-        XCTAssertEqual(schedule.totalPlannedHours, 624.67, accuracy: 0.01)
+        // 628.67 since 24 December, when his four days off were fixed.
+        XCTAssertEqual(schedule.totalPlannedHours, 628.67, accuracy: 0.01)
         let summed = schedule.days.reduce(0.0) { $0 + $1.hours }
-        XCTAssertEqual(summed, 624.67, accuracy: 0.01)
+        XCTAssertEqual(summed, 628.67, accuracy: 0.01)
         XCTAssertEqual(schedule.examDate, "2027-02-20")
     }
 
@@ -167,7 +168,7 @@ final class StudyScheduleTests: XCTestCase {
         let plan = schedule.days.filter { $0.date >= "2026-11-06" }.flatMap(\.blocks)
         // 389 until 6 December, when 29-31 December became nine-hour days.
         // 392 until the 21 December rebuild around written work.
-        XCTAssertEqual(plan.count, 396, "278 planned blocks plus 118 commute legs")
+        XCTAssertEqual(plan.count, 401, "283 planned blocks plus 118 commute legs")
 
         for block in plan {
             if block.kind == .questions {
@@ -227,8 +228,8 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 41)
         // 21 December 2026: the ride home is Meldrum's video on the desk
         // reading, except on Ethics days, when it is the app's flashcards.
-        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 6)
-        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 25)
+        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 8)
+        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 23)
     }
 
     /// From 4 December, a commute leg lands on drills or on audio, never on a
@@ -673,16 +674,16 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(examSlant.count, 47)
         XCTAssertEqual(share(examSlant, .app), 17.0 / 47, accuracy: 0.02)
         XCTAssertEqual(share(examSlant, .mm), 3.0 / 47, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 17.0 / 47, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 47, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 16.0 / 47, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 11.0 / 47, accuracy: 0.02)
 
         // February is CFA Institute's: its questions are closest to the exam.
         let final = desk("2027-02-01", "2027-02-19")
         XCTAssertEqual(final.count, 45)
         XCTAssertEqual(share(final, .app), 7.0 / 45, accuracy: 0.02)
         XCTAssertEqual(share(final, .mm), 8.0 / 45, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 25.0 / 45, accuracy: 0.02)
-        XCTAssertEqual(share(final, .eoc), 5.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 26.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .eoc), 4.0 / 45, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting, or (late
         // December) the multiple choice of a case sat later.
@@ -1238,9 +1239,9 @@ final class StudyScheduleTests: XCTestCase {
 
     /// His availability grid, day by day: 10 hours (06:00-12:00, 13:00-17:00)
     /// on weekends, holidays and days off work; off on 25-27 December,
-    /// 1 January and 5-6 February; 2.5 hours on 4 and 7 February. The four
-    /// extra days off are placeholders (scripts/rebuild_written_plan.py,
-    /// EXTRA_DAYS_OFF) and the last one, the eve of the exam, stops at noon.
+    /// 1 January and 5-6 February; 2.5 hours on 4 and 7 February. His four
+    /// days off work (fixed 24 December: Jan 19, Jan 25, Feb 11, Feb 12) are
+    /// 10-hour days; the eve of the exam is a workday with one light hour.
     func testFromDecember21TheGridIsFollowed() throws {
         let off = ["2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"]
         for date in off {
@@ -1250,12 +1251,16 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(schedule.day(forKey: "2027-02-04")?.blocks.first?.start, "06:00")
         XCTAssertEqual(schedule.day(forKey: "2027-02-07")?.hours, 2.5)
         XCTAssertEqual(schedule.day(forKey: "2027-02-07")?.blocks.first?.start, "09:00")
-        XCTAssertEqual(schedule.day(forKey: "2027-02-19")?.hours, 6)
+        XCTAssertEqual(schedule.day(forKey: "2027-02-19")?.hours, 2)
 
-        for date in ["2027-01-15", "2027-01-29", "2027-02-12"] {
+        for date in ["2027-01-19", "2027-01-25", "2027-02-11", "2027-02-12"] {
             let day = try XCTUnwrap(schedule.day(forKey: date))
             XCTAssertEqual(day.hours, 10, date)
-            XCTAssertTrue(day.note?.hasPrefix("Placeholder day off") == true, date)
+            XCTAssertTrue(day.note?.hasPrefix("Day off work") == true, date)
+        }
+        // The old placeholders are workdays again.
+        for date in ["2027-01-15", "2027-01-29", "2027-02-19"] {
+            XCTAssertTrue(try XCTUnwrap(schedule.day(forKey: date)).hasCommute, date)
         }
 
         var long = 0
@@ -1272,15 +1277,15 @@ final class StudyScheduleTests: XCTestCase {
             }
         }
         // 12 weekend days, 28-31 December, 18 January, 15 February and the
-        // three placeholder Fridays.
-        XCTAssertEqual(long, 21)
+        // four days off work.
+        XCTAssertEqual(long, 22)
         let workdays = rebuilt.filter(\.hasCommute)
         XCTAssertEqual(workdays.count, 31)
         XCTAssertTrue(workdays.allSatisfy { abs($0.hours - 2) < 0.001 })
 
         let desk = rebuilt.reduce(0.0) { $0 + $1.deskHours }
         let travel = rebuilt.reduce(0) { $0 + $1.commuteMinutes }
-        XCTAssertEqual(desk, 252, accuracy: 0.01)
+        XCTAssertEqual(desk, 256, accuracy: 0.01)
         XCTAssertEqual(travel, 31 * 60)
     }
 
@@ -1320,7 +1325,7 @@ final class StudyScheduleTests: XCTestCase {
         // The review hours name what to rework, and ask the one question of
         // every miss: was it knowledge, or the way the question was asked?
         let fixes = rebuilt.flatMap(\.blocks).filter { $0.label.hasPrefix("FIX:") }
-        XCTAssertEqual(fixes.count, 14)
+        XCTAssertEqual(fixes.count, 18)
         for block in fixes {
             XCTAssertEqual(block.kind, .review, block.label)
             XCTAssertNotNil(block.readingID, block.label)
