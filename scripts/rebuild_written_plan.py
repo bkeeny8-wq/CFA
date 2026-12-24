@@ -40,11 +40,11 @@ PATH = os.path.join(RES, "study_schedule.json")
 START = "2026-12-21"
 EXAM = "2027-02-20"
 
-# Placeholders until his team calendar and travel settle (20 December 2026):
-# Fridays, two of them in front of the long weekends (MLK, Presidents' Day).
-# Brandon's four days off work, fixed on 24 December 2026 (they replaced the
-# placeholders Jan 15, Jan 29, Feb 12 and Feb 19).
-EXTRA_DAYS_OFF = ["2027-01-19", "2027-01-25", "2027-02-11", "2027-02-12"]
+# Brandon's days off work, fixed on 24 December 2026: four (they replaced the
+# placeholders Jan 15, Jan 29, Feb 12 and Feb 19), then two Fridays more to win
+# back the hours Dec 28-31 cost once he was back at work on them.
+EXTRA_DAYS_OFF = ["2027-01-08", "2027-01-19", "2027-01-25", "2027-01-29",
+                  "2027-02-11", "2027-02-12"]
 OFF = {"2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"}
 # Dec 28-31 were days off until 24 December 2026, when Brandon went back to
 # work on them; they are ordinary workdays now.
@@ -53,16 +53,16 @@ SHORT_DAYS = {"2027-02-04": ("06:00", 150), "2027-02-07": ("09:00", 150)}
 # The day before the exam is a workday: one light desk hour, then rest.
 EVE = "2027-02-19"
 
-# Kept on the dates they already had, except Deep 3 Practice Exam 1: it was on
-# Mon Dec 28, which became a workday, so it moved to Sun Jan 3, the first long
-# day without a paper on it (Jan 2 holds Meldrum's Practice Exam 1).
+# One paper per weekend, each with a free long day after it (Brandon, 24
+# December 2026: back-to-back papers leave no time to review). Re-spaced when
+# Dec 28-31 became workdays; the last paper sits a week before the exam.
 MOCKS = {
     "2027-01-02": "Mark Meldrum Practice Exam 1",
-    "2027-01-03": "Deep 3 Practice Exam 1",
-    "2027-01-09": "Deep 3 Practice Exam 2",
-    "2027-01-16": "Mark Meldrum Practice Exam 2",
-    "2027-01-23": "CFAI Practice Exam 1",
-    "2027-01-30": "CFAI Practice Exam 2",
+    "2027-01-09": "Deep 3 Practice Exam 1",
+    "2027-01-16": "Deep 3 Practice Exam 2",
+    "2027-01-23": "Mark Meldrum Practice Exam 2",
+    "2027-01-30": "CFAI Practice Exam 1",
+    "2027-02-13": "CFAI Practice Exam 2",
 }
 
 # Mark Meldrum's papers come back graded about a week after they are sat
@@ -315,9 +315,9 @@ def main(cfai_cut=0, final=True):
             continue
         cfai_units.append(([rid], max(1, round(cfai_counts[rid] / CFAI_PER_HOUR))))
     cfai_units += [(group, 1) for group in CFAI_BUNDLES]
-    # Ethics keeps two hours: it carries 10-15% of the paper and CFA
+    # Ethics keeps three hours: it carries 10-15% of the paper and CFA
     # Institute's Ethics set is the best practice for it.
-    floor = {"code_and_standards": 2}
+    floor = {"code_and_standards": 3}
     for _ in range(cfai_cut):
         # Down to an hour a reading first; only then does the strongest
         # reading's last hour go.
@@ -589,7 +589,7 @@ def main(cfai_cut=0, final=True):
     sched["total_planned_hours"] = total
 
     if not final:
-        return len(cfai_queue) + len(eoc_queue)
+        return len(cfai_queue) + len(eoc_queue) + len(mm_queue)
     print("CFAI hours cut to fit:", cfai_cut)
     report(new_days, cases, [c for x in sessions for c in x], eoc_queue, cfai_queue, mm_queue, fix_queue, total)
     if write:
