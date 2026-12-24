@@ -169,7 +169,7 @@ final class StudyScheduleTests: XCTestCase {
         // 389 until 6 December, when 29-31 December became nine-hour days.
         // 392 until the 21 December rebuild around written work, 401 until
         // 28-31 December became workdays again (24 December), 377 until the
-        // practice exams were spaced a weekend apart and Jan 8 and Jan 29
+        // practice exams were spaced a weekend apart and Jan 8 and Jan 22
         // became days off work.
         XCTAssertEqual(plan.count, 390, "268 planned blocks plus 122 commute legs")
 
@@ -208,7 +208,7 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(sources.filter { $0 == .mm }.count, 40)
         // 77 until 28-31 December became workdays (24 December 2026): the
         // lost desk hours came out of CFA Institute's bank; 51 until two
-        // more days off work (Jan 8, Jan 29) won most of them back.
+        // more days off work (Jan 8, Jan 22) won most of them back.
         XCTAssertEqual(sources.filter { $0 == .cfai }.count, 68)
         XCTAssertEqual(sources.filter { $0 == .eoc }.count, 35)
 
@@ -234,8 +234,8 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 43)
         // 21 December 2026: the ride home is Meldrum's video on the desk
         // reading, except on Ethics days, when it is the app's flashcards.
-        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 4)
-        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 29)
+        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 5)
+        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 28)
     }
 
     /// From 4 December, a commute leg lands on drills or on audio, never on a
@@ -1278,13 +1278,13 @@ final class StudyScheduleTests: XCTestCase {
         XCTAssertEqual(schedule.day(forKey: "2027-02-07")?.blocks.first?.start, "09:00")
         XCTAssertEqual(schedule.day(forKey: "2027-02-19")?.hours, 2)
 
-        for date in ["2027-01-08", "2027-01-19", "2027-01-25", "2027-01-29", "2027-02-11", "2027-02-12"] {
+        for date in ["2027-01-08", "2027-01-19", "2027-01-22", "2027-01-25", "2027-02-11", "2027-02-12"] {
             let day = try XCTUnwrap(schedule.day(forKey: date))
             XCTAssertEqual(day.hours, 10, date)
             XCTAssertTrue(day.note?.hasPrefix("Day off work") == true, date)
         }
         // The old placeholders are workdays again.
-        for date in ["2027-01-15", "2027-02-19"] {
+        for date in ["2027-01-15", "2027-01-29", "2027-02-19"] {
             XCTAssertTrue(try XCTUnwrap(schedule.day(forKey: date)).hasCommute, date)
         }
 
@@ -1345,7 +1345,7 @@ final class StudyScheduleTests: XCTestCase {
         // 54 until 28-31 December became workdays (24 December 2026): the
         // 36 desk hours lost came out of CFA Institute's bank, strongest
         // readings first, and the generic FIX hours. 28 until Jan 8 and
-        // Jan 29 became days off work, which won 17 of them back.
+        // Jan 22 became days off work, which won 17 of them back.
         XCTAssertEqual(hours[.cfai] ?? 0, 45, accuracy: 0.01)
         XCTAssertEqual(hours[.eoc] ?? 0, 24, accuracy: 0.01)
         XCTAssertGreaterThanOrEqual((hours[.eoc] ?? 0) * 60, 478 * 2.6)

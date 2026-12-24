@@ -43,7 +43,7 @@ EXAM = "2027-02-20"
 # Brandon's days off work, fixed on 24 December 2026: four (they replaced the
 # placeholders Jan 15, Jan 29, Feb 12 and Feb 19), then two Fridays more to win
 # back the hours Dec 28-31 cost once he was back at work on them.
-EXTRA_DAYS_OFF = ["2027-01-08", "2027-01-19", "2027-01-25", "2027-01-29",
+EXTRA_DAYS_OFF = ["2027-01-08", "2027-01-19", "2027-01-22", "2027-01-25",
                   "2027-02-11", "2027-02-12"]
 OFF = {"2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"}
 # Dec 28-31 were days off until 24 December 2026, when Brandon went back to
