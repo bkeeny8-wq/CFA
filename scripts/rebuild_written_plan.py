@@ -42,12 +42,14 @@ EXAM = "2027-02-20"
 
 # Placeholders until his team calendar and travel settle (20 December 2026):
 # Fridays, two of them in front of the long weekends (MLK, Presidents' Day).
-EXTRA_DAYS_OFF = ["2027-01-15", "2027-01-29", "2027-02-12", "2027-02-19"]
+# Brandon's four days off work, fixed on 24 December 2026 (they replaced the
+# placeholders Jan 15, Jan 29, Feb 12 and Feb 19).
+EXTRA_DAYS_OFF = ["2027-01-19", "2027-01-25", "2027-02-11", "2027-02-12"]
 OFF = {"2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"}
 HOLIDAYS = {"2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
             "2027-01-18", "2027-02-15"}
 SHORT_DAYS = {"2027-02-04": ("06:00", 150), "2027-02-07": ("09:00", 150)}
-# The day before the exam: a morning of light review, then rest.
+# The day before the exam is a workday: one light desk hour, then rest.
 EVE = "2027-02-19"
 
 # Kept on the dates they already had.
@@ -219,8 +221,8 @@ NOTE_BIG = "Grade every written answer against the key, and tag each miss: knowl
 NOTE_MOCK = "Sit it under exam timing. After lunch, mark it and tag each miss: knowledge gap or format trap."
 NOTE_MOCK_LATER = "Sit it under exam timing. Meldrum grades it within about a week; the review is on the plan then."
 NOTE_REVIEW = "This afternoon: the graded practice exam. " + NOTE_BIG
-NOTE_EXTRA = "Placeholder day off work (move it if your dates change). " + NOTE_BIG
-NOTE_EVE = "Light review in the morning, then rest. Exam tomorrow."
+NOTE_EXTRA = "Day off work for study. " + NOTE_BIG
+NOTE_EVE = "Exam tomorrow: one light hour, audio and Ethics cards on the train, then rest."
 
 
 def load():
@@ -311,8 +313,7 @@ def main():
         (rid, f"FIX: {short[rid]} - rework this reading's misses, tag knowledge gap or format trap")
         for rid in FIX_LATER]
     mm_queue = list(MELDRUM)
-    # Books 2 and 5 are swept on the eve of the exam.
-    book_queue = [1, 6, 3, 4]
+    book_queue = [1, 6, 3, 4, 2, 5]
     audio_queue = AUDIO_ORDER + AUDIO_AGAIN
 
     def label_for(prefix, rids):
@@ -423,8 +424,33 @@ def main():
                         blocks.append(b)
         return blocks
 
+    # ---- days already lived ------------------------------------------------
+    # `--from DATE` re-plans from DATE and keeps every day before it. What
+    # those kept days (from START on) already hold leaves the queues, so a
+    # rerun never schedules the same case, hour or episode twice.
+    since = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else START
+    for d in sched["days"]:
+        if not START <= d["date"] < since:
+            continue
+        for b in d["blocks"]:
+            ids = ([b["case_id"]] if b.get("case_id") else []) + b.get("also_case_ids", [])
+            if ids:
+                sessions[:] = [x for x in sessions if not set(x) & set(ids)]
+            rids = [b.get("reading_id")] + b.get("also_covers", [])
+            for queue, source in ((eoc_queue, "eoc"), (cfai_queue, "cfai")):
+                if b.get("question_source") == source and rids in queue:
+                    queue.remove(rids)
+            if b.get("question_source") == "mm" and b.get("reading_id") in mm_queue:
+                mm_queue.remove(b["reading_id"])
+            fix_queue[:] = [f for f in fix_queue if f[1] != b["label"]]
+            if b["label"].startswith("REVIEW: Book ") and b.get("book") in book_queue:
+                book_queue.remove(b["book"])
+            if b.get("audio_episode") in audio_queue:
+                audio_queue.remove(b["audio_episode"])
+                played.append(b["audio_episode"])
+
     # ---- build the days -----------------------------------------------------
-    keep = [d for d in sched["days"] if d["date"] < START]
+    keep = [d for d in sched["days"] if d["date"] < since]
     exam_day = next(d for d in sched["days"] if d["date"] == EXAM)
     def is_long(key):
         d = dt.date.fromisoformat(key)
@@ -440,7 +466,7 @@ def main():
         reviews[d.isoformat()] = MOCKS[date]
 
     new_days = []
-    day = dt.date.fromisoformat(START)
+    day = dt.date.fromisoformat(since)
     end = dt.date.fromisoformat(EXAM)
     while day < end:
         key = day.isoformat()
@@ -468,16 +494,6 @@ def main():
             blocks.append({"start": "13:00", "label": f"REVIEW: {name} (graded) - tag each miss knowledge gap or format trap",
                            "minutes": 240, "kind": "review"})
             note = NOTE_REVIEW
-        elif key == EVE:
-            blocks = [
-                {"start": "06:00", "label": "REVIEW: Book 2 sweep, then the formula sheet",
-                 "minutes": 120, "kind": "review", "book": 2},
-                {"start": "08:00", "label": "REVIEW: Ethics - Standards and the Asset Manager Code",
-                 "minutes": 120, "kind": "review", "book": 5},
-                {"start": "10:00", "label": "REVIEW: your miss log - knowledge gaps only",
-                 "minutes": 120, "kind": "review"},
-            ]
-            note = NOTE_EVE
         elif key in SHORT_DAYS:
             start, length = SHORT_DAYS[key]
             used = set()
@@ -496,7 +512,11 @@ def main():
             note = NOTE_EXTRA if key in EXTRA_DAYS_OFF else NOTE_BIG
         else:
             kind = WEEKDAY[p][day.weekday()]
-            blocks = desk_day(key, [kind], [], size_case=60)
+            if key == EVE:
+                blocks = [{"start": "06:00", "label": "REVIEW: Ethics and the formula sheet, then your miss log's knowledge gaps",
+                           "minutes": 60, "kind": "review", "book": 5, "reading_id": "code_and_standards"}]
+            else:
+                blocks = desk_day(key, [kind], [], size_case=60)
             desk_reading = blocks[0].get("reading_id") or PRIORITY[0]
             ep = audio_queue.pop(0) if audio_queue else AUDIO_ORDER[0]
             again = " (again)" if ep in played else ""
@@ -520,7 +540,7 @@ def main():
                                "label": f"Commute back: Meldrum video - {short[desk_reading]}, the parts you just missed",
                                "minutes": 30, "kind": "video", "book": book_of.get(desk_reading),
                                "reading_id": desk_reading, "commute": True})
-            note = NOTE_WORKDAY
+            note = NOTE_EVE if key == EVE else NOTE_WORKDAY
         for b in blocks:
             if b.get("book") is None:
                 b.pop("book", None)
