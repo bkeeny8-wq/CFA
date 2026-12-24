@@ -46,16 +46,19 @@ EXAM = "2027-02-20"
 # placeholders Jan 15, Jan 29, Feb 12 and Feb 19).
 EXTRA_DAYS_OFF = ["2027-01-19", "2027-01-25", "2027-02-11", "2027-02-12"]
 OFF = {"2026-12-25", "2026-12-26", "2026-12-27", "2027-01-01", "2027-02-05", "2027-02-06"}
-HOLIDAYS = {"2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
-            "2027-01-18", "2027-02-15"}
+# Dec 28-31 were days off until 24 December 2026, when Brandon went back to
+# work on them; they are ordinary workdays now.
+HOLIDAYS = {"2027-01-18", "2027-02-15"}
 SHORT_DAYS = {"2027-02-04": ("06:00", 150), "2027-02-07": ("09:00", 150)}
 # The day before the exam is a workday: one light desk hour, then rest.
 EVE = "2027-02-19"
 
-# Kept on the dates they already had.
+# Kept on the dates they already had, except Deep 3 Practice Exam 1: it was on
+# Mon Dec 28, which became a workday, so it moved to Sun Jan 3, the first long
+# day without a paper on it (Jan 2 holds Meldrum's Practice Exam 1).
 MOCKS = {
-    "2026-12-28": "Deep 3 Practice Exam 1",
     "2027-01-02": "Mark Meldrum Practice Exam 1",
+    "2027-01-03": "Deep 3 Practice Exam 1",
     "2027-01-09": "Deep 3 Practice Exam 2",
     "2027-01-16": "Mark Meldrum Practice Exam 2",
     "2027-01-23": "CFAI Practice Exam 1",
@@ -193,8 +196,9 @@ EPISODES = {
 AUDIO_ORDER = [2, 32, 14, 15, 13, 4, 18, 31, 35, 19, 1, 3, 5, 6, 7, 8, 9, 10, 11, 16, 17, 29, 30, 33, 34]
 AUDIO_AGAIN = [2, 32, 14, 15, 13, 4]
 
-# Desk-day shapes. CASE is a two-hour written session (one hour on a
-# workday); BOOK is a two-hour review sweep. Written work first until the
+# Desk-day shapes. CASE is a two-hour written session (one short case on a
+# workday: with Dec 28-31 back at work, early January's desk hours carry the
+# written cases the long days no longer can); BOOK is a two-hour review sweep. Written work first until the
 # cases run out, CFA Institute's bank heaviest in the run-in.
 def phase(date):
     if date <= "2027-01-10":
@@ -206,11 +210,11 @@ def phase(date):
 
 BIG = {
     "A": (["CASE", "EOC", "FIX", "CASE"], ["CFAI", "CASE", "CFAI"]),
-    "B": (["CASE", "EOC", "CASE", "CFAI"], ["CASE", "CFAI", "FIX"]),
-    "C": (["CFAI", "CASE", "CFAI", "MM", "CFAI"], ["BOOK", "CFAI", "EOC"]),
+    "B": (["CASE", "CASE", "CASE"], ["CASE", "CFAI", "EOC"]),
+    "C": (["CASE", "CFAI", "CASE", "MM"], ["BOOK", "EOC", "EOC"]),
 }
 WEEKDAY = {
-    "A": ["EOC", "FIX", "CFAI", "EOC", "CFAI"],
+    "A": ["CASE", "FIX", "CASE", "EOC", "CASE"],
     "B": ["CFAI", "EOC", "CFAI", "MM", "EOC"],
     "C": ["CFAI", "MM", "CFAI", "EOC", "CFAI"],
 }
@@ -242,8 +246,12 @@ def mins(text):
     return int(h) * 60 + int(m)
 
 
-def main():
-    write = "--write" in sys.argv
+def main(cfai_cut=0, final=True):
+    """Build the plan. `cfai_cut` hours come off CFA Institute's bank, from
+    the strongest readings first (each keeps at least an hour), when the
+    desk time cannot hold it all; `final` prints the report and writes."""
+    write = "--write" in sys.argv and final
+    played.clear()
     sched, master, banks, bank = load()
 
     names, book_of, order = {}, {}, []
@@ -307,6 +315,17 @@ def main():
             continue
         cfai_units.append(([rid], max(1, round(cfai_counts[rid] / CFAI_PER_HOUR))))
     cfai_units += [(group, 1) for group in CFAI_BUNDLES]
+    # Ethics keeps two hours: it carries 10-15% of the paper and CFA
+    # Institute's Ethics set is the best practice for it.
+    floor = {"code_and_standards": 2}
+    for _ in range(cfai_cut):
+        # Down to an hour a reading first; only then does the strongest
+        # reading's last hour go.
+        pool = [i for i, u in enumerate(cfai_units) if u[1] > floor.get(u[0][0], 1)] or \
+               [i for i, u in enumerate(cfai_units) if u[1] > floor.get(u[0][0], 0)]
+        i = max(pool, key=lambda i: rank[cfai_units[i][0][0]])
+        cfai_units[i] = (cfai_units[i][0], cfai_units[i][1] - 1)
+    cfai_units = [u for u in cfai_units if u[1]]
     cfai_queue = round_robin(cfai_units, rank)
 
     fix_queue = list(FIX) + [
@@ -343,7 +362,22 @@ def main():
         """One block of `kind`, or None when its queue is empty."""
         if kind == "CASE":
             pick = [x for x in sessions if sum(cases[c]["minutes"] for c in x) <= size]
-            pick = sorted(pick, key=lambda x: cases[x[0]]["reading"] in used)
+            # Near the end, a reading with several sessions left goes first,
+            # so two of its cases never meet on the last day.
+            left = collections.Counter(cases[x[0]]["reading"] for x in sessions)
+            late = len(sessions) <= 6
+            pick = sorted(pick, key=lambda x: (cases[x[0]]["reading"] in used,
+                                               -left[cases[x[0]]["reading"]] if late else 0))
+            if not pick and size <= 60:
+                # A workday hour: one short case out of a two-case session,
+                # its partner left as a session of its own.
+                for i, x in enumerate(sessions):
+                    one = [c for c in x if cases[c]["minutes"] <= size and cases[c]["essays"]]
+                    if len(x) > 1 and one:
+                        sessions[i] = tuple(c for c in x if c != one[0])
+                        sessions.insert(i, (one[0],))
+                        pick = [(one[0],)]
+                        break
             if not pick:
                 return None
             chosen = pick[0]
@@ -554,6 +588,9 @@ def main():
     sched["days"] = days
     sched["total_planned_hours"] = total
 
+    if not final:
+        return len(cfai_queue) + len(eoc_queue)
+    print("CFAI hours cut to fit:", cfai_cut)
     report(new_days, cases, [c for x in sessions for c in x], eoc_queue, cfai_queue, mm_queue, fix_queue, total)
     if write:
         with open(PATH, "w") as f:
@@ -658,4 +695,10 @@ def report(days, cases, case_queue, eoc_queue, cfai_queue, mm_queue, fix_queue, 
 
 
 if __name__ == "__main__":
-    main()
+    # Cases, EOC and Meldrum always fit in full; when the desk time is short
+    # (24 December 2026: Dec 28-31 became workdays), CFA Institute's bank
+    # gives way, strongest readings first.
+    cut = 0
+    while (left := main(cut, final=False)):
+        cut += left
+    main(cut)
