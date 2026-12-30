@@ -267,8 +267,13 @@ def main():
                 f"DTSTAMP:{stamp}",
                 f"DTSTART;VALUE=DATE:{compact}",
                 f"DTEND;VALUE=DATE:{nxt}",
-                f"SUMMARY:{escape('Rest day' + (' — ' + day['note'] if day.get('note') else ''))}",
-                "CATEGORIES:CFA L3,Rest",
+                # From 4 January 2027 a study day can be open: hours with no
+                # blocks yet, filled by each Sunday's weekly plan.
+                (f"SUMMARY:{escape(f'Study day, not planned yet ({day['hours']:g} h)')}"
+                 if day.get("hours") else
+                 f"SUMMARY:{escape('Rest day' + (' — ' + day['note'] if day.get('note') else ''))}"),
+                *([f"DESCRIPTION:{escape(day['note'])}"] if day.get("hours") and day.get("note") else []),
+                "CATEGORIES:CFA L3," + ("Open" if day.get("hours") else "Rest"),
                 "TRANSP:TRANSPARENT",
                 "END:VEVENT",
             ]
