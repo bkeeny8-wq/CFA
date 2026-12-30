@@ -464,11 +464,14 @@ struct PlanView: View {
                let study = content.caseStudy(id: caseID) {
                 // An essay sitting: the whole case, in its own order, so the
                 // vignette is read once and every question is answered
-                // against it.
-                Button("Start the case: \(study.title)") {
+                // against it. An essays-only block keeps just the written
+                // questions, still in the case's order.
+                let essaysOnly = block.essaysOnly == true
+                let ids = study.questions.filter { !essaysOnly || $0.type == .essay }.map(\.id)
+                Button(essaysOnly ? "Write the case: \(study.title) (\(ids.count) essays)" : "Start the case: \(study.title)") {
                     router.startQuestions(
                         sessionCoordinator,
-                        ids: study.questions.map(\.id),
+                        ids: ids,
                         mode: .topicDrill,
                         description: study.title
                     )
