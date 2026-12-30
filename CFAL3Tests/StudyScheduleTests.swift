@@ -172,7 +172,8 @@ final class StudyScheduleTests: XCTestCase {
         // practice exams were spaced a weekend apart and Jan 8 and Jan 22
         // became days off work.
         // 390 until his unexpected time off on 29-31 December went in.
-        XCTAssertEqual(plan.count, 405, "288 planned blocks plus 117 commute legs")
+        // 405 until Dec 31 went to four topics in real time (30 December).
+        XCTAssertEqual(plan.count, 400, "283 planned blocks plus 117 commute legs")
 
         for block in plan {
             if block.kind == .questions {
@@ -207,12 +208,13 @@ final class StudyScheduleTests: XCTestCase {
         // 8 Meldrum blocks to CFAI and EOC (4 each), then the three added
         // Christmas-week hours went 2 to CFAI and 1 to EOC.
         // 40 until 29-31 December, which added Meldrum time on the weakest
-        // readings (Brandon, 30 December: Meldrum questions, weakest first).
-        XCTAssertEqual(sources.filter { $0 == .mm }.count, 44)
+        // readings; 31 December itself is learning blocks (concept, worked
+        // example, Meldrum questions on it), not counted as a bank sitting.
+        XCTAssertEqual(sources.filter { $0 == .mm }.count, 41)
         // 77 until 28-31 December became workdays (24 December 2026): the
         // lost desk hours came out of CFA Institute's bank; 51 until two
         // more days off work (Jan 8, Jan 22) won most of them back.
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 73)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 70)
         XCTAssertEqual(sources.filter { $0 == .eoc }.count, 35)
 
         // Until 20 December a commute leg was this app's drills, the only
@@ -689,23 +691,23 @@ final class StudyScheduleTests: XCTestCase {
         // 20 December 2026: everything from the 21st was rebuilt around
         // written work. Counted in blocks, and a written session is one block
         // of two hours, so the app's share of the TIME is larger than this:
-        // 23.5 of the 46.5 question hours, 20 December to 10 January, are
+        // 23.5 of the 40.5 question hours, 20 December to 10 January, are
         // case writing (28-31 December are workdays again since 24 December;
         // early January's desk hours write one short case each).
         // 29-31 December (time off, 30 December) brought Meldrum forward.
         let essayRamp = desk("2026-12-20", "2027-01-10")
-        XCTAssertEqual(essayRamp.count, 40)
-        XCTAssertEqual(share(essayRamp, .app), 17.0 / 40, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .mm), 8.0 / 40, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 8.0 / 40, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 7.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(essayRamp.count, 34)
+        XCTAssertEqual(share(essayRamp, .app), 17.0 / 34, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 3.0 / 34, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 8.0 / 34, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 6.0 / 34, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
         XCTAssertEqual(examSlant.count, 51)
         XCTAssertEqual(share(examSlant, .app), 27.0 / 51, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .mm), 0, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 14.0 / 51, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .eoc), 10.0 / 51, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 2.0 / 51, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 11.0 / 51, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .eoc), 11.0 / 51, accuracy: 0.02)
 
         // February is CFA Institute's: its questions are closest to the exam.
         let final = desk("2027-02-01", "2027-02-19")
@@ -1331,8 +1333,8 @@ final class StudyScheduleTests: XCTestCase {
     /// and most of them by the end of January, the 13 cases missed in
     /// December by 17 January. The question banks get the hours what is left
     /// in them needs: the 478 end-of-chapter problems not yet worked at about
-    /// 2.6, fifteen hours of Meldrum (eleven until 29-31 December), and CFA Institute's bank what the desk has
-    /// left (54 hours until 28-31 December became workdays, 45 after, 50 since the 29-31 December time off). Mutation: move a written session into late February.
+    /// 2.6, twelve hours of Meldrum (eleven until 29-31 December), and CFA Institute's bank what the desk has
+    /// left (54 hours until 28-31 December became workdays, 45 after, 47 since the 29-31 December time off). Mutation: move a written session into late February.
     func testWrittenWorkComesFirstAndEveryBankGetsItsHours() throws {
         var hours: [ScheduleBlockSource: Double] = [:]
         var sessionsByJanuary = 0
@@ -1359,12 +1361,11 @@ final class StudyScheduleTests: XCTestCase {
         // 36 desk hours lost came out of CFA Institute's bank, strongest
         // readings first, and the generic FIX hours. 28 until Jan 8 and
         // Jan 22 became days off work, which won 17 of them back.
-        // 50 since the freed January and February slots of 29-31 December
-        // went to CFA Institute.
-        XCTAssertEqual(hours[.cfai] ?? 0, 50, accuracy: 0.01)
+        // 47 since 29-31 December: two freed slots went to CFA Institute.
+        XCTAssertEqual(hours[.cfai] ?? 0, 47, accuracy: 0.01)
         XCTAssertEqual(hours[.eoc] ?? 0, 24, accuracy: 0.01)
         XCTAssertGreaterThanOrEqual((hours[.eoc] ?? 0) * 60, 478 * 2.6)
-        XCTAssertEqual(hours[.mm] ?? 0, 15, accuracy: 0.01)
+        XCTAssertEqual(hours[.mm] ?? 0, 12, accuracy: 0.01)
 
         // The review hours name what to rework, and ask the one question of
         // every miss: was it knowledge, or the way the question was asked?

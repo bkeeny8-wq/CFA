@@ -7,8 +7,8 @@
 
 Meldrum hours and written cases are pulled forward from January and February
 where they fit, and every slot they leave becomes a CFA Institute hour on a
-reading the 24 December cut left short. Dec 31 adds Meldrum time on the six
-weakest readings beyond the plan's hour each. Practice exam dates do not move.
+reading the 24 December cut left short. Dec 31 is four learning blocks on the
+weakest readings, one to three hours each. Practice exam dates do not move.
 
 Edits CFAL3/Resources/study_schedule.json in place; run once on the plan as
 PR 30 left it. Dec 31 is kept in DEC_31 on its own: to make it a workday
@@ -31,16 +31,16 @@ MGR = "investment_manager_selection"
 GIPS = "overview_of_the_global_investment_performance_standards"
 CREDIT = "fixed_income_active_management_credit_strategies"
 
-# Freed slot -> the CFA Institute reading that gets the hour back. Each of
-# these readings lost CFAI hours on 24 December (Ethics 5 -> 3, credit 3 -> 1,
-# the rest 2 -> 1).
+# Freed slot -> what takes it: a CFA Institute hour on a reading the 24
+# December cut left short (Ethics 5 -> 3, options 2 -> 1), or a topic Dec 31
+# could not hold once each topic got its real time.
 REFILL = {
-    ("2027-01-04", "06:00"): "code_and_standards",   # was the CME 2 written case
-    ("2027-01-14", "06:00"): CREDIT,                 # was Meldrum CME 2
-    ("2027-01-21", "06:00"): "swaps_forwards_and_futures_strategies",  # was Meldrum LDI
-    ("2027-01-28", "06:00"): "portfolio_management_for_institutional_investors",  # was Meldrum GIPS
-    ("2027-02-11", "11:00"): "options_strategies",   # was Meldrum currency
+    ("2027-01-04", "06:00"): ("cfai", "code_and_standards"),  # was the CME 2 written case
+    ("2027-01-14", "06:00"): ("eoc", CREDIT),        # was Meldrum CME 2; Dec 31's credit EOC
+    ("2027-01-21", "06:00"): ("mm", MGR),            # was Meldrum LDI; Dec 31's manager selection
+    ("2027-02-11", "11:00"): ("cfai", "options_strategies"),  # was Meldrum currency
 }
+# Meldrum GIPS stays on Jan 28: Dec 31 no longer has room for it.
 
 
 def main():
@@ -97,11 +97,9 @@ def main():
     # The blocks that move, taken before their old days are refilled.
     perf_case = dict(take("2026-12-30", "06:00"))
     cme2_case = dict(take("2027-01-04", "06:00"))
-    credit_eoc = dict(take("2026-12-31", "06:00"))
     moved = {
         ("2027-01-14", "06:00"): "Dec 29",
         ("2027-01-21", "06:00"): "Dec 30",
-        ("2027-01-28", "06:00"): "Dec 31",
         ("2027-02-11", "11:00"): "Dec 29",
     }
     for (date, start) in moved:
@@ -126,28 +124,36 @@ def main():
         dict(cme2_case, minutes=60), dict(rework),
     ]), note="Day off work for study. " + plan.NOTE_BIG)
 
-    # Dec 31: Meldrum, weakest topics first (Brandon, 30 December).
+    # Dec 31: the four weakest topics in real time, as learning blocks
+    # (Brandon, 30 December: an hour a topic misses how long these take, and
+    # he needs to learn the nuanced concepts, not only review misses). His
+    # Dec 29 currency quizzes ran 1.5-2.4 minutes a question. Each block:
+    # learn the concept, work one example by hand, then a few Meldrum
+    # questions on that concept only. Concepts from his end-of-chapter misses.
+    def learn(text, rid, minutes, tag=True):
+        b = {"label": f"LEARN: {text} - concept, a worked example by hand, then Meldrum questions on it",
+             "minutes": minutes, "kind": "review", "book": book_of[rid]}
+        if tag:
+            b["reading_id"] = rid
+        return b
+
     if DEC_31_OFF:
         lay("2026-12-31", timed("06:00", [
-            mm(CME2),
-            review("REVIEW: CME pt 2 - this quiz's misses as written answers, then a second Meldrum quiz", CME2),
-            review("REVIEW: Currency - Dec 29 Meldrum misses as written answers, then any quiz left", CURRENCY),
-            mm(LDI),
-            mm(PERF),
-            review("REVIEW: Meldrum misses so far - tag each knowledge gap or format trap", PERF),
-            mm(MGR),
-            mm(GIPS),
-            credit_eoc,
-            review("REVIEW: this afternoon's Meldrum misses - tag each knowledge gap or format trap", GIPS),
-        ]), note="Day off work. Meldrum questions, weakest topics first; review each quiz's misses before the next. "
-                 + "Tag every miss: knowledge gap or format trap.")
+            learn("CME pt 2 - Singer-Terhaar, Grinold-Kroner, emerging market risk", CME2, 180),
+            learn("Currency - FX swaps and rolling a hedge, roll yield, trade direction from the quote", CURRENCY, 120),
+            learn("LDI - immunization rules", LDI, 60),
+            learn("LDI - convexity, barbell vs bullet", LDI, 90, tag=False),
+            learn("Performance evaluation - Brinson-Fachler vs BHB, attribution vs appraisal", PERF, 150),
+        ]), note="Day off work. Four hard topics, one concept at a time: learn it, work it by hand, then a few "
+                 "Meldrum questions on that concept. Tag every miss: knowledge gap or format trap.")
 
     # The freed slots: a CFA Institute hour, and on a workday the ride home
     # follows the desk reading (Meldrum video, or app flashcards for Ethics).
-    for (date, start), rid in REFILL.items():
+    prefix = {"cfai": "CFAI Q", "eoc": "EOC", "mm": "MM Q"}
+    for (date, start), (source, rid) in REFILL.items():
         d = days[date]
         i = next(i for i, b in enumerate(d["blocks"]) if b["start"] == start)
-        d["blocks"][i] = plan.order_keys(dict(q("cfai", "CFAI Q", rid), start=start))
+        d["blocks"][i] = plan.order_keys(dict(q(source, prefix[source], rid), start=start))
         for j, b in enumerate(d["blocks"]):
             if b.get("commute") and b["start"] == "18:30":
                 if book_of[rid] == 5:
