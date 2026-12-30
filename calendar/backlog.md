@@ -16,26 +16,20 @@ Pull from this each Sunday to plan the next Monday to Sunday. Written work and t
 
 Open desk time from Jan 4 to Feb 19: **156 h**. Sundays keep their last hour for planning.
 
-## 1. Written cases (61 cases, 88 h)
+## 1. Written cases (52 cases, 76 h)
 
 | Reading | Case | Essays | MC | Time | Was on |
 |---|---|---|---|---|---|
-| CME pt 2 | CME Foundation (The United States) | 5 | 5 | 1.8 h | 2027-01-18 |
-| LDI & index fixed income | LDI (PM Pathway) - Abiquia (Chosovi Puhuyesva) | 4 | 4 | 1.4 h | 2027-01-17 |
 | LDI & index fixed income | LDI (PM Pathway) - Beatriz Maestre | 4 | 5 | 1.5 h | 2027-01-08 |
 | LDI & index fixed income | LDI (PM Pathway) - Rumen Shrewsbury | 4 | 5 | 1.5 h | 2027-01-10 |
 | Manager selection | Ole Paulsen | 5 | 5 | 1.8 h | 2027-01-18 |
 | Manager selection | Wood Valley (Mat Dalton) | 4 | 5 | 1.5 h | 2027-01-17 |
-| GIPS | Cascade Capital (GIPS Pathway) | 4 | 1 | 1.3 h | 2027-01-18 |
 | GIPS | Thornbury Asset Partners (Imogen Vasquez) | 3 | 6 | 1.3 h | 2027-01-06 |
-| Performance evaluation | Autland Quantitative | 5 | 7 | 1.9 h | 2027-01-18 |
 | Principles of asset allocation | Preston Remington | 4 | 7 | 1.6 h | 2027-01-19 |
 | Principles of asset allocation | Tina Swan Scenario | 4 | 6 | 1.6 h | 2027-01-08 |
 | Currency management | Currency - HNW Worldwide | 4 | 6 | 1.6 h | 2027-01-19 |
 | Currency management | Currency - Sabanai (Marina Campos) | 4 | 6 | 1.6 h | 2027-01-22 |
-| Currency management | Maravella Global (Currency Pathway) | 4 | 1 | 1.3 h | 2027-01-24 |
 | Active equity construction | Active Equity Investing Construction - Lisette Langham | 4 | 6 | 1.6 h | 2027-01-19 |
-| Active equity construction | Active Equity Investing Construction - The Epsilon Institute | 5 | 6 | 1.9 h | 2027-01-17 |
 | Trade execution | Inflection Capital (Derek Mulaney) | 4 | 4 | 1.4 h | 2027-01-17 |
 | Trade execution | Quagmire (Steve Holt) | 4 | 4 | 1.4 h | 2027-01-19 |
 | Index equity | Index-Based Equity Strategies - Arthur Camme | 5 | 6 | 1.9 h | 2027-01-24 |
@@ -67,9 +61,7 @@ Open desk time from Jan 4 to Feb 19: **156 h**. Sundays keep their last hour for
 | Credit strategies | Credit Strategies (PM Pathway) - Harlow Choate | 4 | 7 | 1.6 h | 2027-02-07 |
 | Credit strategies | Credit Strategies (PM Pathway) - Mt. Pleasant Advisers (Ashley West) | 5 | 7 | 1.9 h | 2027-01-17 |
 | Equity PM overview | Harrowgate Teachers' Trust (Delphine Okonkwo) | 3 | 6 | 1.3 h | 2027-01-19 |
-| Private wealth | Harlech Private Partners (Niamh Kerrigan) | 3 | 6 | 1.3 h | 2027-01-19 |
 | Private wealth | Marchetti Family (Private Wealth Pathway) | 4 | 0 | 1.2 h | 2027-01-25 |
-| Standard I | Athena Investment Services | 2 | 1 | 0.7 h | 2027-01-25 |
 | Standard I | Jacaranda Asset Management | 2 | 6 | 1.0 h | 2027-01-17 |
 | Standard III | Davika Ravinder | 2 | 6 | 1.0 h | 2027-01-17 |
 | Standard III | Foster Asset Management | 2 | 6 | 1.0 h | 2027-01-18 |
@@ -80,16 +72,31 @@ Open desk time from Jan 4 to Feb 19: **156 h**. Sundays keep their last hour for
 | Swaps, forwards & futures | Swaps - Tribeca Case (Chelsea Stuyvesant) | 5 | 4 | 1.7 h | 2027-01-25 |
 | Trading costs | Caldermoor Asset Management (Ines Brugada) | 3 | 6 | 1.3 h | 2027-01-22 |
 | Trading costs | Silverline Trading (Trading Costs Pathway) | 5 | 1 | 1.6 h | 2027-01-31 |
-| Yield curve strategies | Kestrel Bridge Capital (Dorothea Lindqvist) | 3 | 6 | 1.3 h | 2027-01-22 |
 
-## 2. Concepts to learn (9 h after Dec 31)
+## 1b. Case multiple choice from the Dec 31 essays
+
+The essays were written on Dec 31; each case's multiple choice is still to do.
+
+| Reading | Case | MC | Time |
+|---|---|---|---|
+| CME pt 2 | CME Foundation (The United States) | 5 | 0.3 h |
+| LDI & index fixed income | LDI (PM Pathway) - Abiquia (Chosovi Puhuyesva) | 4 | 0.2 h |
+| GIPS | Cascade Capital (GIPS Pathway) | 1 | 0.1 h |
+| Performance evaluation | Autland Quantitative | 7 | 0.4 h |
+| Currency management | Maravella Global (Currency Pathway) | 1 | 0.1 h |
+| Active equity construction | Active Equity Investing Construction - The Epsilon Institute | 6 | 0.4 h |
+| Private wealth | Harlech Private Partners (Niamh Kerrigan) | 6 | 0.4 h |
+| Standard I | Athena Investment Services | 1 | 0.1 h |
+| Yield curve strategies | Kestrel Bridge Capital (Dorothea Lindqvist) | 6 | 0.4 h |
+
+## 2. Concepts to learn (19 h)
 
 | Topic | LOS | Concept | Time | Done |
 |---|---|---|---|---|
-| CME pt 2 | e, b, c | real estate, EM country risk, Grinold-Kroner and Singer-Terhaar (partial vs full integration) | 3 h | Dec 31 |
-| Currency | f, h | FX swaps and rolling a hedge, roll yield, cross and minimum-variance hedges, trade direction from the quote | 2 h | Dec 31 |
-| LDI | a, c | immunization rules, convexity, barbell vs bullet, structural risk | 2.5 h | Dec 31 |
-| Performance evaluation | e, f | Brinson-Fachler vs BHB allocation, selection, interaction; fixed-income attribution | 2.5 h | Dec 31 |
+| CME pt 2 | e, b, c | real estate, EM country risk, Grinold-Kroner and Singer-Terhaar (partial vs full integration) | 3 h |  |
+| Currency | f, h | FX swaps and rolling a hedge, roll yield, cross and minimum-variance hedges, trade direction from the quote | 2 h |  |
+| LDI | a, c | immunization rules, convexity, barbell vs bullet, structural risk | 2.5 h |  |
+| Performance evaluation | e, f | Brinson-Fachler vs BHB allocation, selection, interaction; fixed-income attribution | 2.5 h |  |
 | GIPS | c | TWR, MWR, Modified Dietz, large external cash flows, composite returns | 2 h |  |
 | Manager selection | h, i, j | fee structures (AUM vs performance fees, incentive fees and volatility), style analysis RBSA vs HBSA, due diligence | 2 h |  |
 | Principles of asset allocation | g | surplus optimization and the liability-relative calculations | 1.5 h |  |
@@ -197,4 +204,4 @@ Audio out, Meldrum video back on the morning's desk reading; app flashcards only
 
 ## How it adds up
 
-Written cases, the concepts and end-of-chapter alone come to about 124 h against 156 h open. CFA Institute and Meldrum questions fill what is left each week, weakest readings first. Not all of CFA Institute's bank will fit, so take one set per strong reading.
+Written cases (76 h), their leftover multiple choice (2 h), the concepts (19 h) and end-of-chapter (28 h) come to about 125 h against 156 h open. CFA Institute and Meldrum questions fill what is left each week, weakest readings first. Not all of CFA Institute's bank will fit, so take one set per strong reading.

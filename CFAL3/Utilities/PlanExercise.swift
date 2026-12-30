@@ -178,7 +178,11 @@ struct PlanExercise: Equatable {
             let choice = questions.count - essays.count
             let points = essays.compactMap(\.points).reduce(0, +)
             var parts = ["\(essays.count) \(essays.count == 1 ? "essay" : "essays")"]
-            if choice > 0 { parts.append("\(choice) multiple choice") }
+            if block.essaysOnly == true {
+                parts.append("written questions only")
+            } else if choice > 0 {
+                parts.append("\(choice) multiple choice")
+            }
             var how = parts.joined(separator: ", ")
             if studies.count > 1 { how = "\(studies.count) cases: " + how }
             if points > 0 { how += " · \(points) points" }

@@ -109,12 +109,17 @@ struct ScheduleBlock: Codable, Identifiable, Hashable {
     /// sat in January and February is pulled into nine late-December hours.
     /// The essays stay with each case's own sitting. Nil on every other block.
     let caseMCIDs: [String]?
+    /// The case's written questions only: its multiple choice waits in the
+    /// backlog. Added 31 December 2026, when Brandon turned the day into
+    /// one-hour written sittings across every topic, launched from the plan.
+    let essaysOnly: Bool?
 
     enum CodingKeys: String, CodingKey {
         case start, label, minutes, kind, book
         case caseID = "case_id"
         case alsoCaseIDs = "also_case_ids"
         case caseMCIDs = "case_mc_ids"
+        case essaysOnly = "essays_only"
         case readingID = "reading_id"
         case questionSource = "question_source"
         case alsoCovers = "also_covers"
