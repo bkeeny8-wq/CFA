@@ -34,9 +34,9 @@ final class StudyScheduleTests: XCTestCase {
         // 21st (scripts/rebuild_written_plan.py): 10-hour weekends, holidays
         // and four days off, one desk hour plus an hour of commute on workdays.
         // 628.67 since 24 December, when his four days off were fixed.
-        XCTAssertEqual(schedule.totalPlannedHours, 612.67, accuracy: 0.01)
+        XCTAssertEqual(schedule.totalPlannedHours, 629.67, accuracy: 0.01)
         let summed = schedule.days.reduce(0.0) { $0 + $1.hours }
-        XCTAssertEqual(summed, 612.67, accuracy: 0.01)
+        XCTAssertEqual(summed, 629.67, accuracy: 0.01)
         XCTAssertEqual(schedule.examDate, "2027-02-20")
     }
 
@@ -171,7 +171,8 @@ final class StudyScheduleTests: XCTestCase {
         // 28-31 December became workdays again (24 December), 377 until the
         // practice exams were spaced a weekend apart and Jan 8 and Jan 22
         // became days off work.
-        XCTAssertEqual(plan.count, 390, "268 planned blocks plus 122 commute legs")
+        // 390 until his unexpected time off on 29-31 December went in.
+        XCTAssertEqual(plan.count, 405, "288 planned blocks plus 117 commute legs")
 
         for block in plan {
             if block.kind == .questions {
@@ -205,11 +206,13 @@ final class StudyScheduleTests: XCTestCase {
         // Meldrum 51, CFAI 75, EOC 30 until 6 December: phases 3 and 4 gave
         // 8 Meldrum blocks to CFAI and EOC (4 each), then the three added
         // Christmas-week hours went 2 to CFAI and 1 to EOC.
-        XCTAssertEqual(sources.filter { $0 == .mm }.count, 40)
+        // 40 until 29-31 December, which added Meldrum time on the weakest
+        // readings (Brandon, 30 December: Meldrum questions, weakest first).
+        XCTAssertEqual(sources.filter { $0 == .mm }.count, 44)
         // 77 until 28-31 December became workdays (24 December 2026): the
         // lost desk hours came out of CFA Institute's bank; 51 until two
         // more days off work (Jan 8, Jan 22) won most of them back.
-        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 68)
+        XCTAssertEqual(sources.filter { $0 == .cfai }.count, 73)
         XCTAssertEqual(sources.filter { $0 == .eoc }.count, 35)
 
         // Until 20 December a commute leg was this app's drills, the only
@@ -217,9 +220,9 @@ final class StudyScheduleTests: XCTestCase {
         // audio episode, 35 minutes each way. From the 21st a leg is 30
         // minutes of review: an episode out, a video or flashcards back.
         let commute = plan.filter(\.isCommute)
-        XCTAssertEqual(commute.count, 122)
+        XCTAssertEqual(commute.count, 117)
         XCTAssertEqual(commute.filter { $0.minutes == 35 }.count, 56)
-        XCTAssertEqual(commute.filter { $0.minutes == 30 }.count, 66)
+        XCTAssertEqual(commute.filter { $0.minutes == 30 }.count, 61)
         for block in commute {
             XCTAssertNotNil(block.readingID, block.label)
             switch block.kind {
@@ -231,11 +234,11 @@ final class StudyScheduleTests: XCTestCase {
                 XCTAssertEqual(block.minutes, 35, "\(block.label): question legs ended on 20 December")
             }
         }
-        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 43)
+        XCTAssertEqual(commute.filter { $0.kind == .listen }.count, 41)
         // 21 December 2026: the ride home is Meldrum's video on the desk
         // reading, except on Ethics days, when it is the app's flashcards.
-        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 5)
-        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 28)
+        XCTAssertEqual(commute.filter { $0.kind == .review }.count, 6)
+        XCTAssertEqual(commute.filter { $0.kind == .video }.count, 24)
     }
 
     /// From 4 December, a commute leg lands on drills or on audio, never on a
@@ -270,7 +273,7 @@ final class StudyScheduleTests: XCTestCase {
         // 34 (31 episode legs plus the 3 former case-study legs) until the
         // 21 December rebuild: 10 of those were still to come and every
         // workday since has one episode leg out, 31 of them.
-        XCTAssertEqual(listening, 43, "10 legs 4-20 December plus 33 from the 21st")
+        XCTAssertEqual(listening, 41, "10 legs 4-20 December plus 31 from the 21st")
 
         // And only commute legs listen: nothing at a desk has become audio.
         let desk = schedule.days.flatMap(\.blocks).filter { !$0.isCommute }
@@ -304,8 +307,8 @@ final class StudyScheduleTests: XCTestCase {
         let labelled = commute.map(StudyDisplay.scheduleKindLabel)
 
         XCTAssertEqual(Set(labelled), ["Commute out", "Commute back"])
-        XCTAssertEqual(labelled.filter { $0 == "Commute out" }.count, 61)
-        XCTAssertEqual(labelled.filter { $0 == "Commute back" }.count, 61)
+        XCTAssertEqual(labelled.filter { $0 == "Commute out" }.count, 59)
+        XCTAssertEqual(labelled.filter { $0 == "Commute back" }.count, 58, "29 December: home from 3 PM")
 
         // And nothing at a desk may pick it up. 44 desk blocks also carry
         // `kind = .questions`; if the commute branch leaked into them the
@@ -393,11 +396,13 @@ final class StudyScheduleTests: XCTestCase {
     /// only part of it that is negotiable in the evening.
     func testCommuteDaysSplitDeskHoursFromTravel() {
         let commuteDays = schedule.days.filter(\.hasCommute)
-        XCTAssertEqual(commuteDays.count, 61)
+        XCTAssertEqual(commuteDays.count, 59)
 
         for day in commuteDays {
             // Two 35-minute legs until 20 December, two 30-minute ones since.
-            XCTAssertEqual(day.commuteMinutes, day.date >= "2026-12-21" ? 60 : 70, day.date)
+            // 29 December he went home at 3 PM, so it has only the ride in.
+            let legs = day.date == "2026-12-29" ? 30 : day.date >= "2026-12-21" ? 60 : 70
+            XCTAssertEqual(day.commuteMinutes, legs, day.date)
             XCTAssertEqual(
                 day.deskHours + Double(day.commuteMinutes) / 60,
                 day.hours,
@@ -684,29 +689,30 @@ final class StudyScheduleTests: XCTestCase {
         // 20 December 2026: everything from the 21st was rebuilt around
         // written work. Counted in blocks, and a written session is one block
         // of two hours, so the app's share of the TIME is larger than this:
-        // 23.5 of the 37.5 question hours, 20 December to 10 January, are
+        // 23.5 of the 46.5 question hours, 20 December to 10 January, are
         // case writing (28-31 December are workdays again since 24 December;
         // early January's desk hours write one short case each).
+        // 29-31 December (time off, 30 December) brought Meldrum forward.
         let essayRamp = desk("2026-12-20", "2027-01-10")
-        XCTAssertEqual(essayRamp.count, 31)
-        XCTAssertEqual(share(essayRamp, .app), 17.0 / 31, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .mm), 0, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .cfai), 7.0 / 31, accuracy: 0.02)
-        XCTAssertEqual(share(essayRamp, .eoc), 7.0 / 31, accuracy: 0.02)
+        XCTAssertEqual(essayRamp.count, 40)
+        XCTAssertEqual(share(essayRamp, .app), 17.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .mm), 8.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .cfai), 8.0 / 40, accuracy: 0.02)
+        XCTAssertEqual(share(essayRamp, .eoc), 7.0 / 40, accuracy: 0.02)
 
         let examSlant = desk("2027-01-11", "2027-01-31")
         XCTAssertEqual(examSlant.count, 51)
         XCTAssertEqual(share(examSlant, .app), 27.0 / 51, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .mm), 3.0 / 51, accuracy: 0.02)
-        XCTAssertEqual(share(examSlant, .cfai), 11.0 / 51, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .mm), 0, accuracy: 0.02)
+        XCTAssertEqual(share(examSlant, .cfai), 14.0 / 51, accuracy: 0.02)
         XCTAssertEqual(share(examSlant, .eoc), 10.0 / 51, accuracy: 0.02)
 
         // February is CFA Institute's: its questions are closest to the exam.
         let final = desk("2027-02-01", "2027-02-19")
         XCTAssertEqual(final.count, 45)
         XCTAssertEqual(share(final, .app), 2.0 / 45, accuracy: 0.02)
-        XCTAssertEqual(share(final, .mm), 8.0 / 45, accuracy: 0.02)
-        XCTAssertEqual(share(final, .cfai), 28.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .mm), 7.0 / 45, accuracy: 0.02)
+        XCTAssertEqual(share(final, .cfai), 29.0 / 45, accuracy: 0.02)
         XCTAssertEqual(share(final, .eoc), 7.0 / 45, accuracy: 0.02)
 
         // In phases 2 and 3, time in this app is an essay sitting, or (late
@@ -1229,7 +1235,9 @@ final class StudyScheduleTests: XCTestCase {
                 XCTAssertNil(leg.questionSource, "\(day.date) \(leg.label) answers questions on the train")
                 XCTAssertEqual(leg.minutes, 30, leg.label)
             }
-            guard !legs.isEmpty else { continue }
+            // 29 December: home from 3 PM, so only the ride in, then a
+            // half day at the desk.
+            guard !legs.isEmpty, day.date != "2026-12-29" else { continue }
             workdays += 1
             let desk = day.blocks.filter { !$0.isCommute }
             XCTAssertEqual(desk.count, 1, day.date)
@@ -1259,7 +1267,7 @@ final class StudyScheduleTests: XCTestCase {
             XCTAssertNil(PlanExercise.describe(back, content: ContentLoader(), attempted: []),
                          "a ride-home leg is not a question sitting")
         }
-        XCTAssertEqual(workdays, 33)
+        XCTAssertEqual(workdays, 30)
     }
 
     /// His availability grid, day by day: 10 hours (06:00-12:00, 13:00-17:00)
@@ -1303,23 +1311,28 @@ final class StudyScheduleTests: XCTestCase {
         }
         // 12 weekend days, 18 January, 15 February and the six days off
         // work (28-31 December were long days until 24 December).
-        XCTAssertEqual(long, 20)
-        let workdays = rebuilt.filter(\.hasCommute)
-        XCTAssertEqual(workdays.count, 33)
+        // Plus 31 December, off at short notice (30 December).
+        XCTAssertEqual(long, 21)
+        // 29 December he was off from 3 PM, and 30 December all day (7.5 h).
+        XCTAssertEqual(schedule.day(forKey: "2026-12-29")?.hours, 5.5)
+        XCTAssertEqual(schedule.day(forKey: "2026-12-30")?.hours, 7.5)
+        XCTAssertFalse(try XCTUnwrap(schedule.day(forKey: "2026-12-30")).hasCommute)
+        let workdays = rebuilt.filter { $0.hasCommute && $0.date != "2026-12-29" }
+        XCTAssertEqual(workdays.count, 30)
         XCTAssertTrue(workdays.allSatisfy { abs($0.hours - 2) < 0.001 })
 
         let desk = rebuilt.reduce(0.0) { $0 + $1.deskHours }
         let travel = rebuilt.reduce(0) { $0 + $1.commuteMinutes }
-        XCTAssertEqual(desk, 238, accuracy: 0.01)
-        XCTAssertEqual(travel, 33 * 60)
+        XCTAssertEqual(desk, 257.5, accuracy: 0.01)
+        XCTAssertEqual(travel, 61 * 30)
     }
 
     /// Written work first: every case's essays are written by mid-February
     /// and most of them by the end of January, the 13 cases missed in
     /// December by 17 January. The question banks get the hours what is left
     /// in them needs: the 478 end-of-chapter problems not yet worked at about
-    /// 2.6, eleven hours of Meldrum, and CFA Institute's bank what the desk has
-    /// left (54 hours until 28-31 December became workdays, now 45). Mutation: move a written session into late February.
+    /// 2.6, fifteen hours of Meldrum (eleven until 29-31 December), and CFA Institute's bank what the desk has
+    /// left (54 hours until 28-31 December became workdays, 45 after, 50 since the 29-31 December time off). Mutation: move a written session into late February.
     func testWrittenWorkComesFirstAndEveryBankGetsItsHours() throws {
         var hours: [ScheduleBlockSource: Double] = [:]
         var sessionsByJanuary = 0
@@ -1346,10 +1359,12 @@ final class StudyScheduleTests: XCTestCase {
         // 36 desk hours lost came out of CFA Institute's bank, strongest
         // readings first, and the generic FIX hours. 28 until Jan 8 and
         // Jan 22 became days off work, which won 17 of them back.
-        XCTAssertEqual(hours[.cfai] ?? 0, 45, accuracy: 0.01)
+        // 50 since the freed January and February slots of 29-31 December
+        // went to CFA Institute.
+        XCTAssertEqual(hours[.cfai] ?? 0, 50, accuracy: 0.01)
         XCTAssertEqual(hours[.eoc] ?? 0, 24, accuracy: 0.01)
         XCTAssertGreaterThanOrEqual((hours[.eoc] ?? 0) * 60, 478 * 2.6)
-        XCTAssertEqual(hours[.mm] ?? 0, 11, accuracy: 0.01)
+        XCTAssertEqual(hours[.mm] ?? 0, 15, accuracy: 0.01)
 
         // The review hours name what to rework, and ask the one question of
         // every miss: was it knowledge, or the way the question was asked?
