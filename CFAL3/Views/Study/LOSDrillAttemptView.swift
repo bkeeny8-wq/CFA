@@ -152,6 +152,7 @@ struct LOSDrillAttemptView: View {
         )
         modelContext.insert(attempt)
         try? modelContext.save()
+        ProgressAutoExport.answerSaved(in: modelContext)
         submittedAttempt = attempt
         showResult = true
     }

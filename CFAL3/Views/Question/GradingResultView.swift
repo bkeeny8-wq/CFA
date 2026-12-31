@@ -159,6 +159,7 @@ struct GradingResultView: View {
                 // twice; "concept" is the closest honest default for a miss.
                 attempt.errorType = (diagnosis.errorType ?? .concept).rawValue
                 try? modelContext.save()
+                ProgressAutoExport.answerSaved(in: modelContext)
             } catch {
                 guard !Task.isCancelled else { return }
                 diagnosisError = "Couldn't get an explanation: \(error.localizedDescription)"
@@ -553,6 +554,7 @@ struct GradingResultView: View {
 
         sessionCoordinator.recordAttempt(attempt.id, questionID: attempt.questionId)
         try? modelContext.save()
+        ProgressAutoExport.answerSaved(in: modelContext)
         savedQuality = true
 
         if standalone || !sessionCoordinator.isActive {

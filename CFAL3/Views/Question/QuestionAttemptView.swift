@@ -382,6 +382,7 @@ struct QuestionAttemptView: View {
         )
         modelContext.insert(attempt)
         try? modelContext.save()
+        ProgressAutoExport.answerSaved(in: modelContext)
 
         clearDraft()
         submittedAttempt = attempt
