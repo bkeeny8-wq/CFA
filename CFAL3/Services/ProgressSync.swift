@@ -22,9 +22,9 @@ import SwiftData
 /// What it is NOT: a scheduled job. iOS has no cron. `BGAppRefreshTask` is
 /// opportunistic -- the system decides whether and when, and it never fires
 /// after a force-quit -- so a file written "daily" cannot be promised. Export
-/// runs when the app comes to the foreground and the last one has gone stale,
-/// which on a device used daily amounts to the same thing and does not lie
-/// about it.
+/// runs at launch when the last one has gone stale, and `ProgressAutoExport`
+/// rewrites the file shortly after each answer, so what is in iCloud follows
+/// the sitting rather than the last time the app happened to be relaunched.
 enum ProgressSync {
 
     // MARK: - Decisions
@@ -253,6 +253,19 @@ enum ProgressSync {
 
 extension ProgressSync {
 
+    /// Everything this device would export, read from the given context.
+    static func currentPayload(context: ModelContext) throws -> ExportPayload {
+        ProgressBackup.payload(
+            attempts: try context.fetch(FetchDescriptor<Attempt>()),
+            cards: try context.fetch(FetchDescriptor<ReviewCard>()),
+            sessions: try context.fetch(FetchDescriptor<Session>()),
+            losStudyStatuses: try context.fetch(FetchDescriptor<LOSStudyStatus>()),
+            dayCompletions: try context.fetch(FetchDescriptor<DayCompletion>()),
+            flashcardProgress: try context.fetch(FetchDescriptor<FlashcardProgress>()),
+            blockResults: try context.fetch(FetchDescriptor<ScheduleBlockResult>())
+        )
+    }
+
     /// Gather everything and write this device's file, if the last one has
     /// gone stale.
     ///
@@ -275,23 +288,7 @@ extension ProgressSync {
             return false
         }
         do {
-            let attempts = try context.fetch(FetchDescriptor<Attempt>())
-            let cards = try context.fetch(FetchDescriptor<ReviewCard>())
-            let sessions = try context.fetch(FetchDescriptor<Session>())
-            let losStatuses = try context.fetch(FetchDescriptor<LOSStudyStatus>())
-            let days = try context.fetch(FetchDescriptor<DayCompletion>())
-            let flashcards = try context.fetch(FetchDescriptor<FlashcardProgress>())
-            let blocks = try context.fetch(FetchDescriptor<ScheduleBlockResult>())
-            let payload = ProgressBackup.payload(
-                attempts: attempts,
-                cards: cards,
-                sessions: sessions,
-                losStudyStatuses: losStatuses,
-                dayCompletions: days,
-                flashcardProgress: flashcards,
-                blockResults: blocks
-            )
-            let written = try export(payload, defaults: defaults)
+            let written = try export(currentPayload(context: context), defaults: defaults)
             return written != nil
         } catch {
             return false
@@ -351,5 +348,84 @@ extension ProgressSync {
             }
         }
         return applied
+    }
+}
+
+// MARK: - Exporting after an answer
+
+/// Runs the latest of a burst of requests once things go quiet, or at once
+/// when told to flush.
+@MainActor
+final class ExportDebouncer {
+    private let delay: Duration
+    private var task: Task<Void, Never>?
+    private var action: (@MainActor () -> Void)?
+
+    init(delay: Duration) { self.delay = delay }
+
+    var isPending: Bool { action != nil }
+
+    func schedule(_ action: @escaping @MainActor () -> Void) {
+        self.action = action
+        task?.cancel()
+        task = Task { [weak self, delay] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled else { return }
+            self?.flush()
+        }
+    }
+
+    func flush() {
+        task?.cancel()
+        task = nil
+        let due = action
+        action = nil
+        due?()
+    }
+}
+
+/// Rewrites this device's iCloud file shortly after each answer.
+///
+/// The launch export alone left a whole day's answers off iCloud: an app that
+/// stays in memory never relaunches, and nothing else wrote the file. Anything
+/// reading that folder -- another device, or Claude on the Mac marking an
+/// essay -- saw yesterday.
+///
+/// Reading the store, encoding and writing all happen on a serial background
+/// queue with its own `ModelContext`. The file holds the full history, so
+/// doing this on the main thread would hitch the next question. Serial also
+/// means a newer file can never be overwritten by an older one.
+@MainActor
+enum ProgressAutoExport {
+    /// Off until the app turns it on. It stays off under UI tests, and when
+    /// the on-disk store failed to open: the app is then running on an empty
+    /// temporary store, and exporting that would replace a good file.
+    static var isEnabled = false
+
+    private static let debouncer = ExportDebouncer(delay: .seconds(5))
+    private static let queue = DispatchQueue(label: "com.brandonkeeny.CFAL3.auto-export", qos: .utility)
+
+    /// Call after an answer has been saved. The background context reads the
+    /// store, so unsaved changes would not be in the file.
+    static func answerSaved(in context: ModelContext) {
+        guard isEnabled else { return }
+        let container = context.container
+        let defaults = UITestMode.defaults
+        debouncer.schedule {
+            queue.async {
+                // Swallowed for the reason `exportIfStale` gives: Settings
+                // shows the last successful write.
+                guard let payload = try? ProgressSync.currentPayload(
+                    context: ModelContext(container)
+                ) else { return }
+                _ = try? ProgressSync.export(payload, defaults: defaults)
+            }
+        }
+    }
+
+    /// Finish any waiting or running export before iOS suspends the app.
+    static func flush() {
+        debouncer.flush()
+        queue.sync {}
     }
 }

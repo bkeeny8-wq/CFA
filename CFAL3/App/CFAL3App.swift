@@ -48,6 +48,7 @@ enum UITestMode {
 
 @main
 struct CFAL3App: App {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var contentLoader = ContentLoader()
     @State private var grader = ClaudeGrader()
     @State private var sessionCoordinator = StudySessionCoordinator()
@@ -123,6 +124,7 @@ struct CFAL3App: App {
                     """)
             }
         }
+        ProgressAutoExport.isEnabled = !UITestMode.isActive && storeFailure == nil
     }
 
     var body: some Scene {
@@ -171,5 +173,10 @@ struct CFAL3App: App {
                 }
         }
         .modelContainer(sharedModelContainer)
+        // An answer given just before leaving the app is still inside the
+        // export delay, and a suspended app would not get to it.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { ProgressAutoExport.flush() }
+        }
     }
 }

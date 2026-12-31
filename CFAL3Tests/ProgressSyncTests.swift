@@ -231,6 +231,37 @@ final class ProgressSyncTests: XCTestCase {
         XCTAssertTrue(ProgressSync.isDownloaded(url))
     }
 
+    // MARK: - Exporting after an answer
+
+    /// A quick run of answers is one write, and it is the latest one.
+    @MainActor
+    func testABurstOfAnswersExportsOnceWithTheLatest() async throws {
+        let debouncer = ExportDebouncer(delay: .milliseconds(50))
+        var ran: [Int] = []
+        let done = expectation(description: "export ran")
+        debouncer.schedule { ran.append(1) }
+        debouncer.schedule { ran.append(2) }
+        debouncer.schedule { ran.append(3); done.fulfill() }
+        XCTAssertTrue(ran.isEmpty, "nothing runs until the answers pause")
+        await fulfillment(of: [done], timeout: 5)
+        XCTAssertEqual(ran, [3])
+        XCTAssertFalse(debouncer.isPending)
+    }
+
+    /// Leaving the app must not lose the answer still waiting out the delay,
+    /// and must not write twice.
+    @MainActor
+    func testLeavingTheAppExportsAWaitingAnswerStraightAway() {
+        let debouncer = ExportDebouncer(delay: .seconds(60))
+        var runs = 0
+        debouncer.flush()
+        XCTAssertEqual(runs, 0, "nothing waiting, nothing to write")
+        debouncer.schedule { runs += 1 }
+        debouncer.flush()
+        debouncer.flush()
+        XCTAssertEqual(runs, 1)
+    }
+
     // MARK: - What an import reports
 
     /// The wording Settings has always shown, now produced by the summary
